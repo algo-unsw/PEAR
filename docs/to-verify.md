@@ -5,13 +5,12 @@ Generated from `data/` by `python -m pear verify-list`; do not edit by hand (a t
 Papers we tried and failed to read, and that have no record yet, are listed in the research notes (`unreachable/` ledger), not here.
 
 
-## 1. Entered from an abstract or title only (2)
+## 1. Entered from an abstract or title only (1)
 
 Read the paper; record the theorem; check the bound, the problem version, randomness and space; drop the `TODO(verify)` markers.
 
 | Record | Based on | Paper | Approval |
 | --- | --- | --- | --- |
-| `bandwidth--n--cygan-pilipczuk-2009-approximate-journal` | abstract | Exact and Approximate Bandwidth ([Automata, Languages and Programming (ICALP 2009), Part I, LNCS 5555, pp. 304–315](https://doi.org/10.1007/978-3-642-02927-1_26); [Theoretical Computer Science 411(40–42), pp. 3701–3713](https://doi.org/10.1016/j.tcs.2010.06.018)) | not yet approved |
 | `directed-feedback-vertex-set--n--razgon-2007` | title | Computing Minimum Directed Feedback Vertex Set in O*(1.9977^n) ([Theoretical Computer Science, 10th Italian Conference (ICTCS 2007), World Scientific, pp. 70–81](https://doi.org/10.1142/9789812770998_0010)) | approved 2026-11-22 |
 
 ## 2. Entered on Serge's confirmation, paper not read (0)
@@ -36,7 +35,7 @@ Shown in Details only, never in the Overview.
 - paper `yamano-shibuya-2026`: Faster Exact Algorithms for 3- and 4-Coloring: Deterministic Improvements and Further Randomized Speedups
 - paper `zamir-2026`: k-Coloring is Faster than Computing the Chromatic Number
 
-## 4. `TODO(verify)` markers (108)
+## 4. `TODO(verify)` markers (106)
 
 | Record | Field | Text |
 | --- | --- | --- |
@@ -44,7 +43,6 @@ Shown in Details only, never in the Overview.
 | `b-coloring--n--panolan-philip-saurabh-2015-decision` | `source.note` | … binomial coefficients, so the implied $O(3^n n^4 \log n)$ is stored ($\binom{n}{k} 2^{n-k}$ is one term of $(1+2)^n$). TODO(verify): store the stated form once the bound language has binomial coefficients. Read in the LIPIcs PDF. |
 | `balanced-biclique--k--folklore` | `source.note` | …arXiv 1406.3700) shows that the problem is W[1]-hard parameterized by $k$, so no $f(k) n^{O(1)}$ algorithm is expected. TODO(verify): Serge to approve this XP baseline. |
 | `balanced-biclique--n--binkele-raible-fernau-gaspers-2010` | `source.note` | …rtex Cover). Statement and page numbers from the authors' preprint (submitted to Elsevier, 25 October 2010) at the URL; TODO(verify) that they match the published version. |
-| `bandwidth--n--cygan-pilipczuk-2009-approximate-journal` | `source.note` | …s assumed unchanged. The journal version is in the Elsevier open archive, but its page and PDF refuse automated access. TODO(verify): read the journal version (theorem number, problem version). |
 | `capacitated-dominating-set--tcw--ganian-kim-szeider-2015` | `source.note` | …e of width at most twice the optimum, removes this condition, but its running time is not included in the stated bound (TODO(verify)). Capacitated Dominating Set is W[1]-hard parameterized by treewidth and solution size together (Dom, Loksh… |
 | `clique-width--tw--espelage-gurski-wanke-2001` | `source.note` | … most $k$ in linear time). Linear time is meant for a fixed tree-width bound; the paper gives no explicit function $f$ (TODO(verify) that the algorithm is uniform in the tree-width, as $f(tw) \cdot n$ claims). Every graph of tree-width at m… |
 | `cluster-vertex-deletion--n--tsur-2019-cvd` | `source.note` | …ithm gives $O(1.477^n)$ this way, improving the previously fastest exact algorithm (Fomin et al. 2010, as cited there). TODO(verify): Serge to say whether this monotone-local-search application should instead come from the technique (add Cl… |
@@ -135,7 +133,6 @@ Shown in Details only, never in the Overview.
 | `minimum-equivalent-digraph` | `complexity.source.note` | …nfirm it. The decision version is in NP (problem GT33 of Garey and Johnson, as the compendium says), hence NP-complete. TODO(verify): no open copy of Aho–Garey–Ullman was found. |
 | `minimum-path-cover` | `complexity.source.note` | … Introduction) say it is NP-hard as it generalises Hamiltonian Path, even on 2-connected cubic bipartite planar graphs. TODO(verify): no paper file for Hamiltonian Path's NP-completeness (Garey and Johnson GT39) is linked here. |
 | `multicut` | `complexity.source.note` | …hat paper; Klein and Marx (ICALP 2012) and the Princeton research portal attest the three-terminal Multiway Cut result. TODO(verify): Wikipedia's choice of source could not be checked. |
-| `multicut` | `constraints[1].because` | …tributed to Yannakakis, Kanellakis, Cosmadakis and Papadimitriou, ICALP 1983, by Dahlhaus et al., SIAM J. Comput. 1994: TODO(verify) against the papers). |
 | `multiway-cut` | `complexity.source.note` | …is to that paper; the Princeton research portal reproduces its abstract (NP-hard as soon as there are three terminals). TODO(verify): Wikipedia's choice of source could not be checked. |
 | `nae-sat` | `complexity.source.note` | …s article on NAE-3SAT, read in the Wikiwand mirror, cites a reference for NP-completeness that the mirror did not show. TODO(verify): which source it is. |
 | `odd-cycle-transversal` | `complexity.source.note` | …r two sources give the general node-deletion result of Lewis and Yannakakis (JCSS 1980), which covers bipartite graphs. TODO(verify): Serge to confirm the citation choice. |
@@ -149,7 +146,7 @@ Shown in Details only, never in the Overview.
 | `target-set-selection` | `complexity.source.note` | …ex Cover with thresholds $\mathrm{thr}(v) = \deg(v)$ (`vertex-cover--to--target-set-selection`) also shows NP-hardness. TODO(verify): Serge to choose the source to cite (Chen, SIAM J. Discrete Math. 2009, or Centeno et al., Theoret. Comput.… |
 | `treedepth` | `complexity.source.note` | …13]") cite the same report. Wikipedia and Kobayashi and Tamaki give the report number as CS-88-13, Trimble as CS 88-16 (TODO(verify)). No open copy was found. |
 
-## 5. Classic results accepted from attestations (83)
+## 5. Classic results accepted from attestations (82)
 
 Rule 2 accepts these without reading the paper (at least three independent sources each). Listed for completeness.
 
@@ -212,7 +209,6 @@ Rule 2 accepts these without reading the paper (at least three independent sourc
 - `minimum-equivalent-digraph` (complexity.source): 4 attestations; The Transitive Reduction of a Directed Graph ([SIAM Journal on Computing 1(2), pp. 131–137](https://doi.org/10.1137/0201008))
 - `minimum-fill-in` (complexity.source): 3 attestations; Computing the Minimum Fill-In is NP-Complete ([SIAM Journal on Algebraic and Discrete Methods 2(1), pp. 77–79](https://doi.org/10.1137/0602010))
 - `minimum-linear-arrangement` (complexity.source): 3 attestations; Some Simplified NP-Complete Problems ([Proceedings of the Sixth Annual ACM Symposium on Theory of Computing (STOC 1974), pp. 47–63](https://doi.org/10.1145/800119.803884); [Theoretical Computer Science 1(3), pp. 237–267](https://doi.org/10.1016/0304-3975(76)90059-1))
-- `multicut` (complexity.source): 3 attestations; The Complexity of Multiterminal Cuts ([24th Annual ACM Symposium on Theory of Computing (STOC 1992), pp. 241–251](https://doi.org/10.1145/129712.129736); [SIAM Journal on Computing 23(4), pp. 864–894](https://doi.org/10.1137/S0097539792225297))
 - `multiway-cut` (complexity.source): 3 attestations; The Complexity of Multiterminal Cuts ([24th Annual ACM Symposium on Theory of Computing (STOC 1992), pp. 241–251](https://doi.org/10.1145/129712.129736); [SIAM Journal on Computing 23(4), pp. 864–894](https://doi.org/10.1137/S0097539792225297))
 - `nae-sat` (complexity.source): 3 attestations; The Complexity of Satisfiability Problems ([Proceedings of the 10th Annual ACM Symposium on Theory of Computing (STOC 1978), pp. 216–226](https://doi.org/10.1145/800133.804350))
 - `odd-cycle-transversal` (complexity.source): 3 attestations; Computers and Intractability: A Guide to the Theory of NP-Completeness (W. H. Freeman and Company, New York)
