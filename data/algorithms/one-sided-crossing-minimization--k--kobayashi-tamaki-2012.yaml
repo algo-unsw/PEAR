@@ -20,6 +20,6 @@ source:
   paper: kobayashi-tamaki-2012
   statements:
     journal: { statement: "Theorem 1" }
-  note: 'Theorem 1: "OSCM can be solved in $O(k 2^{\sqrt{2k}} + n)$ time", assuming $G$ is given as an adjacency list and $X$ is sorted in the order $<$. Read in the open-access Algorithmica version (CC BY); the ESA 2012 version was not checked. TODO(verify): whether the dynamic programming also outputs an optimal order (search version).'
+  note: 'Theorem 1: "OSCM can be solved in $O(k 2^{\sqrt{2k}} + n)$ time", assuming $G$ is given as an adjacency list and $X$ is sorted in the order $<$. Read in the open-access Algorithmica version (CC BY); the ESA 2012 version was not checked. Section 2 (pages 782–783): "It is straightforward to augment the dynamic programming tables so that, when the last step is complete, an optimal permutation on $Y$ can be constructed", so the algorithm also outputs an optimal order.'
 formal: { status: informal }
 status: valid

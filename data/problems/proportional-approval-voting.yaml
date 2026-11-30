@@ -8,7 +8,7 @@ complexity:
     paper: aziz-gaspers-gudmundsson-2014
     statements:
       arxiv-v1: { statement: "Theorem 1", page: 3 }
-    note: "Theorem 1: winner determination for PAV is NP-complete even if each agent approves of two candidates (reduction from Independent Set). TODO(verify): Wikipedia's choice of source for the NP-hardness of PAV was not checked (WebFetch not used in this batch); Skowron, Faliszewski and Lang (Artificial Intelligence 2016) is the other usual citation."
+    note: "Theorem 1: winner determination for PAV is NP-complete even if each agent approves of two candidates (reduction from Independent Set). Wikipedia (\"Proportional approval voting\", checked 27 November 2026) gives no citation on the NP-completeness sentence itself; the sentence before it cites this paper (AAMAS 2015 version) and Skowron, Faliszewski and Lang (Artificial Intelligence 2016)."
 # Letters follow the social-choice convention (n voters, m candidates), as Serge decided on
 # 21 November 2026, an exception to CLAUDE.md rule 4.
 objects:

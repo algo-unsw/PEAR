@@ -18,4 +18,5 @@ source:
   paper: aravind-kalyanasundaram-kare-2017
   statements:
     author-copy: { statement: 'Theorem 3' }
-  note: 'Theorem 3 of the author copy (which prints no venue or date; taken to match the COCOA 2017 version, TODO(verify) the numbering there): Matching Cut in $O^*(2^{2d})$ time for neighbourhood diversity $d$. The type partition can be computed in linear time (as the paper notes).'
+    cocoa: { statement: 'Theorem 3 (page 481): "There is an algorithm with running time $O^*(2^{2d})$ that solves the matching cut problem, where $d$ is the neighbourhood diversity of the graph."' }
+  note: 'Theorem 3 of the author copy (which prints no venue or date; the COCOA 2017 version numbers it Theorem 3 too): Matching Cut in $O^*(2^{2d})$ time for neighbourhood diversity $d$. The type partition can be computed in linear time (as the paper notes).'

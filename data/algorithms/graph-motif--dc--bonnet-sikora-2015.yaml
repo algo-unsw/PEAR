@@ -17,7 +17,8 @@ properties:
 source:
   paper: bonnet-sikora-2015
   statements:
-    arxiv: { statement: "Theorem 8 (Section 3.2); LaTeX label th:distclique" }
-  note: "Stated as \"Graph Motif can be solved in $O^*(3^k)$, where $k$ is the distance to clique.\" The proof sums $O^*(2^{|S'|})$ over all subsets $S'$ of the modulator. Read in arXiv 1503.05110 as served on 20 November 2026 (titled as the DAM version; the PDF text showed no version stamp, so the version number is not checked). TODO(verify): whether the published versions state the same bound."
+    arxiv: { statement: 'Theorem 8 (page 6, Section 3.2)' }
+    ipec: { statement: 'Theorem 4 (page 324): "Graph Motif can be solved in $O^*(8^k)$, where $k$ is the distance to clique." (weaker)' }
+  note: "Stated as \"Graph Motif can be solved in $O^*(3^k)$, where $k$ is the distance to clique.\" The proof sums $O^*(2^{|S'|})$ over all subsets $S'$ of the modulator. Read in arXiv v3 of 1503.05110 (12 January 2017). The IPEC 2015 version states only $O^*(8^k)$ (Theorem 4); the DAM 2017 version was not read, so $O^*(3^k)$ is from arXiv v3."
 formal: { status: informal }
 status: valid

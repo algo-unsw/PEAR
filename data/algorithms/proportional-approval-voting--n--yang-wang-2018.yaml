@@ -17,7 +17,8 @@ properties:
 source:
   paper: yang-wang-2018
   statements:
-    arxiv: { statement: "Theorem 1" }
-  note: 'Stated for Annotated PAV (some candidates are forced into the committee), which contains the decision version as the case with no forced candidates: "Annotated PAV is FPT with respect to n" ($n$ = number of votes, as here). The theorem states fixed-parameter tractability without an explicit function; the proof gives an integer program with $n + 2^n$ variables. Numbering read from the LaTeX source of the latest arXiv version (theorems are numbered consecutively; this is the first theorem); TODO(verify) the arXiv version number and the numbering in the AAMAS 2018 and journal (2023) versions.'
+    arxiv: { statement: 'Theorem 1 (page 8)' }
+    journal: { statement: 'Theorem 1 (page 9), same statement' }
+  note: 'Stated for Annotated PAV (some candidates are forced into the committee), which contains the decision version as the case with no forced candidates: "Annotated PAV is FPT with respect to n" ($n$ = number of votes, as here). The theorem states fixed-parameter tractability without an explicit function; the proof gives an integer program with $n + 2^n$ variables. Read in arXiv v5 (11 June 2023) and the journal version; the AAMAS 2018 extended abstract was not checked.'
 formal: { status: informal }
 status: valid

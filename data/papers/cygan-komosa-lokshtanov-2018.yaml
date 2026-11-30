@@ -6,7 +6,7 @@ versions:
   arxiv:
     kind: preprint
     year: 2018
-    arxiv: "1810.06864"
+    arxiv: "1810.06864v3"
     open_access: true
   journal:
     kind: journal

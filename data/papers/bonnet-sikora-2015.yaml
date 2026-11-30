@@ -5,7 +5,7 @@ identifiers: { dblp: "journals/dam/BonnetS17", openalex: null }
 versions:
   arxiv:
     kind: preprint
-    arxiv: "1503.05110"
+    arxiv: "1503.05110v3"
     year: 2015
     open_access: true
   ipec:

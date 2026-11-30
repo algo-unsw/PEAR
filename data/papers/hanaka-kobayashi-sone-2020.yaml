@@ -6,7 +6,7 @@ versions:
   arxiv:
     kind: preprint
     year: 2020
-    arxiv: "2002.12706"
+    arxiv: "2002.12706v2"
     open_access: true
   journal:
     kind: journal

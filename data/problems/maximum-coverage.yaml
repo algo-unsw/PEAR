@@ -6,7 +6,7 @@ complexity:
   class: NP-complete
   source:
     folklore: true
-    note: "Set Cover (one of Karp's 21 NP-complete problems) is the special case $t = n$ (`set-cover--to--maximum-coverage`); membership in NP is immediate. Chamberlin–Courant winner determination with approval ballots is the same problem, with the candidates as sets of voters (the voters who approve them), the committee size as $k$ and the score as $t$. TODO(verify): Wikipedia's choice of source for NP-hardness was not checked."
+    note: "Set Cover (one of Karp's 21 NP-complete problems) is the special case $t = n$ (`set-cover--to--maximum-coverage`); membership in NP is immediate. Chamberlin–Courant winner determination with approval ballots is the same problem, with the candidates as sets of voters (the voters who approve them), the committee size as $k$ and the score as $t$. Wikipedia (\"Maximum coverage problem\", checked 27 November 2026) states NP-hardness without a citation."
 objects:
   n: number of elements of the universe (voters, for approval Chamberlin–Courant)
   m: number of sets in the family (candidates, for approval Chamberlin–Courant)
