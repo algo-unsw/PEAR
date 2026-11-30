@@ -226,7 +226,7 @@ The Details view of a problem page shows the history of the best running time in
 
 - A more precise bound beats a less precise one (comparison is implication between statements): $k^k$ beats $n^{O(k)}$, and $O(1.5^k + kn)$ beats $O^*(1.5^k)$.
 - Derived bases are folded only when exact. A fold that needs rounding is shown on hover, rounded up: $1.5^{n/2}$ shows $1.2248^n$ on hover.
-- $\omega$ is a named constant in `data/constants/`: $2 \le \omega \le 9/4$, the upper bound claimed (OpenAI preprint, 2 October 2026; constructive proof by Pass, arXiv:2610.28627). Claimed bounds are used in comparisons.
+- $\omega$ is a named constant in `data/constants/`: $\omega = 9/4$ claimed. The upper bound: OpenAI preprint, 2 October 2026; constructive proof by Pass, arXiv:2610.28627. The lower bound $\omega \ge 9/4$: OpenAI preprint, 24 November 2026, recorded on 1 December 2026 (Serge). Claimed bounds are used in comparisons; comparisons use only upper bounds.
 
 ### Site build (step 7, 8 November 2026; in review)
 

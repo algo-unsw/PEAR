@@ -1,0 +1,10 @@
+id: openai-2026-nine-fourths
+title: "The Matrix Multiplication Exponent is Nine Fourths"
+authors: [OpenAI]
+versions:
+  preprint:
+    kind: preprint
+    venue: "OpenAI Math Release preprint, 24 November 2026"
+    year: 2026
+    url: "https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf"
+    open_access: true
