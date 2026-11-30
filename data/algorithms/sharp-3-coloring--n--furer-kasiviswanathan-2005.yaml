@@ -1,0 +1,26 @@
+id: sharp-3-coloring--n--furer-kasiviswanathan-2005
+problem: sharp-3-coloring
+proved_for: counting
+bound:
+  as_stated: O^*(1.7702^{n})
+  notation: O*
+  parameters:
+  - n
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated. Educated guess: algorithm C3COL branches on R{G/B} assignments and enumerates 3-colourings of an independent set; neither stores tables. It computes one maximum independent set with Robson''s algorithm (cited as $O(1.2025^n)$), which can be replaced by any polynomial-space algorithm faster than $1.7702^n$. TODO(verify) by Serge.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: furer-kasiviswanathan-2005
+  statements:
+    eccc:
+      statement: 'Theorem 4 (page 15): "Algorithm C3COL runs in time $O(\mathrm{poly}(n) \cdot 1.7702^n)$."'
+  note: 'Section 6 (Counting #3-Colorings). The abstract says it improves $O(1.7879^n)$ of Angelsmark and Jonsson. The AAIM 2007 version was not read.'
+formal:
+  status: informal
+status: valid

@@ -1,0 +1,27 @@
+id: connected-feedback-vertex-set--k--misra-philip-raman-saurabh-sikdar-2009
+problem: connected-feedback-vertex-set
+proved_for: decision
+bound:
+  as_stated: O(46.2^{k} n^{O(1)})
+  notation: O
+  parameters:
+  - k
+  - n
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated for this result. Educated guess: the algorithm enumerates compact representations of all minimal feedback vertex sets of size at most $k$ (a branching procedure, Theorem 3) and runs on each the Group Steiner Tree algorithm of Lemma 3, which the paper states runs "using polynomial space" (inclusion–exclusion after Nederlof). No tables were found.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: misra-philip-raman-saurabh-sikdar-2009
+  statements:
+    journal-author-copy:
+      statement: 'Corollary 1 (page 7): "Given a graph $G = (V, E)$ and an integer $k$, one can decide whether $G$ has a connected feedback set of size at most $k$ in $O(46.2^k \cdot n^{O(1)})$ time."'
+  note: Deterministic. From Theorem 3 (enumeration of the compact representations in $O(23.1^k \cdot |E|)$) and Lemma 3 (Group Steiner Tree in $O(2^l \cdot n^{O(1)})$). arXiv v1 states only $O(c^k n^{O(1)})$ for a constant $c$ (Theorem 1). Cygan et al. (FOCS 2011) cite $46.2^k$ for WALCOM 2010; that version was not read.
+formal:
+  status: informal
+status: valid

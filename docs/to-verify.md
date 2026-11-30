@@ -36,7 +36,7 @@ Shown in Details only, never in the Overview.
 - paper `yamano-shibuya-2026`: Faster Exact Algorithms for 3- and 4-Coloring: Deterministic Improvements and Further Randomized Speedups
 - paper `zamir-2026`: k-Coloring is Faster than Computing the Chromatic Number
 
-## 4. `TODO(verify)` markers (107)
+## 4. `TODO(verify)` markers (108)
 
 | Record | Field | Text |
 | --- | --- | --- |
@@ -102,6 +102,7 @@ Shown in Details only, never in the Overview.
 | `sat--db-qhorn--ramanujan-saurabh-2013` | `source.note` | …nt arXiv version of 1304.7505; the numbers Theorem 6 and Corollary 1 come from the rendered PDF as reported by a fetch, TODO(verify). SODA 2014 and TALG 2017 versions not read. |
 | `sat--sb-forest--gaspers-szeider-2012-treewidth` | `source.note` | …s$ until it returns a count gives time $f(sb_{forest}) N^3$, and $F$ is satisfiable exactly when the count is positive. TODO(verify): that the function of $k$ is computable (needed for the meaning of $f$ in PEAR). |
 | `set-packing--k--zehavi-2015` | `properties.space.note` | …sets with divide-and-color and "balanced cutting"), which are stored families of partial solutions of exponential size. TODO(verify) by Serge. |
+| `sharp-3-coloring--n--furer-kasiviswanathan-2005` | `properties.space.note` | …n's algorithm (cited as $O(1.2025^n)$), which can be replaced by any polynomial-space algorithm faster than $1.7702^n$. TODO(verify) by Serge. |
 | `sharp-3-sat--sb-forest--gaspers-szeider-2012-treewidth` | `source.note` | …e algorithm counts the satisfying assignments of any CNF formula, so it applies to 3-CNF formulas, the input of #3-SAT. TODO(verify): that the function of $k$ is computable. |
 | `sharp-independent-set--n--junosza-szaniawski-tuczynski-2015-max-degree-3` | `source.note` | …graphs, which the entered general bound beats. Read in arXiv v1 (28 March 2015), 27 November 2026; unrefereed preprint. TODO(verify): whether it has been published. |
 | `sparsest-cut--tw--javadi-nikabadi-2019` | `source.note` | …since 26 November 2026). The stated time presumably counts arithmetic on weights as unit cost (the paper does not say). TODO(verify): the join-node recurrence as printed in arXiv v2 reads $A_j$ twice where one would expect the tables of bot… |
