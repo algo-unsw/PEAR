@@ -1,0 +1,18 @@
+id: furer-kasiviswanathan-2005
+title: Algorithms for Counting 2-SAT Solutions and Colorings with Applications
+authors:
+- Martin Fürer
+- Shiva Prasad Kasiviswanathan
+versions:
+  eccc:
+    kind: technical-report
+    venue: Electronic Colloquium on Computational Complexity, TR05-033
+    year: 2005
+    url: https://eccc.weizmann.ac.il/report/2005/033/
+    open_access: true
+  aaim:
+    kind: conference
+    venue: Algorithmic Aspects in Information and Management (AAIM 2007), LNCS 4508, pp. 47–57
+    year: 2007
+    doi: 10.1007/978-3-540-72870-2_5
+    open_access: false

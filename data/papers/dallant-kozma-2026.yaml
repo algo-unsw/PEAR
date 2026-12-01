@@ -1,0 +1,11 @@
+id: dallant-kozma-2026
+title: Improved Space-Time Tradeoff for TSP via Extremal Set Systems
+authors:
+- Justin Dallant
+- László Kozma
+versions:
+  arxiv-v1:
+    kind: preprint
+    year: 2026
+    arxiv: 2604.05645v1
+    open_access: true

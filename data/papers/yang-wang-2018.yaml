@@ -11,8 +11,8 @@ versions:
     open_access: false
   arxiv:
     kind: preprint
-    year: 2021
-    arxiv: "2107.04685"
+    year: 2023
+    arxiv: "2107.04685v5"
     open_access: true
   journal:
     kind: journal
@@ -20,4 +20,4 @@ versions:
     venue: "Autonomous Agents and Multi-Agent Systems 37(2), Article 28"
     year: 2023
     doi: "10.1007/s10458-023-09610-z"
-    open_access: false
+    open_access: true

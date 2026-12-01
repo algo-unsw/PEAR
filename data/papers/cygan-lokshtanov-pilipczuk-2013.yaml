@@ -6,7 +6,7 @@ versions:
   arxiv:
     kind: preprint
     year: 2013
-    arxiv: "1311.2563"
+    arxiv: "1311.2563v2"
     open_access: true
   stoc:
     kind: conference

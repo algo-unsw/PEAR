@@ -1,0 +1,26 @@
+id: graph-motif--k--pinter-shachnai-zehavi-2014
+problem: graph-motif
+proved_for: decision
+bound:
+  as_stated: 'O^*(2^{(\omega + \delta) k}) \text{ for every } \delta > 0'
+  notation: O*
+  parameters:
+  - k
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Not stated. Educated guess: the algorithm (RGMD-Alg) fills dynamic-programming matrices whose entries are representative families of partial solutions, of exponential size.'
+  algebraic: true
+  fast_matrix_multiplication: true
+  constructive: true
+  quantum: false
+source:
+  paper: pinter-shachnai-zehavi-2014
+  statements:
+    journal:
+      statement: 'Section 5 (page 177), end of the analysis of RGMD-Alg: "Recall that $\omega < 2.3727$. Thus, by choosing a small enough $\epsilon > 0$, RGMD-Alg runs in time $O(5.1791^k |V|^{O(1)})$."'
+  note: Deterministic. Stated for Restricted Graph Motif with Deletions (every vertex has one colour; a subtree on $k$ vertices whose colours are a sub-multiset of $M$, Section 1.1); with $k = |M|$ this is the version here, as the paper notes that Graph Motif is the case without deletions and $k = |M|$. The analysis bounds the time by $2^{2\epsilon k} |V|^{O(1)} \max_r \binom{k}{r}^{\omega}$, computing representative families for partition matroids with fast matrix multiplication, so $5.1791 \approx 2^{2.3727}$ comes from $\omega < 2.3727$. Stored in $\omega$ form (Serge, 1 December 2026), a restatement of that analysis, since $\binom{k}{r} \le 2^k$ and $\varepsilon$ arbitrary give $O^*(2^{(\omega + \delta) k})$ for every $\delta > 0$, which improves with $\omega$ (about $4.757^k$ with $\omega = 9/4$ claimed); the paper itself states only the number $5.1791$. The introduction rounds it to $O^*(5.18^k)$. The MFCS 2014 version was not read.
+formal:
+  status: informal
+status: valid

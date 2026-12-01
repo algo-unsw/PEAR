@@ -1,0 +1,28 @@
+id: csp--n--williams-2004
+problem: csp
+proved_for: decision-arity-2
+bound:
+  as_stated: O(m^{2} d^{\omega n/3})
+  notation: O
+  parameters:
+  - m
+  - d
+  - n
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Not stated; educated guess: exponential. The algorithm lists the $d^{n/3}$ partial assignments of each third of the variables as the vertices of a weighted graph and counts triangles with matrix multiplication (proof of Theorem 3.1).'
+  algebraic: true
+  fast_matrix_multiplication: true
+  constructive: true
+  quantum: false
+source:
+  paper: williams-2004
+  statements:
+    eccc:
+      statement: 'Theorem 3.1 (page 4) with $k(n) = 3$ and $N = m$: COUNT-2-CSP is in $O\left(\binom{N + \binom{k}{2} - 1}{\binom{k}{2} - 1} [k d^{n/k}]^{\kappa(k)}\right)$ time, where $\kappa(3) = \omega$ (triangles are counted with matrix multiplication, as in Corollary 3.1 and the abstract).'
+  note: COUNT-2-CSP counts the assignments satisfying exactly $N$ of the $m$ constraints of arity 1 or 2 over a domain of size $d$; an instance of the version here is satisfiable if and only if the count for $N = m$ is nonzero. With $k = 3$ this is $O(m^2 (3 d^{n/3})^{\omega}) = O(m^2 d^{\omega n/3})$, the same instantiation that gives the paper's Corollary 3.1 for $d = 2$. Deterministic.
+formal:
+  status: informal
+status: valid

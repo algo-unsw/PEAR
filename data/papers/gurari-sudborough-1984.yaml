@@ -1,0 +1,12 @@
+id: gurari-sudborough-1984
+title: Improved Dynamic Programming Algorithms for Bandwidth Minimization and the MinCut Linear Arrangement Problem
+authors:
+- Eitan M. Gurari
+- Ivan Hal Sudborough
+versions:
+  journal:
+    kind: journal
+    venue: Journal of Algorithms 5(4), pp. 531–546
+    year: 1984
+    doi: 10.1016/0196-6774(84)90006-3
+    open_access: false

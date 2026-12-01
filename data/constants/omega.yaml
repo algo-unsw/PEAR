@@ -30,6 +30,13 @@ bounds:
         statements: { arxiv-v3: { statement: "Section 1 and Table 1", page: 2 } }
         note: "arXiv v3 (19 August 2026), Section 1: \"A recent work [DEK+ 26] further improves the bound derived from our method to $\\omega < 2.371177$\", from parameters found by Dupont et al. (arXiv:2608.16884) for the eighth power of the CW tensor, \"based on the same algorithm and analysis as in this paper\" (also Section 8, page 42); the fourth power gives $\\omega < 2.371339$. Not yet published."
   - relation: ge
+    value: "9/4"
+    status: claimed
+    sources:
+      - paper: openai-2026-nine-fourths
+        statements: { preprint: { statement: "Theorem 1.1 and Corollary 1.2", page: 1 } }
+        note: "Theorem 1.1 (preprint of 24 November 2026, page 1): \"Over every field $F$, the exponent of square matrix multiplication is $\\omega_F = 9/4$.\" The lower bound is the new part; Corollary 1.2 (page 2): for every $n \\ge 2$ and every field, every formal arithmetic circuit for the product of two $n \\times n$ matrices has at least $\\lceil n^{9/4}/2 \\rceil$ nonscalar multiplication or division gates. With the claimed upper bound, $\\omega = 9/4$ is claimed. Entered on 1 December 2026 at Serge's request."
+  - relation: ge
     value: "2"
     sources:
       - folklore: true

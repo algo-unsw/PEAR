@@ -17,7 +17,8 @@ properties:
 source:
   paper: yang-wang-2018
   statements:
-    arxiv: { statement: "Theorem 13" }
-  note: 'Stated as "MAV and PAV are FPT with respect to $\alpha(G_E)$", the size of a maximum matching of the incidence graph $G_E$. The incidence graph is bipartite, so by Kőnig''s theorem $\alpha(G_E)$ equals its vertex cover number $vc$. Numbering read from the LaTeX source of the latest arXiv version (thirteenth theorem; theorems are numbered consecutively, separately from lemmas and corollaries); TODO(verify) the arXiv version number and the journal numbering.'
+    arxiv: { statement: 'Theorem 13 (page 25)' }
+    journal: { statement: 'Theorem 13 (page 29), same statement' }
+  note: 'Stated as "MAV and PAV are FPT with respect to $\alpha(G_E)$", the size of a maximum matching of the incidence graph $G_E$. The incidence graph is bipartite, so by Kőnig''s theorem $\alpha(G_E)$ equals its vertex cover number $vc$. Read in arXiv v5 (11 June 2023) and the journal version.'
 formal: { status: informal }
 status: valid

@@ -25,3 +25,9 @@ versions:
     year: 2012
     doi: 10.1007/s10878-011-9394-2
     open_access: false
+  journal-author-copy:
+    kind: preprint
+    venue: "Author copy of the journal version on Somnath Sikdar's page (no venue or date printed)"
+    year: 2012
+    url: "https://tcs.rwth-aachen.de/~sikdar/index_files/cfvs_jv.pdf"
+    open_access: true

@@ -6,7 +6,7 @@ complexity:
   class: NP-complete
   source:
     folklore: true
-    note: "In NP: guess an assignment and check every constraint against its list of tuples. NP-hard because 3-Coloring is the special case with domain $\\{1, 2, 3\\}$ and, for every edge $uv$, the constraint $((u, v), \\{(a, b) : a \\ne b\\})$ (reduction `3-coloring--to--csp`); Beigel and Eppstein (arXiv cs/0006046, Section 2) describe this translation into $(3,2)$-CSP. TODO(verify): Wikipedia's choice of source was not checked (Wikipedia is not fetched)."
+    note: "In NP: guess an assignment and check every constraint against its list of tuples. NP-hard because 3-Coloring is the special case with domain $\\{1, 2, 3\\}$ and, for every edge $uv$, the constraint $((u, v), \\{(a, b) : a \\ne b\\})$ (reduction `3-coloring--to--csp`); Beigel and Eppstein (arXiv cs/0006046, Section 2) describe this translation into $(3,2)$-CSP. Wikipedia (\"Constraint satisfaction problem\" and \"Complexity of constraint satisfaction\", checked 27 November 2026) cites no source and calls it a consequence of SAT and 3-colourability being CSPs."
     reference: { paper: beigel-eppstein-2000, version: arxiv, statement: "Section 2" }
 objects:
   n: number of variables

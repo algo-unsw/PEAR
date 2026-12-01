@@ -18,5 +18,6 @@ given: [tree-decomposition]
 source:
   paper: hanaka-kobayashi-sone-2020
   statements:
-    arxiv: { statement: "Theorem thm:twdp (Section 3.2, A refined analysis for join nodes)" }
-  note: 'Stated as $O(2^t(tn)^2)$ for a tree decomposition of width $t$ given with the input and real edge weights; $t$ is written $tw$ here. Section 3.3 shows that the base 2 is optimal under SETH (via Max Cut). Refines the $O(2^t n^3)$ analysis of Jansen, Karpinski, Lingas and Seidel (SIAM J. Comput. 2005). Read in arXiv v2 of 2002.12706 (the current version on 20 November 2026); TODO(verify) the printed theorem number. Theoretical Computer Science 2021.'
+    arxiv: { statement: 'Theorem 2 (page 5): "Given a tree decomposition of $G$ of width $t$, Max Bisection can be solved in time $O(2^t (tn)^2)$."' }
+    journal: { statement: 'Theorem 2 (page 41), same statement.' }
+  note: 'Stated as $O(2^t(tn)^2)$ for a tree decomposition of width $t$ given with the input and real edge weights; $t$ is written $tw$ here. Section 3.3 shows that the base 2 is optimal under SETH (via Max Cut). Refines the $O(2^t n^3)$ analysis of Jansen, Karpinski, Lingas and Seidel (SIAM J. Comput. 2005). Read in arXiv v2 of 2002.12706 (the current version on 20 November 2026). Theoretical Computer Science 2021.'

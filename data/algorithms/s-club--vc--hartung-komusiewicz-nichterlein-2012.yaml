@@ -14,8 +14,9 @@ properties:
   fast_matrix_multiplication: false
   constructive: true
   quantum: false
+given: [deletion-set]
 source:
   paper: hartung-komusiewicz-nichterlein-2012
   statements:
     journal: { statement: "Theorem 5" }
-  note: "Theorem 5: \"$s$-Club is solvable in $O(2^k \\cdot 2^{2^k} \\cdot nm)$ time where $k$ denotes the size of a vertex cover.\" No restriction on $s$. Read in the open-access JGAA version (2015); the IPEC 2012 version was not opened. TODO(verify): whether a minimum vertex cover is computed or assumed given (computing one in $O^*(1.28^{vc})$ time keeps the bound)."
+  note: "Theorem 5: \"$s$-Club is solvable in $O(2^k \\cdot 2^{2^k} \\cdot nm)$ time where $k$ denotes the size of a vertex cover.\" No restriction on $s$. Read in the open-access JGAA version (2015); the IPEC 2012 version was not opened. The proof of Theorem 5 (page 169) takes the vertex cover as part of the input (\"let $X$ be a vertex cover of $G$ with $|X| = k$\") and does not compute it, so the vertex cover is marked as given (`deletion-set`, decided by Serge on 1 December 2026); computing a minimum vertex cover in $O^*(1.28^{vc})$ time would keep the bound."

@@ -18,6 +18,7 @@ parameters:
   tw: { shared: treewidth }
 constraints:
   - { constraint: 'k \le n', because: 'Giving every vertex its own label yields an $n$-expression, so every instance with $k \ge n$ is a yes-instance.' }
+  - { constraint: 'k \ge 4', because: 'Every instance with $k \le 3$ is solved in polynomial time: clique-width 1 means no edges; the graphs of clique-width at most 2 are the cographs (Courcelle and Olariu, Discrete Appl. Math. 2000, Example 2.4), recognised by checking for an induced $P_4$; clique-width at most 3 is recognised in $O(n^2 m)$ time, with a 3-expression (Corneil, Habib, Lanlignel, Reed and Rotics, Discrete Appl. Math. 2012, Theorem 1). Polynomial time is open for every fixed $k \ge 4$ (the same paper, page 835), and no fixed $k$ is known to be NP-hard; the constraint follows the rule of 1 December 2026 (Serge): a parameter starts where polynomial time is no longer known.' }
   - { constraint: 'm \le n(n - 1)/2', because: 'A simple graph has at most $n(n-1)/2$ edges.' }
   - { constraint: 'tw \le n', because: 'A single bag containing all vertices is a tree decomposition of width $n - 1$.' }
 versions:

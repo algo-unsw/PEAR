@@ -1,0 +1,27 @@
+id: bandwidth--k--gurari-sudborough-1984
+problem: bandwidth
+proved_for: decision
+bound:
+  as_stated: f(k) n^{k}
+  notation: O
+  parameters:
+  - k
+  - n
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Stated: $O(n^k)$ space for every fixed $k$ (Theorem 2.1), for the dynamic-programming table of partial layouts.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: gurari-sudborough-1984
+  statements:
+    journal:
+      statement: 'Theorem 2.1 (page 538): "For all $k \ge 1$, BANDWIDTH($k$) can be solved by a deterministic algorithm in $O(n^k)$ steps and in $O(n^k)$ space."'
+  note: Stated for every fixed $k$, so the constant of $O(n^k)$ may depend on $k$; written $f(k) n^{k}$ here. Page 541 notes that the algorithm can be augmented to output a layout of bandwidth $k$. Improves the $O(n^{k+1})$ algorithm of Saxe cited in Section 1.
+formal:
+  status: informal
+status: valid

@@ -17,7 +17,9 @@ properties:
 source:
   paper: das-enduri-misra-2017
   statements:
-    arxiv-v1: { statement: "Section 3.1, theorem on distance to threshold graphs" }
-  note: "Section 3.1 (Parameterization by Distance to Threshold Graphs): \"The Firefighting problem can be solved in $O((2^{k+1}+k)^{2k+2} (n+m))$ time when parameterized by size of modulator to threshold graphs\" ($k$ written $dt$ here), computing a strategy that saves the maximum number of vertices. The modulator is assumed given; Section 1 says this is without loss of generality since modulators can be computed in FPT time (threshold graphs are the $(2K_2, C_4, P_4)$-free graphs, so a modulator of size $dt$ is found by branching in $O^*(4^{dt})$ time, which the stated bound dominates). Read through the arXiv LaTeX source of v1; the printed theorem number was not seen (TODO(verify)). The merged TCS 2019 version (7 authors) was not checked and may contain improved results."
+    arxiv-v1: { statement: 'Theorem 1 (page 9), Section 3.1' }
+    caldam: { statement: 'Theorem 1 (page 229), same statement' }
+    journal: { statement: 'Theorem 3 (page 85), same bound' }
+  note: "Section 3.1 (Parameterization by Distance to Threshold Graphs): \"The Firefighting problem can be solved in $O((2^{k+1}+k)^{2k+2} (n+m))$ time when parameterized by size of modulator to threshold graphs\" ($k$ written $dt$ here), computing a strategy that saves the maximum number of vertices. The modulator is assumed given; Section 1 says this is without loss of generality since modulators can be computed in FPT time (threshold graphs are the $(2K_2, C_4, P_4)$-free graphs, so a modulator of size $dt$ is found by branching in $O^*(4^{dt})$ time, which the stated bound dominates). The merged TCS 2019 version (7 authors) states the same bound, so it does not improve this result."
 formal: { status: informal }
 status: valid

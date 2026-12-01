@@ -1,0 +1,18 @@
+id: pinter-shachnai-zehavi-2014
+title: Deterministic Parameterized Algorithms for the Graph Motif Problem
+authors:
+- Ron Y. Pinter
+- Hadas Shachnai
+- Meirav Zehavi
+versions:
+  mfcs:
+    kind: conference
+    venue: 39th International Symposium on Mathematical Foundations of Computer Science (MFCS 2014)
+    year: 2014
+    open_access: false
+  journal:
+    kind: journal
+    venue: Discrete Applied Mathematics 213, pp. 162–178
+    year: 2016
+    doi: 10.1016/j.dam.2016.04.026
+    open_access: false
