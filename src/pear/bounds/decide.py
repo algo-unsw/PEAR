@@ -40,7 +40,7 @@ import math
 from dataclasses import dataclass, field
 from fractions import Fraction
 
-from .growth import EPS, Growth, Key
+from .growth import EPS, Growth, Key, exact, is_tower, mono, tower_inner, tower_side, tower_unknown
 from .lp import solve
 
 ETA = Fraction(1, 10**9)  # stands for the infinitesimal of c - ε: residual + s·η >= 0 as well
@@ -225,7 +225,90 @@ def _edge(frm: Key, to: Key, ctx) -> Edge | None:  # noqa: ANN001
             e = _power_edge(pf, pt, ctx)
             if e is not None and e.kind == "strict" and _strict_in_each(pf, pt, [v for v, _ in lt], ctx):
                 best = e
+    if best is None or best.kind != "strict":
+        e = _tower_edge(frm, to, ctx)
+        if e is not None:
+            best = e
     return best
+
+
+def _log_key(key: Key) -> Growth | None:
+    """log2 of a monomial with double-exponential atoms, as a growth without atoms:
+    log2(E^α) = α H for an atom E = 2^{H}, log2(x^α (log x)^β) = α log x + β log log x."""
+    out = Growth()
+    for v, (a, b, d) in key:
+        if is_tower(v):
+            if b or d:
+                return None
+            out = out + tower_inner(v).scale(exact(a))
+        else:
+            if d:
+                return None
+            if a:
+                out = out + mono(v, (Fraction(0), Fraction(1), Fraction(0)), exact(a))
+            if b:
+                out = out + mono(v, (Fraction(0), Fraction(0), Fraction(1)), exact(b))
+    return out
+
+
+def _tower_edge(frm: Key, to: Key, ctx) -> Edge | None:  # noqa: ANN001
+    """A strict edge between monomials, one of them with a double-exponential atom (1 December
+    2026): K_to = o(K_from) on D if log2 K_to <= ρ log2 K_from + C on D for a constant ρ < 1
+    (tried: 1/2, 9/10, 99/100), since then M K_to <= M 2^C K_from^ρ <= λ K_from + C' for every
+    M and λ > 0 (Young's inequality), and K_to is bounded where K_from is. The
+    inequality between logarithms is itself a comparison of growths without atoms, decided by
+    `bounded_below` (an O(·) constant in an inner exponent plays its usual part: chosen by B,
+    adversarial for A). An atom of `frm` with an unknown must be B's (tagged by
+    compare.sided), since B's constants are chosen and A's are not; in `to`, every unknown is
+    treated as A's, which is the safe side."""
+    if not any(is_tower(v) for v, _ in frm + to):
+        return None
+    if any(is_tower(v) and tower_unknown(v) and tower_side(v) != "B" for v, _ in frm):
+        return None
+    lf, lt = _log_key(frm), _log_key(to)
+    if lf is None or lt is None:
+        return None
+    for rho in RHOS:
+        if bounded_below(lf.scale(exact(rho)) - lt, ctx).proved:
+            return Edge("strict", why="double exponential")
+    kappa = _pointwise_gap(lf - lt, ctx)
+    if kappa is not None:
+        return Edge("weak", kappa, "double exponential")
+    return None
+
+
+def _pointwise_gap(d: Growth, ctx) -> Fraction | None:  # noqa: ANN001
+    """2^{-c} if d >= c on every input, from a certificate that uses only nonnegative
+    expressions (constraint gaps such as n - k): then every monomial left over has a
+    nonnegative coefficient, and each such monomial is nonnegative (log x >= 1, log log x >= 0
+    and x^a > 0 for x >= 2), so d is at least its constant part. Unknown coefficients: None."""
+    if any(c.kind != "exact" for cs in d.terms.values() for c in cs):
+        return None
+    dec = bounded_below(d, ctx)
+    if not dec.proved:
+        return None
+    worst = None
+    for cert in dec.certificates:
+        if cert.method == "trivial":
+            const = Fraction(0)
+        elif cert.method == "lp" and not cert.weak and not cert.strict and not cert.positive and not cert.free:
+            const = Fraction(0)
+            for i, lam in cert.lam.items():
+                const -= lam * getattr(cert, "_nonneg")[i].get((), Fraction(0))
+        else:
+            return None
+        if any(k and any(c.sign < 0 for c in cs) for k, cs in d.terms.items()) and cert.method == "trivial":
+            return None
+        if any(min(sh) < 0 for k in d.terms for _, sh in k):
+            return None
+        const += sum((Fraction(c.value) for c in d.terms.get((), [])), Fraction(0))
+        worst = const if worst is None else min(worst, const)
+    if worst is None:
+        return None
+    return Fraction(1) if worst >= 0 else _pow2_up(-worst)
+
+
+RHOS = (Fraction(1, 2), Fraction(9, 10), Fraction(99, 100))
 
 
 def _strict_in_each(pf, pt, log_vars, ctx) -> bool:  # noqa: ANN001

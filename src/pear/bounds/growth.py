@@ -246,7 +246,7 @@ def value_growth(node: Node) -> Growth:
         e = value_growth(node.exp)
         s = e.single()
         if s is None or s[0] != () or s[1].kind != "exact" or s[1].shift:
-            raise UnsupportedBound("only constant powers are supported inside exponents")
+            return _tower_value(node, e)
         return _power(value_growth(node.base), Fraction(s[1].value).limit_denominator(10**6))
     if isinstance(node, Log):  # the value log_b(arg)^p
         g = log_growth(node.arg, True).scale(exact(_log_base_scale(node)))
@@ -263,6 +263,97 @@ def value_growth(node: Node) -> Growth:
             out.add_term(k, Coef(kind, 1))
         return out
     raise UnsupportedBound(f"{type(node).__name__} is not supported inside an exponent")
+
+
+# --- double exponentials (1 December 2026) -------------------------------------------------
+#
+# A power with a growing exponent inside an exponent, such as 2^{O(k)} in 2^{2^{O(k)}}, k 3^{k}
+# in 3^{k 3^{k}} or diam^{O(tw)}, is written as a constant times an atom E = 2^{H}: H is a
+# growth (the inner exponent, in the class above) with a positive coefficient on every
+# monomial and no constant part, so H >= 0 and E >= 1 on every input. An atom is a
+# pseudo-variable of the normal form: a key entry (name, (α, 0, 0)) stands for E^α = 2^{α H}.
+# The comparator knows nothing about E except what the inner exponent tells it (decide.py,
+# disprove.py): it is otherwise an unrelated variable, at least 1, which is sound (a proof for
+# a free variable holds for every value of it). Inner exponents with an unknown (an O(·)
+# constant) are a different function in each bound, so their names carry the occurrence, and
+# comparisons tag them with the side they come from (compare.sided).
+
+TOWER = "\u21d1"  # ⇑, the first character of an atom's name
+TOWERS: dict[str, Growth] = {}  # atom name (without a side tag) -> inner exponent H
+
+
+def is_tower(name: str) -> bool:
+    return name.startswith(TOWER)
+
+
+def tower_inner(name: str) -> Growth:
+    """H of an atom, from its name with or without a side tag ('@A', '@B')."""
+    return TOWERS[name.split("@", 1)[0]]
+
+
+def tower_unknown(name: str) -> bool:
+    """Does the inner exponent hold an unknown (an O(·) constant)?"""
+    return any(c.kind != "exact" for cs in tower_inner(name).terms.values() for c in cs)
+
+
+def tower_side(name: str) -> str | None:
+    return name.split("@", 1)[1] if "@" in name else None
+
+
+def _gkey(g: Growth) -> tuple:
+    return tuple(sorted((k, tuple(sorted((c.kind, round(c.value, 12), c.shift) for c in cs))) for k, cs in g.terms.items()))
+
+
+def _tower_value(node: Pow, e: Growth) -> Growth:
+    """The value of base^exp for a growing exponent, as c · 2^{H} (see above)."""
+    base = _constant_base(node.base) if not isinstance(node.base, Var) else None
+    if isinstance(node.base, Var):
+        h = e * mono(node.base.name, (ZERO, ONE, ZERO))  # x^e = 2^{e log x}
+    elif base is None and _exact_log(node.base) is not None:
+        h = e * _exact_log(node.base)  # (n k)^e = 2^{e (log n + log k)}
+    elif base is not None and _is_constant(base):
+        (c,) = base.terms.get((), [exact(0)])
+        if c.kind != "exact" or c.value <= EPS:
+            raise UnsupportedBound("a tower over a base at most 1 or with named constants")
+        h = e.scale(c)
+    else:
+        raise UnsupportedBound("a power with a growing exponent over a base other than a number or a variable")
+    outer = exact(1)
+    inner = Growth()
+    for key, cs in h.terms.items():
+        for c in cs:
+            if not key:
+                if c.kind == "exact" and not c.shift:
+                    outer = exact(2 ** c.value)
+                elif c.kind == "big":
+                    outer = Coef("big", 1)
+                else:
+                    raise UnsupportedBound("an unknown constant part in a growing exponent")
+                continue
+            if any(is_tower(v) for v, _ in key):
+                raise UnsupportedBound("a tower of three or more exponentials")
+            if any(min(shape) < 0 for _, shape in key):
+                raise UnsupportedBound("a growing exponent with a negative power")
+            if not ((c.kind == "exact" and c.value > EPS and not c.shift) or (c.kind == "big" and c.value > 0)):
+                raise UnsupportedBound("a growing exponent needs positive exact or O(·) coefficients")
+            inner.add_term(key, c)
+    if not inner.terms:
+        raise UnsupportedBound("a growing exponent without a growing part")
+    unknown = any(c.kind != "exact" for cs in inner.terms.values() for c in cs)
+    tag = repr(node) if unknown else repr(_gkey(inner))
+    name = TOWER + hashlib.sha256(tag.encode()).hexdigest()[:12]
+    TOWERS[name] = inner
+    g = Growth()
+    g.add_term(((name, (ONE, ZERO, ZERO)),), outer)
+    return g
+
+
+def _exact_log(node: Node) -> Growth | None:
+    """log2 of a product of variables and positive numbers, which needs no estimate."""
+    factors = node.factors if isinstance(node, Mul) else (node,)
+    if not all(isinstance(f, Var) or (isinstance(f, Num) and f.value > 0) for f in factors):
+        return None
+    return log_growth(node, True)
 
 
 def _invert(g: Growth) -> Growth:
@@ -300,6 +391,8 @@ def _log_of(g: Growth) -> Growth:
     if s is None or s[1].sign <= 0:
         raise UnsupportedBound("logarithm only of a single positive monomial")
     key, c = s
+    if any(is_tower(v) for v, _ in key):
+        raise UnsupportedBound("the logarithm of a double exponential")
     out = const(exact(math.log2(c.value))) if c.kind == "exact" and c.value > EPS else Growth()
     for v, (a, b, d) in key:
         if d != 0:
@@ -424,6 +517,15 @@ def entropy(r: float) -> float:
     return -r * math.log2(r) - (1 - r) * math.log2(1 - r)
 
 
+BINOMIAL_THEOREM: list[float | None] = [None]  # the a of the binomial-theorem estimate, when set
+
+
+def has_binomial(node: Node) -> bool:
+    from .expr import children
+
+    return isinstance(node, Binom) or any(has_binomial(c) for c in children(node))
+
+
 def _binom_log(node: Binom, upper: bool) -> Growth:
     """log2 of \\binom{x}{y} (1 December 2026), from Stirling's approximation.
 
@@ -440,6 +542,13 @@ def _binom_log(node: Binom, upper: bool) -> Growth:
     y = value_growth(node.bot)
     if not y.all_nonnegative():
         raise UnsupportedBound("a binomial coefficient with a subtracted lower index")
+    if upper and BINOMIAL_THEOREM[0] is not None:
+        # \binom{x}{y} a^y <= (1 + a)^x for every a > 0 (one term of the binomial theorem):
+        # log2 \binom{x}{y} <= x log2(1 + a) - y log2 a; a = 1 gives \binom{x}{y} <= 2^x
+        # (1 December 2026; compare.le tries a few values of a)
+        a = BINOMIAL_THEOREM[0]
+        x = value_growth(node.top)
+        return x.scale(exact(math.log2(1 + a))) - y.scale(exact(math.log2(a)))
     ratio = log_growth(node.top, upper) - log_growth(node.bot, not upper)
     if upper:
         ratio = ratio + const(exact(math.log2(math.e)))
@@ -612,6 +721,8 @@ def _polylog_of(g: Growth, all_vars: set[str]) -> list[tuple[str, tuple]]:
     variable in an exponent, (log v)^{O(1)} for a variable only in polynomial or log factors."""
     out: dict[str, tuple] = {}
     for key in g.terms:
+        if any(is_tower(v) for v, _ in key):
+            raise UnsupportedBound("Õ of a double exponential")
         for v, (a, b, c) in key:
             power = (ZERO, ONE, ZERO) if a > 0 else (ZERO, ZERO, ONE)
             if v not in out or power > out[v]:
