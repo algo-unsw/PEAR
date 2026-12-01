@@ -330,10 +330,9 @@ def sided(g: Growth, side: str) -> Growth:
 
     Each double-exponential atom whose inner exponent holds an unknown is renamed for its side:
     the O(·) in A's 2^{2^{O(k)}} is not the one in B's, even when the two bounds are written
-    alike (growth.py, double exponentials). Each O(·) or o(·) coefficient gets sign +1: in
-    exponents these are two-sided (bounds §5 definition item 4), so a written minus sign does
-    not change which values they may take, and in log2 B - log2 A the sign then tells the side
-    (+1 for B, which chooses; -1 for A, which may be anything)."""
+    alike (growth.py, double exponentials). An O(·) or o(·) with a minus sign in front is
+    dropped: these classes hold only nonnegative functions (bounds §5 definition item 4), so
+    the term is at most 0, and 0 is both A's worst case and B's best choice."""
     if not any(c.kind in ("big", "small") and c.value < 0 for cs in g.terms.values() for c in cs) and not any(
             is_tower(v) for k in g.terms for v, _ in k):
         return g
@@ -341,7 +340,8 @@ def sided(g: Growth, side: str) -> Growth:
     for key, cs in g.terms.items():
         new_key = tuple(sorted(((f"{v}@{side}" if is_tower(v) and tower_unknown(v) else v), sh) for v, sh in key))
         for c in cs:
-            out.add_term(new_key, Coef(c.kind, 1.0) if c.kind in ("big", "small") else c)
+            if not (c.kind in ("big", "small") and c.value < 0):
+                out.add_term(new_key, c)
     return out
 
 

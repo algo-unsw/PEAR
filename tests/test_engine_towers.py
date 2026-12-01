@@ -158,16 +158,15 @@ def test_o_of_a_is_a_witness_on_an_exactly_cancelled_level():
 @pytest.mark.parametrize(
     ("a", "b", "expected"),
     [
-        # O(·) and o(·) in exponents are two-sided (definition item 4): a minus sign in front
-        # does not change their range, so A's -o(n) may be +n / log log log n, and B's may be
-        # chosen as 0 or positive
-        (r"O^*(2^{n - o(n)})", r"O^*(2^{n})", ">"),
-        (r"O^*(2^{n})", r"O^*(2^{n - o(n)})", "<"),
-        (r"O^*(2^{n - o(n)})", r"O^*(2^{n + o(n)})", "="),
-        (r"O^*(2^{n - O(k)})", r"O^*(2^{n + k})", ">"),
+        # O(·) and o(·) hold only nonnegative functions (definition item 4): a minus sign in
+        # front makes a bound smaller, at worst (for A) and at best (for B) by 0
+        (r"O^*(2^{n - o(n)})", r"O^*(2^{n})", "="),
+        (r"O^*(2^{n - o(n)})", r"O^*(2^{n + o(n)})", "<"),
+        (r"O^*(2^{n - O(k)})", r"O^*(2^{n + k})", "<"),
+        (r"O^*(2^{n - O(k)})", r"O^*(2^{n - k})", ">"),
     ],
 )
-def test_unknowns_in_exponents_are_two_sided(a, b, expected):
+def test_unknowns_in_exponents_are_nonnegative(a, b, expected):
     assert rel(a, b) == expected
 
 
