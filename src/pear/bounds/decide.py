@@ -294,7 +294,7 @@ def _pointwise_gap(d: Growth, ctx) -> Fraction | None:  # noqa: ANN001
         elif cert.method == "lp" and not cert.weak and not cert.strict and not cert.positive and not cert.free:
             const = Fraction(0)
             for i, lam in cert.lam.items():
-                const -= lam * getattr(cert, "_nonneg")[i].get((), Fraction(0))
+                const -= lam * cert.nonneg[i].get((), Fraction(0))
         else:
             return None
         if any(k and any(c.sign < 0 for c in cs) for k, cs in d.terms.items()) and cert.method == "trivial":
@@ -339,6 +339,7 @@ class Certificate:
     positive: tuple[Key, ...] = ()  # keys whose leftover must be positive (o(·), families)
     edges: dict[tuple[Key, Key], Edge] = field(default_factory=dict)
     note: str = ""
+    nonneg: list[dict[Key, Fraction] | None] = field(default_factory=list, repr=False)  # ctx.nonneg, exact
 
 
 @dataclass(frozen=True)
@@ -679,7 +680,7 @@ def _lp(slots, keys, nonneg, edges, free, positive, values) -> Certificate | Non
         edges=dict(edges),
     )
     cert.note = f"{len(keys)} monomials, {len(nonneg)} nonnegative expressions"
-    cert._nonneg = exact_nonneg  # type: ignore[attr-defined]
+    cert.nonneg = exact_nonneg
     return cert
 
 
@@ -687,7 +688,7 @@ def verify(cert: Certificate, slots: dict[Key, _Slot], ctx) -> bool:  # noqa: AN
     """Check an LP certificate again with exact arithmetic, independently of the solver."""
     if cert.method != "lp":
         return True
-    nonneg = getattr(cert, "_nonneg", [])
+    nonneg = cert.nonneg
     res: dict[Key, Fraction] = {k: s.v for k, s in slots.items()}
     for i, lam in cert.lam.items():
         if lam < 0:

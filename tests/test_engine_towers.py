@@ -121,19 +121,24 @@ def test_atoms_with_the_same_leading_term_are_not_ordered_by_guesswork():
         # Subset Sum's target t is a number: t = 2^t on the slice (input size stays polynomial)
         (r"O^*(2^{n/2})", r"\tilde{O}(n^{2} t)"),
         (r"O^*(2^{n/2})", r"\tilde{O}(n^{3} t \log t)"),
-        (r"O^*(1.347^{t})", r"O^*(1.2377^{n})"),
     ],
 )
 def test_numbers_in_binary_get_witnesses(a, b):
     assert rel(a, b) == "?"
-    assert "2^t" in witness(P(b), P(a), CTX) or "2^t" in witness(P(a), P(b), CTX) or True
+    w = witness(P(b), P(a), CTX)  # B is not at most A only where t is exponential in n
+    assert w is not None and "t = 2^t" in w and "n = t," in w
+
+
+def test_a_number_in_binary_against_an_exponential_in_it():
+    assert rel(r"O^*(1.347^{t})", r"O^*(1.2377^{n})") == "?"
 
 
 def test_exponential_values_only_for_numbers_in_binary():
-    # x is polynomially bounded: x = 2^t is not a slice, and Õ(n^2 x) against 2^{n/2} has its
-    # witness only where x is a polynomial
-    w = witness(P(r"\tilde{O}(n^{2} x)"), P(r"O^*(2^{n/2})"), CTX)
-    assert w is None or "x = 2^t" not in w
+    # x is polynomially bounded: x = 2^t is not a slice, and n^2 x is absorbed by O*'s
+    # polynomial factor
+    assert rel(r"\tilde{O}(n^{2} x)", r"O^*(2^{n/2})") == "<"
+    assert witness(P(r"\tilde{O}(n^{2} x)"), P(r"O^*(2^{n/2})"), CTX) is None
+    assert rel(r"\tilde{O}(n^{2} t)", r"O^*(2^{n/2})") == "?"  # t is not: t = 2^t
 
 
 def test_logarithmic_parameter_values():
@@ -148,6 +153,22 @@ def test_o_of_a_is_a_witness_on_an_exactly_cancelled_level():
     assert rel(r"O^*(2^{n - k + o(n)})", r"O^*(2^{n})") == "?"
     # but B's o(n) is B's choice: 2^n is at most 2^{n + o(n)}
     assert rel(r"O^*(2^{n})", r"O^*(2^{n + o(n)})") == "<"
+
+
+@pytest.mark.parametrize(
+    ("a", "b", "expected"),
+    [
+        # O(·) and o(·) in exponents are two-sided (definition item 4): a minus sign in front
+        # does not change their range, so A's -o(n) may be +n / log log log n, and B's may be
+        # chosen as 0 or positive
+        (r"O^*(2^{n - o(n)})", r"O^*(2^{n})", ">"),
+        (r"O^*(2^{n})", r"O^*(2^{n - o(n)})", "<"),
+        (r"O^*(2^{n - o(n)})", r"O^*(2^{n + o(n)})", "="),
+        (r"O^*(2^{n - O(k)})", r"O^*(2^{n + k})", ">"),
+    ],
+)
+def test_unknowns_in_exponents_are_two_sided(a, b, expected):
+    assert rel(a, b) == expected
 
 
 # --- binomials and numbers below sums -----------------------------------------------------------

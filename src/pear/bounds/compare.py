@@ -326,16 +326,22 @@ def visible_vars(term: Term, ctx: Context, mode: str = "ostar") -> set[str]:
 
 
 def sided(g: Growth, side: str) -> Growth:
-    """g with each double-exponential atom whose inner exponent holds an unknown renamed for
-    its side ('A' or 'B'): the O(·) in A's 2^{2^{O(k)}} is not the one in B's, even when the
-    two bounds are written alike (growth.py, double exponentials)."""
-    if not any(is_tower(v) for k in g.terms for v, _ in k):
+    """g prepared to stand for one side ('A' or 'B') of a comparison.
+
+    Each double-exponential atom whose inner exponent holds an unknown is renamed for its side:
+    the O(·) in A's 2^{2^{O(k)}} is not the one in B's, even when the two bounds are written
+    alike (growth.py, double exponentials). Each O(·) or o(·) coefficient gets sign +1: in
+    exponents these are two-sided (bounds §5 definition item 4), so a written minus sign does
+    not change which values they may take, and in log2 B - log2 A the sign then tells the side
+    (+1 for B, which chooses; -1 for A, which may be anything)."""
+    if not any(c.kind in ("big", "small") and c.value < 0 for cs in g.terms.values() for c in cs) and not any(
+            is_tower(v) for k in g.terms for v, _ in k):
         return g
     out = Growth()
     for key, cs in g.terms.items():
         new_key = tuple(sorted(((f"{v}@{side}" if is_tower(v) and tower_unknown(v) else v), sh) for v, sh in key))
         for c in cs:
-            out.add_term(new_key, c)
+            out.add_term(new_key, Coef(c.kind, 1.0) if c.kind in ("big", "small") else c)
     return out
 
 
