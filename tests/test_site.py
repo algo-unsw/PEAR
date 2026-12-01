@@ -9,7 +9,7 @@ import pytest
 
 from pear.bounds import parse_expr
 from pear.derive import derive
-from pear.site import build, history, merged_entries, merged_lines, paper_version_label, parameter_info, single_base, strongest
+from pear.site import build, history, merged_entries, merged_lines, paper_version_label, parameter_info, single_base, strongest, uses_symbol
 from pear.validate import validate_dir
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -103,8 +103,14 @@ def test_vertex_cover_page(real):
     page = site["pages"]["vertex-cover"]
     node = page["nodes"]["decision+optimisation+search"]
     headings = [g["heading"] for g in node["overview"]]
-    assert headings[0] == "By solution size" and headings[-1] == "By treewidth"
-    assert "By number of vertices" in headings
+    assert headings[0] == "By $k$, solution size" and headings[-1] == r"By $\mathit{tw}$, treewidth"
+    assert "By $n$, number of vertices" in headings
+    # parameters the definition leaves undefined are stated below it (1 December 2026)
+    versions = {v["id"]: v for v in page["versions"]}
+    below = {vid: [q["tex"] for q in versions[vid]["undefined_parameters"]] for vid in ("decision", "optimisation")}
+    assert below["decision"] == ["n", "m", r"\mathit{tw}"]
+    assert below["optimisation"] == ["k", "n", "m", r"\mathit{tw}"]
+    assert versions["decision"]["undefined_parameters"][0]["meaning"] == "the number of vertices"
     # Overview: no unverified result; Details: every kept result
     shown = [e["cite"][0]["id"] for g in node["overview"] for e in g["entries"] if not e.get("optional")]
     assert not any("robson" in s or "kundu" in s for s in shown)
@@ -401,7 +407,7 @@ def test_max_cut_brute_force_and_composite_parameter(real):
     pw = next(r for r in node["rows"] if r["shown"] == r"O^*(1.977^{m - k})")
     assert pw["parameters"] == ["m - k"] and pw["param_tex"] == "m - k"
     group = next(g for g in node["overview"] if g["parameters"] == ["m - k"])
-    assert group["heading"] == "By" and group["symbols_tex"] == ["m - k"]
+    assert group["heading"] == "By $m - k$" and group["symbols_tex"] == ["m - k"]
 
 
 def _r(rid, det=True, poly=True, shown="X", sentence="s", refs=(1,)):
@@ -463,3 +469,17 @@ def test_special_case_step_shows_its_parameter_map(tmp_path):
     (row,) = site["pages"]["a"]["nodes"]["optimisation"]["rows"]
     step = row["chain_items"][1]
     assert step["kind"] == "special-case" and step["map"] == "k_{w} \\mapsto k"
+
+
+def test_uses_symbol():
+    assert uses_symbol("O^*(N + m^{k})", "N") and uses_symbol("O^*(N + m^{k})", "k")
+    assert not uses_symbol(r"O^*(2^{\mathit{tw}} \log n)", "g")
+    assert not uses_symbol(r"O^*(2^{\mathit{tw}})", "t") and uses_symbol(r"O^*(2^{\mathit{tw}})", r"\mathit{tw}")
+    assert not uses_symbol("O^*(2^{k_{w}})", "k")
+    assert uses_symbol(r"x_1, \dots, x_n", "n")
+
+
+def test_set_cover_defines_n_m_and_input_size(real):
+    _, site, _ = real
+    (decision,) = [v for v in site["pages"]["set-cover"]["versions"] if v["id"] == "decision"]
+    assert [q["tex"] for q in decision["undefined_parameters"]] == ["n", "m", "N"]

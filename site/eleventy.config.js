@@ -123,6 +123,8 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("refs", (ns) => (ns || []).map((n) => `<a href="#ref-${n}">[${n}]</a>`).join(""));
   eleventyConfig.addShortcode("historyChart", historyChart);
   eleventyConfig.addGlobalData("repo", REPO);
+  // absolute URL of the site, for "Cite this page"
+  eleventyConfig.addGlobalData("siteUrl", (process.env.SITE_URL || "https://algo-unsw.github.io/PEAR").replace(/\/$/, ""));
 
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
   eleventyConfig.addPassthroughCopy({ "node_modules/katex/dist/katex.min.css": "assets/katex/katex.min.css" });

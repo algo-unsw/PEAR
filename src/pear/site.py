@@ -289,6 +289,17 @@ def parameter_info(data: Dataset, problem: Problem) -> list[dict[str, Any]]:
     return out
 
 
+def uses_symbol(tex: str, symbol_tex: str) -> bool:
+    """Whether TeX source uses a parameter: 'k' in 'O^*(N + m^{k})' but not in '\\log' or
+    '\\mathrm{tw}'."""
+    return re.search(r"(?<![A-Za-z\\])" + re.escape(symbol_tex) + r"(?![A-Za-z_])", tex) is not None
+
+
+def with_article(meaning: str) -> str:
+    """'number of vertices' -> 'the number of vertices'; 'the solution size' unchanged."""
+    return meaning if re.match(r"(the|a|an) ", meaning) else "the " + meaning
+
+
 # --- properties in words ------------------------------------------------------------------------
 
 
@@ -867,13 +878,18 @@ def problem_page(data: Dataset, d: Derivation, derived: dict[str, Any], pid: str
         ordered_groups = sorted(groups.items(), key=lambda kv: [order.get(p, 99) for p in kv[0]])
         overview_out = []
         for key, entries in ordered_groups:
+            symbols_tex = [by_symbol[p]["tex"] if p in by_symbol else p for p in key]
             names = [by_symbol[p]["short"] for p in key if p in by_symbol]
-            # "By $m - k$": a composite parameter has no short name
+            # "By $k$ and $m$, solution size and number of sets in the family" (1 December
+            # 2026); a composite parameter ("By $m - k$") has no short name
+            heading = "By " + _join([f"${t}$" for t in symbols_tex])
+            if names and len(names) == len(key):
+                heading += ", " + _join(names)
             overview_out.append({
                 "only_optional": all(e.get("optional") or e.get("only_all") for e in entries),
                 "parameters": list(key),
-                "heading": ("By " + _join(names)) if names else "By",
-                "symbols_tex": [by_symbol[p]["tex"] if p in by_symbol else p for p in key],
+                "heading": heading,
+                "symbols_tex": symbols_tex,
                 "entries": entries,
                 "tradeoffs": next((tb for tb in tradeoffs if tuple(tb["parameters"]) == key), None),
             })
@@ -929,13 +945,18 @@ def problem_page(data: Dataset, d: Derivation, derived: dict[str, Any], pid: str
             if specials:
                 names = _join([version_label(w).lower() for w in specials])
                 note = f"Bounds for this version also hold for its special case ({names}), never the reverse."
+        flagged = flagged_rows(data, d, problem, node, refs)
+        shown_tex = [t for r in detail_rows + older + flagged
+                     for t in [r.get("shown"), r.get("hover"), r.get("param_tex"), *r.get("conditions", [])] if t]
+        shown_tex += [tb["param_tex"] for tb in tradeoffs]
         nodes[node] = {
+            "used": [p["symbol"] for p in params if any(uses_symbol(t, p["tex"]) for t in shown_tex)],
             "overview": overview_out,
             "has_optional": any(e.get("optional") or e.get("only_all") or not e.get("in_all")
                                 for g in overview_out for e in g["entries"]),
             "rows": detail_rows,
             "tradeoffs": sorted(tradeoffs, key=lambda tb: [order.get(p, 99) for p in tb["parameters"]]),
-            "flagged": flagged_rows(data, d, problem, node, refs),
+            "flagged": flagged,
             "witnesses": [
                 {"a": shown_of.get(w["a"], w["a"]), "b": shown_of.get(w["b"], w["b"]),
                  "ab": _slice_text(w["a_not_at_most_b"]), "ba": _slice_text(w["b_not_at_most_a"])}
@@ -958,6 +979,8 @@ def problem_page(data: Dataset, d: Derivation, derived: dict[str, Any], pid: str
         # its general version, not with a tab of its own (21 November 2026)
         m = re.fullmatch(r"(.+)-max-degree-(\d+)", vid)
         base, degree = (m.group(1), int(m.group(2))) if m and m.group(1) in problem.versions else (vid, None)
+        defined = " ".join(re.findall(r"\$([^$]+)\$", " ".join(t for t in (v.input, v.question, v.goal) if t)))
+        node_id = node_key(problem, vid)[1]
         versions.append({
             "id": vid,
             "base": base,
@@ -968,8 +991,14 @@ def problem_page(data: Dataset, d: Derivation, derived: dict[str, Any], pid: str
             "input": v.input,
             "question": v.question,
             "goal": v.goal,
-            "node": node_key(problem, vid)[1],
+            "node": node_id,
             "default": vid == problem.default_version,
+            # the parameters this version's results use that its definition does not define,
+            # stated below the definition (1 December 2026)
+            "undefined_parameters": [
+                {"tex": by_symbol[sym]["tex"], "meaning": with_article(by_symbol[sym]["meaning"])}
+                for sym in nodes.get(node_id, {}).get("used", []) if not uses_symbol(defined, by_symbol[sym]["tex"])
+            ],
         })
 
     degrees = sorted({v["degree"] for v in versions if v["degree"] is not None})
