@@ -1,7 +1,7 @@
 """Witnesses that a comparison fails (docs/specs/bounds.md §5).
 
 A witness is a **slice** of the domain: every variable set to a polynomial in one variable t
-with rational coefficients (t, t/2, 2t, t - 3, 3, 2, √t, t^2/4, t(t-1)/2, t^2) such that
+with rational coefficients (t, t/2, 2t, t - 3, 4, 3, 2, √t, t^2/4, t(t-1)/2, t^2) such that
 every constraint of the problem holds for all large t (checked exactly). Along a slice a
 growth g = log2 B - log2 A becomes a function of t:
 
@@ -36,6 +36,7 @@ MENU: dict[str, UPoly] = {
     "t/2": {F(1): F(1, 2)},
     "2t": {F(1): F(2)},
     "t-3": {F(1): F(1), F(0): F(-3)},
+    "4": {F(0): F(4)},  # for parameters at least 4 (Clique-Width, binary CSP with d >= 4; 1 December 2026)
     "3": {F(0): F(3)},
     "2": {F(0): F(2)},
     "sqrt t": {F(1, 2): F(1)},
@@ -158,6 +159,14 @@ def leading_terms(g: Growth, sl: Slice, values: dict, ranges: dict | None = None
     for skey, raw in merged.items():
         known: list[Fraction] = []  # exact coefficients (named constants resolved)
         rest: list[Coef] = []
+        # monomials merged into one slice monomial are the same function of t, so multiples of
+        # one named constant cancel exactly whatever its value: ω(n log n - k log n) is 0 on
+        # k = n (1 December 2026)
+        sym_total: dict[str, float] = {}
+        for c in raw:
+            if c.kind.startswith("sym:"):
+                sym_total[c.kind] = sym_total.get(c.kind, 0.0) + c.value
+        raw = [c for c in raw if not (c.kind.startswith("sym:") and abs(sym_total[c.kind]) <= 1e-15)]
         for c in _sum_exact(raw):
             if c.kind == "exact":
                 if c.value:
@@ -285,10 +294,22 @@ def _slices_for(domain, symbols: tuple[str, ...]) -> tuple[Slice, ...]:  # noqa:
     out: list[Slice] = []
     seen = set()
 
+    # each constraint depends only on the labels of its own variables: memoize per constraint
+    # and per assignment of those (1 December 2026; this was most of the derivation's time)
+    gaps = [large - small for small, large in domain]
+    gap_vars = [tuple(sorted({v for k in g.terms for v, _ in k})) for g in gaps]
+    memo: list[dict[tuple, bool]] = [{} for _ in gaps]
+
     def valid(c: dict[str, str]) -> bool:
-        for small, large in domain:
-            p = _upoly(large - small, c)
-            if p is None or not _eventually_nonneg(p):
+        for i, g in enumerate(gaps):
+            if any(v not in c for v in gap_vars[i]):
+                return False
+            k = tuple(c[v] for v in gap_vars[i])
+            ok = memo[i].get(k)
+            if ok is None:
+                p = _upoly(g, c)
+                ok = memo[i][k] = p is not None and _eventually_nonneg(p)
+            if not ok:
                 return False
         return True
 

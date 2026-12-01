@@ -1,0 +1,28 @@
+id: shortest-vector-problem--n--aggarwal-morolia-2026
+problem: shortest-vector-problem
+proved_for: decision-lp-below-2
+bound:
+  as_stated: O^*(2^{2.4368 n + o(n)})
+  notation: O*
+  parameters:
+  - n
+properties:
+  randomized:
+    error: two-sided
+  space:
+    class: exponential
+    note: 'Not stated; educated guess: exponential, $2^{n+o(n)}$. The algorithm uses the discrete Gaussian sampler of Aggarwal, Dadush, Regev and Stephens-Davidowitz as a black box, which keeps lists of $2^{n+o(n)}$ vectors.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: aggarwal-morolia-2026
+  statements:
+    arxiv-v1:
+      statement: Theorem 1.2
+      page: 6
+  note: 'Theorem 1.2 (PDF page 6): SVP in $\ell_p$ for $p \in [1, 2)$ in $2^{2.4368n+o(n)} \mathrm{poly}(|I|)$ time, randomized (success probability at least $1 - e^{-n}$); the constant does not depend on $p$ ($\sigma = 1 + \log(2 + 1/\sqrt{2})$, appendix). Unrefereed preprint.'
+formal:
+  status: informal
+status: valid

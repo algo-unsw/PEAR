@@ -1,0 +1,25 @@
+id: euclidean-k-means
+name: Euclidean k-Means
+aliases: [k-Means, k-Means Clustering, Continuous Euclidean k-Means, Minimum Sum-of-Squares Clustering]
+category: miscellaneous
+complexity:
+  class: NP-hard
+  source:
+    paper: dasgupta-freund-2009
+    statements:
+      arxiv-v1: { statement: "Theorem 3 (proved as Theorem 18 in Appendix II)", page: 5 }
+    note: "Theorem 3: \"k-MEANS CLUSTERING is an NP-hard optimization problem, even if k is restricted to 2.\" In general dimension. Wikipedia (\"k-means clustering\", checked 1 December 2026) cites this paper together with Aloise, Deshpande, Hansen and Popat (Machine Learning 2009; not opened); for a general number of clusters in the plane it cites Mahajan, Nimbhorkar and Varadarajan (WALCOM 2009; abstract read)."
+objects:
+  n: number of points
+  N: total encoding length of the input
+parameters:
+  d: { meaning: "the dimension" }
+  k: { meaning: "the number of clusters" }
+constraints:
+  - { constraint: "k \\le n", because: "The $k$ clusters are nonempty." }
+versions:
+  optimisation:
+    kind: optimisation
+    input: "A set $P$ of $n$ points in $\\mathbb{Q}^d$ and an integer $k$ with $1 \\le k \\le n$."
+    goal: "Find a partition of $P$ into $k$ nonempty clusters $C_1, \\dots, C_k$ minimising $\\sum_{i=1}^{k} \\sum_{x \\in C_i} \\lVert x - \\mu_i \\rVert_2^2$, where $\\mu_i$ is the mean of $C_i$."
+default_version: optimisation

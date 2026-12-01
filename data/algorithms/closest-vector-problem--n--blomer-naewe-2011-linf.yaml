@@ -1,0 +1,27 @@
+id: closest-vector-problem--n--blomer-naewe-2011-linf
+problem: closest-vector-problem
+proved_for: decision-linf
+bound:
+  as_stated: O^*(n^{(2 + o(1)) n})
+  notation: O*
+  parameters:
+  - n
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Stated (abstract): polynomial space.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: blomer-naewe-2011
+  statements:
+    arxiv-v4:
+      statement: Theorem 3.2 with Theorem 3.3
+      page: 5
+  note: 'Theorem 3.2 with Theorem 3.3 and the abstract: the same algorithm in the $\ell_\infty$ norm (a polyhedral norm), deterministically in $\log_2(r)^{O(1)} \cdot n^{(2+o(1))n}$ time and polynomial space.'
+formal:
+  status: informal
+status: valid

@@ -51,7 +51,7 @@ from pathlib import Path
 
 from pear.bounds.compare import Relation, compare_ostar, refuted
 from pear.bounds.display import ostar
-from pear.bounds.expr import (Add, Asym, Bell, Const, Div, Fact, Func, Log, Mul, Num, Pow, Sqrt, Var, children,
+from pear.bounds.expr import (Add, Asym, Bell, Binom, Const, Div, Fact, Func, Log, Mul, Num, Pow, Sqrt, Var, children,
                               render, variables)
 from pear.bounds.expr import parse_expr
 from pear.bounds.numeric import value
@@ -203,7 +203,7 @@ class Sage:
                 p = 1 if node.power is None else self._as_number(self.convert(node.power, assign, consts))
                 return (self.log(arg) / self.log(self.SR(b))) ** p
             return self.log(self.convert(node.arg, assign, consts)) / self.log(self.SR(2))
-        if isinstance(node, (Asym, Func, Fact, Bell)):
+        if isinstance(node, (Asym, Func, Fact, Bell, Binom)):
             raise Inexpressible(type(node).__name__)
         raise Inexpressible(type(node).__name__)
 

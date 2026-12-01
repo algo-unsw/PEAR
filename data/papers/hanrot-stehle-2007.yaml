@@ -1,0 +1,17 @@
+id: hanrot-stehle-2007
+title: Improved Analysis of Kannan's Shortest Lattice Vector Algorithm
+authors:
+- Guillaume Hanrot
+- Damien Stehlé
+versions:
+  arxiv-v2:
+    kind: preprint
+    year: 2007
+    arxiv: 0705.0965v2
+    open_access: true
+  crypto:
+    kind: conference
+    venue: CRYPTO 2007, LNCS 4622, pp. 170–186
+    year: 2007
+    doi: 10.1007/978-3-540-74143-5_10
+    open_access: false

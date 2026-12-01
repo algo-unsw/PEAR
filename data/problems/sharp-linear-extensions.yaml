@@ -1,0 +1,28 @@
+id: sharp-linear-extensions
+name: "#Linear Extensions"
+aliases: ["Counting Linear Extensions", "#LE", "Counting Topological Orderings"]
+category: miscellaneous
+complexity:
+  class: "#P-complete"
+  source:
+    paper: brightwell-winkler-1991
+    attested_by:
+      - "https://arxiv.org/abs/2611.23653"
+      - "https://arxiv.org/abs/2608.19505"
+      - "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.SWAT.2020.30"
+      - "https://en.wikipedia.org/wiki/Linear_extension"
+    note: "Brightwell and Winkler (Order 1991) proved counting linear extensions #P-complete; Wikipedia (\"Linear extension\") cites this paper. Attested by Kozma and Tan (arXiv 2611.23653v1, page 1), Oka (arXiv 2608.19505v2, page 2), Kozma (SWAT 2020, abstract: \"In 1991 Brightwell and Winkler showed this problem to be #P-hard\") and Wikipedia."
+objects:
+  n: number of elements of the order
+  m: number of arcs of the input graph
+  N: total encoding length of the input
+constraints:
+  - { constraint: "m \\le n(n - 1)/2", because: "An acyclic directed graph without parallel arcs has at most $n(n-1)/2$ arcs." }
+versions:
+  counting:
+    kind: counting
+    input: "An acyclic directed graph $G = (X, A)$, which defines the partial order $\\le$ on $X$ with $x \\le y$ if and only if $G$ has a directed path from $x$ to $y$."
+    goal: "Find the number of linear extensions of $\\le$, that is, of orderings $x_1, \\dots, x_n$ of $X$ such that $i < j$ whenever $x_i < x_j$."
+default_version: counting
+related:
+  - { problem: jump-number, relation: variant }

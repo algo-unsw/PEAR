@@ -1,0 +1,10 @@
+id: oka-2026
+title: Counting Linear Extensions Faster than 2^n
+authors:
+- Keigo Oka
+versions:
+  arxiv-v2:
+    kind: preprint
+    year: 2026
+    arxiv: 2608.19505v2
+    open_access: true

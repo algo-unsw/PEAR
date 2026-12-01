@@ -18,6 +18,7 @@ from .expr import (
     Const,
     Asym,
     Bell,
+    Binom,
     Bound,
     Div,
     Fact,
@@ -179,6 +180,8 @@ def _map(node: Node, fn) -> Node:
         return Log(fn(node.arg), node.power, node.base)
     if isinstance(node, (Sqrt, Fact, Bell, Poly)):
         return type(node)(fn(node.arg))
+    if isinstance(node, Binom):
+        return Binom(fn(node.top), fn(node.bot))
     if isinstance(node, Asym):
         return Asym(node.kind, fn(node.arg))
     if isinstance(node, Func):
@@ -398,6 +401,8 @@ def substitute(node: Node, mapping: dict[str, Node]) -> Node:
         return Fact(substitute(node.arg, mapping))
     if isinstance(node, Bell):
         return Bell(substitute(node.arg, mapping))
+    if isinstance(node, Binom):
+        return Binom(substitute(node.top, mapping), substitute(node.bot, mapping))
     return node
 
 

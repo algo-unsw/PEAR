@@ -1,0 +1,50 @@
+id: directed-multiway-cut
+name: Directed Multiway Cut
+aliases: [Directed Vertex Multiway Cut, Directed Node Multiway Cut, Directed Multiterminal Cut]
+category: networks
+complexity:
+  class: NP-complete
+  source:
+    paper: garg-vazirani-yannakakis-2004
+    attested_by:
+      - "https://www.cs.bme.hu/~dmarx/papers/chitnis-directedmway-soda2012.pdf"
+      - "https://arxiv.org/abs/1507.04674"
+      - "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ESA.2024.104"
+    note: "NP-hard already for two terminals (Garg, Vazirani and Yannakakis, J. Algorithms 2004; ICALP 1994). Credited to that paper by Chitnis, Hajiaghayi and Marx (SODA 2012 version, page 1, and arXiv 1110.0259v2, page 1: NP-hard \"already for k = 2\"; they note that the vertex and edge versions are equivalent), Chekuri and Madan (arXiv 1507.04674v1, Remark 1.1, for the edge version) and Xiao (ESA 2024, page 104:1: \"NP-complete with only two terminals\"). TODO(verify): whether the original states it for vertex or edge deletion. Wikipedia has no article on the problem. Membership in NP is immediate."
+objects:
+  n: number of vertices
+  m: number of arcs
+  N: total encoding length of the input
+parameters:
+  k: { meaning: "the solution size: the integer $k$ in the input (decision, search), or the minimum size of a directed multiway cut (optimisation)" }
+  k_w: { meaning: "the solution weight: the weight budget $k_w$ in the input (weighted decision); with unit weights it is $k$", poly_bounded: false }
+  p: { meaning: "the number of terminals $|T|$" }
+constraints:
+  - { constraint: "p \\le n", because: "The terminals are vertices." }
+  - { constraint: "k \\le n - p", because: "A solution is a set of non-terminals, so an instance with $k > n - p$ has the same answer as with $k = n - p$." }
+  - { constraint: "m \\le n(n - 1)", because: "A directed graph without loops or parallel arcs has at most $n(n-1)$ arcs." }
+versions:
+  decision:
+    kind: decision
+    input: "A directed graph $G = (V, A)$, a set $T \\subseteq V$ of terminals, and an integer $k$."
+    question: "Is there a set $S \\subseteq V \\setminus T$ with $|S| \\le k$ such that $G - S$ has no directed path from a terminal to another terminal?"
+  optimisation:
+    kind: optimisation
+    input: "A directed graph $G = (V, A)$ and a set $T \\subseteq V$ of terminals."
+    goal: "Find the minimum size of a set $S \\subseteq V \\setminus T$ such that $G - S$ has no directed path from a terminal to another terminal, or report that none exists (an arc joins two terminals)."
+  search:
+    kind: search
+    input: "A directed graph $G = (V, A)$, a set $T \\subseteq V$ of terminals, and an integer $k$."
+    goal: "Find a set $S \\subseteq V \\setminus T$ with $|S| \\le k$ such that $G - S$ has no directed path from a terminal to another terminal, or report that none exists."
+  weighted-decision:
+    kind: decision
+    input: "A directed graph $G = (V, A)$, a set $T \\subseteq V$ of terminals, vertex weights $w \\colon V \\setminus T \\to \\mathbb{Z}_{\\ge 1}$, and an integer $k_w$."
+    question: "Is there a set $S \\subseteq V \\setminus T$ with $\\sum_{v \\in S} w(v) \\le k_w$ such that $G - S$ has no directed path from a terminal to another terminal?"
+    generalises: [{ version: decision, parameter_map: { k_w: "k" } }]
+default_version: decision
+shared_bounds:
+  - versions: [decision, optimisation, search]
+    because: "Binary search on $k$, and self-reducibility: a non-terminal $v$ is in some solution of size at most $k$ if and only if $(G - v, T, k - 1)$ is a yes-instance."
+related:
+  - { problem: multiway-cut, relation: variant }
+  - { problem: directed-feedback-vertex-set, relation: variant }

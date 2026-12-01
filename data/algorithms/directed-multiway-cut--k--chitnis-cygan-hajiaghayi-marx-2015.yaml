@@ -1,0 +1,27 @@
+id: directed-multiway-cut--k--chitnis-cygan-hajiaghayi-marx-2015
+problem: directed-multiway-cut
+proved_for: decision
+bound:
+  as_stated: O^*(2^{O(k^{2})})
+  notation: O*
+  parameters:
+  - k
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated; educated guess: polynomial. The same techniques as Chitnis, Hajiaghayi and Marx (iterative compression, important separators, derandomized sampling); no dynamic programming table found.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: chitnis-cygan-hajiaghayi-marx-2015
+  statements:
+    arxiv-v3:
+      statement: Theorem 1.2
+      page: 3
+  note: 'Theorem 1.2: "Directed Multiway Cut can be solved in time $O^*(2^{O(k^2)})$, where $k$ is the number of vertices to be deleted." Deterministic. The TALG version was not read.'
+formal:
+  status: informal
+status: valid

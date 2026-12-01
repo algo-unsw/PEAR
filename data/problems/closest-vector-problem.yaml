@@ -1,0 +1,39 @@
+id: closest-vector-problem
+name: Closest Vector Problem
+aliases: [CVP, Exact CVP, Nearest Vector Problem, Nearest Lattice Point]
+category: algebra
+complexity:
+  class: NP-complete
+  source:
+    paper: van-emde-boas-1981
+    statements:
+      report: { statement: "Theorem 2 (proof page 8)", page: 2 }
+    attested_by:
+      - "https://arxiv.org/abs/1704.03928"
+      - "https://arxiv.org/abs/1801.02358"
+      - "https://arxiv.org/abs/1911.02440"
+    note: "Theorem 2: \"CLOSEST VECTOR and NEAREST VECTOR are NP-complete\", where NEAREST VECTOR is the Euclidean closest vector problem (proof page 8). Van Emde Boas is credited with NP-hardness in every $\\ell_p$ norm by Bennett, Golovnev and Stephens-Davidowitz (arXiv 1704.03928v2, page 3), Aggarwal and Mukhopadhyay (arXiv 1801.02358v2, page 3) and Aggarwal, Bennett, Golovnev and Stephens-Davidowitz (arXiv 1911.02440v3, page 3). Wikipedia (\"Lattice problem\", checked 1 December 2026) cites no source for the NP-hardness of exact CVP."
+objects:
+  n: the dimension of the lattice
+  N: total encoding length of the input
+versions:
+  decision-l2:
+    kind: decision
+    input: "Linearly independent vectors $b_1, \\dots, b_n \\in \\mathbb{Q}^n$, generating the lattice $L = \\{\\sum_i z_i b_i : z \\in \\mathbb{Z}^n\\}$, a target $t \\in \\mathbb{Q}^n$ and a rational $r$."
+    question: "Is there a vector $v \\in L$ with $\\lVert v - t \\rVert_2^2 \\le r$?"
+  decision-lp:
+    kind: decision
+    input: "Linearly independent vectors $b_1, \\dots, b_n \\in \\mathbb{Q}^n$, generating the lattice $L = \\{\\sum_i z_i b_i : z \\in \\mathbb{Z}^n\\}$, a target $t \\in \\mathbb{Q}^n$ and a rational $r$; the norm $\\ell_p$ is fixed, for a real $p \\ge 1$."
+    question: "Is there a vector $v \\in L$ with $\\lVert v - t \\rVert_p^p \\le r$?"
+    generalises: [decision-l2, decision-lp-between-1-and-2]
+  decision-lp-between-1-and-2:
+    kind: decision
+    input: "Linearly independent vectors $b_1, \\dots, b_n \\in \\mathbb{Q}^n$, generating the lattice $L = \\{\\sum_i z_i b_i : z \\in \\mathbb{Z}^n\\}$, a target $t \\in \\mathbb{Q}^n$ and a rational $r$; the norm $\\ell_p$ is fixed, for a real $p$ with $1 < p < 2$."
+    question: "Is there a vector $v \\in L$ with $\\lVert v - t \\rVert_p^p \\le r$?"
+  decision-linf:
+    kind: decision
+    input: "Linearly independent vectors $b_1, \\dots, b_n \\in \\mathbb{Q}^n$, generating the lattice $L = \\{\\sum_i z_i b_i : z \\in \\mathbb{Z}^n\\}$, a target $t \\in \\mathbb{Q}^n$ and a rational $r$."
+    question: "Is there a vector $v \\in L$ with $\\max_i |v_i - t_i| \\le r$?"
+default_version: decision-l2
+related:
+  - { problem: shortest-vector-problem, relation: variant }

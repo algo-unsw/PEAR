@@ -14,7 +14,7 @@ import math
 import random
 from typing import Iterable
 
-from .expr import Add, Asym, Bell, Const, Div, Fact, Func, Log, Mul, Node, Num, Poly, Pow, Sqrt, Var, parse_expr
+from .expr import Add, Asym, Bell, Binom, Const, Div, Fact, Func, Log, Mul, Node, Num, Poly, Pow, Sqrt, Var, parse_expr
 
 
 def value(node: Node, env: dict[str, float]) -> float | None:
@@ -55,6 +55,9 @@ def value(node: Node, env: dict[str, float]) -> float | None:
             if a is None or a < 0:
                 return None
             return math.gamma(a + 1) if isinstance(node, Fact) else math.exp(_log_bell(a))
+        if isinstance(node, Binom):
+            lv = _log_binom(node, env)
+            return None if lv is None else math.exp(lv)
     except (OverflowError, ZeroDivisionError, ValueError):
         return None
     return None  # Asym, Func, Poly: unknown functions
@@ -133,6 +136,8 @@ def log_value(node: Node, env: dict[str, float]) -> float | None:
             if a is None or a < 0:
                 return None
             return math.lgamma(a + 1) if isinstance(node, Fact) else _log_bell(a)
+        if isinstance(node, Binom):
+            return _log_binom(node, env)
         v = value(node, env)
         return None if v is None or v <= 0 else math.log(v)
     except (OverflowError, ValueError, ZeroDivisionError):
@@ -247,3 +252,11 @@ def dominates(a: Node, b: Node, points: list[dict[str, float]], margin: float = 
         if la > lb + margin * max(1.0, abs(lb)):
             return False
     return True
+
+
+def _log_binom(node: Binom, env: dict[str, float]) -> float | None:
+    """ln of \\binom{x}{y} through the Gamma function (real x >= y >= 0)."""
+    x, y = value(node.top, env), value(node.bot, env)
+    if x is None or y is None or y < 0 or y > x:
+        return None
+    return math.lgamma(x + 1) - math.lgamma(y + 1) - math.lgamma(x - y + 1)

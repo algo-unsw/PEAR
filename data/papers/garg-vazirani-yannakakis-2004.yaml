@@ -1,0 +1,20 @@
+id: garg-vazirani-yannakakis-2004
+title: Multiway Cuts in Node Weighted Graphs
+authors:
+- Naveen Garg
+- Vijay V. Vazirani
+- Mihalis Yannakakis
+versions:
+  icalp:
+    kind: conference
+    venue: ICALP 1994, LNCS 820, pp. 487–498
+    year: 1994
+    doi: 10.1007/3-540-58201-0_92
+    open_access: false
+    title: Multiway Cuts in Directed and Node Weighted Graphs
+  journal:
+    kind: journal
+    venue: Journal of Algorithms 50(1), pp. 49–61
+    year: 2004
+    doi: 10.1016/S0196-6774(03)00111-1
+    open_access: false

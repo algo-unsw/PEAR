@@ -20,14 +20,14 @@ from typing import Iterable
 from .bounds import Bound, Relation, compare, display, ostar, parse_bound, parse_expr
 from .bounds.compare import Analysed, Context, _resolve, analyse, compare_ostar, power_of
 from .bounds.display import hide_constants_exact, simplify, substitute
-from .bounds.expr import Add, Asym, Bell, Const, Div, Fact, Log, Mul, Node, Num, Pow, Sqrt, Var, children, variables
+from .bounds.expr import Add, Asym, Bell, Binom, Const, Div, Fact, Log, Mul, Node, Num, Pow, Sqrt, Var, children, variables
 from .bounds.growth import Shape, UnsupportedBound, bound_terms, is_monotone
 from .bounds.params import Parameter, listed_parameters
 from .bounds.numeric import dominates, samples, value
 from .schema import Algorithm, FolkloreSource, Hypothesis, PaperSource, Problem, Reduction, Variant
-from .validate import Dataset, problem_context
+from .validate import Dataset, problem_context, usable_condition
 
-RULEBOOK_VERSION = 9
+RULEBOOK_VERSION = 10
 LONG_CHAIN = 3  # rulebook §9: longer chains get a label (they are followed while they improve results)
 FORMAL_ORDER = {"informal": 0, "statement": 1, "proved": 2}
 
@@ -126,6 +126,8 @@ class Result:
     # in the same variables; None means "as the running time" (exponential space without a
     # stated bound counts as equal to the time bound) and, for polynomial space, nothing
     space: Bound | None = None
+    # instances the result is restricted to (rulebook §1c, 1 December 2026), e.g. 'd \\ge 4'
+    conditions: frozenset[str] = frozenset()
 
     @property
     def space_bound(self) -> Bound:
@@ -180,6 +182,11 @@ class Derivation:
     # time–space frontiers (23 November 2026): (problem, node) -> points, fastest last, for the
     # cells whose Overview results trade time for space (at least two points of different space)
     frontier: dict[tuple[str, str], list[dict]] = field(default_factory=dict)
+    # certificates for readers (Serge, 1 December 2026): why each kept result is beaten (up to
+    # three better results, each with the comparator's proof), and why the Overview keeps
+    # bounds side by side (a witness each way)
+    certificates: dict[str, list[dict]] = field(default_factory=dict)
+    witnesses: dict[tuple[str, str], list[dict]] = field(default_factory=dict)
 
 
 # --- nodes: versions that share bounds ------------------------------------------------
@@ -211,6 +218,7 @@ class Engine:
             self.out.published[pid] = problem_context(data, problem, "published")
             self.out.claimed[pid] = problem_context(data, problem, "claimed")
         self._logged: set[str] = set()
+        self._narrowed: dict[tuple[int, frozenset[str]], Context] = {}
         self.variant_of: dict[str, Variant] = {}  # effective reduction id -> its variant
 
     def log(self, message: str) -> None:
@@ -322,7 +330,8 @@ class Engine:
         space = None
         if p.space.class_ == "exponential" and p.space.bound is not None:
             space = parse_bound(p.space.bound, problem.symbols())
-        r = Result(problem.id, node, bound, props, alg.id, (), frozenset(flags), year, papers, alg.bound.notation)
+        r = Result(problem.id, node, bound, props, alg.id, (), frozenset(flags), year, papers, alg.bound.notation,
+                   conditions=frozenset(c.condition for c in alg.conditions))
         return self.with_space(r, space)
 
     # -- keeping -----------------------------------------------------------------------
@@ -392,6 +401,21 @@ class Engine:
             return min(v.year for v in cited or paper.versions.values()), (src.paper,)
         return None, ()
 
+    def narrow(self, ctx: Context, r: Result) -> Context:
+        """The context for comparisons on r's instances: the problem's constraints plus r's
+        conditions that the comparator can read (rulebook §1c, 1 December 2026)."""
+        if not r.conditions:
+            return ctx
+        key = (id(ctx), r.conditions)
+        got = self._narrowed.get(key)
+        if got is None:
+            problem = self.data.problems[r.problem]
+            mode = next((m for m, table in (("between", self.out.contexts), ("published", self.out.published),
+                                              ("claimed", self.out.claimed)) if table.get(r.problem) is ctx), "between")
+            extra = sorted(c for c in r.conditions if usable_condition(problem, c))
+            got = self._narrowed[key] = problem_context(self.data, problem, mode, extra) if extra else ctx
+        return got
+
     def dominates(self, s: Result, r: Result, ctx: Context) -> bool:
         """s makes r redundant: at least as good a bound, at least as good in every filter,
         and in the same variables or fewer (a bound "by n" competes "by n", §7). A bound
@@ -399,6 +423,9 @@ class Engine:
         3^{m + kn}, but never 1.977^{m - k}, which it does not beat."""
         if r.derived is False and s.derived:
             return False  # the "include derived" filter: derived results never hide direct ones
+        if not covers(s, r):
+            return False
+        ctx = self.narrow(ctx, r)
         if not s.props.at_least(r.props):
             return False
         if not self.variables(s) <= self.variables(r):
@@ -935,6 +962,8 @@ class Engine:
             assert isinstance(alg, Algorithm)
             r = self.direct(alg)
             if r is not None and self.insert(r):
+                if r.conditions:
+                    continue  # a conditional result stays where it is (rulebook §1c)
                 frontier.append(r)
                 for proj in self.projections(r):
                     if self.insert(proj):
@@ -988,7 +1017,49 @@ class Engine:
         self.out.undecided = self.undecided()
         self.out.open = self.open_comparisons()
         self.out.frontier = self.time_space_frontier()
+        self.out.certificates, self.out.witnesses = self.reader_certificates()
         return self.out
+
+    def reader_certificates(self) -> tuple[dict[str, list[dict]], dict[tuple[str, str], list[dict]]]:
+        """Proofs and witnesses for readers (certificates on the site, 1 December 2026). A
+        result's proof that another beats it is the comparator's own: in O* form when the
+        other is better there, else on the exact forms (published constants)."""
+        from .bounds.compare import explain, witness
+
+        certs: dict[str, list[dict]] = {}
+        for (pid, _), kept in self.out.results.items():
+            by_id = {r.id: r for r in kept}
+            for r in kept:
+                out = []
+                for sid in self.out.beaten_by.get(r.id, [])[:3]:
+                    s = by_id[sid]
+                    ctx = self.narrow(self.out.published[pid], r)
+                    proof = explain(self.analyse_ostar(s), self.analyse_ostar(r), ctx, "ostar")
+                    if proof is None or compare_ostar(self.analyse_ostar(s), self.analyse_ostar(r), ctx,
+                                                      witnesses=False) == Relation.EQUAL:
+                        proof = explain(self.analyse(s), self.analyse(r), ctx, "exact")
+                    if proof is not None:
+                        out.append({"by": sid, "proof": proof})
+                if out:
+                    certs[r.id] = out
+        wits: dict[tuple[str, str], list[dict]] = {}
+        for key, entries in sorted(self.out.overview.items()):
+            pid = key[0]
+            kept = {r.id: r for r in self.out.results.get(key, [])}
+            firsts = [kept[e["members"][0]] for e in entries if e["members"][0] in kept]
+            items = []
+            for a, b in itertools.combinations(firsts, 2):
+                if a.conditions != b.conditions:
+                    continue
+                ctx = self.narrow(self.out.published[pid], a)
+                names = set(self.variables(a)) | set(self.variables(b))
+                ab = _trim_witness(witness(self.analyse_ostar(a), self.analyse_ostar(b), ctx), names)
+                ba = _trim_witness(witness(self.analyse_ostar(b), self.analyse_ostar(a), ctx), names)
+                if ab or ba:
+                    items.append({"a": a.id, "b": b.id, "a_not_at_most_b": ab, "b_not_at_most_a": ba})
+            if items:
+                wits[key] = items
+        return certs, wits
 
     def time_space_frontier(self) -> dict[tuple[str, str], list[dict]]:
         """Time–space frontiers (decided 23 November 2026). For each cell and each parameter
@@ -1002,7 +1073,7 @@ class Engine:
         out: dict[tuple[str, str], list[dict]] = {}
         for key, kept in sorted(self.out.results.items()):
             ctx = self.out.published[key[0]]
-            cands = [r for r in kept if not r.props.quantum and r.props.verified and r.props.reviewed]
+            cands = [r for r in kept if not r.props.quantum and r.props.verified and r.props.reviewed and not r.conditions]
             if not any(r.space is not None for r in cands):
                 continue  # at most a polynomial-space point and a faster one, as the filter shows
 
@@ -1063,6 +1134,8 @@ class Engine:
             kept = {r.id: r for r in self.out.results.get((pid, node), [])}
             rs = [kept[m] for e in entries for m in e["members"] if m in kept and not kept[m].props.quantum]
             for a, b in itertools.combinations(rs, 2):
+                if a.conditions != b.conditions:
+                    continue  # results on different instances do not compete
                 rel = compare_ostar(self.analyse_ostar(a), self.analyse_ostar(b), ctx)
                 if rel == Relation.UNDECIDED:
                     out.append({"problem": pid, "node": node, "a": a.id, "b": b.id})
@@ -1091,7 +1164,8 @@ class Engine:
             exprs = {r.id: ostar(r.bound, ctx).expr for r in rs}
             for a in rs:
                 for b in rs:
-                    if a is b or compare_ostar(self.analyse_ostar(a), self.analyse_ostar(b), ctx, witnesses=False) not in (
+                    if a is b or a.conditions != b.conditions or compare_ostar(
+                            self.analyse_ostar(a), self.analyse_ostar(b), ctx, witnesses=False) not in (
                             Relation.INCOMPARABLE, Relation.UNDECIDED):
                         continue
                     if dominates(exprs[a.id], exprs[b.id], points):
@@ -1109,7 +1183,9 @@ class Engine:
         stronger (decided 18 November 2026): deterministic beats randomized and polynomial
         space beats exponential space, since such an algorithm is also one of the weaker kind
         (ignore the random bits; space is bounded by time)."""
-        rel = compare_ostar(self.analyse_ostar(s), self.analyse_ostar(r), ctx, witnesses=False)
+        if not covers(s, r):
+            return False
+        rel = compare_ostar(self.analyse_ostar(s), self.analyse_ostar(r), self.narrow(ctx, r), witnesses=False)
         return rel == Relation.BETTER or (rel in (Relation.EQUAL, Relation.TIE) and stronger(s.props, r.props))
 
     def overview(self, include_all: bool = False) -> dict[tuple[str, str], list[dict]]:
@@ -1135,7 +1211,8 @@ class Engine:
             groups: list[list[Result]] = []
             for r in best:
                 for g in groups:
-                    if compare_ostar(self.analyse_ostar(g[0]), self.analyse_ostar(r), ctx, witnesses=False) == Relation.EQUAL:
+                    if g[0].conditions == r.conditions and compare_ostar(
+                            self.analyse_ostar(g[0]), self.analyse_ostar(r), self.narrow(ctx, r), witnesses=False) == Relation.EQUAL:
                         g.append(r)
                         break
                 else:
@@ -1175,13 +1252,14 @@ class Engine:
             for u in kept:
                 if (u.props.verified and u.props.reviewed) or u.props.quantum:
                     continue
-                rel = [compare_ostar(self.analyse_ostar(b), self.analyse_ostar(u), ctx, witnesses=False) for b in best]
+                rel = [compare_ostar(self.analyse_ostar(b), self.analyse_ostar(u), self.narrow(ctx, u), witnesses=False)
+                       if covers(b, u) else Relation.INCOMPARABLE for b in best]
                 # including u changes nothing if an Overview member beats it, or matches it and is
                 # at least as strong (deterministic, polynomial space)
                 ties = [b for b, x in zip(best, rel) if x in (Relation.EQUAL, Relation.TIE)]
                 if any(x == Relation.BETTER for x in rel) or any(at_least_as_strong(b.props, u.props) for b in ties):
                     continue
-                beats = [b.id for b, x in zip(best, rel) if x == Relation.WORSE] + [
+                beats = [b.id for b, x in zip(best, rel) if x == Relation.WORSE and covers(u, b)] + [
                     b.id for b in ties if stronger(u.props, b.props)]
                 entries.append({"id": u.id, "beats": beats, "year": u.year})
             if entries:
@@ -1215,9 +1293,25 @@ class Engine:
             for r in kept:
                 out[r.id] = [
                     s.id for s in kept
-                    if s is not r and compare(self.analyse(s), self.analyse(r), ctx, witnesses=False) == Relation.BETTER
+                    if s is not r and covers(s, r)
+                    and compare(self.analyse(s), self.analyse(r), self.narrow(ctx, r), witnesses=False) == Relation.BETTER
                 ]
         return out
+
+
+def _trim_witness(w: str | None, names: set[str]) -> str | None:
+    """Keep the variables of the two bounds in a slice label (the others only keep the slice
+    inside the domain)."""
+    if not w or not w.startswith("witness: "):
+        return w
+    parts = [p.strip() for p in w[len("witness: "):].split(",")]
+    kept = [p for p in parts if p.split(" = ")[0] in names] or parts
+    return "witness: " + ", ".join(kept)
+
+
+def covers(s: Result, r: Result) -> bool:
+    """s holds wherever r does: s's conditions are among r's (rulebook §1c)."""
+    return s.conditions <= r.conditions
 
 
 def _own(r: Result) -> bool:
@@ -1278,6 +1372,8 @@ def _monotone_majorant(node: Node) -> Node:
         return Div(_monotone_majorant(node.num), node.den)
     if isinstance(node, (Sqrt, Fact, Bell)):
         return type(node)(_monotone_majorant(node.arg))
+    if isinstance(node, Binom):
+        return node  # not monotone in general: left to the monotonicity check
     if isinstance(node, Log):
         return replace(node, arg=_monotone_majorant(node.arg))
     if isinstance(node, Asym):
@@ -1336,6 +1432,11 @@ def to_json(data: Dataset, d: Derivation) -> dict:
             for pid in sorted({p for p, _ in d.frontier})
         },
         "open_comparisons": d.open,
+        "certificates": d.certificates,
+        "witnesses": {
+            pid: {node: e for (p2, node), e in sorted(d.witnesses.items()) if p2 == pid}
+            for pid in sorted({p for p, _ in d.witnesses})
+        },
         "log": d.log,
     }
 
@@ -1377,6 +1478,7 @@ def _row(r: Result, ctx: Context, beaten_by: list[str], order: list[str] | None 
             r.space, ctx, derived=r.derived, notation="O*").tex,
         "conditional_on": sorted(r.props.conditional_on),
         "flags": sorted(r.flags | ({"long-chain"} if r.steps > LONG_CHAIN else set())),
+        "conditions": sorted(r.conditions),
         "steps": r.steps,
         "chain": [
             {

@@ -1,0 +1,28 @@
+id: closest-vector-problem--n--aggarwal-morolia-2026
+problem: closest-vector-problem
+proved_for: decision-lp-between-1-and-2
+bound:
+  as_stated: O^*(2^{O(n)})
+  notation: O*
+  parameters:
+  - n
+properties:
+  randomized:
+    error: two-sided
+  space:
+    class: exponential
+    note: 'Not stated; educated guess: exponential, $2^{n+o(n)}$. The algorithm uses the CVP algorithm of Aggarwal, Dadush and Stephens-Davidowitz and the discrete Gaussian sampler of Aggarwal, Dadush, Regev and Stephens-Davidowitz as black boxes, which keep lists of $2^{n+o(n)}$ vectors.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: aggarwal-morolia-2026
+  statements:
+    arxiv-v1:
+      statement: Theorem 1.1
+      page: 5
+  note: 'Theorem 1.1 (PDF page 5): for every fixed $p \in (1, 2)$, exact CVP in $\ell_p$ in randomized expected time $2^{O_p(n)} \mathrm{poly}(|I|) \log(1/\delta)$, success probability at least $1 - \delta$. Theorem 4.1 (PDF page 20) makes the constant explicit, $2^{(2 + C_p) n + o(n)}$ with $C_p = 2 (2048/(p-1))^{2/p}$ (for example $C_{1.5} = 131072$); the hidden constant depends on $p$, which the version fixes. The first single-exponential exact CVP in these norms. Unrefereed preprint.'
+formal:
+  status: informal
+status: valid

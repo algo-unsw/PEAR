@@ -1,0 +1,21 @@
+id: bliznets-fomin-pilipczuk-villanger-2016
+title: "Largest Chordal and Interval Subgraphs Faster Than 2^n"
+authors: [Ivan Bliznets, Fedor V. Fomin, Michał Pilipczuk, Yngve Villanger]
+versions:
+  esa:
+    kind: conference
+    venue: "ESA 2013, LNCS 8125, pp. 193–204"
+    year: 2013
+    doi: "10.1007/978-3-642-40450-4_17"
+    open_access: false
+  arxiv:
+    kind: preprint
+    year: 2013
+    arxiv: "1311.4055v1"
+    open_access: true
+  journal:
+    kind: journal
+    venue: "Algorithmica 76(2), pp. 569–594"
+    year: 2016
+    doi: "10.1007/s00453-015-0054-2"
+    open_access: true

@@ -1,0 +1,27 @@
+id: jump-number--n--folklore
+problem: jump-number
+proved_for: optimisation
+bound:
+  as_stated: O^*(2^{n})
+  notation: O*
+  parameters:
+  - n
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: A table indexed by the downsets of the order and their last element.
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  folklore: true
+  note: Dynamic programming over downsets (with the last element placed), as for counting linear extensions; Kozma and Tan (arXiv 2611.23653v1, page 3) give the $O^*(2^n)$ time and space bound.
+  reference:
+    paper: kozma-tan-2026
+    version: arxiv-v1
+    statement: Section 1, page 3
+formal:
+  status: informal
+status: valid

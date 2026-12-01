@@ -18,13 +18,20 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -e ".[dev]"
+      - name: Restore comparator cache
+        uses: actions/cache@v4
+        with:
+          path: build/cache
+          # one cache per version of the comparator code; each run saves a fresh copy
+          key: comparator-${{ hashFiles('src/pear/bounds/**/*.py') }}-${{ github.sha }}
+          restore-keys: comparator-${{ hashFiles('src/pear/bounds/**/*.py') }}-
       - name: Validate data
         run: python -m pear validate
       - name: Derive bounds
-        run: python -m pear derive --out build/derived.json
+        run: python -m pear derive --out build/derived.json --cache build/cache
       - run: pytest
       - name: Write site data
-        run: python -m pear site --out build/site
+        run: python -m pear site --out build/site --cache build/cache
       - uses: actions/setup-node@v4
         with:
           node-version: "22"

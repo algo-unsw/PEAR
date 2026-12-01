@@ -1,0 +1,27 @@
+id: jump-number--n--kozma-tan-2026
+problem: jump-number
+proved_for: optimisation
+bound:
+  as_stated: O^*((2 \sqrt{2})^{n})
+  notation: O*
+  parameters:
+  - n
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Stated (Theorem 1.2): polynomial space.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: kozma-tan-2026
+  statements:
+    arxiv-v1:
+      statement: Theorem 1.2
+      page: 3
+  note: 'Theorem 1.2: "The jump number of an $n$-element poset can be computed in time $O^*((2\sqrt{2})^n) \subseteq O(2.829^n)$ and polynomial space." Deterministic; the same bounds also find an optimal linear extension. Unrefereed preprint.'
+formal:
+  status: informal
+status: valid

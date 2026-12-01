@@ -14,6 +14,7 @@ eleventyComputed:
 {%- set pageUrl = ("/problems/" + p.id + "/") | url -%}
 {%- macro bound(r) -%}
 {%- if r.hover -%}<span class="hover" tabindex="0">{{ r.shown | tex | safe }}<span class="tip" role="tooltip">{{ r.hover | tex | safe }}</span></span>{%- else -%}{{ r.shown | tex | safe }}{%- endif -%}
+{%- if r.conditions and r.conditions.length %}<span class="cellnote" title="The result holds only for these instances.">{% for c in r.conditions %}{{ ("when $" + c + "$") | mathtext | safe }}{% if not loop.last %}, {% endif %}{% endfor %}</span>{% endif -%}
 {%- endmacro -%}
 {%- macro tags(r) -%}
 {%- if r.origin == "derived" %} <span class="tag" title="Obtained by combining an algorithm with reductions or other derivation steps; expand “Where this bound comes from”.">derived</span>{% endif -%}
@@ -129,6 +130,15 @@ eleventyComputed:
 {%- endif %}
 </div>
 {%- endfor %}
+{%- if node.witnesses.length %}{% set wid = "witnesses-" + v.id %}
+<button type="button" class="disclose small" aria-expanded="false" aria-controls="{{ wid }}">{{ tri | safe }}Why these bounds are all kept ({{ node.witnesses.length }})</button>
+<div id="{{ wid }}" hidden><ul class="certs">
+{%- for w in node.witnesses %}
+<li>{{ w.a | tex | safe }} and {{ w.b | tex | safe }}:{% if w.ab %} the first is not at most the second {{ w.ab | mathtext | safe }}{% endif %}{% if w.ab and w.ba %};{% endif %}{% if w.ba %} the second is not at most the first {{ w.ba | mathtext | safe }}{% endif %}.</li>
+{%- endfor %}
+</ul>
+<p class="small muted">A witness is a family of inputs along which one running time outgrows the other by more than any polynomial factor; the comparator checks that every constraint of the problem holds along it.</p></div>
+{%- endif %}
 </div>
 
 <div class="details-only">
@@ -155,13 +165,22 @@ eleventyComputed:
 <td>{{ r.proved_for }}{% if r.proved_for_problem %} ({{ r.proved_for_problem }}){% endif %}</td>
 <td>{{ r.refs | refs | safe }}{% if r.statements.length %}, {{ r.statements | join("; ") | mathtext | safe }}{% endif %}{% for u in r.uses %}<span class="cellnote">uses the {% if not u.same %}<a href="{{ ('/problems/' + u.problem_id + '/') | url }}">{{ u.problem }}</a> {% endif %}result {{ u.refs | refs | safe }}{% if u.statements.length %}, {{ u.statements | join("; ") | mathtext | safe }}{% endif %}</span>{% endfor %}{% if r.source_note %}<br><button type="button" class="disclose small" aria-expanded="false" aria-controls="note-{{ rid }}">{{ tri | safe }}Note</button>{% endif %}</td>
 <td>{% if r.origin == "derived" %}<span class="tag" title="Obtained by combining an algorithm with reductions or other derivation steps.">derived</span>, {{ r.steps }} step{% if r.steps != 1 %}s{% endif %}{% else %}direct{% endif %}{% for f in r.flags %}{% if f == "given-tree-decomposition" %}<span class="cellnote">tree decomposition given</span>{% elif f == "unverified" %} <span class="tag warn" title="From an unrefereed source; not in the Overview unless you include it.">unverified</span><label class="cellnote include"><input type="checkbox" data-include-unverified="{{ r.id }}"> include in Overview</label>{% elif f == "preprint" %}{% else %}<span class="cellnote">{{ f }}</span>{% endif %}{% endfor %}
-{%- if r.chain_items.length %}<br><button type="button" class="disclose small" aria-expanded="false" aria-controls="chainrow-{{ rid }}">{{ tri | safe }}Chain</button>{% endif %}</td>
+{%- if r.chain_items.length %}<br><button type="button" class="disclose small" aria-expanded="false" aria-controls="chainrow-{{ rid }}">{{ tri | safe }}Chain</button>{% endif %}
+{%- if r.certificates.length %}<br><button type="button" class="disclose small" aria-expanded="false" aria-controls="certrow-{{ rid }}">{{ tri | safe }}Why beaten</button>{% endif %}</td>
 </tr>
 {%- if r.source_note %}
 <tr class="extra" id="note-{{ rid }}" data-parent="{{ rid }}" hidden><td colspan="6"><b>Note:</b> {{ r.source_note | mathtext | safe }}</td></tr>
 {%- endif %}
 {%- if r.chain_items.length %}
 <tr class="extra" id="chainrow-{{ rid }}" data-parent="{{ rid }}" hidden><td colspan="6">{{ chainList(r, null, false) }}</td></tr>
+{%- endif %}
+{%- if r.certificates.length %}
+<tr class="extra" id="certrow-{{ rid }}" data-parent="{{ rid }}" hidden><td colspan="6"><ul class="certs">
+{%- for c in r.certificates %}
+<li>Beaten by {{ c.by_shown | tex | safe }}: {{ c.rule }}{% if c.raised %}, after raising to {{ c.raised | tex | safe }}{% endif %}.
+{%- if c.steps.length %}<ul>{% for s in c.steps %}<li>{{ ("the term with $\\log_2$ equal to $" + s.term + "$ is covered by the term with $\\log_2$ equal to $" + s.covered_by + "$") | mathtext | safe }}{% for k in s.certificates %}; {% if k.method == "trivial" %}nothing to pay for{% elif k.method == "lp" %}checked linear-programming certificate{% if k.constraints_used %}, using {% for u in k.constraints_used %}{{ ("$" + u.nonnegative + " \\ge 0$") | mathtext | safe }}{% if u.times != "1" %} times {{ u.times }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}{% endif %}{% else %}{{ k.method }}{% endif %}{% if k.constants %} ({% for c in k.constants %}{{ ("$" + c.tex + " = " + c.value + "$") | mathtext | safe }}{% if not loop.last %}, {% endif %}{% endfor %}){% endif %}{% endfor %}{% if s.rule %}; {{ s.rule }}{% endif %}</li>{% endfor %}</ul>{% endif %}</li>
+{%- endfor %}
+</ul></td></tr>
 {%- endif %}
 {%- endfor %}
 </tbody>

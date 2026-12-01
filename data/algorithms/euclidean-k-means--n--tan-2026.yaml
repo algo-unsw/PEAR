@@ -1,0 +1,30 @@
+id: euclidean-k-means--n--tan-2026
+problem: euclidean-k-means
+proved_for: optimisation
+bound:
+  as_stated: O^*(2^{o(n)})
+  notation: O*
+  parameters:
+  - n
+conditions:
+- condition: d = (\log n)^{o(1)}
+  note: 'A condition on a family of instances: the dimension grows more slowly than any positive power of $\log n$; every fixed dimension qualifies.'
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Stated (Theorem 1): polynomial space.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: tan-2026
+  statements:
+    arxiv-v1:
+      statement: Theorem 1
+      page: 2
+  note: 'Theorem 1: "Let $P \subseteq \mathbb{Q}^d$ be a set of $n$ points, and let $1 \le k \le n$ be an integer. If $d = (\log n)^{o(1)}$, then there is a deterministic algorithm that finds an optimal continuous Euclidean $k$-means partition of $P$ in $O^*(2^{o(n)})$ time and uses polynomial space." The condition is on a family of instances (the proof, page 18, uses $\log_2(d + 2) = o(\log_2 \log_2 n)$); every fixed $d$ satisfies it. $O^*$ hides factors polynomial in the encoding length. Unrefereed preprint; page 19 discloses that the core idea was generated with an AI tool.'
+formal:
+  status: informal
+status: valid

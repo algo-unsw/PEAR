@@ -1,0 +1,17 @@
+id: dasgupta-freund-2009
+title: Random Projection Trees for Vector Quantization
+authors:
+- Sanjoy Dasgupta
+- Yoav Freund
+versions:
+  arxiv-v1:
+    kind: preprint
+    year: 2008
+    arxiv: 0805.1390v1
+    open_access: true
+  journal:
+    kind: journal
+    venue: IEEE Transactions on Information Theory 55(7), pp. 3229–3242
+    year: 2009
+    doi: 10.1109/TIT.2009.2021326
+    open_access: false

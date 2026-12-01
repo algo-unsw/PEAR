@@ -1,0 +1,11 @@
+id: blomer-naewe-2011
+title: Solving the Closest Vector Problem with respect to l_p Norms
+authors:
+- Johannes Blömer
+- Stefanie Naewe
+versions:
+  arxiv-v4:
+    kind: preprint
+    year: 2011
+    arxiv: 1104.3720v4
+    open_access: true

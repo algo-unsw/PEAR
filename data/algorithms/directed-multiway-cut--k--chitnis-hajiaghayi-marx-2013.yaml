@@ -1,0 +1,27 @@
+id: directed-multiway-cut--k--chitnis-hajiaghayi-marx-2013
+problem: directed-multiway-cut
+proved_for: decision
+bound:
+  as_stated: O^*(2^{2^{O(k)}})
+  notation: O*
+  parameters:
+  - k
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated; educated guess: polynomial. Iterative compression, enumeration of important separators and random sampling derandomized with splitters; no dynamic programming table found.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: chitnis-hajiaghayi-marx-2013
+  statements:
+    arxiv-v2:
+      statement: Theorem 1.1
+      page: 2
+  note: 'Theorem 1.1: "Directed Vertex Multiway Cut and Directed Edge Multiway Cut can be solved in $O^*(2^{2^{O(p)}})$ time", $p$ the size of the cutset ($k$ here). Deterministic: Theorem 4.11 derandomizes the sampling step. The SODA 2012 and SIAM J. Comput. 2013 versions were not read.'
+formal:
+  status: informal
+status: valid

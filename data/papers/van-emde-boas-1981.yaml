@@ -1,0 +1,11 @@
+id: van-emde-boas-1981
+title: Another NP-Complete Partition Problem and the Complexity of Computing Short Vectors in a Lattice
+authors:
+- Peter van Emde Boas
+versions:
+  report:
+    kind: technical-report
+    venue: Report 81-04, Mathematisch Instituut, Universiteit van Amsterdam
+    year: 1981
+    url: https://staff.fnwi.uva.nl/p.vanemdeboas/vectors/mi8104c.html
+    open_access: true

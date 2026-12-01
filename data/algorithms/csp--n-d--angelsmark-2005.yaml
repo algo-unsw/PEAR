@@ -1,0 +1,26 @@
+id: csp--n-d--angelsmark-2005
+problem: csp
+proved_for: decision-arity-2
+bound:
+  as_stated: 'O((0.4518 d + \delta)^{n}) \text{ for every } \delta > 0'
+  notation: O
+  parameters: [d, n]
+conditions:
+  - { condition: 'd \ge 4' }
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated; educated guess: polynomial. The covering method (Theorem 11) runs a deterministic $(4,2)$-CSP algorithm (Eppstein, SODA 2001) on each restriction of the domains to 4 values from a covering family, one at a time; no table of partial solutions found.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: angelsmark-2005
+  statements:
+    thesis: { statement: 'Corollary 12, part 1', page: 70 }
+  note: 'Corollary 12: "There exist deterministic algorithms for solving 1. $(d,2)$-CSP, $d \ge 4$ in $O((0.4518d + \epsilon)^n)$" (the thesis''s $O$ absorbs polynomial factors, Section 3.6, page 57); the $\epsilon > 0$ is arbitrary, so the bound is stored as a family. Corollary 17 (page 80) gives $O((0.4518d + c_d)^n)$ with $c_d$ depending on $d \bmod 4$; checked against Lemma 16 (page 78), its formulas fail for small $d$ (for $d = 5$ the best partition $[2,3]$ gives $2.3645^n$, above $0.4518 \cdot 5 + 0.0273$), so it is not entered. Entered on 1 December 2026 with the condition $d \ge 4$.'
+formal:
+  status: informal
+status: valid

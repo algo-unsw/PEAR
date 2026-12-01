@@ -17,6 +17,7 @@ large). They differ only where the language forces an estimate, e.g. log(n + m).
 
 from __future__ import annotations
 
+import hashlib
 import math
 from dataclasses import dataclass, field
 from fractions import Fraction
@@ -25,6 +26,7 @@ from .expr import (
     Add,
     Asym,
     Bell,
+    Binom,
     Bound,
     Const,
     Div,
@@ -376,13 +378,72 @@ def log_growth(node: Node, upper: bool) -> Growth:
         return log_growth(Mul((Sqrt(x), Pow(Div(x, E_NUM), x))), upper)
     if isinstance(node, Bell):
         x = node.arg
+        try:
+            return _bell_log(x, upper)
+        except UnsupportedBound:
+            pass
         if upper:
             # B_x ≤ x^x: send each element to the least element of its block
             return log_growth(Pow(x, x), True)
         # B_x ≥ (x/8)^{x/4} for x ≥ 8: the partitions into pairs (and one singleton) of
         # 2m ≥ x - 1 elements number (2m - 1)!! = (m+1)(m+2)...(2m)/2^m ≥ (m/2)^m
         return log_growth(Pow(Div(x, Num(Fraction(8), "8")), Div(x, Num(Fraction(4), "4"))), False)
+    if isinstance(node, Binom):
+        return _binom_log(node, upper)
     raise UnsupportedBound(f"unsupported factor {type(node).__name__}")
+
+
+def _bell_log(x: Node, upper: bool) -> Growth:
+    """log2 B_x within O(x) (1 December 2026; bounds §5, item 10):
+    upper  B_x < (0.792 x / ln(x + 1))^x for every x ≥ 1 (Berend and Tassa, Probab. Math.
+           Statist. 30(2), 2010, Theorem 2.1), so log2 B_x ≤ x log x - x log log x + 0.1925 x;
+    lower  log2 B_x ≥ x log x - x log log x - 0.914 x - 2 log x - 1 for x ≥ 8, from the
+           partitions into m = ⌊x / ln x⌋ blocks (proof in bounds §5, item 10)."""
+    X = value_growth(x)
+    lg_hi, lg_lo = log_growth(x, True), log_growth(x, False)
+    if upper:
+        return X * lg_hi - X * _log_of(lg_lo) + X.scale(exact(0.1925))
+    return X * lg_lo - X * _log_of(lg_hi) - X.scale(exact(0.914)) - lg_hi.scale(exact(2)) - const(exact(1))
+
+
+def binom_ratio(node: Binom) -> float | None:
+    """r if the bottom is r times the top for a constant 0 < r < 1 (\\binom{n}{n/4}), else None."""
+    try:
+        top, bot = value_growth(node.top).single(), value_growth(node.bot).single()
+    except UnsupportedBound:
+        return None
+    if top is None or bot is None or top[0] != bot[0] or not top[0]:
+        return None
+    if top[1].kind != "exact" or bot[1].kind != "exact" or top[1].shift or bot[1].shift or top[1].value <= 0:
+        return None
+    r = bot[1].value / top[1].value
+    return r if 0 < r < 1 else None
+
+
+def entropy(r: float) -> float:
+    return -r * math.log2(r) - (1 - r) * math.log2(1 - r)
+
+
+def _binom_log(node: Binom, upper: bool) -> Growth:
+    """log2 of \\binom{x}{y} (1 December 2026), from Stirling's approximation.
+
+    y = r x for a constant 0 < r < 1: 2^{H(r) x} / (x + 1) <= \\binom{x}{y} <= 2^{H(r) x}, with H the
+    binary entropy; rounding y to an integer costs at most a constant factor for large x.
+    Otherwise, for 1 <= y <= x: (x/y)^y <= \\binom{x}{y} <= (e x / y)^y."""
+    r = binom_ratio(node)
+    if r is not None:
+        g = value_growth(node.top).scale(exact(entropy(r)))
+        if upper:
+            return g
+        slack = 2 + math.log2(2 / min(r, 1 - r))  # x + 1 <= 2x, and the rounding of y
+        return g - log_growth(node.top, True) - const(exact(slack))
+    y = value_growth(node.bot)
+    if not y.all_nonnegative():
+        raise UnsupportedBound("a binomial coefficient with a subtracted lower index")
+    ratio = log_growth(node.top, upper) - log_growth(node.bot, not upper)
+    if upper:
+        ratio = ratio + const(exact(math.log2(math.e)))
+    return y * ratio
 
 
 E_NUM = Num(Fraction(math.e), "e")  # just below e, so x/e is overestimated, which is safe above
@@ -409,7 +470,9 @@ def _constant_base(node: Node) -> Growth | None:
         if v <= 0:
             raise UnsupportedBound("bases must be positive")
         return const(exact(math.log2(v)))
-    key = f"expr#{abs(hash(node))}"
+    # a stable name (1 December 2026): hash() of strings changes between runs, which broke the
+    # comparator cache across runs and made certificates differ from run to run
+    key = "expr#" + hashlib.sha256(repr(node).encode()).hexdigest()[:16]
     CONST_EXPRS[key] = node
     return const(Coef(f"sym:{key}", 1))
 
@@ -430,6 +493,8 @@ def _has_unknowns(node: Node) -> bool:
         return _has_unknowns(node.base) or _has_unknowns(node.exp)
     if isinstance(node, (Sqrt, Log, Fact, Bell)):
         return _has_unknowns(node.arg)
+    if isinstance(node, Binom):
+        return _has_unknowns(node.top) or _has_unknowns(node.bot)
     return False
 
 
@@ -444,9 +509,24 @@ def _c_plus_delta(terms) -> float | None:  # noqa: ANN001
     return None
 
 
+def _x_plus_delta(terms) -> Node | None:  # noqa: ANN001
+    """x if the terms are x + δ for a product x of a positive number and variables."""
+    if len(terms) != 2 or any(s < 0 for s, _ in terms):
+        return None
+    deltas = [t for _, t in terms if isinstance(t, Const) and t.name == "delta" and not t.deps]
+    others = [t for _, t in terms if not (isinstance(t, Const) and t.name == "delta")]
+    if len(deltas) != 1 or len(others) != 1:
+        return None
+    x = others[0]
+    factors = x.factors if isinstance(x, Mul) else (x,)
+    if not variables(x) or not all(isinstance(f, Var) or (isinstance(f, Num) and f.value > 0) for f in factors):
+        return None
+    return x
+
+
 def _base_log(node: Node, upper: bool) -> Growth:
     """log2 of a power's base. Handles constants, c - ε and sums of positive terms."""
-    if isinstance(node, (Add, Mul, Div, Pow, Sqrt, Fact, Bell)):
+    if isinstance(node, (Add, Mul, Div, Pow, Sqrt, Fact, Bell, Binom)):
         known = _constant_base(node)
         if known is not None:
             return known
@@ -460,6 +540,12 @@ def _base_log(node: Node, upper: bool) -> Growth:
             # small positive constant: "(c + δ)^k for every δ > 0" is the usual way to write a
             # family, the same family as c^k 2^{δk} (18 November 2026)
             return const(exact(math.log2(c_delta))) + const(Coef("family", 1))
+        x_delta = _x_plus_delta(nums)
+        if x_delta is not None:
+            # (x + δ)^n for every δ > 0, x a positive multiple of variables (so at least a
+            # positive constant): log2(x + δ) ≤ log2 x + δ log2(e) / x, the same family as
+            # x^n 2^{δ n} (Angelsmark's (0.4518 d + ε)^n; 1 December 2026)
+            return _base_log(x_delta, upper) + const(Coef("family", 1))
         if all(s > 0 for s, _ in nums):
             logs = [log_growth(t, upper) for _, t in nums]
             if upper:  # a1 + ... + ar ≤ r · a1 · ... · ar for ai ≥ 1
@@ -541,6 +627,16 @@ def _monotone_surrogate(node: Node) -> Node:
     if isinstance(node, (Fact, Bell)):
         x = _monotone_surrogate(node.arg)
         return Pow(x, x)
+    if isinstance(node, Binom):
+        # \\binom{x}{r x} is nondecreasing in x, like 2^{H(r) x}; \\binom{x}{c} for a number c is
+        # nondecreasing in x, like x^c; otherwise it is not monotone in the lower index
+        top = _monotone_surrogate(node.top)
+        r = binom_ratio(node)
+        if r is not None:
+            return Pow(Num(Fraction(2), "2"), Mul((Num(Fraction(entropy(r)), f"{entropy(r):.6f}"), top)))
+        if not variables(node.bot):
+            return Pow(top, node.bot)
+        return Div(top, node.bot)  # a negative power of the lower index: not monotone
     if isinstance(node, Add):
         return Add(tuple((s, _monotone_surrogate(t)) for s, t in node.terms))
     if isinstance(node, Mul):

@@ -453,6 +453,16 @@ class Properties(Model):
         return self
 
 
+class Condition(Model):
+    """A restriction of the instances a result holds for (1 December 2026), such as
+    'd \\ge 4' for binary CSP or 'd = (\\log n)^{o(1)}' for k-Means. Written in the problem's
+    variables; a relation the constraint parser reads is used by the comparator, any other is
+    shown only."""
+
+    condition: Text
+    note: Text | None = None
+
+
 class Algorithm(Model):
     id: Id
     problem: Id
@@ -469,6 +479,8 @@ class Algorithm(Model):
     # structures given with the input (21 November 2026: extended beyond tree decompositions)
     given: list[Literal["tree-decomposition", "path-decomposition", "clique-width-expression",
                         "linear-arrangement", "interval-ordering", "deletion-set"]] = []
+    # the result holds only for instances that satisfy these (rulebook §1c, 1 December 2026)
+    conditions: list[Condition] = []
     source: Source
     formal: Formal = Formal()
     status: ResultStatus = "valid"

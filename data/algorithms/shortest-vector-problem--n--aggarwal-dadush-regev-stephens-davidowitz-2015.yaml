@@ -1,0 +1,28 @@
+id: shortest-vector-problem--n--aggarwal-dadush-regev-stephens-davidowitz-2015
+problem: shortest-vector-problem
+proved_for: decision-l2
+bound:
+  as_stated: O^*(2^{n + o(n)})
+  notation: O*
+  parameters:
+  - n
+properties:
+  randomized:
+    error: two-sided
+  space:
+    class: exponential
+    note: 'Stated (Theorem 1.1): $2^{n+o(n)}$ space, as the time.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: aggarwal-dadush-regev-stephens-davidowitz-2015
+  statements:
+    arxiv-v5:
+      statement: Corollary 4.5
+      page: 23
+  note: 'Corollary 4.5: SVP in the Euclidean norm in $2^{n+o(n)}$ time, randomized; Theorem 1.1 (page 4) states the time and space. The STOC 2015 version was not read.'
+formal:
+  status: informal
+status: valid

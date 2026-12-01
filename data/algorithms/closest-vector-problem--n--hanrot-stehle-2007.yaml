@@ -1,0 +1,27 @@
+id: closest-vector-problem--n--hanrot-stehle-2007
+problem: closest-vector-problem
+proved_for: decision-l2
+bound:
+  as_stated: O^*(n^{n/2 + o(n)})
+  notation: O*
+  parameters:
+  - n
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Stated (page 3): polynomial space.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: hanrot-stehle-2007
+  statements:
+    arxiv-v2:
+      statement: Theorem 4
+      page: 16
+  note: 'Theorem 4: Kannan''s algorithm for CVP (it finds all closest vectors) runs in $P(\log B, n) \cdot n^{n/2+o(n)}$ time, deterministic, polynomial space.'
+formal:
+  status: informal
+status: valid
