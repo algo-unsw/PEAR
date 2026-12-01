@@ -1,0 +1,16 @@
+id: mukhopadhyay-2021
+title: Faster Provable Sieving Algorithms for the Shortest Vector Problem and the Closest Vector Problem on Lattices in ℓp Norm
+authors:
+- Priyanka Mukhopadhyay
+versions:
+  arxiv-v3:
+    kind: preprint
+    year: 2019
+    arxiv: 1907.04406v3
+    open_access: true
+  journal:
+    kind: journal
+    venue: Algorithms 14(12), article 362
+    year: 2021
+    doi: 10.3390/a14120362
+    open_access: true

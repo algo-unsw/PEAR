@@ -1,0 +1,10 @@
+id: xiao-2026-directed-multiway-cut
+title: Solving (Vertex-Weighted) Directed Multiway Cut Faster Than 2^n
+authors:
+- Mingyu Xiao
+versions:
+  arxiv-v1:
+    kind: preprint
+    year: 2026
+    arxiv: 2611.31738v1
+    open_access: true

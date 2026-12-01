@@ -1,0 +1,28 @@
+id: closest-vector-problem--n--aggarwal-dadush-stephens-davidowitz-2015
+problem: closest-vector-problem
+proved_for: decision-l2
+bound:
+  as_stated: O^*(2^{n + O(n^{2/3} \log^{2} n)})
+  notation: O*
+  parameters:
+  - n
+properties:
+  randomized:
+    error: two-sided
+  space:
+    class: exponential
+    note: 'Stated (abstract): $2^{n+o(n)}$ space.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: aggarwal-dadush-stephens-davidowitz-2015
+  statements:
+    arxiv-v2:
+      statement: Corollary 6.5
+      page: 21
+  note: 'Corollary 6.5: CVP in the Euclidean norm in $2^{n + O(n^{2/3} \log^2 n)}$ time, randomized (with high probability); the abstract states $2^{n+o(n)}$ time and space.'
+formal:
+  status: informal
+status: valid

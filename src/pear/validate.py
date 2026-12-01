@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any
+from typing import Any, Iterable
 from urllib.parse import urlparse
 
 import yaml
@@ -273,6 +274,16 @@ def check_references(data: Dataset) -> list[Issue]:
         for u in alg.uses:
             if u == aid or u not in data.entries["algorithms"]:
                 issues.append(Issue(f"{where}: uses", f"unknown or self reference '{u}'"))
+        for i, cond in enumerate(alg.conditions):
+            sides = re.split(r"\\leq|\\geq|\\le|\\ge|<|>|=", cond.condition)
+            if len(sides) != 2:
+                issues.append(Issue(f"{where}: conditions.{i}", "a condition is one relation (\\le, \\ge, <, >, =)"))
+                continue
+            for side in sides:
+                try:
+                    parse_expr(side, problem.symbols() if problem else [])
+                except Exception as exc:  # noqa: BLE001
+                    issues.append(Issue(f"{where}: conditions.{i}", f"{side.strip()!r}: {exc}"))
 
     # `uses` must not form a cycle (a result cannot rely on itself)
     def uses_cycle(start: str) -> bool:
@@ -523,7 +534,7 @@ def constant_best(const: NamedConstant, claimed: bool) -> float | None:
 CONSTANT_MODES = ("published", "claimed", "between")
 
 
-def problem_context(data: Dataset, problem: Problem, constants: str = "between") -> Context:
+def problem_context(data: Dataset, problem: Problem, constants: str = "between", extra: Iterable[str] = ()) -> Context:
     """Everything the comparator needs about one problem (bounds B4, B5, §2). Named
     constants take their best published or claimed value, or the range between the two
     (CONSTANT_MODES)."""
@@ -555,8 +566,19 @@ def problem_context(data: Dataset, problem: Problem, constants: str = "between")
         for frm, pmap in maps:
             if frm.problem == problem.id:
                 nonneg += [e for e in pmap.values() if e not in problem.symbols()]
-    return build_context(problem.symbols(), [c.constraint for c in problem.constraints], not_poly, consts,
-                         sorted(set(nonneg)))
+    return build_context(problem.symbols(), [c.constraint for c in problem.constraints] + list(extra), not_poly,
+                         consts, sorted(set(nonneg)))
+
+
+def usable_condition(problem: Problem, text: str) -> bool:
+    """A condition the comparator can use: a relation the constraint parser reads exactly."""
+    from .bounds.compare import ConstraintError, _constraint_sides
+
+    try:
+        build_context(problem.symbols(), [text])
+        return _constraint_sides(text, set(problem.symbols())) is not None
+    except (ConstraintError, ValueError):
+        return False
 
 
 def validate_raw(raw: dict[str, dict[str, Any]], redirects: Any = None) -> tuple[Dataset, list[Issue]]:

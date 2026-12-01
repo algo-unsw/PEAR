@@ -1,0 +1,19 @@
+id: chitnis-cygan-hajiaghayi-marx-2015
+title: Directed Subset Feedback Vertex Set Is Fixed-Parameter Tractable
+authors:
+- Rajesh Chitnis
+- Marek Cygan
+- MohammadTaghi Hajiaghayi
+- Dániel Marx
+versions:
+  arxiv-v3:
+    kind: preprint
+    year: 2012
+    arxiv: 1205.1271v3
+    open_access: true
+  journal:
+    kind: journal
+    venue: ACM Transactions on Algorithms 11(4), article 28
+    year: 2015
+    doi: 10.1145/2700209
+    open_access: false

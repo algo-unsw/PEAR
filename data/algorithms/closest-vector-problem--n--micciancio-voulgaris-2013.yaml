@@ -1,0 +1,28 @@
+id: closest-vector-problem--n--micciancio-voulgaris-2013
+problem: closest-vector-problem
+proved_for: decision-l2
+bound:
+  as_stated: O^*(4^{n})
+  notation: O*
+  parameters:
+  - n
+properties:
+  randomized: false
+  space:
+    class: exponential
+    bound: O^*(2^{n})
+    note: 'Stated (Corollary 5.6): $\tilde O(2^n)$ space.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: micciancio-voulgaris-2013
+  statements:
+    eccc:
+      statement: Corollary 5.6
+      page: 21
+  note: 'Corollary 5.6: CVP in the Euclidean norm, deterministically, in $\tilde O(2^{2n})$ time and $\tilde O(2^n)$ space; the $\tilde O$ hides factors polynomial in the input size (page 6).'
+formal:
+  status: informal
+status: valid

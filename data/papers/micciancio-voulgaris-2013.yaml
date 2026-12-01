@@ -1,0 +1,24 @@
+id: micciancio-voulgaris-2013
+title: A Deterministic Single Exponential Time Algorithm for Most Lattice Problems Based on Voronoi Cell Computations
+authors:
+- Daniele Micciancio
+- Panagiotis Voulgaris
+versions:
+  eccc:
+    kind: preprint
+    venue: ECCC TR10-014, revision 1
+    year: 2010
+    url: https://eccc.weizmann.ac.il/report/2010/014/
+    open_access: true
+  stoc:
+    kind: conference
+    venue: STOC 2010, pp. 351–358
+    year: 2010
+    doi: 10.1145/1806689.1806739
+    open_access: false
+  journal:
+    kind: journal
+    venue: SIAM Journal on Computing 42(3), pp. 1364–1391
+    year: 2013
+    doi: 10.1137/100811970
+    open_access: false

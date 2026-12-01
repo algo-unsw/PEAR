@@ -1,0 +1,27 @@
+id: shortest-vector-problem--n--hanrot-stehle-2007
+problem: shortest-vector-problem
+proved_for: decision-l2
+bound:
+  as_stated: O^*(n^{n/(2 \mathrm{e}) + o(n)})
+  notation: O*
+  parameters:
+  - n
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Stated (page 3): polynomial space.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: hanrot-stehle-2007
+  statements:
+    arxiv-v2:
+      statement: Theorem 2
+      page: 10
+  note: 'Theorem 2: Kannan''s enumeration finds a shortest vector in $P(\log B, n) \cdot n^{n/(2e)+o(n)}$ time, deterministic, polynomial space (page 3); $B$ bounds the basis entries, so $P(\log B, n)$ is polynomial in the input size. The CRYPTO 2007 version was not read.'
+formal:
+  status: informal
+status: valid

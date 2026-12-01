@@ -1,0 +1,18 @@
+id: dadush-peikert-vempala-2011
+title: Enumerative Lattice Algorithms in Any Norm via M-Ellipsoid Coverings
+authors:
+- Daniel Dadush
+- Chris Peikert
+- Santosh Vempala
+versions:
+  arxiv-v4:
+    kind: preprint
+    year: 2010
+    arxiv: 1011.5666v4
+    open_access: true
+  focs:
+    kind: conference
+    venue: FOCS 2011, pp. 580–589
+    year: 2011
+    doi: 10.1109/FOCS.2011.31
+    open_access: false

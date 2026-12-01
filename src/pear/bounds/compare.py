@@ -19,7 +19,7 @@ from enum import Enum
 from fractions import Fraction
 from typing import Iterable, Sequence
 
-from .expr import Bound, Div, Mul, Node, Num, Pow, Var, fixed_parameters, parse_expr, variables
+from .expr import Bound, Div, Mul, Node, Num, Pow, Var, fixed_parameters, parse_expr, render, render_bound, variables
 from .numeric import interval
 from .growth import (
     CONST_EXPRS,
@@ -832,8 +832,16 @@ def _unordered(a: Analysed, b: Analysed, ctx: Context) -> Relation:
     key = (a.bound, b.bound, id(ctx))
     got = _UNORDERED.get(key)
     if got is None:
-        both = refuted(a, b, ctx, "ostar") is not None and refuted(b, a, ctx, "ostar") is not None
-        got = _UNORDERED[key] = Relation.INCOMPARABLE if both else Relation.UNDECIDED
+        from . import cache
+
+        pkey = (a.bound, b.bound, cache.fingerprint(ctx)) if cache.ENABLED[0] else None
+        got = cache.STORE["unordered"].get(pkey) if pkey else None
+        if got is None:
+            both = refuted(a, b, ctx, "ostar") is not None and refuted(b, a, ctx, "ostar") is not None
+            got = Relation.INCOMPARABLE if both else Relation.UNDECIDED
+            if pkey:
+                cache.STORE["unordered"][pkey] = got
+        _UNORDERED[key] = got
         _KEEP_CTX[id(ctx)] = ctx
     return got
 
@@ -849,3 +857,138 @@ def best(bounds: Sequence[Bound | Analysed], ctx: Context) -> list[int]:
         if not any(compare(y, x, ctx) == Relation.BETTER for j, y in enumerate(items) if j != i):
             keep.append(i)
     return keep
+
+
+# --- certificates for readers (1 December 2026) ----------------------------------------------
+
+
+def _key_tex(key: Key) -> str:
+    """A monomial x^α (log x)^β (log log x)^γ in TeX."""
+    if not key:
+        return "1"
+    parts = []
+    for v, (a, b, g) in key:
+        name = v if len(v) == 1 else f"\\mathit{{{v}}}"
+        for power, tex in ((a, name), (b, f"\\log {name}"), (g, f"\\log\\log {name}")):
+            if power == 0:
+                continue
+            body = tex if power == 1 else (f"{tex}^{{{_frac_tex(power)}}}" if tex == name else f"({tex})^{{{_frac_tex(power)}}}")
+            parts.append(body)
+    return " ".join(parts)
+
+
+def _sym_tex(name: str) -> str:
+    """A named constant in TeX: \\omega, or log2 of a constant base with named constants."""
+    if name in CONST_EXPRS:
+        return f"\\log_2\\left({render(CONST_EXPRS[name])}\\right)"
+    return f"\\{name}" if name.isalpha() else f"\\mathrm{{{name}}}"
+
+
+def _frac_tex(x: Fraction) -> str:
+    x = Fraction(x)
+    if x.denominator == 1:
+        return str(x.numerator)
+    # a float written as a fraction (log2 1.5 = 5268873800547025/2^53) reads better in decimals
+    return f"{x.numerator}/{x.denominator}" if x.denominator <= 1000 else f"{float(x):.6g}"
+
+
+def _cert_summary(cert, ctx: Context) -> dict:  # noqa: ANN001
+    """A decide.Certificate in reader form: which monomials pay for which (bounds §5.1)."""
+    out: dict = {"method": cert.method}
+    if cert.scenario:
+        out["constants"] = [{"tex": _sym_tex(k), "value": round(float(v), 6)} for k, v in sorted(cert.scenario.items())]
+    moves = []
+    for (frm, to), amount in sorted(cert.weak.items(), key=lambda kv: (str(kv[0]))):
+        if amount:
+            moves.append({"from": _key_tex(frm), "to": _key_tex(to), "kind": "weak", "amount": _frac_tex(amount)})
+    for (frm, to), amount in sorted(cert.strict.items(), key=lambda kv: (str(kv[0]))):
+        if amount:
+            moves.append({"from": _key_tex(frm), "to": _key_tex(to), "kind": "strict", "amount": _frac_tex(amount)})
+    if moves:
+        out["moves"] = moves
+    if cert.free:
+        out["covered_by_unknowns"] = sorted(_key_tex(k) for k in cert.free)
+    used = [{"times": _frac_tex(v), "nonnegative": _growth_tex(ctx.nonneg[i])}
+            for i, v in sorted(cert.lam.items()) if v and i < len(ctx.nonneg)]
+    if used:
+        out["constraints_used"] = used
+    if cert.note:
+        out["note"] = cert.note
+    return out
+
+
+def explain(a: Bound | Analysed, b: Bound | Analysed, ctx: Context, mode: str = "ostar") -> dict | None:
+    """Why A ⪯ B holds, for readers (certificates on the site, Serge, 1 December 2026): the
+    rule that proved it and, for a term-by-term proof, which term of B covers each term of A
+    and the checked certificate of each step. None if A ⪯ B is not proved."""
+    from .decide import bounded_below
+
+    a = a if isinstance(a, Analysed) else analyse(a)
+    b = b if isinstance(b, Analysed) else analyse(b)
+    if not le(a, b, ctx, mode):
+        return None
+
+    def by_terms(x: Analysed, how: str) -> dict | None:
+        if x.terms is None or b.terms is None:
+            return None
+        if x.bound == b.bound and all(t.unspecified is None for t in x.terms):
+            return {"rule": "identical statements" if x is a else
+                    "identical statements after raising variables along the constraints (bounds §5, item 9)"}
+        steps = []
+        for ta in x.terms:
+            for tb in b.terms:
+                if not term_le(ta, tb, ctx, mode):
+                    continue
+                step: dict = {"term": _growth_tex(ta.hi), "covered_by": _growth_tex(tb.lo) if tb.lo is not None else "f"}
+                if ta.unspecified is None and tb.unspecified is None and tb.lo is not None:
+                    a_hi, b_lo = (ta.hi, tb.lo) if mode == "ostar" else (ta.hi + ta.hidden, tb.lo + tb.hidden)
+                    d = bounded_below(_reduce(b_lo, ctx, mode) - _reduce(a_hi, ctx, mode), ctx)
+                    step["certificates"] = [_cert_summary(c, ctx) for c in d.certificates]
+                else:
+                    step["rule"] = "B3: an explicit bound in the same parameters beats f(k)"
+                steps.append(step)
+                break
+            else:
+                return None
+        return {"rule": how, "steps": steps}
+
+    if a.fixed == b.fixed and a.terms is not None and b.terms is not None:
+        got = by_terms(a, "term by term (bounds §5.1)")
+        if got is not None:
+            return got
+        for r in _raised(a, b, ctx):
+            got = by_terms(r, "term by term after raising variables along the constraints (bounds §5, item 9)")
+            if got is not None:
+                got["raised"] = render_bound(r.bound)
+                return got
+    if mode == "ostar":
+        return {"rule": "on the O* forms, polynomial factors dropped, or pointwise (bounds §5, rule (4))"}
+    return {"rule": "pointwise, from the structure of the two bounds (bounds §5, rule (5))"}
+
+
+def _growth_tex(g: Growth) -> str:
+    """log2 of a term, as a sum of monomials: what the certificate compares."""
+    out = ""
+    for key, cs in sorted(g.terms.items(), key=lambda kv: (-sum(a for _, (a, _, _) in kv[0]), str(kv[0]))):
+        mono = _key_tex(key) if key else ""
+        for c in cs:
+            neg = c.kind == "exact" and c.value < 0 or (c.kind != "exact" and c.sign < 0)
+            if c.kind == "exact":
+                mag = f"{abs(c.value):.6g}"
+                coef = "" if mag == "1" and mono else mag
+            elif c.kind.startswith("sym:"):
+                mag = f"{abs(c.value):.6g}"
+                sym = _sym_tex(c.kind[4:])
+                coef = sym if mag == "1" else f"{mag}\\,{sym}"
+            else:
+                coef = {"big": "O(1)", "small": "o(1)", "family": "\\delta"}.get(c.kind, c.kind)
+            piece = f"{coef} {mono}".strip() if coef else mono
+            out += (" - " if neg else " + ") + piece if out else ("-" if neg else "") + piece
+    return out or "0"
+
+
+def witness(a: Bound | Analysed, b: Bound | Analysed, ctx: Context, mode: str = "ostar") -> str | None:
+    """Why A ⪯ B fails, for readers: a rule or a slice of the domain (bounds §5, item 3)."""
+    a = a if isinstance(a, Analysed) else analyse(a)
+    b = b if isinstance(b, Analysed) else analyse(b)
+    return refuted(a, b, ctx, mode)

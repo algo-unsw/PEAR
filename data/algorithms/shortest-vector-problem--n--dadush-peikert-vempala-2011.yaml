@@ -1,0 +1,27 @@
+id: shortest-vector-problem--n--dadush-peikert-vempala-2011
+problem: shortest-vector-problem
+proved_for: decision-lp
+bound:
+  as_stated: O^*(2^{O(n)})
+  notation: O*
+  parameters:
+  - n
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Stated (Theorem 1.2): $2^{O(n)}$ space.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: dadush-peikert-vempala-2011
+  statements:
+    arxiv-v4:
+      statement: Theorem 1.2
+      page: 3
+  note: 'Theorem 1.2 and the abstract: SVP in any norm in $2^{O(n)}$ time and space by enumeration over M-ellipsoid coverings; deterministic for $\ell_p$ norms, whose M-ellipsoid is computed deterministically in polynomial time. The FOCS 2011 version was not read.'
+formal:
+  status: informal
+status: valid

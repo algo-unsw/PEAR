@@ -372,7 +372,16 @@ def bounded_below(g: Growth, ctx) -> Decision:  # noqa: ANN001
     _KEEP[id(ctx)] = ctx  # keeps the id from being reused while the cache holds it
     got = _CACHE.get(key)
     if got is None:
-        got = _CACHE[key] = _bounded_below(g, ctx)
+        from . import cache
+
+        if cache.ENABLED[0]:
+            pkey = (key[0], cache.fingerprint(ctx))
+            got = cache.STORE["decide"].get(pkey)
+            if got is None:
+                got = cache.STORE["decide"][pkey] = _bounded_below(g, ctx)
+            _CACHE[key] = got
+        else:
+            got = _CACHE[key] = _bounded_below(g, ctx)
     return got
 
 

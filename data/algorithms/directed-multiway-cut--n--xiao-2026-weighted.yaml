@@ -1,0 +1,28 @@
+id: directed-multiway-cut--n--xiao-2026-weighted
+problem: directed-multiway-cut
+proved_for: weighted-decision
+bound:
+  as_stated: O^*(1.9985^{n - p})
+  notation: O*
+  parameters:
+  - n
+  - p
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Stated (Theorem 12): polynomial space.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: xiao-2026-directed-multiway-cut
+  statements:
+    arxiv-v1:
+      statement: Theorem 12
+      page: 13
+  note: 'Theorem 12: "Vertex-Weighted Directed Multiway Cut can be solved deterministically in $O^*(1.9985^{n-|T|})$ time and polynomial space." The paper''s costs are positive rationals (page 1), which include the positive integer weights here. Unrefereed preprint.'
+formal:
+  status: informal
+status: valid

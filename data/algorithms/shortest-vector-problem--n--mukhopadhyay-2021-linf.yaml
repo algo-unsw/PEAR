@@ -1,0 +1,28 @@
+id: shortest-vector-problem--n--mukhopadhyay-2021-linf
+problem: shortest-vector-problem
+proved_for: decision-linf
+bound:
+  as_stated: O^*(2^{2.443 n + o(n)})
+  notation: O*
+  parameters:
+  - n
+properties:
+  randomized:
+    error: two-sided
+  space:
+    class: exponential
+    note: 'Stated (page 15 and Table 1): space $2^{2.443n+o(n)}$, as the time.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: mukhopadhyay-2021
+  statements:
+    arxiv-v3:
+      statement: Section 3, page 15, and Table 1 (page 20)
+      page: 15
+  note: In the $\ell_\infty$ norm the sieve of Theorem 3.2 runs in $2^{2.443n+o(n)}$ time and space, randomized (success probability at least $1/2$), stated in the text after Theorem 3.2 and in Table 1; it improves the $2^{2.82n}$ of Aggarwal and Mukhopadhyay (ISAAC 2018, Theorem 3.2).
+formal:
+  status: informal
+status: valid

@@ -1,0 +1,35 @@
+id: shortest-vector-problem
+name: Shortest Vector Problem
+aliases: [SVP, Exact SVP, Shortest Lattice Vector]
+category: algebra
+complexity:
+  class: NP-hard
+  source:
+    paper: van-emde-boas-1981
+    statements:
+      report: { statement: "Theorem 2", page: 2 }
+    note: "Theorem 2: \"CLOSEST VECTOR and NEAREST VECTOR are NP-complete\", where CLOSEST VECTOR is the shortest nonzero lattice vector in the $\\ell_\\infty$ norm (page 6); so the $\\ell_\\infty$ version is NP-hard under deterministic reductions. For the Euclidean norm, Wikipedia (\"Lattice problem\", checked 1 December 2026) cites Ajtai (STOC 1998; ECCC TR97-047, abstract read: NP-hard for randomized reductions) and Wan (arXiv 2603.27398v3, Theorem 1.3, deterministic; Theorem 1.8 extends to every $\\ell_p$, $1 \\le p < \\infty$; unrefereed preprint); for $p > 2$, Hair and Sahai (arXiv 2511.04125v2, Corollary 1.4, deterministic)."
+objects:
+  n: the dimension of the lattice
+  N: total encoding length of the input
+versions:
+  decision-l2:
+    kind: decision
+    input: "Linearly independent vectors $b_1, \\dots, b_n \\in \\mathbb{Q}^n$, generating the lattice $L = \\{\\sum_i z_i b_i : z \\in \\mathbb{Z}^n\\}$, and a rational $r$."
+    question: "Is there a vector $v \\in L \\setminus \\{0\\}$ with $\\lVert v \\rVert_2^2 \\le r$?"
+  decision-lp:
+    kind: decision
+    input: "Linearly independent vectors $b_1, \\dots, b_n \\in \\mathbb{Q}^n$, generating the lattice $L = \\{\\sum_i z_i b_i : z \\in \\mathbb{Z}^n\\}$, and a rational $r$; the norm $\\ell_p$ is fixed, for a real $p \\ge 1$."
+    question: "Is there a vector $v \\in L \\setminus \\{0\\}$ with $\\lVert v \\rVert_p^p \\le r$?"
+    generalises: [decision-l2, decision-lp-below-2]
+  decision-lp-below-2:
+    kind: decision
+    input: "Linearly independent vectors $b_1, \\dots, b_n \\in \\mathbb{Q}^n$, generating the lattice $L = \\{\\sum_i z_i b_i : z \\in \\mathbb{Z}^n\\}$, and a rational $r$; the norm $\\ell_p$ is fixed, for a real $p$ with $1 \\le p < 2$."
+    question: "Is there a vector $v \\in L \\setminus \\{0\\}$ with $\\lVert v \\rVert_p^p \\le r$?"
+  decision-linf:
+    kind: decision
+    input: "Linearly independent vectors $b_1, \\dots, b_n \\in \\mathbb{Q}^n$, generating the lattice $L = \\{\\sum_i z_i b_i : z \\in \\mathbb{Z}^n\\}$, and a rational $r$."
+    question: "Is there a vector $v \\in L \\setminus \\{0\\}$ with $\\max_i |v_i| \\le r$?"
+default_version: decision-l2
+related:
+  - { problem: closest-vector-problem, relation: variant }

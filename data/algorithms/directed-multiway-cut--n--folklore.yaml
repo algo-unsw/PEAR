@@ -1,0 +1,28 @@
+id: directed-multiway-cut--n--folklore
+problem: directed-multiway-cut
+proved_for: weighted-decision
+bound:
+  as_stated: O^*(2^{n - p})
+  notation: O*
+  parameters:
+  - n
+  - p
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: One set of non-terminals at a time.
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  folklore: true
+  note: Try every set $S \subseteq V \setminus T$ and test with a graph search whether $G - S$ has a directed path between two terminals and whether $S$ is within the budget. Xiao (arXiv 2611.31738v1, page 2) calls the $O^*(2^{n - |T|})$ bound trivial.
+  reference:
+    paper: xiao-2026-directed-multiway-cut
+    version: arxiv-v1
+    statement: Section 1, page 2
+formal:
+  status: informal
+status: valid

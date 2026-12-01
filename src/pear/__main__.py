@@ -26,6 +26,8 @@ def main(argv: list[str] | None = None) -> int:
     derive = sub.add_parser("derive", help="compute best and derived bounds (rulebook)")
     derive.add_argument("data_dir", nargs="?", default="data", type=Path)
     derive.add_argument("--out", type=Path, default=Path("build/derived.json"))
+    derive.add_argument("--cache", type=Path, default=None,
+                        help="keep comparator results across runs in this directory (e.g. build/cache)")
     site = sub.add_parser("site", help="write the page data for the static site")
     site.add_argument("data_dir", nargs="?", default="data", type=Path)
     site.add_argument("--out", type=Path, default=Path("build/site"))
@@ -33,6 +35,7 @@ def main(argv: list[str] | None = None) -> int:
     todo.add_argument("data_dir", nargs="?", default="data", type=Path)
     todo.add_argument("--out", type=Path, default=Path("docs/to-verify.md"))
     site.add_argument("--signals", type=Path, default=Path("prominence/signals.yaml"))
+    site.add_argument("--cache", type=Path, default=None, help="as for derive")
     prom = sub.add_parser("prominence", help="fetch or show the prominence signals (front page order)")
     prom.add_argument("action", choices=["fetch", "show"])
     prom.add_argument("data_dir", nargs="?", default="data", type=Path)
@@ -64,7 +67,14 @@ def main(argv: list[str] | None = None) -> int:
 
     from .derive import derive as run, to_json
 
+    cache_dir = getattr(args, "cache", None)
+    if cache_dir is not None:
+        from .bounds import cache
+
+        cache.load(cache_dir)
     result = run(data)
+    if cache_dir is not None:
+        cache.save(cache_dir)
     if args.command == "site":
         from .site import build
 

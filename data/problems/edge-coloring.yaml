@@ -23,6 +23,7 @@ constraints:
   - { constraint: "p \\le n", because: "$p$ counts vertices." }
   - { constraint: "k \\le m", because: "Every instance with $k \\ge m$ is a yes-instance (one colour per edge)." }
   - { constraint: "k \\ge 3", because: "Every instance with $k \\le 2$ is solved in polynomial time: $k = 1$ asks whether the edges form a matching, $k = 2$ whether every component is a path or an even cycle (21 November 2026)." }
+  - { constraint: "p \\ge 4", because: "Every instance with $p \\le 3$ is solved in polynomial time, since the chromatic index is then decided by a polynomial-time test: with $p \\le 2$ the vertices of maximum degree induce a forest, so the graph is Class 1 (Fournier 1973; as stated in Cariolaro and Cariolaro, Electron. J. Combin. 10, 2003, R6, page 3, and Galby, Lima, Paulusma and Ries, arXiv 1901.01861v4, page 2); with $p = 3$, a connected graph is Class 2 if and only if it is obtained from $K_{2n+1}$ by removing $n - 1$ independent edges (Chetwynd and Hilton 1985, as stated in Akbari, Ghanbari, Kano and Nikmehr, Electron. J. Combin. 19, 2012, P58, Theorem 2), and $\\chi'$ is the maximum over the components. Polynomial time is not known for $p = 4$ from a source read (Galby et al. pose the complexity in $p$ as open), so the constraint follows the rule of 1 December 2026 (Serge)." }
   - { constraint: "m \\le n(n - 1)/2", because: "A simple graph has at most $n(n-1)/2$ edges." }
 versions:
   decision:

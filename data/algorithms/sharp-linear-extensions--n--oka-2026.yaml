@@ -1,0 +1,27 @@
+id: sharp-linear-extensions--n--oka-2026
+problem: sharp-linear-extensions
+proved_for: counting
+bound:
+  as_stated: O^*(33^{n/6})
+  notation: O*
+  parameters:
+  - n
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Stated (Theorem 1): time and space.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: oka-2026
+  statements:
+    arxiv-v2:
+      statement: Theorem 1
+      page: 2
+  note: 'Theorem 1 (arXiv v2, 3 November 2026): $e(P)$ "can be computed deterministically in $O^*(33^{n/6}) \le O^*(1.791^n)$ time and space". The input is the comparability relation or a directed acyclic graph whose transitive closure is the order (page 3). arXiv v1 (19 August 2026) stated $O^*(1.89^n)$. Unrefereed preprint.'
+formal:
+  status: informal
+status: valid

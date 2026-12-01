@@ -5,10 +5,10 @@ category: storage
 complexity:
   class: NP-complete
   source:
-    paper: casel-fernau-gaspers-2016
+    paper: charikar-et-al-2005
     statements:
-      journal: { statement: "Corollary 1 (Section 3.4)" }
-    note: "NP-complete even for a fixed alphabet of size 17 (journal; size 24 in the ICALP version). For unbounded alphabets, NP-completeness is by a reduction from Vertex Cover due to Storer and Szymanski and to Charikar et al. ('The smallest grammar problem', IEEE Trans. Inf. Theory 2005), as recalled in Sections 1.3 and 3 of the journal version. TODO(verify): Wikipedia's choice of source was not checked."
+      journal: { statement: "Theorem 1 (Section V-A) and Section V-C" }
+    note: "Section V-C: \"we show the NP-completeness of the smallest grammar problem\", by the reduction from a restricted Vertex Cover that proves Theorem 1 (no approximation ratio below $8569/8568$ unless P = NP), based closely on arguments of Storer and Szymanski (J. ACM 1982). The hardness uses an alphabet that grows with the input (footnote 1). The paper's grammars are the ones here: one rule per nonterminal, acyclic, size the total length of the right-hand sides (Section II-A). Wikipedia (\"Smallest grammar problem\", \"Grammar-based code\") cites this paper for NP-completeness (checked 1 December 2026). For a fixed alphabet: NP-complete even for alphabets of size 17 (Casel, Fernau, Gaspers, Gras and Schmid, journal version, Corollary 1 in Section 3.4; size 24 in the ICALP 2016 version, Theorem 7)."
 objects:
   n: length of the word $w$
   N: total encoding length of the input

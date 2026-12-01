@@ -1,0 +1,27 @@
+id: sharp-linear-extensions--n--kozma-tan-2026
+problem: sharp-linear-extensions
+proved_for: counting
+bound:
+  as_stated: O^*((2 \sqrt{2})^{n})
+  notation: O*
+  parameters:
+  - n
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Stated (Theorem 1.1): polynomial space.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: kozma-tan-2026
+  statements:
+    arxiv-v1:
+      statement: Theorem 1.1
+      page: 2
+  note: 'Theorem 1.1: "The number of linear extensions of an $n$-element poset can be computed in time $O^*((2\sqrt{2})^n) \subseteq O(2.829^n)$ and polynomial space." Deterministic (abstract). The conclusion (page 14) mentions an unpublished $O(2.7693^n)$ improvement, not entered. Unrefereed preprint.'
+formal:
+  status: informal
+status: valid

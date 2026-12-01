@@ -1,0 +1,28 @@
+id: shortest-vector-problem--n--mukhopadhyay-2021
+problem: shortest-vector-problem
+proved_for: decision-lp
+bound:
+  as_stated: O^*(2^{2.751 n + o(n)})
+  notation: O*
+  parameters:
+  - n
+properties:
+  randomized:
+    error: two-sided
+  space:
+    class: exponential
+    note: 'Stated (Theorem 3.2): space $2^{2.751n+o(n)}$, as the time.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: mukhopadhyay-2021
+  statements:
+    arxiv-v3:
+      statement: Theorem 3.2
+      page: 15
+  note: 'Theorem 3.2: SVP in every $\ell_p$ norm, $1 \le p \le \infty$, in $2^{2.751n+o(n)}$ time and space, randomized (success probability at least $1/2$). The journal version (Algorithms 2021) was not compared.'
+formal:
+  status: informal
+status: valid

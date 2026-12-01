@@ -1,0 +1,18 @@
+id: aggarwal-dadush-stephens-davidowitz-2015
+title: Solving the Closest Vector Problem in 2^n Time — The Discrete Gaussian Strikes Again!
+authors:
+- Divesh Aggarwal
+- Daniel Dadush
+- Noah Stephens-Davidowitz
+versions:
+  arxiv-v2:
+    kind: preprint
+    year: 2015
+    arxiv: 1504.01995v2
+    open_access: true
+  focs:
+    kind: conference
+    venue: FOCS 2015, pp. 563–582
+    year: 2015
+    doi: 10.1109/FOCS.2015.41
+    open_access: false

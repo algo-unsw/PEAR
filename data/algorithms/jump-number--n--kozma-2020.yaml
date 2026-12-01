@@ -1,0 +1,27 @@
+id: jump-number--n--kozma-2020
+problem: jump-number
+proved_for: optimisation
+bound:
+  as_stated: O(1.824^{n})
+  notation: O
+  parameters:
+  - n
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Stated (page 30:12): time and space are dominated by the number of downsets of a transformed poset.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: kozma-2020
+  statements:
+    swat:
+      statement: Theorem 2
+      page: '30:3'
+  note: 'Theorem 2: "The jump number problem can be solved in time $O(1.824^n)$." For arbitrary posets. Deterministic.'
+formal:
+  status: informal
+status: valid

@@ -110,7 +110,16 @@ class Bell:
     arg: "Node"
 
 
-Node = Union[Num, Var, Const, Add, Mul, Div, Pow, Sqrt, Log, Asym, Func, Poly, Fact, Bell]
+@dataclass(frozen=True)
+class Binom:
+    """The binomial coefficient, written \\binom{x}{y} (1 December 2026). Compared through
+    Stirling-type estimates (growth.py)."""
+
+    top: "Node"
+    bot: "Node"
+
+
+Node = Union[Num, Var, Const, Add, Mul, Div, Pow, Sqrt, Log, Asym, Func, Poly, Fact, Bell, Binom]
 
 # π is a number written \pi: its value is exact to double precision (20 November 2026)
 PI = Num(Fraction(math.pi), "\\pi")
@@ -149,6 +158,8 @@ def children(node: Node) -> Iterable[Node]:
         return [node.base, node.exp]
     if isinstance(node, Log):
         return [n for n in (node.arg, node.power, node.base) if n is not None]
+    if isinstance(node, Binom):
+        return [node.top, node.bot]
     if isinstance(node, (Sqrt, Asym, Func, Poly, Fact, Bell)):
         return [node.arg]
     return []
@@ -450,6 +461,9 @@ class _Parser:
             return PI
         if cmd == "\\sqrt":
             return Sqrt(self.group("{", "}"))
+        if cmd in ("\\binom", "\\tbinom", "\\dbinom"):
+            top = self.group("{", "}")
+            return Binom(top, self.group("{", "}"))
         if cmd == "\\frac":
             a = self.group("{", "}")
             b = self.group("{", "}")
@@ -632,4 +646,6 @@ def _render(node: Node) -> str:
         return f"{_wrap(node.arg, _PREC_ATOM)}!"
     if isinstance(node, Bell):
         return f"B_{{{_render(node.arg)}}}"
+    if isinstance(node, Binom):
+        return f"\\binom{{{_render(node.top)}}}{{{_render(node.bot)}}}"
     raise TypeError(node)

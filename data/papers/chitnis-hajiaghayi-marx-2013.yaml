@@ -1,0 +1,24 @@
+id: chitnis-hajiaghayi-marx-2013
+title: Fixed-Parameter Tractability of Directed Multiway Cut Parameterized by the Size of the Cutset
+authors:
+- Rajesh Chitnis
+- MohammadTaghi Hajiaghayi
+- Dániel Marx
+versions:
+  arxiv-v2:
+    kind: preprint
+    year: 2011
+    arxiv: 1110.0259v2
+    open_access: true
+  soda:
+    kind: conference
+    venue: SODA 2012, pp. 1713–1725
+    year: 2012
+    doi: 10.1137/1.9781611973099.136
+    open_access: false
+  journal:
+    kind: journal
+    venue: SIAM Journal on Computing 42(4), pp. 1674–1696
+    year: 2013
+    doi: 10.1137/12086217X
+    open_access: false

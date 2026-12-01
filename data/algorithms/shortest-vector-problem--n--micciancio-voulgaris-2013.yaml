@@ -1,0 +1,28 @@
+id: shortest-vector-problem--n--micciancio-voulgaris-2013
+problem: shortest-vector-problem
+proved_for: decision-l2
+bound:
+  as_stated: O^*(4^{n})
+  notation: O*
+  parameters:
+  - n
+properties:
+  randomized: false
+  space:
+    class: exponential
+    bound: O^*(2^{n})
+    note: 'Stated (Corollary 5.5): $\tilde O(2^n)$ space.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: micciancio-voulgaris-2013
+  statements:
+    eccc:
+      statement: Corollary 5.5
+      page: 21
+  note: 'Corollary 5.5: SVP in the Euclidean norm, deterministically, in $\tilde O(2^{2n})$ time and $\tilde O(2^n)$ space; the $\tilde O$ hides factors polynomial in the input size (page 6), so the bound is entered as $O^*(4^n)$. The STOC 2010 and SIAM J. Comput. 2013 versions were not read.'
+formal:
+  status: informal
+status: valid

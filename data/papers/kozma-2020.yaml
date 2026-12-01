@@ -1,0 +1,11 @@
+id: kozma-2020
+title: Exact Exponential Algorithms for Two Poset Problems
+authors:
+- László Kozma
+versions:
+  swat:
+    kind: conference
+    venue: SWAT 2020, LIPIcs 162, pp. 30:1–30:15
+    year: 2020
+    doi: 10.4230/LIPIcs.SWAT.2020.30
+    open_access: true

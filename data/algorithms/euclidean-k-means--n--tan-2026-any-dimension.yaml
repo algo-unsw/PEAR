@@ -1,0 +1,27 @@
+id: euclidean-k-means--n--tan-2026-any-dimension
+problem: euclidean-k-means
+proved_for: optimisation
+bound:
+  as_stated: O^*(2^{3 n + O(\log^{2} n)})
+  notation: O*
+  parameters:
+  - n
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Stated (Lemma 3): polynomial space.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: tan-2026
+  statements:
+    arxiv-v1:
+      statement: Lemma 3
+      page: 3
+  note: 'Lemma 3 (Brute-Force): "Continuous Euclidean $k$-means can be solved in $O^*(2^{3n+O(\log^2(n))})$ time and polynomial space." Any dimension; the proof (page 4) is a balanced-separator recursion. Unrefereed preprint.'
+formal:
+  status: informal
+status: valid

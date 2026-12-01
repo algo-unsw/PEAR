@@ -1,0 +1,10 @@
+id: hhan-2026
+title: Finding a Shortest Vector and More in 2^{n/2+o(n)} Time using q-ary Coset Difference Tree
+authors:
+- Minki Hhan
+versions:
+  arxiv-v1:
+    kind: preprint
+    year: 2026
+    arxiv: 2609.02764v1
+    open_access: true

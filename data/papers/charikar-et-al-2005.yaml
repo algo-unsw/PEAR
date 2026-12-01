@@ -1,0 +1,11 @@
+id: charikar-et-al-2005
+title: "The Smallest Grammar Problem"
+authors: [Moses Charikar, Eric Lehman, Ding Liu, Rina Panigrahy, Manoj Prabhakaran, Amit Sahai, abhi shelat]
+versions:
+  journal:
+    kind: journal
+    venue: "IEEE Transactions on Information Theory 51(7), pp. 2554–2576"
+    year: 2005
+    doi: "10.1109/TIT.2005.850116"
+    url: "https://www.mimuw.edu.pl/~rytter/WYKLADY/smallest_grammar.pdf"
+    open_access: true

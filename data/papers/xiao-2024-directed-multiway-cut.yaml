@@ -1,0 +1,11 @@
+id: xiao-2024-directed-multiway-cut
+title: Solving Directed Multiway Cut Faster Than 2^n
+authors:
+- Mingyu Xiao
+versions:
+  esa:
+    kind: conference
+    venue: ESA 2024, LIPIcs 308, pp. 104:1–104:13
+    year: 2024
+    doi: 10.4230/LIPIcs.ESA.2024.104
+    open_access: true

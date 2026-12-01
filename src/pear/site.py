@@ -417,6 +417,7 @@ def history(rows: list[dict[str, Any]], bases: dict[str, float], include_all: bo
             r for r in rows
             if r["parameters"] == [param] and r["id"] in bases and r["year"] is not None
             and (include_all or not {"unverified", "preprint"} & set(r["flags"])) and not r["properties"]["quantum"]
+            and not r.get("conditions")  # a result on some instances only sets no record (1 December 2026)
         ]
         # Records (decided 18 November 2026): a result is a record if it beats every earlier
         # result that is at least as strong, where deterministic beats randomized and polynomial
@@ -740,6 +741,17 @@ def frontier_tables(entries: list[dict[str, Any]], rows: dict[str, dict[str, Any
     return [tb for tb in tables.values() if len(tb["points"]) >= 2]
 
 
+def _slice_text(w: str | None) -> str | None:
+    """A witness for readers: 'witness: k = t, n = t' becomes '$k = t$, $n = t$ as $t \\to \\infty$'."""
+    if not w:
+        return None
+    if not w.startswith("witness: "):
+        return w
+    parts = [p.strip() for p in w[len("witness: "):].split(",")]
+    tex = ", ".join(f"${p.replace('sqrt t', '\\sqrt{t}')}$" for p in parts)
+    return f"along {tex} as $t \\to \\infty$"
+
+
 def problem_page(data: Dataset, d: Derivation, derived: dict[str, Any], pid: str) -> dict[str, Any]:
     problem = data.problems[pid]
     refs = References(data)
@@ -754,6 +766,7 @@ def problem_page(data: Dataset, d: Derivation, derived: dict[str, Any], pid: str
                 (key,) = row["parameters"]
                 order[key] = max((order.get(v, 98) for v in row["parameter_variables"]), default=98) + 0.5
     overview: dict[str, list[dict]] = derived["overview"].get(pid, {})
+    shown_of = {row["id"]: row["shown"] for rs in nodes_rows.values() for row in rs}
 
     def enrich(row: dict[str, Any]) -> dict[str, Any]:
         alg: Algorithm = data.entries["algorithms"][row["algorithm"]]  # type: ignore[assignment]
@@ -773,6 +786,11 @@ def problem_page(data: Dataset, d: Derivation, derived: dict[str, Any], pid: str
         out["param_tex"] = ", ".join(by_symbol[p]["tex"] if p in by_symbol else p for p in row["parameters"])
         out["param_order"] = [order.get(p, 99) for p in row["parameters"]]
         out["chain_items"] = chain_items(data, d, row, refs, problem) if row["chain"] else []
+        out["certificates"] = [
+            {"by_shown": shown_of.get(c["by"], c["by"]), "rule": c["proof"]["rule"],
+             "raised": c["proof"].get("raised"), "steps": c["proof"].get("steps", [])}
+            for c in derived.get("certificates", {}).get(row["id"], [])
+        ]
         return out
 
     def sort_key(r: dict[str, Any]) -> tuple:
@@ -918,6 +936,11 @@ def problem_page(data: Dataset, d: Derivation, derived: dict[str, Any], pid: str
             "rows": detail_rows,
             "tradeoffs": sorted(tradeoffs, key=lambda tb: [order.get(p, 99) for p in tb["parameters"]]),
             "flagged": flagged_rows(data, d, problem, node, refs),
+            "witnesses": [
+                {"a": shown_of.get(w["a"], w["a"]), "b": shown_of.get(w["b"], w["b"]),
+                 "ab": _slice_text(w["a_not_at_most_b"]), "ba": _slice_text(w["b_not_at_most_a"])}
+                for w in derived.get("witnesses", {}).get(pid, {}).get(node, [])
+            ],
             "note": note,
             "history": {
                 p: {"param_tex": by_symbol[p]["tex"], "name": by_symbol[p]["short"], "steps": steps}

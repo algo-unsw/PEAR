@@ -1,0 +1,26 @@
+id: csp--n-d--beigel-eppstein-2000
+problem: csp
+proved_for: decision-arity-2
+bound:
+  as_stated: O((0.4518 d)^{n})
+  notation: O
+  parameters: [d, n]
+conditions:
+  - { condition: 'd \ge 4', note: 'Stated for $(d,2)$-CSP with $d > 3$.' }
+properties:
+  randomized: { error: las-vegas }
+  space:
+    class: polynomial
+    note: 'Not stated; educated guess: polynomial. The algorithm repeatedly restricts every variable to 4 random values of its domain and solves each $(4,2)$-CSP instance with the paper''s branching algorithm; no memoization or dynamic programming table found.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: beigel-eppstein-2000
+  statements:
+    arxiv: { statement: 'Corollary 3', page: 19 }
+  note: 'Corollary 3: "There is a randomized algorithm which finds the solution to any solvable $(d,2)$-CSP instance (with $d > 3$) in expected time $O((0.4518d)^n)$." Expected time, so Las Vegas. Proof: an expected $(d/4)^n$ random restrictions to 4 values, each solved in $O(1.8072^n)$. Entered on 1 December 2026 with the condition $d \ge 4$ (Serge: "extend the engine / bookkeeping to enable this"). The journal version was not read.'
+formal:
+  status: informal
+status: valid
