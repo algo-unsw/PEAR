@@ -12,9 +12,27 @@ growth g = log2 B - log2 A becomes a function of t:
   unknown).
 
 g tends to -∞ when its leading term is certainly negative: an O(·) constant of A that nothing
-of B matches, or a negative coefficient. Then A ⪯ B fails along the slice. Anything in doubt
-(a cancellation of approximate terms, an o(·) of A, a coefficient within 10^-9 of 0) is no
-witness, so the comparison stays undecided.
+of B matches, a negative coefficient, or an o(·) of A on a level where everything else
+cancels exactly (A's o(·) may be any function of lower order, such as n / log log log n).
+Then A ⪯ B fails along the slice. Anything in doubt (a cancellation of approximate terms, a
+coefficient within 10^-9 of 0) is no witness, so the comparison stays undecided.
+
+Extensions of 1 December 2026:
+
+- **Double exponentials.** An atom E = 2^{H} (growth.py) is never a free variable of a slice:
+  along the slice, H is evaluated like any growth. If H stays bounded, E is a constant (an
+  unknown one if H holds an O(·) constant); if H outgrows log t, a term with E^α grows like
+  2^{α c t^a (log t)^b (log log t)^g} for H's leading term c t^a (log t)^b (log log t)^g, above
+  every term without such a factor. Growths are therefore 4-tuples (T, a, b, g), T = () for
+  an ordinary term and T = (a', b', g', αc) for a term with a growing factor 2^{αH}. Two
+  different atoms whose inner exponents have the same leading growth and coefficient (or an
+  unknown coefficient) cannot be ordered from their leading terms: no witness.
+- **More slices** (tried only when the slices above find nothing): a variable may be
+  log t or √(log t) (an XP bound n^k against 2^{O(k^2)} differs only for k well below log n),
+  and a variable that is not polynomially bounded (a number given in binary, such as Subset
+  Sum's target t) may be 2^t: its input size stays polynomial in t, so O* still hides only
+  factors polynomial in t. Constraints involving such variables are checked from their
+  leading terms (a gap that tends to +∞, or is exactly 0); anything else rejects the slice.
 """
 
 from __future__ import annotations
@@ -25,7 +43,7 @@ import math
 from dataclasses import dataclass
 from fractions import Fraction
 
-from .growth import Coef, Growth
+from .growth import Coef, Growth, is_tower, tower_inner
 
 Growth3 = tuple[Fraction, Fraction, Fraction]  # t^a (log t)^b (log log t)^g
 UPoly = dict[Fraction, Fraction]  # Σ coef t^exponent
@@ -44,9 +62,13 @@ MENU: dict[str, UPoly] = {
     "t(t-1)/2": {F(2): F(1, 2), F(1): F(-1, 2)},
     "t^2": {F(2): F(1)},
 }
+# labels beyond MENU (1 December 2026), tried in a second round: x = (log2 t)^e, and x = 2^t for
+# variables that are not polynomially bounded
+LOG_LABELS: dict[str, Fraction] = {"log t": F(1), "sqrt log t": F(1, 2)}
+EXP_LABEL = "2^t"
 TOL = 1e-9
-ZERO3: Growth3 = (F(0), F(0), F(0))
-POLY3: Growth3 = (F(0), F(1), F(0))  # log t: a polynomial factor in log space
+ZERO3 = ((), F(0), F(0), F(0))  # growths are (T, a, b, g); T = () for ordinary terms
+POLY3 = ((), F(0), F(1), F(0))  # log t: a polynomial factor in log space
 
 
 @dataclass(frozen=True)
@@ -72,20 +94,42 @@ def _leading_var(label: str, shape: tuple[Fraction, Fraction, Fraction]) -> tupl
             return None  # every variable is at least 2 (bounds §2)
         lx = math.log2(x)
         if (b and lx == 0) or (g and lx <= 1):
-            return ZERO3, 0.0  # the factor is 0 (or undefined)
+            return (F(0), F(0), F(0)), 0.0  # the factor is 0 (or undefined)
         val = x ** float(a) * (lx ** float(b) if b else 1.0) * (math.log2(lx) ** float(g) if g else 1.0)
-        return ZERO3, val
+        return (F(0), F(0), F(0)), val
     c = poly[e]
     # x ~ c t^e, log2 x ~ e log2 t, log2 log2 x ~ log2 log2 t
     return (e * a, b, g), float(c) ** float(a) * float(e) ** float(b)
 
 
+@functools.lru_cache(maxsize=65536)
+def _label_growth(label: str, shape: tuple[Fraction, Fraction, Fraction]):  # noqa: ANN202
+    """(T, (a, b, g), coefficient) of x^α (log2 x)^β (log2 log2 x)^γ for x the label's function
+    of t; T = ((1, 0, 0), α) for x = 2^t with α > 0 (a growing factor 2^{α t}). None if the
+    leading term is outside the scale (log log log t, a decaying 2^{-t})."""
+    a, b, g = shape
+    if label in MENU:
+        got = _leading_var(label, shape)
+        return None if got is None else ((), got[0], got[1])
+    if label in LOG_LABELS:  # x = (log t)^e: log x = e log log t
+        e = LOG_LABELS[label]
+        if g:
+            return None
+        return (), (F(0), e * a, b), float(e) ** float(b)
+    if label == EXP_LABEL:  # x = 2^t: log x = t, log log x = log t
+        if a < 0:
+            return None
+        return (((F(1), F(0), F(0)), a) if a else ()), (b, g, F(0)), 1.0
+    return None
+
+
 def _merge_key(key, assign: dict[str, str]):  # noqa: ANN001, ANN202
     """The monomial along the slice, as (label, shape) pairs: variables set to the same
-    polynomial are the same function, so their factors combine exactly."""
+    polynomial are the same function, so their factors combine exactly. A double-exponential
+    atom keeps its own name as its label (it is evaluated from its inner exponent)."""
     shapes: dict[str, tuple[Fraction, Fraction, Fraction]] = {}
     for v, (a, b, d) in key:
-        lab = assign.get(v)
+        lab = v if is_tower(v) else assign.get(v)
         if lab is None:
             return None
         o = shapes.get(lab)
@@ -94,17 +138,23 @@ def _merge_key(key, assign: dict[str, str]):  # noqa: ANN001, ANN202
 
 
 @functools.lru_cache(maxsize=262144)
-def _slice_monomial(skey) -> tuple[Growth3, float] | None:  # noqa: ANN001
-    growth = ZERO3
+def _slice_monomial(skey) -> tuple[tuple, float] | None:  # noqa: ANN001
+    """Leading growth (T, a, b, g) and coefficient of a monomial without atoms. At most one
+    growing factor 2^{...} (from variables set to 2^t, which multiply into one 2^{α t})."""
+    growth = [F(0), F(0), F(0)]
     coef = 1.0
+    tower = None
     for lab, shape in skey:
-        got = _leading_var(lab, shape)
+        got = _label_growth(lab, shape)
         if got is None:
             return None
-        (a, b, gg), c = got
-        growth = (growth[0] + a, growth[1] + b, growth[2] + gg)
+        t, (a, b, gg), c = got
+        growth = [growth[0] + a, growth[1] + b, growth[2] + gg]
         coef *= c
-    return growth, coef
+        if t:
+            tower = t if tower is None else (t[0], tower[1] + t[1])
+    head = () if tower is None else (*tower[0], tower[1])
+    return (head, growth[0], growth[1], growth[2]), coef
 
 
 @functools.lru_cache(maxsize=262144)
@@ -112,7 +162,7 @@ def _slice_poly(skey) -> tuple | None:  # noqa: ANN001
     """The monomial along the slice as an exact polynomial in t, if it is one."""
     out: UPoly = {F(0): F(1)}
     for lab, (a, b, d) in skey:
-        if b or d or a < 0 or a.denominator != 1:
+        if lab not in MENU or b or d or a < 0 or a.denominator != 1:
             return None
         for _ in range(int(a)):
             out = _pmul(out, MENU[lab])
@@ -156,6 +206,8 @@ def leading_terms(g: Growth, sl: Slice, values: dict, ranges: dict | None = None
         merged.setdefault(skey, []).extend(cs)
     out: list[Term] = []
     exact_poly: UPoly = {}
+    towers: dict[str, tuple | None] = {}
+    heads: dict[tuple, set] = {}  # growing head -> identities of its factors 2^{H}
     for skey, raw in merged.items():
         known: list[Fraction] = []  # exact coefficients (named constants resolved)
         rest: list[Coef] = []
@@ -190,11 +242,44 @@ def leading_terms(g: Growth, sl: Slice, values: dict, ranges: dict | None = None
             for e, w in poly:
                 exact_poly[e] = exact_poly.get(e, F(0)) + total * w
             known = []
-        got = _slice_monomial(skey)
+        plain = tuple(e for e in skey if not is_tower(e[0]))
+        got = _slice_monomial(plain)
         if got is None:
             return None
         growth, coef = got
+        unknown_factor = False  # a constant 2^{H} with an O(·) constant in H
+        ident = "label" if growth[0] else None
+        for name, (a, b, d) in (e for e in skey if is_tower(e[0])):
+            if name not in towers:
+                towers[name] = _tower_along(name, sl, values, ranges)
+            info = towers[name]
+            if info is None or b or d:
+                return None
+            if info[0] == "const":
+                if info[1] is None:
+                    unknown_factor = True
+                else:
+                    coef *= 2.0 ** (float(a) * info[1])
+                continue
+            _, g3, ch, _exact = info
+            if growth[0]:
+                return None  # two growing factors in one monomial: not ordered here
+            head = (*g3, (1.0 if ch is None else ch) * float(a))
+            growth = (head, *growth[1:])
+            ident = name
         if coef == 0:
+            continue
+        if growth[0]:
+            heads.setdefault(growth[0][:3], set()).add(ident)
+        if unknown_factor:
+            # an unknown positive constant: like an O(·) constant of the side the term is on
+            sign = 1 if coef > 0 else -1
+            for v in known:
+                if v:
+                    out.append((growth, "big", sign * (1 if v > 0 else -1)))
+            for c in rest:
+                kind = "shift" if c.kind == "exact" else c.kind
+                out.append((growth, kind, (c.shift if c.kind == "exact" else c.sign) * sign))
             continue
         for v in known:
             out.append((growth, "approx", float(v) * coef))
@@ -203,17 +288,69 @@ def leading_terms(g: Growth, sl: Slice, values: dict, ranges: dict | None = None
                 out.append((growth, "shift", c.shift * coef))
             else:
                 out.append((growth, c.kind, c.sign * (1 if coef > 0 else -1)))
+    if not _heads_ordered(heads, towers):
+        return None
     for e, w in exact_poly.items():
         if w:
-            out.append(((e, F(0), F(0)), "exact", w))
+            out.append((((), e, F(0), F(0)), "exact", w))
     return out
 
 
-def tends_to_minus_infinity(terms: list[Term], above: Growth3) -> bool:
+def _tower_along(name: str, sl: Slice, values: dict, ranges: dict | None):  # noqa: ANN202
+    """An atom E = 2^{H} along the slice: ("const", log2 E) if H stays bounded (None for an
+    unknown constant), ("grow", (a, b, g), c, exact) if H's leading term is c t^a (log t)^b
+    (log log t)^g above log t (c None if unknown; `exact` the terms of H if they are exact
+    polynomials, else None), and None otherwise (2^{H} would be about a polynomial)."""
+    terms = leading_terms(tower_inner(name), sl, values, ranges)
+    if terms is None:
+        return None
+    if not terms:
+        return ("const", 0.0)
+    top = max(gr for gr, _, _ in terms)
+    if top[0]:
+        return None
+    parts = [(k, v) for gr, k, v in terms if gr == top]
+    if any(k not in ("exact", "approx", "big") or (k != "big" and float(v) <= 0) for k, v in parts):
+        return None  # H has positive coefficients only (growth.py)
+    unknown = any(k == "big" for k, _ in parts)
+    total = None if unknown else float(sum(float(v) for _, v in parts))
+    if top == ZERO3:
+        return ("const", total)
+    if top <= POLY3:
+        return None
+    exact = tuple(sorted((str(gr), str(v)) for gr, k, v in terms)) if all(k == "exact" for _, k, _ in terms) else None
+    return ("grow", top[1:], total, exact)
+
+
+def _heads_ordered(heads: dict[tuple, set], towers: dict) -> bool:
+    """Factors 2^{H} of different atoms whose leading terms have the same growth are ordered
+    only by clearly different exact coefficients, or are the same function (identical exact
+    inner exponents along the slice)."""
+    for idents in heads.values():
+        if len(idents) < 2:
+            continue
+        infos = []
+        for i in idents:
+            if i == "label":
+                infos.append(("label", None, None))
+            else:
+                info = towers[i]
+                infos.append((i, info[2], info[3]))
+        for (i, c1, e1), (j, c2, e2) in itertools.combinations(infos, 2):
+            if i == "label" or j == "label":
+                return False
+            if e1 is not None and e1 == e2:
+                continue
+            if c1 is None or c2 is None or abs(c1 - c2) <= TOL * max(1.0, abs(c1), abs(c2)):
+                return False
+    return True
+
+
+def tends_to_minus_infinity(terms: list[Term], above: tuple) -> bool:
     """Is the sum certainly -∞ along the slice, with a leading growth above `above`?
     B's unknowns (positive big/small/family) at the top win; A's big wins against numbers;
     an exactly cancelled level is passed only if no approximate term reaches it."""
-    by_growth: dict[Growth3, list[tuple[str, object]]] = {}
+    by_growth: dict[tuple, list[tuple[str, object]]] = {}
     approx_top = None
     for growth, kind, val in terms:
         by_growth.setdefault(growth, []).append((kind, val))
@@ -243,8 +380,13 @@ def tends_to_minus_infinity(terms: list[Term], above: Growth3) -> bool:
             return False
         if approx:
             return False  # approximately 0: no evidence
-        if any(k in ("small", "family", "shift") for k, _ in parts):
-            return False  # A's o(·), an infinitesimal: no evidence
+        if any(k in ("family", "shift") for k, _ in parts):
+            return False  # an infinitesimal: no evidence
+        if any(k == "small" and v < 0 for k, v in parts):
+            # A's o(·) on a level where everything else cancels exactly: A's statement allows
+            # any function of lower order, such as t / log log log t on the level t, which
+            # outgrows every lower level (1 December 2026)
+            return True
         # exactly 0 at this level: the next level decides
     return False
 
@@ -276,18 +418,33 @@ def _eventually_nonneg(p: UPoly) -> bool:
 _SLICES: dict[tuple, tuple[Slice, ...]] = {}
 
 
-def _slices_for(domain, symbols: tuple[str, ...]) -> tuple[Slice, ...]:  # noqa: ANN001
+def _tends_to_plus(terms: list[Term]) -> bool:
+    neg = [(gr, k, -v) for gr, k, v in terms]
+    return tends_to_minus_infinity(neg, ZERO3)
+
+
+def _slices_for(domain, symbols: tuple[str, ...], nonpoly: tuple[str, ...] = (),  # noqa: ANN001
+                extended: bool = False) -> tuple[Slice, ...]:
     """Bases: all variables t; or the variables never bounded by others (n, N, ...) larger
-    (2t, t^2). From each valid base, one or two variables changed."""
+    (2t, t^2). From each valid base, one or two variables changed. `extended`: the second
+    round, with the labels log t and √(log t) for every variable and 2^t for the variables in
+    `nonpoly` (only slices that use one of them)."""
     from .decide import growth_key
 
-    key = (tuple((growth_key(a), growth_key(b)) for a, b in domain), symbols)
+    key = (tuple((growth_key(a), growth_key(b)) for a, b in domain), symbols, nonpoly, extended)
     if key in _SLICES:
         return _SLICES[key]
     small_side = {v for a, _ in domain for k in a.terms for v, _ in k}
     bound_vars = sorted({v for a, b in domain for gg in (a, b) for k in gg.terms for v, _ in k} & set(symbols))
     sinks = [v for v in symbols if v not in small_side]
-    labels = list(MENU)
+    plain = list(MENU)
+
+    def labels(v: str) -> list[str]:
+        if not extended:
+            return plain
+        return plain + list(LOG_LABELS) + ([EXP_LABEL] if v in nonpoly else [])
+
+    new_labels = set(LOG_LABELS) | {EXP_LABEL}
     bases = [{v: "t" for v in symbols}]
     for big in ("2t", "t^2"):
         bases.append({v: (big if v in sinks else "t") for v in symbols})
@@ -307,24 +464,36 @@ def _slices_for(domain, symbols: tuple[str, ...]) -> tuple[Slice, ...]:  # noqa:
             k = tuple(c[v] for v in gap_vars[i])
             ok = memo[i].get(k)
             if ok is None:
-                p = _upoly(g, c)
-                ok = memo[i][k] = p is not None and _eventually_nonneg(p)
+                if all(c[v] in MENU for v in gap_vars[i]):
+                    p = _upoly(g, c)
+                    ok = p is not None and _eventually_nonneg(p)
+                else:
+                    # labels beyond polynomials: the gap must vanish exactly or tend to +∞
+                    terms = leading_terms(g, Slice(tuple(sorted((v, c[v]) for v in gap_vars[i]))), {})
+                    ok = terms is not None and (not terms or _tends_to_plus(terms))
+                memo[i][k] = ok
             if not ok:
                 return False
         return True
 
+    def grows(x: str) -> bool:
+        return x not in MENU or max(MENU[x]) > 0
+
     for base in bases:
         cands = [base]
         for v in symbols:
-            for lab in labels:
+            for lab in labels(v):
                 cands.append({**base, v: lab})
         for v, w in itertools.combinations(bound_vars, 2):
-            for a, b in itertools.product(labels, repeat=2):
-                cands.append({**base, v: a, w: b})
+            for a in labels(v):
+                for b in labels(w):
+                    cands.append({**base, v: a, w: b})
         for c in cands:
             skey = tuple(sorted(c.items()))
-            if skey in seen or all(max(MENU[x]) == 0 for x in c.values()):
+            if skey in seen or not any(grows(x) for x in c.values()):
                 continue
+            if extended and not new_labels & set(c.values()):
+                continue  # tried in the first round
             seen.add(skey)
             if valid(c):
                 out.append(Slice(skey))
@@ -332,20 +501,38 @@ def _slices_for(domain, symbols: tuple[str, ...]) -> tuple[Slice, ...]:  # noqa:
     return _SLICES[key]
 
 
-def slices(ctx, symbols) -> tuple[Slice, ...]:  # noqa: ANN001
-    """Slices along which every constraint holds for all large t (exact check)."""
+def slice_names(gs) -> set[str]:  # noqa: ANN001
+    """The variables of growths, with each double-exponential atom replaced by the variables
+    of its inner exponent: an atom is never a variable of a slice."""
+    out: set[str] = set()
+    for g in gs:
+        for key in g.terms:
+            for v, _ in key:
+                if is_tower(v):
+                    out |= {w for k in tower_inner(v).terms for w, _ in k}
+                else:
+                    out.add(v)
+    return out
+
+
+def slices(ctx, symbols, extended: bool = False) -> tuple[Slice, ...]:  # noqa: ANN001
+    """Slices along which every constraint holds for all large t (checked exactly, or from
+    leading terms for labels beyond polynomials)."""
     if not ctx.exact_domain:
         return ()
-    return _slices_for(ctx.domain, tuple(sorted(symbols)))
+    syms = tuple(sorted(v for v in symbols if not is_tower(v)))
+    nonpoly = tuple(v for v in syms if not ctx.poly_bounded(v))
+    return _slices_for(ctx.domain, syms, nonpoly, extended)
 
 
-def unbounded_below(g: Growth, ctx, values: dict, above: Growth3 = ZERO3) -> Slice | None:  # noqa: ANN001
+def unbounded_below(g: Growth, ctx, values: dict, above: tuple = ZERO3) -> Slice | None:  # noqa: ANN001
     """A slice along which g -> -∞ (faster than `above`), if one is found."""
-    names = {v for key in g.terms for v, _ in key}
+    names = slice_names([g])
     if not names:
         return None
-    for sl in slices(ctx, set(ctx.symbols) | names):
-        terms = leading_terms(g, sl, values)
-        if terms is not None and tends_to_minus_infinity(terms, above):
-            return sl
+    for extended in (False, True):
+        for sl in slices(ctx, set(ctx.symbols) | names, extended):
+            terms = leading_terms(g, sl, values)
+            if terms is not None and tends_to_minus_infinity(terms, above):
+                return sl
     return None

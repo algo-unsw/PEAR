@@ -32,6 +32,8 @@ from .growth import (
     UnsupportedBound,
     bound_terms,
     is_monotone,
+    is_tower,
+    tower_unknown,
     value_growth,
 )
 
@@ -68,6 +70,8 @@ class Context:
     loose: dict[tuple[str, str], tuple[Fraction, Fraction]] = field(default_factory=dict)
 
     def at_least(self, x: str) -> Fraction:
+        if is_tower(x):
+            return Fraction(1)  # an atom 2^{H} with H >= 0 (growth.py, double exponentials)
         return max(Fraction(2), self.lower.get(x, Fraction(2)))
 
     def poly_bounded(self, var: str) -> bool:
@@ -321,6 +325,31 @@ def visible_vars(term: Term, ctx: Context, mode: str = "ostar") -> set[str]:
     return _reduce(term.hi, ctx, mode).variables()
 
 
+def sided(g: Growth, side: str) -> Growth:
+    """g prepared to stand for one side ('A' or 'B') of a comparison.
+
+    Each double-exponential atom whose inner exponent holds an unknown is renamed for its side:
+    the O(·) in A's 2^{2^{O(k)}} is not the one in B's, even when the two bounds are written
+    alike (growth.py, double exponentials). An O(·) or o(·) with a minus sign in front is
+    dropped: these classes hold only nonnegative functions (bounds §5 definition item 4), so
+    the term is at most 0, and 0 is both A's worst case and B's best choice."""
+    if not any(c.kind in ("big", "small") and c.value < 0 for cs in g.terms.values() for c in cs) and not any(
+            is_tower(v) for k in g.terms for v, _ in k):
+        return g
+    out = Growth()
+    for key, cs in g.terms.items():
+        new_key = tuple(sorted(((f"{v}@{side}" if is_tower(v) and tower_unknown(v) else v), sh) for v, sh in key))
+        for c in cs:
+            if not (c.kind in ("big", "small") and c.value < 0):
+                out.add_term(new_key, c)
+    return out
+
+
+def pair_diff(b: Growth, a: Growth) -> Growth:
+    """log2 B - log2 A, with the atoms of each side told apart."""
+    return sided(b, "B") - sided(a, "A")
+
+
 def term_le(a: Term, b: Term, ctx: Context, mode: str) -> bool:
     """Does term a's statement imply term b's? mode 'ostar' drops polynomial factors;
     'exact' keeps them, including the factors O* and Õ hide (as unknowns)."""
@@ -331,7 +360,7 @@ def term_le(a: Term, b: Term, ctx: Context, mode: str) -> bool:
     if b.lo is None:
         return False  # no safe lower estimate of b's term
     a_hi, b_lo = (a.hi, b.lo) if mode == "ostar" else (a.hi + a.hidden, b.lo + b.hidden)
-    diff = _reduce(b_lo, ctx, mode) - _reduce(a_hi, ctx, mode)
+    diff = pair_diff(_reduce(b_lo, ctx, mode), _reduce(a_hi, ctx, mode))
     return _bounded_below(diff, ctx)
 
 
@@ -512,6 +541,8 @@ def le(a: Analysed, b: Analysed, ctx: Context, mode: str) -> bool:
             return True
         if any(_le_terms(r, b, ctx, mode) for r in _raised(a, b, ctx)):
             return True
+        if any(_le_terms(r, b, ctx, mode) for r in _binomial_estimates(a.bound)):
+            return True
     if mode == "ostar":
         return _le_ostar_forms(a, b, ctx)
     return (a.bound.notation == b.bound.notation and a.bound.family == b.bound.family
@@ -568,6 +599,12 @@ def _pointwise_le(x: Node, y: Node, ctx: Context) -> bool:
         return True
     if isinstance(x, Num) and isinstance(y, Num):
         return x.value <= y.value
+    if isinstance(x, Num):
+        # a number below the least value of a sum or product of positive parts, every variable
+        # at its lower bound (at least 2): 3.0645 ≤ d + 2 (1 December 2026)
+        low = _least_value(y, ctx)
+        if low is not None and x.value <= low:
+            return True
     if isinstance(x, Var) and isinstance(y, Var):
         return ctx.relation(x.name, y.name) == 1 and ctx.scale(x.name, y.name) <= 1
     if isinstance(x, Add) or isinstance(y, Add):
@@ -587,6 +624,30 @@ def _pointwise_le(x: Node, y: Node, ctx: Context) -> bool:
         if x.base == y.base and _at_least_one(x.base) and _pointwise_le(x.exp, y.exp, ctx):
             return True
     return False
+
+
+def _least_value(node: Node, ctx: Context) -> Fraction | None:
+    """A lower bound on a sum or product of numbers and variables with positive signs."""
+    from .expr import Add
+
+    if isinstance(node, Num):
+        return node.value
+    if isinstance(node, Var):
+        return None if is_tower(node.name) else ctx.at_least(node.name)
+    if isinstance(node, Add):
+        if any(s < 0 for s, _ in node.terms):
+            return None
+        parts = [_least_value(t, ctx) for _, t in node.terms]
+        return None if any(p is None or p < 0 for p in parts) else sum(parts, Fraction(0))
+    if isinstance(node, Mul):
+        parts = [_least_value(f, ctx) for f in node.factors]
+        if any(p is None or p < 0 for p in parts):
+            return None
+        out = Fraction(1)
+        for p in parts:
+            out *= p
+        return out
+    return None
 
 
 def _has_func(node: Node) -> bool:
@@ -685,6 +746,31 @@ def _raised(a: Analysed, b: Analysed, ctx: Context) -> list[Analysed]:
     return out
 
 
+BINOMIAL_BASES = (1.0, 0.5, 2.0, 1 / 3, 3.0, 0.25, 4.0)
+
+
+@functools.lru_cache(maxsize=4096)
+def _binomial_estimates(b: Bound) -> tuple[Analysed, ...]:
+    """A with every binomial coefficient bounded above by the binomial theorem,
+    \binom{x}{y} <= (1 + a)^x / a^y, for a few values of a (1 December 2026). The Stirling
+    estimate (e x / y)^y cannot show \binom{n}{k} <= 2^n, nor \binom{n}{k} 2^{n-k} <= 3^n
+    (a = 1/2); each of these is a valid upper bound, so A ⪯ B follows from any of them."""
+    from .growth import BINOMIAL_THEOREM, has_binomial
+
+    if not has_binomial(b.expr):
+        return ()
+    out = []
+    for a in BINOMIAL_BASES:
+        BINOMIAL_THEOREM[0] = a
+        try:
+            r = analyse(b)
+        finally:
+            BINOMIAL_THEOREM[0] = None
+        if r.terms is not None:
+            out.append(r)
+    return tuple(out)
+
+
 @functools.lru_cache(maxsize=65536)
 def _monotone(b: Bound) -> bool:
     return is_monotone(b)
@@ -730,7 +816,7 @@ def refuted(a: Analysed, b: Analysed, ctx: Context, mode: str) -> str | None:
     """Why A ⪯ B fails, if it can be shown: a rule (B3, fixed parameters) or a slice of the
     domain along which some term of A outgrows every term of B (faster than any polynomial
     in O* mode)."""
-    from .disprove import POLY3, ZERO3, slices, leading_terms, tends_to_minus_infinity
+    from .disprove import POLY3, ZERO3, leading_terms, slice_names, slices, tends_to_minus_infinity
 
     if a.terms is None or b.terms is None:
         return None
@@ -751,8 +837,9 @@ def refuted(a: Analysed, b: Analysed, ctx: Context, mode: str) -> str | None:
                         if r is None or r[0] <= 0:
                             return None
                         ranges[name] = (math.log2(r[0]) - 1e-9, math.log2(r[1]) + 1e-9)
-    if mode == "ostar" and any(not ctx.poly_bounded(v) for t in (*a.terms, *b.terms) for v in t.vars):
-        return None  # O* hides polynomials in N only: no slice reasoning about such variables
+    # Variables that are not polynomially bounded (numbers given in binary) take values up to
+    # 2^t on slices, with an input size polynomial in t, so O* still hides only polynomial
+    # factors in t (disprove.py, 1 December 2026); before, such pairs had no witnesses.
     above = POLY3 if mode == "ostar" else ZERO3
     names = sorted(ctx.constants)
     scenarios = [dict(zip(names, ends)) for ends in itertools.product(*[ctx.constants[n] for n in names])] or [{}]
@@ -764,17 +851,18 @@ def refuted(a: Analysed, b: Analysed, ctx: Context, mode: str) -> str | None:
             for tb in b.terms:
                 hi_b = tb.hi if mode == "ostar" else tb.hi + tb.hidden
                 lo_a = ta.lo if mode == "ostar" else ta.lo + ta.hidden
-                gs.append(_reduce(hi_b, ctx, mode) - _reduce(lo_a, ctx, mode))
-            names_g = set(ctx.symbols) | {v for g in gs for k in g.terms for v, _ in k}
-            for sl in slices(ctx, names_g):
-                ok = True
-                for g in gs:
-                    terms = leading_terms(g, sl, values, ranges)
-                    if terms is None or not tends_to_minus_infinity(terms, above):
-                        ok = False
-                        break
-                if ok:
-                    return f"witness: {sl.label()}"
+                gs.append(pair_diff(_reduce(hi_b, ctx, mode), _reduce(lo_a, ctx, mode)))
+            names_g = set(ctx.symbols) | slice_names(gs)
+            for extended in (False, True):
+                for sl in slices(ctx, names_g, extended):
+                    ok = True
+                    for g in gs:
+                        terms = leading_terms(g, sl, values, ranges)
+                        if terms is None or not tends_to_minus_infinity(terms, above):
+                            ok = False
+                            break
+                    if ok:
+                        return f"witness: {sl.label()}"
     return None
 
 
@@ -868,6 +956,12 @@ def _key_tex(key: Key) -> str:
         return "1"
     parts = []
     for v, (a, b, g) in key:
+        if is_tower(v):
+            from .growth import tower_inner
+
+            name = f"2^{{{_growth_tex(tower_inner(v))}}}"
+            parts.append(name if a == 1 else f"({name})^{{{_frac_tex(a)}}}")
+            continue
         name = v if len(v) == 1 else f"\\mathit{{{v}}}"
         for power, tex in ((a, name), (b, f"\\log {name}"), (g, f"\\log\\log {name}")):
             if power == 0:
@@ -942,7 +1036,7 @@ def explain(a: Bound | Analysed, b: Bound | Analysed, ctx: Context, mode: str = 
                 step: dict = {"term": _growth_tex(ta.hi), "covered_by": _growth_tex(tb.lo) if tb.lo is not None else "f"}
                 if ta.unspecified is None and tb.unspecified is None and tb.lo is not None:
                     a_hi, b_lo = (ta.hi, tb.lo) if mode == "ostar" else (ta.hi + ta.hidden, tb.lo + tb.hidden)
-                    d = bounded_below(_reduce(b_lo, ctx, mode) - _reduce(a_hi, ctx, mode), ctx)
+                    d = bounded_below(pair_diff(_reduce(b_lo, ctx, mode), _reduce(a_hi, ctx, mode)), ctx)
                     step["certificates"] = [_cert_summary(c, ctx) for c in d.certificates]
                 else:
                     step["rule"] = "B3: an explicit bound in the same parameters beats f(k)"
