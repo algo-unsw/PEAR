@@ -278,7 +278,7 @@ Encyclopedia look, for desktop and mobile. See `DESIGN.md` and `../design/`.
 ## Licensing and citation
 
 - Data: CC0. Code (site, scripts, curator skill): MIT.
-- A "How to cite" page, and a stable, citable link for every entry.
+- A "How to cite" page, and a stable, citable link for every entry. Citation of a page (decided 1 December 2026): Serge Gaspers, “<Problem>”, *PEAR: Parameterized and Exact Algorithms and Reductions*, data of <date>, <URL>.
 
 ## Phased build
 

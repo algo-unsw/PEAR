@@ -109,7 +109,7 @@ eleventyComputed:
 {%- endif %}
 {%- for g in node.overview %}
 <div class="ov-group"{% if g.only_optional %} data-only-optional hidden{% endif %}>
-<h3>{{ g.heading | mathtext | safe }} {% for s in g.symbols_tex %}{{ s | tex | safe }}{% if not loop.last %} and {% endif %}{% endfor %}</h3>
+<h3>{{ g.heading | mathtext | safe }}</h3>
 {%- for e in g.entries %}
 <div class="ov-entry" data-all="{{ '1' if e.in_all else '0' }}"{% if e.optional %} data-optional="{{ e.members | join(' ') }}" hidden{% endif %}{% if e.only_all %} data-only-all hidden{% endif %}{% if e.beaten_by.length %} data-beaten-by="{{ e.beaten_by | join(' ') }}"{% endif %}>
 {%- if e.lines.length == 1 %}{% set l = e.lines[0] %}{% set r = l.row %}
@@ -232,6 +232,11 @@ eleventyComputed:
 </h2>
 <p><b>Input:</b> {{ v.input | lcfirst | mathtext | safe }}</p>
 {% if v.question %}<p style="margin-top: 2px"><b>Question:</b> {{ v.question | lcfirst | mathtext | safe }}</p>{% else %}<p style="margin-top: 2px"><b>Goal:</b> {{ v.goal | lcfirst | mathtext | safe }}</p>{% endif %}
+{% if v.undefined_parameters.length %}<ul class="plain params-used">
+{%- for q in v.undefined_parameters %}
+<li>{{ q.tex | tex | safe }} is {{ q.meaning | mathtext | safe }}.</li>
+{%- endfor %}
+</ul>{% endif %}
 <div id="def-{{ v.id }}" hidden>
 {% if p.complexity.note %}<p style="margin-top: 12px">{{ p.complexity.note | mathtext | safe }} {{ p.complexity.refs | refs | safe }}</p>{% endif %}
 <p class="note" style="margin-top: 8px">Parameters: {% for q in p.parameters %}{{ q.tex | tex | safe }} = {{ q.meaning | mathtext | safe }}{% if not loop.last %}; {% endif %}{% endfor %}.</p>
@@ -325,7 +330,8 @@ eleventyComputed:
 </div>
 </form>
 
-<p class="footer" id="cite">Cite this page: PEAR contributors, “{{ p.name }}”, <i>PEAR: Parameterized and Exact Algorithms and Reductions</i>, data of {{ pear.generated }}. <a href="{{ '/cite/' | url }}">How to cite</a></p>
+{%- set citeUrl = siteUrl + "/problems/" + p.id + "/" %}
+<p class="footer" id="cite">Cite this page: Serge Gaspers, “{{ p.name }}”, <i>PEAR: Parameterized and Exact Algorithms and Reductions</i>, data of {{ pear.generated }}, <a href="{{ citeUrl }}">{{ citeUrl }}</a>. <a href="{{ '/cite/' | url }}">How to cite</a></p>
 <p class="footer" style="margin-top: 4px">Data CC0 · code MIT · <a href="{{ ('/data/problems/' + p.id + '.json') | url }}">JSON</a></p>
 </article>
 

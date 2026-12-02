@@ -178,6 +178,7 @@ tr.extra ol.chain { margin: 0; border-left: 3px solid var(--accent); }
 .cellnote { display: block; margin-top: 4px; font-size: 14px; color: var(--muted); }
 
 ul.plain, ol.refs { margin: 0; padding-left: 22px; }
+ul.params-used { margin-top: 6px; }
 ol.refs { padding-left: 26px; font-size: 16px; }
 ol.refs li + li, ul.impls > li + li { margin-top: 6px; }
 ul.impls { margin: 0; padding-left: 22px; }
