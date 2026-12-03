@@ -10,7 +10,7 @@ Besides this list, `TODO(verify)` markers flag individual facts. Those in `data/
 
 Rule (widened by Serge on 1 December 2026): a parameter gets a lower bound $c$ when the problem is polynomial for every value below $c$ and polynomial time is not known for $c$.
 
-- **Edge Clique Cover, $k \ge 3$**: kept as decided, but it does not follow the rule ($k$ is FPT, so every fixed value is polynomial). Serge to confirm.
+- **Edge Clique Cover, $k \ge 3$**: dropped on 3 December 2026 (Serge), as it does not follow the rule; the Overview is unchanged.
 - Parameters that got no lower bound because every fixed value is polynomial (solution sizes, widths, terminals of Steiner problems, $k$ of $k$-Cut): no action unless the rule changes.
 
 ### Time–space frontiers (rulebook §9b, 23 November 2026)
