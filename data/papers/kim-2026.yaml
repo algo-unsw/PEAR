@@ -1,0 +1,10 @@
+id: kim-2026
+title: One Discrete Gaussian Sample in 2^{n/2+o(n)} Time
+authors:
+- Jiseung Kim
+versions:
+  arxiv-v1:
+    kind: preprint
+    year: 2026
+    arxiv: 2608.03220v1
+    open_access: true

@@ -1,0 +1,27 @@
+id: shortest-vector-problem--n--gao-feng-hu-2026-superlattices
+problem: shortest-vector-problem
+proved_for: decision-l2
+bound:
+  as_stated: O^*(2^{0.7314n + o(n)})
+  notation: O*
+  parameters:
+  - n
+properties:
+  randomized:
+    error: two-sided
+  space:
+    class: exponential
+    note: 'Stated (abstract): $2^{n/2+o(n)}$ space.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: gao-feng-hu-2026-superlattices
+  statements:
+    eprint:
+      statement: Abstract
+  note: 'Entered from the abstract (the PDF could not be fetched): classical randomized Euclidean SVP on full-rank lattices in $2^{E_0 n+o(n)}$ time, $E_0 = 0.73133754\ldots$, and $2^{n/2+o(n)}$ space, returning a shortest vector with high probability. Unrefereed preprint (received 3 August 2026, revised 31 August 2026), kept as bound history.'
+formal:
+  status: informal
+status: valid

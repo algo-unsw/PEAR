@@ -1,0 +1,28 @@
+id: shortest-vector-problem--n--hhan-2026-hessian
+problem: shortest-vector-problem
+proved_for: decision-l2
+bound:
+  as_stated: O^*(2^{0.603867n + o(n)})
+  notation: O*
+  parameters:
+  - n
+properties:
+  randomized:
+    error: two-sided
+  space:
+    class: exponential
+    note: 'Stated (Theorem 1.1): $2^{0.5n+o(n)}$ space. Theorem 6.11 (p. 28) states space $2^{0.60387n+o(n)}$ for Algorithm 4; we record Theorem 1.1.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: hhan-2026-hessian
+  statements:
+    arxiv-v1:
+      statement: Theorem 1.1
+      page: 2
+  note: 'Theorem 1.1: Search-SVP with probability at least $2/3$ in expected time $2^{0.603867n+o(n)}$ classically ($2^{0.541051n+o(n)}$ quantumly, with QRAM) and space $2^{0.5n+o(n)}$, up to factors polynomial in the input length. Expected time, not worst case. Unrefereed preprint (3 August 2026), superseded by Hhan, arXiv 2609.02764; kept as bound history.'
+formal:
+  status: informal
+status: valid

@@ -1,0 +1,23 @@
+id: directed-multiway-cut--k--chu-liu-lokshtanov-2026
+problem: directed-multiway-cut
+proved_for: decision
+bound:
+  as_stated: "O^*(k^{O(k)})"
+  notation: O*
+  parameters: [k]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated; educated guess: polynomial. The framework of Chitnis, Cygan, Hajiaghayi and Marx (iterative compression, important separators) with the new shadow removal procedure, derandomized with splitters; no dynamic programming table found.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: chu-liu-lokshtanov-2026
+  statements:
+    arxiv: { statement: 'Table 1 ("Directed Multiway Cut, $O^*(k^{O(k)})$, Corollary") and Section 1: the improved shadow removal step yields "a $O^*(k^{O(k)})$ time algorithm for Directed Multiway Cut", with footnote 2: "To obtain these results, it suffices to apply the directed version of our shadow removal algorithm and replace the corresponding subprocedures in their frameworks accordingly." Repeated in Section 7 (page 35). No numbered statement.', page: 4 }
+  note: 'A corollary sketched in a footnote, entered at Serge Gaspers'' request (3 December 2026). The shadow removal is derandomized with splitters (Section 1, Theorem 7), so the algorithm is deterministic. Unrefereed (arXiv v1, 15 February 2026).'
+formal: { status: informal }
+status: valid

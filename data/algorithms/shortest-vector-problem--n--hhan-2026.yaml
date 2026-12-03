@@ -22,7 +22,7 @@ source:
     arxiv-v1:
       statement: Theorem 4.1
       page: 14
-  note: 'Theorem 4.1: SVP in the Euclidean norm in $2^{n/2+o(n)}$ time and space, randomized (Monte Carlo, success probability at least $2/3$), worst-case time; polynomial factors in $n$ and the bit length are hidden (page 11). Unrefereed preprint, the last of several 2026 preprints below $2^n$ (Hhan, arXiv 2608.02478, $2^{0.6039n}$; Kim, arXiv 2608.03220; Gao, Feng and Hu, IACR ePrint 2026/1587 and 2026/1844), not entered as it beats them.'
+  note: 'Theorem 4.1: SVP in the Euclidean norm in $2^{n/2+o(n)}$ time and space, randomized (Monte Carlo, success probability at least $2/3$), worst-case time; polynomial factors in $n$ and the bit length are hidden (page 11). Unrefereed preprint, the last of several 2026 preprints below $2^n$ (Hhan, arXiv 2608.02478, $2^{0.6039n}$; Kim, arXiv 2608.03220; Gao, Feng and Hu, IACR ePrint 2026/1587 and 2026/1844), entered as bound history.'
 formal:
   status: informal
 status: valid

@@ -1,0 +1,10 @@
+id: hhan-2026-hessian
+title: Solving the Shortest Vector Problem in time 2^{0.6039n} Time via Mid-point Hessian
+authors:
+- Minki Hhan
+versions:
+  arxiv-v1:
+    kind: preprint
+    year: 2026
+    arxiv: 2608.02478v1
+    open_access: true

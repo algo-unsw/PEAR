@@ -1,0 +1,13 @@
+id: gao-feng-hu-2026-superlattices
+title: Solving the Shortest Vector Problem in 2^{0.7314n+o(n)} Time via Discrete Gaussian Sampling on Superlattices
+authors:
+- Yiming Gao
+- Yansong Feng
+- Honggang Hu
+versions:
+  eprint:
+    kind: preprint
+    venue: Cryptology ePrint Archive, Paper 2026/1587
+    year: 2026
+    url: https://eprint.iacr.org/2026/1587
+    open_access: true
