@@ -1,0 +1,21 @@
+id: directed-max-leaf-spanning-tree--k--daligault-gutin-kim-yeo-2010
+problem: directed-max-leaf-spanning-tree
+proved_for: decision
+bound:
+  as_stated: "3.72^{k} n^{O(1)}"
+  notation: O
+  parameters: [k, n]
+properties:
+  randomized: false
+  space: { class: polynomial, note: "Not stated; educated guess: polynomial. A branching algorithm (Algorithm B, Section 3), run from every possible root, with polynomial work per call; no memoization or dynamic programming found." }
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: daligault-gutin-kim-yeo-2010
+  statements:
+    arxiv-v3: { statement: "Theorem 3.2" }
+  note: 'Theorem 3.2: "Algorithm B(D, T, L) runs in time $O(3.72^k n^{O(1)})$." Directed $k$-Leaf is solved by running B(D, {x}, ∅) for every vertex $x$ (Section 3); the search tree has $O(k \alpha^k \beta^k)$ nodes with $\alpha = 1.96$, $\beta = 1.896$. Read in arXiv version 3.'
+formal: { status: informal }
+status: valid

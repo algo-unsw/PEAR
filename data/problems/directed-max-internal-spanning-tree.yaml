@@ -1,0 +1,39 @@
+id: directed-max-internal-spanning-tree
+name: Directed Max Internal Spanning Tree
+aliases: [k-Internal Out-Branching, k-IOB, Maximum Internal Out-Branching, Directed Maximum Internal Spanning Tree]
+category: networks
+complexity:
+  class: NP-complete
+  source:
+    folklore: true
+    note: "A digraph on $n$ vertices has a directed Hamiltonian path if and only if it has an out-branching with $n - 1$ internal vertices (vertices of out-degree at least 1), so Directed Hamiltonian Path is the special case $k = n - 1$; membership in NP is immediate. Zehavi (arXiv 1410.5062v3, Section 1): \"The k-IOB problem is NP-hard since it generalizes Hamiltonian Path.\""
+    reference: { paper: zehavi-2015-mixing, version: arxiv-v3, statement: "Section 1" }
+objects:
+  n: number of vertices
+  m: number of arcs
+  N: total encoding length of the input
+parameters:
+  k: { meaning: "the number of internal vertices (vertices of out-degree at least 1 in the out-branching): the integer $k$ in the input (decision, search), or the maximum number of internal vertices of an out-branching (optimisation)" }
+constraints:
+  - { constraint: "k \\le n", because: "An out-branching has at most $n - 1$ internal vertices; every instance with $k \\ge n$ is a no-instance." }
+  - { constraint: "m \\le n(n - 1)", because: "A directed graph without loops or parallel arcs has at most $n(n-1)$ arcs." }
+versions:
+  decision:
+    kind: decision
+    input: "A directed graph $D = (V, A)$ and an integer $k$."
+    question: "Does $D$ have an out-branching (a spanning tree whose arcs are all directed away from a root, the only vertex of in-degree zero) with at least $k$ internal vertices (vertices of out-degree at least 1)?"
+  optimisation:
+    kind: optimisation
+    input: "A directed graph $D = (V, A)$ that has an out-branching."
+    goal: "Find the maximum number of internal vertices (vertices of out-degree at least 1) of an out-branching of $D$."
+  search:
+    kind: search
+    input: "A directed graph $D = (V, A)$ and an integer $k$."
+    goal: "Find an out-branching of $D$ with at least $k$ internal vertices (vertices of out-degree at least 1), or report that none exists."
+default_version: decision
+shared_bounds:
+  - versions: [decision, optimisation, search]
+    because: "Binary search on $k$ and self-reducibility."
+related:
+  - { problem: max-internal-spanning-tree, relation: undirected }
+  - { problem: directed-max-leaf-spanning-tree, relation: variant }

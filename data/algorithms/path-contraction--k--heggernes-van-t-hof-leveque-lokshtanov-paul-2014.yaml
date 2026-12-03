@@ -1,0 +1,21 @@
+id: path-contraction--k--heggernes-van-t-hof-leveque-lokshtanov-paul-2014
+problem: path-contraction
+proved_for: decision
+bound:
+  as_stated: "2^{k + o(k)} + n^{O(1)}"
+  notation: O
+  parameters: [k, n]
+properties:
+  randomized: false
+  space: { class: polynomial, note: "Not stated; educated guess: polynomial. After kernelizing to at most $5k + 3$ vertices (Theorem 6), the proof of Theorem 7 enumerates small vertex sets $W$ and witness structures of the components of $G - W$ one at a time (Observation 2); no memoization or dynamic programming found." }
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: heggernes-van-t-hof-leveque-lokshtanov-paul-2014
+  statements:
+    journal: { statement: "Theorem 7" }
+  note: 'Theorem 7: "PATH CONTRACTION can be solved in time $2^{k+o(k)} + n^{O(1)}$." It kernelizes to at most $5k + 3$ vertices first (Theorem 6). Read in the Algorithmica version; arXiv version 1 states $4^{k + O(\log k)} + n^{O(1)}$ instead.'
+formal: { status: informal }
+status: valid

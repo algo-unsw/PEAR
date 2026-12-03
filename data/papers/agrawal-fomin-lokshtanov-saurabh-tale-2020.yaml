@@ -1,0 +1,21 @@
+id: agrawal-fomin-lokshtanov-saurabh-tale-2020
+title: "Path Contraction Faster than $2^n$"
+authors: [Akanksha Agrawal, Fedor V. Fomin, Daniel Lokshtanov, Saket Saurabh, Prafullkumar Tale]
+versions:
+  icalp:
+    kind: conference
+    venue: "46th International Colloquium on Automata, Languages, and Programming (ICALP 2019), LIPIcs 132, 11"
+    year: 2019
+    doi: "10.4230/LIPIcs.ICALP.2019.11"
+    open_access: true
+  journal:
+    kind: journal
+    venue: "SIAM Journal on Discrete Mathematics 34(2), pp. 1302–1325"
+    year: 2020
+    doi: "10.1137/19M1259638"
+    open_access: false
+  arxiv-v1:
+    kind: preprint
+    arxiv: "2505.13996v1"
+    year: 2025
+    open_access: true

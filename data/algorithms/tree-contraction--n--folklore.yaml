@@ -1,0 +1,19 @@
+id: tree-contraction--n--folklore
+problem: tree-contraction
+proved_for: optimisation
+bound:
+  as_stated: "O^*(2^{n})"
+  notation: O*
+  parameters: [n]
+properties:
+  randomized: false
+  space: { class: polynomial, note: "Enumerates the 2-colourings one at a time." }
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  folklore: true
+  note: 'Colour the vertices with two colours in every way, contract the connected components of each colour class, and keep the largest result that is a tree: the bags of a tree witness structure can be properly 2-coloured, since a tree is bipartite. Agrawal, Fomin, Lokshtanov, Saurabh and Tale (arXiv 2505.13996v1, Sections 1 and 5) describe this $O^\star(2^n)$ algorithm for Path Contraction and say that it "can be used to solve Tree Contraction problem".'
+formal: { status: informal }
+status: valid

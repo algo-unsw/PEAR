@@ -1,0 +1,23 @@
+id: binkele-raible-fernau-2012-directed
+title: "An Exact Exponential-Time Algorithm for the Directed Maximum Leaf Spanning Tree Problem"
+authors: [Daniel Binkele-Raible, Henning Fernau]
+versions:
+  arxiv-v2:
+    kind: preprint
+    title: "A Faster Exact Algorithm for the Directed Maximum Leaf Spanning Tree Problem"
+    arxiv: "0911.1900v2"
+    year: 2009
+    open_access: true
+  csr:
+    kind: conference
+    title: "A Faster Exact Algorithm for the Directed Maximum Leaf Spanning Tree Problem"
+    venue: "5th International Computer Science Symposium in Russia (CSR 2010), LNCS, pp. 328–339"
+    year: 2010
+    doi: "10.1007/978-3-642-13182-0_31"
+    open_access: false
+  journal:
+    kind: journal
+    venue: "Journal of Discrete Algorithms 15, pp. 43–55"
+    year: 2012
+    doi: "10.1016/j.jda.2012.03.006"
+    open_access: false

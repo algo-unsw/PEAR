@@ -1,0 +1,39 @@
+id: path-contraction
+name: Path Contraction
+aliases: [Path-Contractibility, Contraction to Paths, Path Contractibility]
+category: graphs
+complexity:
+  class: NP-complete
+  source:
+    paper: heggernes-van-t-hof-leveque-lokshtanov-paul-2014
+    statements:
+      journal: { statement: "Section 1" }
+    note: "Journal version, Section 1: \"NP-completeness of TREE CONTRACTION and PATH CONTRACTION readily follows from known results\", citing Asano and Hirata (J. Comput. Syst. Sci. 1983); Brouwer and Veldman (J. Graph Theory 1987) showed that contracting to $P_\\ell$ is NP-complete for every fixed $\\ell \\ge 4$, and a graph is $k$-contractible to a path if and only if it is contractible to $P_{n-k}$."
+objects:
+  n: number of vertices
+  m: number of edges
+  N: total encoding length of the input
+parameters:
+  k: { meaning: "the number of edge contractions: the integer $k$ in the input (decision, search), or the minimum number of edge contractions that turn $G$ into a path (optimisation)" }
+constraints:
+  - { constraint: "k \\le n", because: "A connected graph becomes a single vertex, which is a path, after $n - 1$ contractions." }
+  - { constraint: "m \\le n(n - 1)/2", because: "A simple graph has at most $n(n-1)/2$ edges." }
+versions:
+  decision:
+    kind: decision
+    input: "A connected graph $G = (V, E)$ and an integer $k$."
+    question: "Can a path be obtained from $G$ by contracting at most $k$ edges?"
+  optimisation:
+    kind: optimisation
+    input: "A connected graph $G = (V, E)$."
+    goal: "Find the minimum number of edge contractions that turn $G$ into a path (equivalently, the maximum number of vertices of a path to which $G$ can be contracted)."
+  search:
+    kind: search
+    input: "A connected graph $G = (V, E)$ and an integer $k$."
+    goal: "Find a set of at most $k$ edges of $G$ whose contraction gives a path, or report that none exists."
+default_version: decision
+shared_bounds:
+  - versions: [decision, optimisation, search]
+    because: "Binary search on $k$ and self-reducibility."
+related:
+  - { problem: tree-contraction, relation: variant }

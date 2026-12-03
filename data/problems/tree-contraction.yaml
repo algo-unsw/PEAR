@@ -1,0 +1,39 @@
+id: tree-contraction
+name: Tree Contraction
+aliases: [Tree-Contractibility, Contraction to Trees, Tree Contractibility]
+category: graphs
+complexity:
+  class: NP-complete
+  source:
+    paper: heggernes-van-t-hof-leveque-lokshtanov-paul-2014
+    statements:
+      journal: { statement: "Section 1" }
+    note: "Journal version, Section 1: \"NP-completeness of TREE CONTRACTION and PATH CONTRACTION readily follows from known results\"; Section 3: \"Asano and Hirata [3] showed that TREE CONTRACTION is NP-complete\" (J. Comput. Syst. Sci. 26(2), 1983)."
+objects:
+  n: number of vertices
+  m: number of edges
+  N: total encoding length of the input
+parameters:
+  k: { meaning: "the number of edge contractions: the integer $k$ in the input (decision, search), or the minimum number of edge contractions that turn $G$ into a tree (optimisation)" }
+constraints:
+  - { constraint: "k \\le n", because: "A connected graph becomes a single vertex, which is a tree, after $n - 1$ contractions." }
+  - { constraint: "m \\le n(n - 1)/2", because: "A simple graph has at most $n(n-1)/2$ edges." }
+versions:
+  decision:
+    kind: decision
+    input: "A connected graph $G = (V, E)$ and an integer $k$."
+    question: "Can a tree be obtained from $G$ by contracting at most $k$ edges?"
+  optimisation:
+    kind: optimisation
+    input: "A connected graph $G = (V, E)$."
+    goal: "Find the minimum number of edge contractions that turn $G$ into a tree (equivalently, the maximum number of vertices of a tree to which $G$ can be contracted)."
+  search:
+    kind: search
+    input: "A connected graph $G = (V, E)$ and an integer $k$."
+    goal: "Find a set of at most $k$ edges of $G$ whose contraction gives a tree, or report that none exists."
+default_version: decision
+shared_bounds:
+  - versions: [decision, optimisation, search]
+    because: "Binary search on $k$ and self-reducibility."
+related:
+  - { problem: path-contraction, relation: variant }
