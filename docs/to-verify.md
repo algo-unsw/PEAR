@@ -23,7 +23,7 @@ Read the paper; record the theorem; check the bound, the problem version, random
 
 None.
 
-## 3. Marked unverified (13)
+## 3. Marked unverified (14)
 
 Shown in Details only, never in the Overview.
 
@@ -38,10 +38,11 @@ Shown in Details only, never in the Overview.
 - paper `robson-2001`: Finding a maximum independent set in time $O(2^{n/4})$
 - paper `scheffler-1994`: A Practical Linear Time Algorithm for Disjoint Paths in Graphs with Bounded Tree-width
 - paper `sukruth-2026`: Subexponential parameterized algorithms from the claimed refutation of ETH
+- paper `wu-wang-2026`: Counting Feedback Vertex Sets of All Sizes in Subexponential Time, Conditionally
 - paper `yamano-shibuya-2026`: Faster Exact Algorithms for 3- and 4-Coloring: Deterministic Improvements and Further Randomized Speedups
 - paper `zamir-2026`: k-Coloring is Faster than Computing the Chromatic Number
 
-## 4. `TODO(verify)` markers (107)
+## 4. `TODO(verify)` markers (109)
 
 | Record | Field | Text |
 | --- | --- | --- |
@@ -108,6 +109,7 @@ Shown in Details only, never in the Overview.
 | `set-packing--k--zehavi-2015` | `properties.space.note` | …sets with divide-and-color and "balanced cutting"), which are stored families of partial solutions of exponential size. TODO(verify) by Serge. |
 | `sharp-3-coloring--n--furer-kasiviswanathan-2005` | `properties.space.note` | …n's algorithm (cited as $O(1.2025^n)$), which can be replaced by any polynomial-space algorithm faster than $1.7702^n$. TODO(verify) by Serge. |
 | `sharp-3-sat--sb-forest--gaspers-szeider-2012-treewidth` | `source.note` | …e algorithm counts the satisfying assignments of any CNF formula, so it applies to 3-CNF formulas, the input of #3-SAT. TODO(verify): that the function of $k$ is computable. |
+| `sharp-feedback-vertex-set--n--wu-wang-2026` | `source.note` | … October 2026 version), which the authors assume rather than reprove; it is not covered by OpenAI's Lean formalization. TODO(verify): how to record this dependence (Serge to decide: a note only, `uses` of an OpenAI entry, or a hypothesis en… |
 | `sharp-independent-set--n--junosza-szaniawski-tuczynski-2015-max-degree-3` | `source.note` | …graphs, which the entered general bound beats. Read in arXiv v1 (28 March 2015), 27 November 2026; unrefereed preprint. TODO(verify): whether it has been published. |
 | `sparsest-cut--tw--javadi-nikabadi-2019` | `source.note` | …since 26 November 2026). The stated time presumably counts arithmetic on weights as unit cost (the paper does not say). TODO(verify): the join-node recurrence as printed in arXiv v2 reads $A_j$ twice where one would expect the tables of bot… |
 | `subgraph-isomorphism--k-tw--fomin-lokshtanov-raman-2009` | `source.note` | …proof starts from a nice tree decomposition of $F$ (computable for a $k$-vertex graph by an exact treewidth algorithm). TODO(verify): read Theorem 1 in the PDF (only read through a text extraction). |
@@ -148,6 +150,7 @@ Shown in Details only, never in the Overview.
 | `partition-into-triangles` | `complexity.source.note` | … immediate). The general problem is Garey and Johnson's GT11 (as cited for Triangle Packing and Cycle Packing in PEAR). TODO(verify): Wikipedia's choice of source (Wikipedia was not fetched). |
 | `planar-vertex-deletion` | `complexity.source.note` | …d Yannakakis ("The node-deletion problem for hereditary properties is NP-complete", J. Comput. Syst. Sci. 20(2), 1980). TODO(verify): Serge to choose whether to cite Lewis–Yannakakis directly (no open copy checked here; it would need three … |
 | `qbf` | `complexity.source.note` | …edia's article, read in the Wikiwand mirror, gives no citation for the theorem itself; its proof follows Sipser (2006). TODO(verify): whether to cite the original or the textbook. |
+| `sharp-feedback-vertex-set` | `complexity.source.note` | Membership in #P is immediate. TODO(verify): no source found for undirected graphs. Perrot, "On the complexity of counting feedback arc sets" (arXiv:1909.03339v2, Section 5), shows that counting feedback vertex sets of a given size, and in … |
 | `sharp-independent-set` | `complexity.source.note` | …117/2017/09/dg00b.pdf) state it is #P-complete even on line graphs, citing Valiant 1979. Membership in #P is immediate. TODO(verify): add a paper file provan-ball-1983 with three attestations that cite it, or cite valiant-1979 as Wikipedia … |
 | `subgraph-isomorphism` | `complexity.source.note` | …plete. Wikipedia cites Cook (1971), whose Theorem 2 lists {subgraph pairs} among the sets P-reducible to {tautologies}. TODO(verify): switch to cook-1971 with a third independent attestation. |
 | `target-set-selection` | `complexity.source.note` | …ex Cover with thresholds $\mathrm{thr}(v) = \deg(v)$ (`vertex-cover--to--target-set-selection`) also shows NP-hardness. TODO(verify): Serge to choose the source to cite (Chen, SIAM J. Discrete Math. 2009, or Centeno et al., Theoret. Comput.… |

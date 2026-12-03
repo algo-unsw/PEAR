@@ -1,0 +1,25 @@
+id: sharp-feedback-vertex-set
+name: "#Feedback Vertex Set"
+aliases: ["#FVS", "Counting Feedback Vertex Sets", "#Induced Forests"]
+category: graphs
+complexity:
+  class: "#P-hard"
+  source:
+    folklore: true
+    note: "Membership in #P is immediate. TODO(verify): no source found for undirected graphs. Perrot, \"On the complexity of counting feedback arc sets\" (arXiv:1909.03339v2, Section 5), shows that counting feedback vertex sets of a given size, and in total, is #P-complete in directed graphs (through the line digraph of a #P-complete feedback arc set count); the undirected case still needs a source. Draft definition (3 December 2026), awaiting Serge's agreement."
+objects:
+  n: number of vertices
+  m: number of edges
+  N: total encoding length of the input
+parameters: {}
+constraints:
+  - { constraint: "m \\le n(n - 1)/2", because: "A simple graph has at most $n(n-1)/2$ edges." }
+versions:
+  counting:
+    kind: counting
+    input: "A graph $G = (V, E)$."
+    goal: "Find, for every $k \\in \\{0, \\dots, n\\}$, the number of sets $S \\subseteq V$ with $|S| = k$ such that $G - S$ has no cycle."
+default_version: counting
+related:
+  - { problem: feedback-vertex-set, relation: counting }
+review: { approved_by: null, date: null }

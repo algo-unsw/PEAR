@@ -20,6 +20,10 @@ Rule (widened by Serge on 1 December 2026): a parameter gets a lower bound $c$ w
 
 ## To do
 
+### Suggestions from the site (GitHub issues)
+
+- Issue #45 (3 December 2026): [arXiv:2611.02548](https://arxiv.org/abs/2611.02548), Wu and Wang, entered as `sharp-feedback-vertex-set--n--wu-wang-2026` (Theorem 1, conditional on Hypothesis 1 = Theorem D.1 of [OpenAI's ETH preprint](https://github.com/openai/math/blob/main/preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026/paper.pdf)). Decide: the draft #Feedback Vertex Set definition (all sizes); how to record the dependence on Theorem D.1 (note, `uses`, or a hypothesis entry); a #P-hardness source for undirected graphs (Perrot, [arXiv:1909.03339](https://arxiv.org/abs/1909.03339), Section 5, covers digraphs only). Not entered: Theorem 8 and Corollaries 9–10 (induced trees and paths, sparse Hamilton cycles, forests, Steiner edge-trees), which have no catalogue problems.
+
 ### Papers to read (Serge, 26 November 2026)
 
 Preprints flagged by Serge, read in arXiv v1 on 30 November 2026. Four were entered on 1 December 2026 after Serge agreed the definitions (Directed Multiway Cut; Closest and Shortest Vector Problem; Euclidean $k$-Means, with Tan's small-dimension result under the condition $d = (\log n)^{o(1)}$; #Linear Extensions and Jump Number, posets given as a graph). Still open:
