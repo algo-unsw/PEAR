@@ -4,7 +4,7 @@ authors: [Fedor V. Fomin, Kjartan Høie]
 versions:
   journal:
     kind: journal
-    venue: "Information Processing Letters 97(5), pp. 191–196"
+    venue: "Information Processing Letters 97, pp. 191–196"
     year: 2006
     doi: 10.1016/j.ipl.2005.10.012
     open_access: false

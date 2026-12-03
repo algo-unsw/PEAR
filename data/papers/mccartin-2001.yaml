@@ -4,7 +4,7 @@ authors: [Catherine McCartin]
 versions:
   journal:
     kind: journal
-    venue: "Information Processing Letters 79(2), pp. 87–92"
+    venue: "Information Processing Letters 79, pp. 87–92"
     year: 2001
     doi: 10.1016/S0020-0190(00)00172-1
     open_access: false

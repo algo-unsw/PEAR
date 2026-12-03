@@ -4,7 +4,7 @@ authors: [Jens Vygen]
 versions:
   journal:
     kind: journal
-    venue: "Information Processing Letters 111(21–22), pp. 1075–1079"
+    venue: "Information Processing Letters 111, pp. 1075–1079"
     year: 2011
     doi: 10.1016/j.ipl.2011.08.005
     open_access: false

@@ -1,0 +1,10 @@
+id: fernau-2010-weighted-hitting-set
+title: "Parameterized algorithms for d-Hitting Set: The weighted case"
+authors: [Henning Fernau]
+versions:
+  journal:
+    kind: journal
+    venue: "Theoretical Computer Science 411, pp. 1698–1713"
+    year: 2010
+    doi: 10.1016/j.tcs.2010.01.001
+    open_access: false

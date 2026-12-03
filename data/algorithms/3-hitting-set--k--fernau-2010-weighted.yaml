@@ -1,0 +1,21 @@
+id: 3-hitting-set--k--fernau-2010-weighted
+problem: 3-hitting-set
+proved_for: weighted
+bound:
+  as_stated: "O^*(2.2470^{k_w})"
+  notation: O*
+  parameters: [k_w]
+properties:
+  randomized: false
+  space: { class: polynomial, note: "Not stated; educated guess: polynomial. A search-tree algorithm with reduction rules (including a polynomial-time edge cover step); no memoization or tables found." }
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: fernau-2010-weighted-hitting-set
+  statements:
+    journal: { statement: 'Theorem 2: "Weighted 3-Hitting Set can be solved in time $O^*(2.2470^k)$."', page: 1703 }
+  note: 'The paper''s $k$ bounds the total weight of the hitting set, with weights $w \colon V \to [1, \infty)$ (Section 1), so it is $k_w$ here. Trying $k = 1, 2, \dots$ gives the minimum weight.'
+formal: { status: informal }
+status: valid

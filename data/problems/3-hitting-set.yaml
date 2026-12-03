@@ -13,6 +13,7 @@ objects:
   N: total encoding length of the input
 parameters:
   k: { meaning: "the solution size: the integer $k$ in the input (decision, search), or the minimum size of a hitting set (optimisation)" }
+  k_w: { meaning: "the solution weight: the minimum weight of a hitting set (weighted); with unit weights it is $k$", poly_bounded: false }
 constraints:
   - { constraint: "k \\le n", because: "Every instance with $k \\ge n$ is decided by checking that no set is empty." }
   - { constraint: "m \\le n^{3}", because: "There are at most $n^3$ sets of at most three elements." }
@@ -33,7 +34,7 @@ versions:
     kind: optimisation
     input: "A finite universe $U$, a family $\\mathcal{F}$ of subsets of $U$ each of size at most 3, and element weights $w \\colon U \\to \\mathbb{Z}_{\\ge 1}$."
     goal: "Find the minimum weight $\\sum_{u \\in S} w(u)$ of a set $S \\subseteq U$ that intersects every set of $\\mathcal{F}$, or report that none exists."
-    generalises: [optimisation]
+    generalises: [{ version: optimisation, parameter_map: { k_w: "k" } }]
 default_version: decision
 shared_bounds:
   - versions: [decision, optimisation, search]

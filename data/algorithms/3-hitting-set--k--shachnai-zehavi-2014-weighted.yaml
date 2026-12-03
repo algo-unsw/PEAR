@@ -1,0 +1,21 @@
+id: 3-hitting-set--k--shachnai-zehavi-2014-weighted
+problem: 3-hitting-set
+proved_for: weighted
+bound:
+  as_stated: "O^*(2.168^{k_w})"
+  notation: O*
+  parameters: [k_w]
+properties:
+  randomized: false
+  space: { class: polynomial, note: "Stated: polynomial space (Theorem 10, Corollary 11)." }
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: shachnai-zehavi-2014
+  statements:
+    arxiv-v2: { statement: 'Theorem 10: "WHS-Alg solves k-W3HS in $O^*(2.168^k)$ time and polynomial space." Corollary 11: "W3HS can be solved in $O^*(2.168^s)$ time and polynomial space."', page: 34 }
+  note: 'Here $s \le W$ is the minimum size of a solution of weight at most $W$ (Section 1). With integer weights at least 1, a solution of weight at most $W$ has size at most $W$, and trying $W = 1, 2, \dots$ gives the minimum weight $k_w$ in $O^*(2.168^{k_w})$ (as for the Vertex Cover record of the same paper). Read in arXiv v2, Appendix B.1.'
+formal: { status: informal }
+status: valid
