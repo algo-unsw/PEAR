@@ -43,7 +43,7 @@ import math
 from dataclasses import dataclass
 from fractions import Fraction
 
-from .growth import Coef, Growth, is_tower, tower_inner
+from .growth import Coef, Growth, is_polyatom, is_tower, polyatom_poly, tower_inner
 
 Growth3 = tuple[Fraction, Fraction, Fraction]  # t^a (log t)^b (log log t)^g
 UPoly = dict[Fraction, Fraction]  # Σ coef t^exponent
@@ -69,6 +69,47 @@ EXP_LABEL = "2^t"
 TOL = 1e-9
 ZERO3 = ((), F(0), F(0), F(0))  # growths are (T, a, b, g); T = () for ordinary terms
 POLY3 = ((), F(0), F(1), F(0))  # log t: a polynomial factor in log space
+# Labels of polynomial atoms along a slice (growth.py, witness forms; 3 December 2026): an atom
+# such as k - 2 is evaluated to an exact polynomial in t, named by its coefficients.
+POLY_LABELS: dict[str, UPoly] = {}
+
+
+def _poly(label: str) -> UPoly | None:
+    return MENU.get(label) or POLY_LABELS.get(label)
+
+
+def _atom_label(name: str, assign: dict[str, str]) -> str | None:
+    """The label of a polynomial atom along the slice: its polynomial in t, if that tends to
+    +∞ or is a constant at least 2 (like every variable); otherwise None (no witness)."""
+    p = _upoly(polyatom_poly(name), assign)
+    if not p or p[max(p)] <= 0 or (max(p) == 0 and p[F(0)] < 2):
+        return None
+    for lab, q in MENU.items():
+        if q == p:
+            return lab
+    return poly_label(p)
+
+
+def poly_label(p: UPoly) -> str:
+    """A label for a polynomial in t, readable as TeX (witnesses are shown on the site):
+    {2: 1/4, 0: -2} is 't^2/4 - 2'."""
+    for lab, q in MENU.items():
+        if q == p:
+            return lab
+    parts = []
+    for e, w in sorted(p.items(), reverse=True):
+        mono = "" if e == 0 else "t" if e == 1 else f"t^{{{e}}}" if e.denominator == 1 else f"t^{{{e.numerator}/{e.denominator}}}"
+        a = abs(w)
+        if not mono:
+            text = str(a)
+        elif a.denominator == 1:
+            text = mono if a == 1 else f"{a.numerator}{mono}"
+        else:
+            text = (mono if a.numerator == 1 else f"{a.numerator}{mono}") + f"/{a.denominator}"
+        parts.append(("- " if w < 0 else "+ " if parts else "") + text)
+    lab = " ".join(parts)
+    POLY_LABELS[lab] = p
+    return lab
 
 
 @dataclass(frozen=True)
@@ -85,7 +126,7 @@ class Slice:
 @functools.lru_cache(maxsize=65536)
 def _leading_var(label: str, shape: tuple[Fraction, Fraction, Fraction]) -> tuple[Growth3, float] | None:
     """Leading term of x^α (log2 x)^β (log2 log2 x)^γ for x the slice polynomial."""
-    poly = MENU[label]
+    poly = _poly(label)
     e = max(poly)
     a, b, g = shape
     if e == 0:  # a constant
@@ -108,7 +149,7 @@ def _label_growth(label: str, shape: tuple[Fraction, Fraction, Fraction]):  # no
     of t; T = ((1, 0, 0), α) for x = 2^t with α > 0 (a growing factor 2^{α t}). None if the
     leading term is outside the scale (log log log t, a decaying 2^{-t})."""
     a, b, g = shape
-    if label in MENU:
+    if _poly(label) is not None:
         got = _leading_var(label, shape)
         return None if got is None else ((), got[0], got[1])
     if label in LOG_LABELS:  # x = (log t)^e: log x = e log log t
@@ -129,7 +170,7 @@ def _merge_key(key, assign: dict[str, str]):  # noqa: ANN001, ANN202
     atom keeps its own name as its label (it is evaluated from its inner exponent)."""
     shapes: dict[str, tuple[Fraction, Fraction, Fraction]] = {}
     for v, (a, b, d) in key:
-        lab = v if is_tower(v) else assign.get(v)
+        lab = v if is_tower(v) else _atom_label(v, assign) if is_polyatom(v) else assign.get(v)
         if lab is None:
             return None
         o = shapes.get(lab)
@@ -162,10 +203,10 @@ def _slice_poly(skey) -> tuple | None:  # noqa: ANN001
     """The monomial along the slice as an exact polynomial in t, if it is one."""
     out: UPoly = {F(0): F(1)}
     for lab, (a, b, d) in skey:
-        if lab not in MENU or b or d or a < 0 or a.denominator != 1:
+        if _poly(lab) is None or b or d or a < 0 or a.denominator != 1:
             return None
         for _ in range(int(a)):
-            out = _pmul(out, MENU[lab])
+            out = _pmul(out, _poly(lab))
     return tuple(out.items())
 
 
@@ -402,10 +443,11 @@ def _upoly(g: Growth, assign: dict[str, str]) -> UPoly | None:
             return None
         poly: UPoly = {F(0): F(cs[0].value)}
         for v, (a, b, d) in key:
-            if b or d or a < 0 or a.denominator != 1 or v not in assign:
+            lab = assign.get(v)
+            if b or d or a < 0 or a.denominator != 1 or lab is None or _poly(lab) is None:
                 return None
             for _ in range(int(a)):
-                poly = _pmul(poly, MENU[assign[v]])
+                poly = _pmul(poly, _poly(lab))
         for k, w in poly.items():
             out[k] = out.get(k, F(0)) + w
     return {k: w for k, w in out.items() if w}
@@ -509,7 +551,9 @@ def slice_names(gs) -> set[str]:  # noqa: ANN001
         for key in g.terms:
             for v, _ in key:
                 if is_tower(v):
-                    out |= {w for k in tower_inner(v).terms for w, _ in k}
+                    out |= slice_names([tower_inner(v)])
+                elif is_polyatom(v):
+                    out |= polyatom_poly(v).variables()
                 else:
                     out.add(v)
     return out
@@ -536,3 +580,64 @@ def unbounded_below(g: Growth, ctx, values: dict, above: tuple = ZERO3) -> Slice
             if terms is not None and tends_to_minus_infinity(terms, above):
                 return sl
     return None
+
+
+def atom_slices(ctx, symbols, atoms) -> tuple[Slice, ...]:  # noqa: ANN001
+    """Slices along which a polynomial atom (growth.py, witness forms) stays the constant 2
+    (3 December 2026). A difference such as n^2/4 - k or n(n - 1)/2 - m separates two bounds
+    only where it is small while its parts grow (k = n^2/4 - 2), which no label of MENU gives.
+    For each atom P and each variable v that P contains only linearly, P = c v + R, v is set
+    to (2 - R)/c, the other variables as in the first round's bases (with one of them
+    changed); the slice is kept if v tends to +∞ and every constraint holds for all large t
+    (checked exactly)."""
+    if not ctx.exact_domain:
+        return ()
+    syms = tuple(sorted(v for v in symbols if not is_tower(v) and not is_polyatom(v)))
+    gaps = [large - small for small, large in ctx.domain]
+    small_side = {v for a, _ in ctx.domain for k in a.terms for v, _ in k}
+    sinks = [v for v in syms if v not in small_side]
+    bases = [{v: "t" for v in syms}]
+    for big in ("2t", "t^2"):
+        bases.append({v: (big if v in sinks else "t") for v in syms})
+    out: list[Slice] = []
+    seen: set = set()
+    for name in sorted(atoms):
+        p = polyatom_poly(name)
+        for v in sorted(p.variables()):
+            lin = ((v, (F(1), F(0), F(0))),)
+            if any(v in {w for w, _ in key} and key != lin for key in p.terms) or lin not in p.terms:
+                continue
+            (cv,) = p.terms[lin]
+            c = F(cv.value)
+            rest = Growth({k: list(cs) for k, cs in p.terms.items() if k != lin})
+            cands = []
+            for base in bases:
+                cands.append(base)
+                for w in syms:
+                    if w != v:
+                        cands += [{**base, w: lab} for lab in MENU]
+            for cand in cands:
+                cand = {w: lab for w, lab in cand.items() if w != v}
+                r = _upoly(rest, cand) if rest.terms else {}
+                if r is None:
+                    continue
+                vp = {e: -w / c for e, w in r.items()}
+                vp[F(0)] = vp.get(F(0), F(0)) + F(2) / c
+                vp = {e: w for e, w in vp.items() if w}
+                if not vp or max(vp) == 0 or vp[max(vp)] <= 0:
+                    continue
+                lab = poly_label(vp)
+                assign = {**cand, v: lab}
+                key = tuple(sorted(assign.items()))
+                if key in seen:
+                    continue
+                seen.add(key)
+                ok = True
+                for g in gaps:
+                    q = _upoly(g, assign)
+                    if q is None or not _eventually_nonneg(q):
+                        ok = False
+                        break
+                if ok:
+                    out.append(Slice(key))
+    return tuple(out)

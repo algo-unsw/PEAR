@@ -348,6 +348,83 @@ def _tower_value(node: Pow, e: Growth) -> Growth:
     return g
 
 
+# --- polynomial atoms, for witnesses only (3 December 2026) -----------------------------------
+#
+# A witness (disprove.py) needs a lower estimate of the bound that must be large and an upper
+# estimate of the other, but only along a slice, where every variable is a polynomial in t.
+# There a polynomial in the variables, such as k - 2, n^2/4 - k or m - k, is itself an exact
+# polynomial in t, so no estimate is needed. `witness_form` replaces each sum that is a
+# polynomial in the variables (with exact coefficients) by an atom, a pseudo-variable whose
+# value along a slice is that polynomial: (k - 2)^{k}, \log(m - k) and o(n(n - 1)/2 - m) then
+# need no estimate of a difference. Atoms never enter proofs (they are not free variables:
+# k - 2 may be 0), only witnesses, which reject a slice along which an atom's polynomial does
+# not tend to +∞ or stay a constant at least 2.
+
+POLYATOM = "\u2296"  # ⊖, the first character of an atom's name
+POLYATOMS: dict[str, Growth] = {}  # atom name -> its polynomial in the variables
+
+
+def is_polyatom(name: str) -> bool:
+    return name.startswith(POLYATOM)
+
+
+def polyatom_poly(name: str) -> Growth:
+    return POLYATOMS[name]
+
+
+def _polynomial_value(node: Node) -> Growth | None:
+    """The value of a sum as a polynomial in the variables with exact coefficients, if it is
+    one with at least two monomials (a single monomial needs no atom)."""
+    try:
+        g = value_growth(node)
+    except (UnsupportedBound, ZeroDivisionError, ValueError):
+        return None
+    if len(g.terms) < 2 or not any(g.terms):
+        return None
+    for key, cs in g.terms.items():
+        if len(cs) != 1 or cs[0].kind != "exact" or cs[0].shift:
+            return None
+        for v, (a, b, d) in key:
+            if is_tower(v) or is_polyatom(v) or b or d or a < 0 or a.denominator != 1:
+                return None
+    return g
+
+
+def _atomize(node: Node) -> Node:
+    if isinstance(node, Add):
+        g = _polynomial_value(node)
+        if g is not None:
+            name = POLYATOM + hashlib.sha256(repr(_gkey(g)).encode()).hexdigest()[:12]
+            POLYATOMS[name] = g
+            return Var(name)
+        return Add(tuple((s, _atomize(t)) for s, t in node.terms))
+    if isinstance(node, Mul):
+        return Mul(tuple(_atomize(f) for f in node.factors))
+    if isinstance(node, Div):
+        return Div(_atomize(node.num), _atomize(node.den))
+    if isinstance(node, Pow):
+        return Pow(_atomize(node.base), _atomize(node.exp))
+    if isinstance(node, Log):
+        return Log(_atomize(node.arg), node.power, node.base)
+    if isinstance(node, (Sqrt, Fact, Bell)):
+        return type(node)(_atomize(node.arg))
+    if isinstance(node, Asym):
+        return Asym(node.kind, _atomize(node.arg))
+    if isinstance(node, Binom):
+        return Binom(_atomize(node.top), _atomize(node.bot))
+    return node
+
+
+def witness_form(b: Bound) -> Bound:
+    """b with its polynomial sums replaced by atoms (above); the top-level sum of terms stays."""
+    e = b.expr
+    if isinstance(e, Add):
+        e = Add(tuple((s, _atomize(t)) for s, t in e.terms))
+    else:
+        e = _atomize(e)
+    return Bound(b.notation, e, b.family)
+
+
 def _exact_log(node: Node) -> Growth | None:
     """log2 of a product of variables and positive numbers, which needs no estimate."""
     factors = node.factors if isinstance(node, Mul) else (node,)
