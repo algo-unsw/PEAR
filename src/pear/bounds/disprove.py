@@ -67,6 +67,8 @@ MENU: dict[str, UPoly] = {
 LOG_LABELS: dict[str, Fraction] = {"log t": F(1), "sqrt log t": F(1, 2)}
 EXP_LABEL = "2^t"
 TOL = 1e-9
+ZERO3 = ((), F(0), F(0), F(0))  # growths are (T, a, b, g); T = () for ordinary terms
+POLY3 = ((), F(0), F(1), F(0))  # log t: a polynomial factor in log space
 # Labels of polynomial atoms along a slice (growth.py, witness forms; 3 December 2026): an atom
 # such as k - 2 is evaluated to an exact polynomial in t, named by its coefficients.
 POLY_LABELS: dict[str, UPoly] = {}
@@ -105,11 +107,9 @@ def poly_label(p: UPoly) -> str:
         else:
             text = (mono if a.numerator == 1 else f"{a.numerator}{mono}") + f"/{a.denominator}"
         parts.append(("- " if w < 0 else "+ " if parts else "") + text)
-    lab = " ".join(parts).replace("+ ", "+ ", 1)
+    lab = " ".join(parts)
     POLY_LABELS[lab] = p
     return lab
-ZERO3 = ((), F(0), F(0), F(0))  # growths are (T, a, b, g); T = () for ordinary terms
-POLY3 = ((), F(0), F(1), F(0))  # log t: a polynomial factor in log space
 
 
 @dataclass(frozen=True)
