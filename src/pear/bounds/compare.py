@@ -32,9 +32,12 @@ from .growth import (
     UnsupportedBound,
     bound_terms,
     is_monotone,
+    is_polyatom,
     is_tower,
+    polyatom_poly,
     tower_unknown,
     value_growth,
+    witness_form,
 )
 
 ALWAYS_POLY = frozenset({"n", "m", "N"})
@@ -310,7 +313,11 @@ def _hidden(key: Key, ctx: Context, mode: str) -> bool:
     var, (a, b, d) = key[0]
     if a != 0:
         return False
-    if not ctx.poly_bounded(var):
+    if is_polyatom(var):  # a polynomial in the variables (witnesses only)
+        poly_bounded = all(ctx.poly_bounded(v) for v in polyatom_poly(var).variables())
+    else:
+        poly_bounded = ctx.poly_bounded(var)
+    if not poly_bounded:
         # A number given in binary has log x <= N, so polylog(x) is polynomial in N even
         # when x itself is not (e.g. log t for Subset Sum's target t).
         return b == 0 and d <= 1
@@ -812,16 +819,46 @@ def _fraction_text(p: Fraction) -> str:
 # --- disproof: witnesses that A is not at most B (bounds §5) -----------------------------
 
 
+_WITNESS_FORMS: dict[Bound, Analysed] = {}
+
+
+def _witness_analysed(a: Analysed) -> Analysed:
+    """A with its polynomial sums as atoms (growth.witness_form), for witnesses only."""
+    got = _WITNESS_FORMS.get(a.bound)
+    if got is None:
+        from .display import hide_constants
+
+        b = a.bound
+        plain = witness_form(Bound(b.notation, hide_constants(b.expr, Context()), b.family))
+        try:
+            got = Analysed(a.bound, tuple(bound_terms(plain)), a.fixed)
+        except UnsupportedBound:
+            got = Analysed(a.bound, None, a.fixed)
+        _WITNESS_FORMS[a.bound] = got
+    return got
+
+
 def refuted(a: Analysed, b: Analysed, ctx: Context, mode: str) -> str | None:
     """Why A ⪯ B fails, if it can be shown: a rule (B3, fixed parameters) or a slice of the
     domain along which some term of A outgrows every term of B (faster than any polynomial
-    in O* mode)."""
-    from .disprove import POLY3, ZERO3, leading_terms, slice_names, slices, tends_to_minus_infinity
+    in O* mode). If the normal forms give none, the witness forms are tried, with polynomial
+    sums such as k - 2 or m - k evaluated exactly along the slice (3 December 2026): they
+    give lower estimates where the normal form has none, as for (k - 2)^{k} or \\log(m - k)."""
+    got = _refuted(a, b, ctx, mode)
+    if got is None:
+        wa, wb = _witness_analysed(a), _witness_analysed(b)
+        if (wa.terms, wb.terms) != (a.terms, b.terms):
+            got = _refuted(wa, wb, ctx, mode)
+    return got
 
-    if a.terms is None or b.terms is None:
-        return None
+
+def _refuted(a: Analysed, b: Analysed, ctx: Context, mode: str) -> str | None:
+    from .disprove import POLY3, ZERO3, atom_slices, leading_terms, slice_names, slices, tends_to_minus_infinity
+
     if a.fixed != b.fixed:
         return "fixed parameters differ (bounds §2)"
+    if a.terms is None or b.terms is None:
+        return None
     if any(t.unspecified is not None for t in a.terms):
         return "f(k) beats nothing (B3)"
     if any(t.unspecified is not None for t in b.terms):
@@ -862,6 +899,12 @@ def refuted(a: Analysed, b: Analysed, ctx: Context, mode: str) -> str | None:
                             ok = False
                             break
                     if ok:
+                        return f"witness: {sl.label()}"
+            atoms = {v for g in gs for key in g.terms for v, _ in key if is_polyatom(v)}
+            if atoms:
+                for sl in atom_slices(ctx, names_g, atoms):
+                    if all((terms := leading_terms(g, sl, values, ranges)) is not None
+                           and tends_to_minus_infinity(terms, above) for g in gs):
                         return f"witness: {sl.label()}"
     return None
 
