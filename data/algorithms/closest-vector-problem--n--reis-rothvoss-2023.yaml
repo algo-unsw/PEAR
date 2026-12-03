@@ -1,0 +1,23 @@
+id: closest-vector-problem--n--reis-rothvoss-2023
+problem: closest-vector-problem
+proved_for: decision-lp
+bound:
+  as_stated: "(\\log n)^{O(n)} N^{O(1)}"
+  notation: O
+  parameters: [n, N]
+properties:
+  randomized: true
+  space:
+    class: exponential
+    note: "Not stated; educated guess: exponential. It follows Dadush's framework (Dadush 2012, 2019), whose subroutines (computing a stable filtration in $2^{O(n)}$ time, Theorem 50, and lattice enumeration in subspaces) are not known to work in polynomial space."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: reis-rothvoss-2023
+  statements:
+    arxiv-v5: { statement: 'Theorem 5: "Given a convex body $K \subseteq r B_2^n$ represented by a separation oracle and a lattice $\Lambda = \Lambda(B)$, there is a randomized algorithm that with high probability finds a point in $K \cap \Lambda$ or correctly decides that there is none. The running time is $(\log(2n))^{O(n)}$ times a polynomial in $\log(r)$ and the encoding length of $B$."', page: 5 }
+  note: 'A combination written by the site (approved by Serge Gaspers, 3 December 2026; the paper states the application to integer programming, Corollary 6, not to CVP): apply Theorem 5 to the convex body the ball $\{x : \lVert x - t \rVert_p^p \le r\}$ (for fixed $p \ge 1$), which contains a lattice vector if and only if the answer is yes. It lies in a Euclidean ball of radius polynomial in the input numbers, and membership and a separating hyperplane (from the gradient of the norm) are computable in polynomial time. TODO(verify): Theorem 5 asks for a separation oracle; for irrational $p$-th roots the oracle is approximate, and the paper does not discuss weak oracles. Read in arXiv v5 (27 March 2026); the FOCS 2023 version was not read.'
+formal: { status: informal }
+status: valid

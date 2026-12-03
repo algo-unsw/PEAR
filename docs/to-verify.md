@@ -42,7 +42,7 @@ Shown in Details only, never in the Overview.
 - paper `yamano-shibuya-2026`: Faster Exact Algorithms for 3- and 4-Coloring: Deterministic Improvements and Further Randomized Speedups
 - paper `zamir-2026`: k-Coloring is Faster than Computing the Chromatic Number
 
-## 4. `TODO(verify)` markers (107)
+## 4. `TODO(verify)` markers (109)
 
 | Record | Field | Text |
 | --- | --- | --- |
@@ -52,6 +52,8 @@ Shown in Details only, never in the Overview.
 | `balanced-biclique--n--binkele-raible-fernau-gaspers-2010` | `source.note` | …rtex Cover). Statement and page numbers from the authors' preprint (submitted to Elsevier, 25 October 2010) at the URL; TODO(verify) that they match the published version. |
 | `capacitated-dominating-set--tcw--ganian-kim-szeider-2015` | `source.note` | …e of width at most twice the optimum, removes this condition, but its running time is not included in the stated bound (TODO(verify)). Capacitated Dominating Set is W[1]-hard parameterized by treewidth and solution size together (Dom, Loksh… |
 | `clique-width--tw--espelage-gurski-wanke-2001` | `source.note` | … most $k$ in linear time). Linear time is meant for a fixed tree-width bound; the paper gives no explicit function $f$ (TODO(verify) that the algorithm is uniform in the tree-width, as $f(tw) \cdot n$ claims). Every graph of tree-width at m… |
+| `closest-vector-problem--n--reis-rothvoss-2023-linf` | `source.note` | … numbers, and membership and a separating hyperplane (from the gradient of the norm) are computable in polynomial time. TODO(verify): Theorem 5 asks for a separation oracle; for irrational $p$-th roots the oracle is approximate, and the pap… |
+| `closest-vector-problem--n--reis-rothvoss-2023` | `source.note` | … numbers, and membership and a separating hyperplane (from the gradient of the norm) are computable in polynomial time. TODO(verify): Theorem 5 asks for a separation oracle; for irrational $p$-th roots the oracle is approximate, and the pap… |
 | `cluster-vertex-deletion--n--tsur-2019-cvd` | `source.note` | …ithm gives $O(1.477^n)$ this way, improving the previously fastest exact algorithm (Fomin et al. 2010, as cited there). TODO(verify): Serge to say whether this monotone-local-search application should instead come from the technique (add Cl… |
 | `cluster-vertex-deletion--tw--sau-souza-2020` | `source.note` | … is not shown), and the statement and proof were read in the LaTeX of the current arXiv version (v2, 8 September 2022). TODO(verify): the hidden constant in $O(tw)$ is not explicit. |
 | `crossing-number--k--lokshtanov-panolan-saurabh-2025` | `source.note` | … is mentioned. Read in the accepted manuscript (White Rose); the SODA 2025 version (extended abstract) was not checked. TODO(verify): deterministic. |

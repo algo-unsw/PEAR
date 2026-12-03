@@ -25,10 +25,14 @@ versions:
     kind: decision
     input: "Linearly independent vectors $b_1, \\dots, b_n \\in \\mathbb{Q}^n$, generating the lattice $L = \\{\\sum_i z_i b_i : z \\in \\mathbb{Z}^n\\}$, a target $t \\in \\mathbb{Q}^n$ and a rational $r$; the norm $\\ell_p$ is fixed, for a real $p \\ge 1$."
     question: "Is there a vector $v \\in L$ with $\\lVert v - t \\rVert_p^p \\le r$?"
-    generalises: [decision-l2, decision-lp-between-1-and-2]
+    generalises: [decision-l2, decision-lp-between-1-and-2, decision-lp-greater-than-2]
   decision-lp-between-1-and-2:
     kind: decision
     input: "Linearly independent vectors $b_1, \\dots, b_n \\in \\mathbb{Q}^n$, generating the lattice $L = \\{\\sum_i z_i b_i : z \\in \\mathbb{Z}^n\\}$, a target $t \\in \\mathbb{Q}^n$ and a rational $r$; the norm $\\ell_p$ is fixed, for a real $p$ with $1 < p < 2$."
+    question: "Is there a vector $v \\in L$ with $\\lVert v - t \\rVert_p^p \\le r$?"
+  decision-lp-greater-than-2:
+    kind: decision
+    input: "Linearly independent vectors $b_1, \\dots, b_n \\in \\mathbb{Q}^n$, generating the lattice $L = \\{\\sum_i z_i b_i : z \\in \\mathbb{Z}^n\\}$, a target $t \\in \\mathbb{Q}^n$ and a rational $r$; the norm $\\ell_p$ is fixed, for a real $p > 2$."
     question: "Is there a vector $v \\in L$ with $\\lVert v - t \\rVert_p^p \\le r$?"
   decision-linf:
     kind: decision
