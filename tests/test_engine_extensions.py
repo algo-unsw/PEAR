@@ -176,7 +176,7 @@ def test_constants_in_certificates_are_tex():
 def test_cache_round_trip(tmp_path, monkeypatch):
     from pear.bounds import cache
 
-    monkeypatch.setattr(cache, "STORE", {"decide": {}, "unordered": {}})
+    monkeypatch.setattr(cache, "STORE", {name: {} for name in cache.TABLES})
     monkeypatch.setattr(cache, "ENABLED", [False])
     cache.load(tmp_path)
     before = compare(P(r"O^*(2^{k})"), P(r"O^*(1.9^{n})"), CTX).value
@@ -186,7 +186,7 @@ def test_cache_round_trip(tmp_path, monkeypatch):
     (tmp_path / "comparator-stale.pickle").write_bytes(b"old")
     cache.save(tmp_path)
     assert not (tmp_path / "comparator-stale.pickle").exists()  # other code's caches are dropped
-    monkeypatch.setattr(cache, "STORE", {"decide": {}, "unordered": {}})
+    monkeypatch.setattr(cache, "STORE", {name: {} for name in cache.TABLES})
     assert cache.load(tmp_path) > 0
     assert compare(P(r"O^*(2^{k})"), P(r"O^*(1.9^{n})"), CTX).value == before
 

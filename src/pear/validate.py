@@ -98,9 +98,13 @@ def read_data_dir(data_dir: Path) -> tuple[dict[str, dict[str, Any]], Any, list[
     return raw, redirects, issues
 
 
+# libyaml's loader when PyYAML has it: the same documents, about ten times faster (3 December 2026)
+_SAFE_LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
+
+
 def _load_yaml(path: Path) -> tuple[Any, str | None]:
     try:
-        return yaml.safe_load(path.read_text(encoding="utf-8")), None
+        return yaml.load(path.read_text(encoding="utf-8"), Loader=_SAFE_LOADER), None
     except yaml.YAMLError as exc:
         return None, f"not valid YAML: {exc}"
 
