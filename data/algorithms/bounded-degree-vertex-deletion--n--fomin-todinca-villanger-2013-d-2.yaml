@@ -1,0 +1,23 @@
+id: bounded-degree-vertex-deletion--n--fomin-todinca-villanger-2013-d-2
+problem: bounded-degree-vertex-deletion
+proved_for: decision-d-2
+bound:
+  as_stated: "O(1.7347^{n})"
+  notation: O
+  parameters: [n]
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: "Not stated; educated guess: exponential. It lists all potential maximal cliques ($O(1.7347^n)$ of them, Proposition 5) and runs a dynamic programming over blocks and good triples."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: fomin-todinca-villanger-2013
+  statements:
+    arxiv-v1: { statement: 'Corollary 1: "For any fixed $t$ and regular property $P$, problem Optimal Induced Subgraph for $P$ and $t$ can be solved in $O(1.7347^n)$ time for arbitrary graphs, and in polynomial time for classes of graphs with polynomial number of minimal separators."', page: 12 }
+  note: 'A combination written by the site (approved by Serge Gaspers, 3 December 2026); the paper does not name the problem. Optimal Induced Subgraph for $P$ and $t$ asks for sets $X \subseteq F \subseteq V$ with $X$ of maximum size, $\mathrm{tw}(G[F]) \le t$ and $P(G[F], X)$. Take $t = 2$ and $P$: "$X = F$ and $G[F]$ has maximum degree at most 2", which is CMSO-expressible (every vertex has no three distinct neighbours), hence regular by Proposition 2; a graph of maximum degree at most 2 is a disjoint union of paths and cycles, of treewidth at most 2. A maximum such $F$ gives a minimum deletion set $V \setminus F$. Page 12 is the printed page of arXiv v1.'
+formal: { status: informal }
+status: valid

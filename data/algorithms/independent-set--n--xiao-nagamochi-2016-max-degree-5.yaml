@@ -1,0 +1,21 @@
+id: independent-set--n--xiao-nagamochi-2016-max-degree-5
+problem: independent-set
+proved_for: optimisation-max-degree-5
+bound:
+  as_stated: 'O^*(1.1737^{n})'
+  notation: O*
+  parameters: [n]
+properties:
+  randomized: false
+  space: { class: polynomial, note: "Not stated; educated guess: polynomial. A branching algorithm analysed by measure and conquer, with a divide-and-conquer step on vertex cuts of size at most two; no memoization or dynamic programming found." }
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: xiao-nagamochi-2016-degree-5
+  statements:
+    techreport: { statement: 'Theorem 10: "A maximum independent set in a degree-5 graph of $n$ vertices can be found in $O^*(1.1737^n)$ time."', page: 8 }
+  note: 'Read in Kyoto University Technical Report 2013-003 (11 April 2013); the FAW-AAIM 2013 and Discrete Applied Mathematics 2016 versions were not read. Deterministic branching; outputs a maximum independent set.'
+formal: { status: informal }
+status: valid

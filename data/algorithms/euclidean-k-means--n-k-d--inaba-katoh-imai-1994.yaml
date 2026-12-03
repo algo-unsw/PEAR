@@ -1,0 +1,29 @@
+id: euclidean-k-means--n-k-d--inaba-katoh-imai-1994
+problem: euclidean-k-means
+proved_for: optimisation
+bound:
+  as_stated: O(n^{d k + 1})
+  notation: O
+  parameters:
+  - n
+  - d
+  - k
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Not stated; educated guess: $n^{O(dk)}$ space, which is not polynomial when $d$ and $k$ grow. The algorithm enumerates the cells of an arrangement of $nk(k-1)/2$ algebraic surfaces in $dk$ dimensions (Theorem 3), each cell a Voronoi partition; constructing the arrangement stores its $O(n^{dk})$ cells.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: inaba-katoh-imai-1994
+  statements:
+    socg:
+      statement: Theorem 5 (1)
+      page: 335
+  note: 'Theorem 5 (1): "The $k$-clustering problem for $\mathrm{Var}^1$ can be solved in $O(n^{dk+1})$ time." $\mathrm{Var}^1$ is the sum of squared errors to the centroid, so this is Euclidean $k$-means. An optimal clustering is a Voronoi partition (Theorem 1), and the $O(n^{dk})$ Voronoi partitions are enumerated in $O(n^{dk+1})$ time (Theorem 3, p. 335). The real-number arithmetic of the arrangement is not analysed in bits.'
+formal:
+  status: informal
+status: valid

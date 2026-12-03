@@ -1,0 +1,21 @@
+id: cluster-deletion--vc--italiano-konstantinidis-papadopoulos-2025
+problem: cluster-deletion
+proved_for: weighted
+bound:
+  as_stated: "3^{vc} n"
+  notation: O
+  parameters: [vc, n]
+properties:
+  randomized: false
+  space: { class: exponential, note: "Stated in the proof of Theorem 2: \"the table requires $2^{|X|} \\cdot (n + 1)$ space\"." }
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: italiano-konstantinidis-papadopoulos-2025
+  statements:
+    journal: { statement: 'Theorem 2: "Weighted Cluster Deletion can be solved in $3^{vc} \cdot O(n)$ time, where vc is the vertex cover number of the input graph."', page: 970 }
+  note: 'Dynamic programming over subsets of a minimum vertex cover $X$ (found in $O(1.2738^{vc} + vc \cdot n)$ time). Weights are nonnegative integers, as in the weighted version here. The WALCOM 2023 version was not read.'
+formal: { status: informal }
+status: valid

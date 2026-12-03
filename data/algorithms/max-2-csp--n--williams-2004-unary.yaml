@@ -1,0 +1,24 @@
+id: max-2-csp--n--williams-2004-unary
+problem: max-2-csp
+proved_for: optimisation-unary
+bound:
+  as_stated: "O(N^{3} (3 r^{n/3})^{\\omega})"
+  notation: O
+  parameters: [N, r, n]
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Not stated; educated guess: exponential. The algorithm builds a graph on the $3 r^{n/3}$ partial assignments of the three parts of the variables and counts its triangles with matrix multiplication (as for Max 2-SAT and Max Cut).'
+  algebraic: true
+  fast_matrix_multiplication: true
+  constructive: true
+  quantum: false
+source:
+  paper: williams-2004
+  statements:
+    eccc:
+      statement: 'Theorem 3.1 with $k(n) = 3$: COUNT-2-CSP (the number of assignments satisfying exactly $N$ of the $m$ 1- and 2-constraints, domain size $d$) is in $O(\binom{N + 2}{2} [3 d^{n/3}]^{\kappa(3)})$ time, with $\kappa(3) = \omega$ by Theorem 2.1 and Proposition 2.1 (triangles counted by $\mathrm{tr}(A^3)$). Section 4.3: "If the constraints have weights describable in $O(\log m)$ bits, we could simply modify the above algorithm [...] and get runtime $O(\mathrm{poly}(m) \cdot 1.732^n)$" (for domain size 2).'
+  note: 'Written by the site (approved by Serge Gaspers, 3 December 2026, as a version with polynomially bounded scores). Shift each score function by its minimum so that all scores are nonnegative (this changes every assignment''s score by the same amount). Replace each score $s_{uv}(a, b)$ by $s_{uv}(a, b)$ copies of the 0/1 constraint $(x_u, x_v) = (a, b)$, and each unary score likewise. The scores are in unary, so there are at most $N$ constraints and every score is at most $N$. Theorem 3.1 with $k = 3$ counts the assignments of each score $N'' \le N$ in $O(N^2 (3 r^{n/3})^{\omega})$ time. The optimum is the largest $N''$ with a nonzero count, which costs a factor $N$; that is $O^*(r^{\omega n / 3})$. An optimal assignment follows by self-reducibility. The paper''s $d$ is $r$ here.'
+formal: { status: informal }
+status: valid

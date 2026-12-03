@@ -7,7 +7,7 @@ bound:
   parameters: [b, n]
 properties:
   randomized: false
-  space: { class: exponential, note: "Not stated; educated guess: exponential. Only the abstract was read; it is a dynamic program sped up from $O(\\Delta^{\\beta} \\beta n)$, presumably over subsets of the bad colors at each vertex." }
+  space: { class: exponential, note: "The conclusion (p. 500) says the space consumption of the algorithms is exponential. Dynamic programming over subsets of the bad colors at each vertex." }
   algebraic: false
   fast_matrix_multiplication: false
   constructive: true
@@ -15,7 +15,7 @@ properties:
 source:
   paper: ponta-hueffner-niedermeier-2008
   statements:
-    tamc: { statement: "Abstract" }
-  note: 'Abstract: in the uniformly weighted case (the cost depends only on the recolored vertex; the unweighted problem is the case of unit costs), the running time improves "from $O(\Delta^{\beta} \cdot \beta n)$ to $O(3^{\beta} \cdot \beta n)$", $\beta$ the number of bad colors, written $b$ here. Entered from the abstract; the full text was not read.'
+    tamc: { statement: "Theorem 2", page: 497 }
+  note: 'Theorem 2: "Uniformly weighted Convex Recoloring can be solved in $O(3^\beta \cdot \beta n)$ time for a tree with $n$ vertices and $\beta$ bad colors." In the uniformly weighted case the cost depends only on the recolored vertex; the unweighted problem is the case of unit costs. $\beta$ is written $b$ here. The proof is omitted as analogous to that of Theorem 1 (Section 2.1).'
 formal: { status: informal }
 status: valid

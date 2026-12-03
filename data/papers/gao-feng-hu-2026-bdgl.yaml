@@ -1,0 +1,13 @@
+id: gao-feng-hu-2026-bdgl
+title: 'Discrete Gaussian Sampling Meets BDGL Decoding: Solving the Shortest Vector Problem in 2^{0.5596n+o(n)} Time'
+authors:
+- Yiming Gao
+- Yansong Feng
+- Honggang Hu
+versions:
+  eprint:
+    kind: preprint
+    venue: Cryptology ePrint Archive, Paper 2026/1844
+    year: 2026
+    url: https://eprint.iacr.org/2026/1844
+    open_access: true

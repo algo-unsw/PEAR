@@ -1,6 +1,6 @@
 # Prominence signals, fetched by `python -m pear prominence fetch` (src/pear/prominence.py).
 # Generated: edit prominence/queries.yaml instead, then refetch.
-as_of: '2026-11-21'
+as_of: '2026-12-03'
 problems:
   3-coloring:
     phrases:
@@ -16,7 +16,7 @@ problems:
     openlibrary_books: 210
     google_books: null
     wikipedia_pageviews: 0
-    wikipedia_mentions: 12
+    wikipedia_mentions: 2
     stackexchange_questions: 50
   3-hitting-set:
     phrases:
@@ -743,10 +743,1017 @@ problems:
     wikipedia_pageviews: 37012
     wikipedia_mentions: 102
     stackexchange_questions: 702
+  k-path-vertex-cover:
+    phrases:
+    - k-Path Vertex Cover
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 44
+    openlibrary_books: 0
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  4-coloring:
+    phrases:
+    - 4-Coloring
+    - 4-Colouring
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 274
+    openlibrary_books: 887
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 61
+  achromatic-number:
+    phrases:
+    - Achromatic Number
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 142
+    openlibrary_books: 46
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 2
+  b-coloring:
+    phrases:
+    - b-Coloring
+    - b-Colouring
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 254
+    openlibrary_books: 401
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 4
+  balanced-biclique:
+    phrases:
+    - Balanced Biclique
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 52
+    openlibrary_books: 1
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 4
+  bipartite-dimension:
+    phrases:
+    - Bipartite Dimension
+    wikipedia_title: Bipartite dimension
+    wikipedia_section: null
+    openalex_works: 8
+    openlibrary_books: 2
+    google_books: null
+    wikipedia_pageviews: 2135
+    wikipedia_mentions: 8
+    stackexchange_questions: 2
+  book-embedding:
+    phrases:
+    - Book Embedding
+    wikipedia_title: Book embedding
+    wikipedia_section: null
+    openalex_works: 305
+    openlibrary_books: 65
+    google_books: null
+    wikipedia_pageviews: 3262
+    wikipedia_mentions: null
+    stackexchange_questions: 12
+  bounded-degree-vertex-deletion:
+    phrases:
+    - Bounded-Degree Vertex Deletion
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 10
+    openlibrary_books: 0
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  boxicity:
+    phrases:
+    - Boxicity
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 790218
+    openlibrary_books: 39
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 7
+  capacitated-dominating-set:
+    phrases:
+    - Capacitated Dominating Set
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 27
+    openlibrary_books: 1
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  capacitated-vehicle-routing:
+    phrases:
+    - Capacitated Vehicle Routing
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 3171
+    openlibrary_books: 114
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 9
+  circuit-sat:
+    phrases:
+    - Circuit Satisfiability
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 173
+    openlibrary_books: 43
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 17
+  closest-vector-problem:
+    phrases:
+    - Closest Vector Problem
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 379
+    openlibrary_books: 58
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 21
+  connected-feedback-vertex-set:
+    phrases:
+    - Connected Feedback Vertex Set
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 20
+    openlibrary_books: 2
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  connectivity-augmentation:
+    phrases:
+    - Connectivity Augmentation
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 310
+    openlibrary_books: 59
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  convex-recoloring:
+    phrases:
+    - Convex Recoloring of Trees
+    - Convex Recolouring of Trees
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 9
+    openlibrary_books: 1
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  crossing-number:
+    phrases:
+    - Crossing Number
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 2126
+    openlibrary_books: 747
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 155
+  csp:
+    phrases:
+    - Constraint Satisfaction Problem
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 8561
+    openlibrary_books: 1128
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 67
+  cycle-packing:
+    phrases:
+    - Cycle Packing
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 167
+    openlibrary_books: 32
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 3
+  defective-coloring:
+    phrases:
+    - Defective Coloring
+    - Defective Colouring
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 70
+    openlibrary_books: 106
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 1
+  densest-k-subgraph:
+    phrases:
+    - Densest k-Subgraph
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 165
+    openlibrary_books: 7
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 8
+  directed-max-internal-spanning-tree:
+    phrases:
+    - Directed Max Internal Spanning Tree
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 0
+    openlibrary_books: 0
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  directed-max-leaf-spanning-tree:
+    phrases:
+    - Directed Max Leaf Spanning Tree
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 2
+    openlibrary_books: 0
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  directed-multiway-cut:
+    phrases:
+    - Directed Multiway Cut
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 14
+    openlibrary_books: 6
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  domatic-number:
+    phrases:
+    - Domatic Number
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 306
+    openlibrary_books: 33
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 2
+  edge-clique-partition:
+    phrases:
+    - Edge Clique Partition
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 24
+    openlibrary_books: 3
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  edge-disjoint-paths:
+    phrases:
+    - Edge-Disjoint Paths
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 807
+    openlibrary_books: 468
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 89
+  eternal-vertex-cover:
+    phrases:
+    - Eternal Vertex Cover
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 33
+    openlibrary_books: 0
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 1
+  euclidean-k-means:
+    phrases:
+    - Euclidean k-Means
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 66
+    openlibrary_books: 11
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 4
+  exact-cover:
+    phrases:
+    - Exact Cover
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 295
+    openlibrary_books: 349
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 97
+  exact-satisfiability:
+    phrases:
+    - Exact Satisfiability
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 68
+    openlibrary_books: 6
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  feedback-vertex-set-in-tournaments:
+    phrases:
+    - Feedback Vertex Set in Tournaments
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 17
+    openlibrary_books: 0
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 1
+  firefighter:
+    phrases:
+    - Firefighter
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 21174
+    openlibrary_books: 71819
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 5
+  full-degree-spanning-tree:
+    phrases:
+    - Full Degree Spanning Tree
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 11
+    openlibrary_books: 4
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  graph-burning:
+    phrases:
+    - Graph Burning
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 98
+    openlibrary_books: 31
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 1
+  graph-genus:
+    phrases:
+    - Graph Genus
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 29
+    openlibrary_books: 41
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 6
+  grundy-coloring:
+    phrases:
+    - Grundy Coloring
+    - Grundy Colouring
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 58
+    openlibrary_books: 8
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  identifying-code:
+    phrases:
+    - Identifying Code
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 3213
+    openlibrary_books: 3905
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  induced-biclique:
+    phrases:
+    - Induced Biclique
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 25
+    openlibrary_books: 0
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 1
+  interval-completion:
+    phrases:
+    - Interval Completion
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 82
+    openlibrary_books: 48
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  jump-number:
+    phrases:
+    - Jump Number
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 204
+    openlibrary_books: 608
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 5
+  k-plex:
+    phrases:
+    - Maximum k-Plex
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 38
+    openlibrary_books: 3
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 1
+  locating-dominating-set:
+    phrases:
+    - Locating-Dominating Set
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 170
+    openlibrary_books: 1
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  longest-induced-path:
+    phrases:
+    - Longest Induced Path
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 44
+    openlibrary_books: 13
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 3
+  matching-cut:
+    phrases:
+    - Matching Cut
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 108
+    openlibrary_books: 968
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 3
+  max-2-csp:
+    phrases:
+    - Max 2-CSP
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 32
+    openlibrary_books: 4
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  max-2-sat:
+    phrases:
+    - Max 2-SAT
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 137
+    openlibrary_books: 53
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 15
+  max-internal-spanning-tree:
+    phrases:
+    - Maximum Internal Spanning Tree
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 29
+    openlibrary_books: 0
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  max-sat:
+    phrases:
+    - Maximum Satisfiability
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 678
+    openlibrary_books: 147
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 3
+  maximum-coverage:
+    phrases:
+    - Maximum Coverage
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 3309
+    openlibrary_books: 10340
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 45
+  maximum-edge-biclique:
+    phrases:
+    - Maximum Edge Biclique
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 45
+    openlibrary_books: 11
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 4
+  maximum-planar-subgraph:
+    phrases:
+    - Maximum Planar Subgraph
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 44
+    openlibrary_books: 29
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 2
+  metric-dimension:
+    phrases:
+    - Metric Dimension
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 1793
+    openlibrary_books: 631
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 19
+  min-ones-sat:
+    phrases:
+    - Min-Ones SAT
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 6
+    openlibrary_books: 0
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 3
+  minimum-broadcast-time:
+    phrases:
+    - Minimum Broadcast Time
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 42
+    openlibrary_books: 38
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 1
+  minimum-degree-spanning-tree:
+    phrases:
+    - Minimum Degree Spanning Tree
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 40
+    openlibrary_books: 25
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 4
+  minimum-equivalent-digraph:
+    phrases:
+    - Minimum Equivalent Digraph
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 16
+    openlibrary_books: 15
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 1
+  minimum-path-cover:
+    phrases:
+    - Path Cover
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 858
+    openlibrary_books: 413
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 44
+  nae-sat:
+    phrases:
+    - Not-All-Equal SAT
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 18
+    openlibrary_books: 11
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 3
+  one-sided-crossing-minimization:
+    phrases:
+    - One-Sided Crossing Minimization
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 29
+    openlibrary_books: 9
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  orienteering:
+    phrases:
+    - Orienteering
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 3359
+    openlibrary_books: 19730
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 7
+  paired-domination:
+    phrases:
+    - Paired Domination
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 224
+    openlibrary_books: 3
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  partition-into-triangles:
+    phrases:
+    - Partition into Triangles
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 17
+    openlibrary_books: 42
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 7
+  path-contraction:
+    phrases:
+    - Path Contraction
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 46
+    openlibrary_books: 72
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 1
+  pathwidth-one-vertex-deletion:
+    phrases:
+    - Pathwidth-One Vertex Deletion
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 8
+    openlibrary_books: 1
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  power-dominating-set:
+    phrases:
+    - Power Dominating Set
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 138
+    openlibrary_books: 0
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  proportional-approval-voting:
+    phrases:
+    - Proportional Approval Voting
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 69
+    openlibrary_books: 1
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  qbf:
+    phrases:
+    - Quantified Boolean Formula
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 708
+    openlibrary_books: 140
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 35
+  roman-domination:
+    phrases:
+    - Roman Domination
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 1043
+    openlibrary_books: 17795
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  rural-postman:
+    phrases:
+    - Rural Postman
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 307
+    openlibrary_books: 1863
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 2
+  s-club:
+    phrases:
+    - s-Club
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 247
+    openlibrary_books: 13291
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  set-packing:
+    phrases:
+    - Set Packing
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 572
+    openlibrary_books: 527
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 36
+  set-splitting:
+    phrases:
+    - Set Splitting
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 186
+    openlibrary_books: 228
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 11
+  sharp-3-coloring:
+    phrases:
+    - '#3-Coloring'
+    - '#3-Colouring'
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 725
+    openlibrary_books: 1307
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 156
+  sharp-4-coloring:
+    phrases:
+    - '#4-Coloring'
+    - '#4-Colouring'
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 274
+    openlibrary_books: 887
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 61
+  sharp-dominating-set:
+    phrases:
+    - '#Dominating Set'
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 10869
+    openlibrary_books: 758
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 229
+  sharp-independent-set:
+    phrases:
+    - '#Independent Set'
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 18354
+    openlibrary_books: 15246
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 2083
+  sharp-linear-extensions:
+    phrases:
+    - '#Linear Extensions'
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 2822
+    openlibrary_books: 1284
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 99
+  sharp-set-cover:
+    phrases:
+    - '#Set Cover'
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 4504
+    openlibrary_books: 4832
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 387
+  shortest-vector-problem:
+    phrases:
+    - Shortest Vector Problem
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 639
+    openlibrary_books: 98
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 26
+  smallest-grammar:
+    phrases:
+    - Smallest Grammar
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 47
+    openlibrary_books: 63
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 29
+  sparsest-cut:
+    phrases:
+    - Sparsest Cut
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 286
+    openlibrary_books: 23
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 20
+  survivable-network-design:
+    phrases:
+    - Survivable Network Design
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 393
+    openlibrary_books: 106
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 2
+  tanglegram-layout:
+    phrases:
+    - Tanglegram Layout
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 12
+    openlibrary_books: 1
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  target-set-selection:
+    phrases:
+    - Target Set Selection
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 129
+    openlibrary_books: 6
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  tournament-fixing:
+    phrases:
+    - Tournament Fixing
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 10
+    openlibrary_books: 2
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  tree-contraction:
+    phrases:
+    - Tree Contraction
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 125
+    openlibrary_books: 142
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 1
+  triangle-packing:
+    phrases:
+    - Triangle Packing
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 121
+    openlibrary_books: 43
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 8
+  vertex-disjoint-paths:
+    phrases:
+    - Vertex-Disjoint Paths
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 798
+    openlibrary_books: 342
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 72
 errors:
-- 429 https://www.googleapis.com/books/v1/volumes?q=%223-colorability%22&maxResults=1
-- 429 https://www.googleapis.com/books/v1/volumes?q=%223-colourability%22&maxResults=1
-- 429 https://www.googleapis.com/books/v1/volumes?q=%223-coloring+problem%22&maxResults=1
-- 429 https://www.googleapis.com/books/v1/volumes?q=%223-colouring+problem%22&maxResults=1
-- 429 https://www.googleapis.com/books/v1/volumes?q=%22graph+3-coloring%22&maxResults=1
+- 429 https://en.wikipedia.org/w/api.php?action=query&titles=4-coloring+problem&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
+- 429 https://en.wikipedia.org/w/api.php?action=query&titles=4-colouring&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
+- 429 https://en.wikipedia.org/w/api.php?action=query&titles=4-Colouring+problem&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
+- 429 https://www.googleapis.com/books/v1/volumes?q=%224-Coloring%22&maxResults=1
+- 429 https://www.googleapis.com/books/v1/volumes?q=%224-Colouring%22&maxResults=1
+- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Achromatic+number&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
+- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Achromatic+number+problem&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
+- 429 https://www.googleapis.com/books/v1/volumes?q=%22Achromatic+Number%22&maxResults=1
+- 429 https://www.googleapis.com/books/v1/volumes?q=%22b-Coloring%22&maxResults=1
+- 429 https://www.googleapis.com/books/v1/volumes?q=%22b-Colouring%22&maxResults=1
 - skipped www.googleapis.com after 5 failures in a row
+- 429 https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/B-coloring/monthly/2025120100/2026113000
+- 429 https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=%22b-Coloring%22&srwhat=text&srinfo=totalhits&srlimit=1&format=json
+- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Balanced+biclique&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
+- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Balanced+biclique+problem&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
+- 429 https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=%22Balanced+Biclique%22&srwhat=text&srinfo=totalhits&srlimit=1&format=json
+- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Bipartite+Dimension&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
+- 429 https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=%22Book+Embedding%22&srwhat=text&srinfo=totalhits&srlimit=1&format=json
+- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Bounded-degree+vertex+deletion&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
+- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Boxicity&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
+- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Boxicity+problem&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
+- 429 https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=%22Capacitated+Dominating+Set%22&srwhat=text&srinfo=totalhits&srlimit=1&format=json
+- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Capacitated+Vehicle+Routing&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
+- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Capacitated+vehicle+routing&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
+- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Capacitated+Vehicle+Routing+problem&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
+- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Capacitated+vehicle+routing+problem&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
+- skipped en.wikipedia.org after 5 failures in a row

@@ -18,6 +18,7 @@ source:
   paper: bliznets-fomin-pilipczuk-villanger-2016
   statements:
     journal: { statement: 'Theorem 1 with Section 3', page: 577 }
+    arxiv: { statement: 'Theorem 5 with Section 3', page: 7 }
   note: 'Theorem 1: "If $\Pi$ satisfies Properties (1)–(4), then there exists an algorithm which, given a graph $G$ with $n$ vertices, returns a maximum induced subgraph of $G$ belonging to $\Pi$ in time $O^*(2^{\lambda n})$ for some $\lambda < 1$, where $\lambda$ depends only on $\Pi$." Section 3 shows that chordal graphs satisfy Properties (1)–(4); the introduction states the corollary for Maximum Induced Chordal Subgraph. Its complement is a minimum chordal deletion set, so this is the search version here; the unknown $\lambda < 1$ is written $1 - \varepsilon$ (bound language, unspecified constant; Serge, 1 December 2026). Deterministic. The same statement is Theorem 5 of the ESA 2013 and arXiv versions, where $\lambda$ depends only on the clique-size bound of Property (2).'
 formal:
   status: informal

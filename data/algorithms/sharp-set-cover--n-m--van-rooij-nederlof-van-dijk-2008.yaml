@@ -1,0 +1,23 @@
+id: sharp-set-cover--n-m--van-rooij-nederlof-van-dijk-2008
+problem: sharp-set-cover
+proved_for: counting
+bound:
+  as_stated: "O(1.22670^{m + n})"
+  notation: O
+  parameters: [n, m]
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: "Not stated; educated guess: exponential. Inclusion/exclusion branching analysed by measure and conquer, which switches to a dynamic programming over a path decomposition (with $O(2^p n^{O(1)})$ states, Section 6) on sparse subinstances."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: false
+  quantum: false
+source:
+  paper: nederlof-van-rooij-van-dijk-2014
+  statements:
+    techreport: { statement: 'Proof of Theorem 6: "Algorithm 1 runs in time $O(1.22670^d)$, where $d$ is the dimension of the set cover problem instance." (Theorem 6 itself states $O(1.5048^n)$ for counting the dominating sets of every size.)', page: 15 }
+  note: 'A statement inside a proof, approved for entry by Serge Gaspers (3 December 2026). The dimension of a set cover instance is $|\mathcal{S}| + |U|$ (Section 2), $m + n$ here. Algorithm 1 solves #$\kappa$-Set Cover, the number of set covers of size $\kappa$, for all $\kappa$ at once (it returns a list), which is the counting version here. Page 15 is the PDF page of the technical report UU-CS-2008-043.'
+formal: { status: informal }
+status: valid

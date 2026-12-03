@@ -18,6 +18,8 @@ objects:
 parameters:
   k: { meaning: "the solution size: the integer $k$ in the input (decision, search), or the maximum number of vertices of an induced path (optimisation)" }
   mimw: { meaning: "the mim-width of a branch decomposition of $G$ given with the input (Vatshelle): the maximum, over the edges of the decomposition, of the size of a maximum induced matching in the bipartite graph of edges crossing the cut" }
+  vc: { shared: vertex-cover-number }
+  mw: { shared: modular-width }
 constraints:
   - { constraint: "k \\le n", because: "An induced path has at most $n$ vertices; instances with $k > n$ are no-instances." }
   - { constraint: "m \\le n(n - 1)/2", because: "A simple graph has at most $n(n-1)/2$ edges." }

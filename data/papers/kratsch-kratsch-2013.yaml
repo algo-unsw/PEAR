@@ -1,0 +1,10 @@
+id: kratsch-kratsch-2013
+title: "The Jump Number Problem: Exact and Parameterized"
+authors: [Dieter Kratsch, Stefan Kratsch]
+versions:
+  ipec:
+    kind: conference
+    venue: "Parameterized and Exact Computation (IPEC 2013), LNCS 8246, pp. 230–242"
+    year: 2013
+    doi: 10.1007/978-3-319-03898-8_20
+    open_access: false

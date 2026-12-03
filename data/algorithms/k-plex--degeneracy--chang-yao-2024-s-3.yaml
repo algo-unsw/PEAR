@@ -1,0 +1,21 @@
+id: k-plex--degeneracy--chang-yao-2024-s-3
+problem: k-plex
+proved_for: optimisation-s-3
+bound:
+  as_stated: "O(n (D d)^{4} 1.8886^{D} + m n^{4})"
+  notation: O
+  parameters: [n, m, D, d]
+properties:
+  randomized: false
+  space: { class: polynomial, note: "Not stated; educated guess: polynomial. kPlexT (Algorithm 2) runs the branch-and-bound of Algorithm 1 on one ego-network per vertex of a degeneracy ordering, then possibly on $G$; no memoization or dynamic programming found." }
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: chang-yao-2024
+  statements:
+    journal: { statement: 'Theorem 3.9: "Given a graph $G$ and an integer $k$, kPlexT runs in $O(n \times (\alpha\Delta)^{k+1} \times \gamma_k^{\alpha})$ time if [the maximum size of a $k$-plex of $G$] $\ge 2k - 1$, and in $O(n \times (\alpha\Delta)^{k+1} \times \gamma_k^{\alpha} + m \times \min\{\gamma_k^n, n^{2k-2}\})$ time otherwise."', page: 14 }
+  note: 'The paper''s $k$ is $s$ here, $\alpha$ is the degeneracy $D$ and $\Delta$ is $d$; $\gamma_3 = 1.8886$ (Lemma 3.4). Written by the site: both cases are within the stored bound, which replaces $\min\{\gamma_s^n, n^{2s-2}\}$ by $n^{2s-2}$ (the bound language cannot write a minimum with two arguments yet).'
+formal: { status: informal }
+status: valid

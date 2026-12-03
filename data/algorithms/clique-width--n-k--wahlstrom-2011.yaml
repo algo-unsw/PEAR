@@ -1,0 +1,28 @@
+id: clique-width--n-k--wahlstrom-2011
+problem: clique-width
+proved_for: search
+bound:
+  as_stated: O^*((2k + 1)^{n})
+  notation: O*
+  parameters:
+  - n
+  - k
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Stated in the proof (p. 277): a table of size $(k + 1)^{n}$ with a $k$-expression for each labelled partition of each vertex subset.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: wahlstrom-2011
+  statements:
+    journal:
+      statement: Theorem 1
+      page: 277
+  note: 'Theorem 1: "If the cliquewidth of $G$ is at most $k$, then a $k$-expression for $G$ can be found in time $O^*((2k + 1)^{n(G)})$." Dynamic programming over labelled partitions of vertex subsets, in order of increasing size; when no $k$-expression exists, the table has none for $V(G)$, so the algorithm also decides. A by-product of the graph homomorphism results, not their main topic.'
+formal:
+  status: informal
+status: valid

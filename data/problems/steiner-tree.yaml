@@ -19,6 +19,7 @@ parameters:
   t: { meaning: "the number of terminals $|T|$" }
   k: { meaning: "the solution size: the integer $k$ in the input (decision, search), or the minimum number of edges of a Steiner tree (optimisation)" }
   tw: { shared: treewidth }
+  W: { meaning: "the largest edge weight (weighted versions)", poly_bounded: false }
 constraints:
   - { constraint: "t \\le n", because: "The terminals are vertices." }
   - { constraint: "t \\le k + 1", because: "A tree with $k$ edges has $k + 1$ vertices and contains every terminal, so every instance with $t > k + 1$ is a no-instance (decision, search); for optimisation $k$ is the optimum (added 21 November 2026)." }

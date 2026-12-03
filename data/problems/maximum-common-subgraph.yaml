@@ -17,6 +17,7 @@ parameters:
   n_G: { meaning: "the number of vertices of $G$" }
   n_H: { meaning: "the number of vertices of $H$" }
   cvd: { meaning: "the sum $\\mathrm{cvd}(G) + \\mathrm{cvd}(H)$ of the cluster vertex deletion numbers of the two graphs; the cluster vertex deletion number of a graph is the minimum number of vertices whose deletion leaves a disjoint union of cliques" }
+  vc: { meaning: "the larger of the vertex cover numbers of the two graphs, $\\max(\\mathrm{vc}(G), \\mathrm{vc}(H))$; the vertex cover number of a graph is the minimum size of a set of vertices that touches every edge" }
 constraints:
   - { constraint: "k \\le n_G", because: "Every instance with $k > n_G$ is a no-instance, answered in polynomial time." }
   - { constraint: "k \\le n_H", because: "Every instance with $k > n_H$ is a no-instance, answered in polynomial time." }

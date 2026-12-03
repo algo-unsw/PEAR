@@ -177,6 +177,7 @@ class Fetcher:
         self._se_quota_out = False
         self._failures: dict[str, int] = {}  # consecutive failures per host
         self.skipped: set[str] = set()  # hosts given up on after repeated failures
+        self.article_lookup_failed = False  # the last wikipedia_article call had a failed request
 
     @staticmethod
     def _http(url: str) -> Any:
@@ -258,12 +259,16 @@ class Fetcher:
         disambiguation page: (title whose views count, section if the redirect points into a
         section of another article). For a redirect to a section, the redirect's own views count,
         and the section must share a word of at least four letters with the search phrases
-        (`words`): "Max Cut" redirects to a section of the singer Ava Max's article."""
+        (`words`): "Max Cut" redirects to a section of the singer Ava Max's article.
+        Sets `article_lookup_failed` when a request failed, so that "no article" is not
+        confused with "not known"."""
+        self.article_lookup_failed = False
         for title in candidates:
             params = {"action": "query", "titles": title, "redirects": 1, "prop": "pageprops",
                       "ppprop": "disambiguation", "format": "json"}
             r = self.get("https://en.wikipedia.org/w/api.php?" + urllib.parse.urlencode(params))
             if r is None:
+                self.article_lookup_failed = True
                 continue
             q = r.get("query", {})
             pages = list(q.get("pages", {}).values())
@@ -355,7 +360,9 @@ def fetch(data: Dataset, overrides: dict[str, Any], today: dt.date | None = None
             "openalex_works": best([f.openalex(p) for p in phrases]),
             "openlibrary_books": best([f.openlibrary(p) for p in phrases]),
             "google_books": best([f.google_books(p) for p in phrases]),
-            "wikipedia_pageviews": f.wikipedia_pageviews(title, today) if title else 0,
+            # no article: 0 views; a failed lookup: unknown (None), not 0
+            "wikipedia_pageviews": (f.wikipedia_pageviews(title, today) if title
+                                    else None if f.article_lookup_failed else 0),
             "wikipedia_mentions": best([f.wikipedia_mentions(p) for p in phrases]),
             # the first phrase only: the free quota (300 requests a day) covers 4 sites x 65 problems
             "stackexchange_questions": f.stackexchange(phrases[0]),

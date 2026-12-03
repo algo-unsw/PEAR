@@ -1,0 +1,10 @@
+id: chang-yao-2024
+title: "Maximum k-Plex Computation: Theory and Practice"
+authors: [Lijun Chang, Kai Yao]
+versions:
+  journal:
+    kind: journal
+    venue: "Proceedings of the ACM on Management of Data 2(1) (SIGMOD 2024), Article 63, pp. 63:1–63:26"
+    year: 2024
+    doi: 10.1145/3639318
+    open_access: true

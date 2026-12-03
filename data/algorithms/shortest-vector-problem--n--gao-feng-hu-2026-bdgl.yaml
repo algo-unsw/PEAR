@@ -1,0 +1,27 @@
+id: shortest-vector-problem--n--gao-feng-hu-2026-bdgl
+problem: shortest-vector-problem
+proved_for: decision-l2
+bound:
+  as_stated: O^*(2^{0.5596n + o(n)})
+  notation: O*
+  parameters:
+  - n
+properties:
+  randomized:
+    error: two-sided
+  space:
+    class: exponential
+    note: 'Stated (abstract): $2^{n/2+o(n)}$ space.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: gao-feng-hu-2026-bdgl
+  statements:
+    eprint:
+      statement: Abstract
+  note: 'Entered from the abstract (the PDF could not be fetched): randomized classical SVP in $2^{0.5596n+o(n)}$ time and $2^{n/2+o(n)}$ space; combines discrete Gaussian sampling on random superlattices with one BDGL product-code decoding layer, with no random-list assumption. Unrefereed preprint (received 31 August 2026, revised 12 September 2026), kept as bound history.'
+formal:
+  status: informal
+status: valid

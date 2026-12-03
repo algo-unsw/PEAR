@@ -1,0 +1,10 @@
+id: inaba-katoh-imai-1994
+title: Applications of weighted Voronoi diagrams and randomization to variance-based k-clustering
+authors: [Mary Inaba, Naoki Katoh, Hiroshi Imai]
+versions:
+  socg:
+    kind: conference
+    venue: "Proceedings of the Tenth Annual Symposium on Computational Geometry (SoCG 1994), pp. 332–339"
+    year: 1994
+    doi: 10.1145/177424.178042
+    open_access: false

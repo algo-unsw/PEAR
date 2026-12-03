@@ -1,0 +1,10 @@
+id: fomin-hoie-2006
+title: Pathwidth of cubic graphs and exact algorithms
+authors: [Fedor V. Fomin, Kjartan Høie]
+versions:
+  journal:
+    kind: journal
+    venue: "Information Processing Letters 97, pp. 191–196"
+    year: 2006
+    doi: 10.1016/j.ipl.2005.10.012
+    open_access: false

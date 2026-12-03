@@ -13,6 +13,14 @@ versions:
     year: 2009
     doi: 10.1007/978-3-642-04128-0_50
     open_access: false
+  techreport:
+    kind: technical-report
+    title: "Inclusion/Exclusion Meets Measure and Conquer: Exact algorithms for counting dominating sets"
+    authors: [Johan M. M. van Rooij, Jesper Nederlof, Thomas C. van Dijk]
+    venue: "Utrecht University, Department of Information and Computing Sciences, Technical Report UU-CS-2008-043"
+    year: 2008
+    url: "https://ics-archive.science.uu.nl/research/techreps/repo/CS-2008/2008-043.pdf"
+    open_access: true
   ciac:
     kind: conference
     title: "Polynomial Space Algorithms for Counting Dominating Sets and the Domatic Number"

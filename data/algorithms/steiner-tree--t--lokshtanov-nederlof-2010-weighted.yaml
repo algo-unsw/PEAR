@@ -1,0 +1,21 @@
+id: steiner-tree--t--lokshtanov-nederlof-2010-weighted
+problem: steiner-tree
+proved_for: weighted
+bound:
+  as_stated: "O^*(2^{t} W)"
+  notation: O*
+  parameters: [t, W]
+properties:
+  randomized: false
+  space: { class: polynomial, note: "Stated: polynomial space (Theorem 6.3)." }
+  algebraic: true
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: lokshtanov-nederlof-2010
+  statements:
+    stoc: { statement: 'Theorem 6.3: "The Weighted Steiner Tree problem can be solved in $O^*(2^{|T|} d)$ time and polynomial space."', page: 10 }
+  note: 'The paper''s Weighted Steiner Tree is a decision problem with weights $w \colon E \to \{1, \dots, d\}$ and a bound $t$ with $d \le t \le |V| d$, so $d$ is the largest weight $W$ here and the paper''s $t$ is the weight bound, not the number of terminals. Binary search over $t \le |V| W$ gives the optimisation version within a factor $O(\log(nW))$. The algorithm evaluates the Dreyfus–Wagner recurrence through the algebraization of Theorem 6.1 (a circuit over a ring, transformed by the discrete Fourier/zeta transform), so it decides the problem; a tree follows by self-reducibility (delete edges one at a time while the answer stays yes). Page number counts the PDF pages of the author copy.'
+formal: { status: informal }
+status: valid

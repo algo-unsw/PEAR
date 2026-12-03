@@ -1,0 +1,27 @@
+id: jump-number--k--kratsch-kratsch-2013-interval-order
+problem: jump-number
+proved_for: decision-interval-order
+bound:
+  as_stated: 'O^*(2^{k})'
+  notation: O*
+  parameters:
+  - k
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Not stated; educated guess: exponential. Dynamic programming over initial sets (downsets) of the order, with a table over them.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: kratsch-kratsch-2013
+  statements:
+    ipec:
+      statement: Theorem 2
+      page: 235
+  note: 'Second part of Theorem 2: "It can be decided in time $O^*(2^k)$ whether the jump number of an interval order is at most $k$." From the $O^*(2^w)$ algorithm and $w \le k + 1$.'
+formal:
+  status: informal
+status: valid

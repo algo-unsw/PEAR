@@ -1,0 +1,21 @@
+id: maximum-common-subgraph--vc--abu-khzam-2014
+problem: maximum-common-subgraph
+proved_for: optimisation
+bound:
+  as_stated: "O((24 vc)^{vc} (n_G + n_H)^{2.5})"
+  notation: O
+  parameters: [vc, n_G, n_H]
+properties:
+  randomized: false
+  space: { class: polynomial, note: "Not stated; educated guess: polynomial. Three successive branching phases over the vertices of the two vertex covers and their neighbourhoods, then a maximum matching in a bipartite compatibility graph per branch; no tables found." }
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: abu-khzam-2014-mcis
+  statements:
+    journal: { statement: 'End of Section 3, after Theorem 4 (which states fixed-parameter tractability only): "The total number of cases is now bounded above by: $3^{|C_1|} \times 2^{|N(C_{12})|} \times k^k \times 2^{|C_2|} \le (24k)^k$, with a total running time in $O((24k)^k (n_1 + n_2)^{2.5})$."', page: 102 }
+  note: 'The paper''s $k$ bounds the size of minimum vertex covers of both graphs ($C_1$ and $C_2$ are $k$-vertex covers of $G_1$ and $G_2$), so it is $\max(\mathrm{vc}(G), \mathrm{vc}(H))$ here; $n_1, n_2$ are $n_G, n_H$. The $(n_1 + n_2)^{2.5}$ factor is bipartite maximum matching. It finds a maximum common induced subgraph.'
+formal: { status: informal }
+status: valid

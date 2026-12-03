@@ -1,0 +1,16 @@
+id: italiano-konstantinidis-papadopoulos-2025
+title: Structural Parameterization of Cluster Deletion
+authors: [Giuseppe F. Italiano, Athanasios L. Konstantinidis, Charis Papadopoulos]
+versions:
+  walcom:
+    kind: conference
+    venue: "WALCOM: Algorithms and Computation (WALCOM 2023), LNCS"
+    year: 2023
+    doi: 10.1007/978-3-031-27051-2_31
+    open_access: false
+  journal:
+    kind: journal
+    venue: "Algorithmica 87, pp. 961–981"
+    year: 2025
+    doi: 10.1007/s00453-025-01303-1
+    open_access: false

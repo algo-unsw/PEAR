@@ -5,25 +5,22 @@ Generated from `data/` by `python -m pear verify-list`; do not edit by hand (a t
 Papers we tried and failed to read, and that have no record yet, are listed in the research notes (`unreachable/` ledger), not here.
 
 
-## 1. Entered from an abstract or title only (7)
+## 1. Entered from an abstract or title only (4)
 
 Read the paper; record the theorem; check the bound, the problem version, randomness and space; drop the `TODO(verify)` markers.
 
 | Record | Based on | Paper | Approval |
 | --- | --- | --- | --- |
-| `convex-recoloring--b--ponta-hueffner-niedermeier-2008-subset-convolution` | abstract | Speeding up Dynamic Programming for Some NP-Hard Graph Recoloring Problems ([5th International Conference on Theory and Applications of Models of Computation (TAMC 2008), LNCS, pp. 490–501](https://doi.org/10.1007/978-3-540-79228-4_43)) | not yet approved |
-| `convex-recoloring--b--ponta-hueffner-niedermeier-2008` | abstract | Speeding up Dynamic Programming for Some NP-Hard Graph Recoloring Problems ([5th International Conference on Theory and Applications of Models of Computation (TAMC 2008), LNCS, pp. 490–501](https://doi.org/10.1007/978-3-540-79228-4_43)) | not yet approved |
-| `convex-recoloring--k--bar-yehuda-feldman-rawitz-2008` | abstract | Improved Approximation Algorithm for Convex Recoloring of Trees ([Theory of Computing Systems 43(1), pp. 3–18](https://doi.org/10.1007/s00224-007-9069-7)) | not yet approved |
 | `directed-feedback-vertex-set--n--razgon-2007` | title | Computing Minimum Directed Feedback Vertex Set in O*(1.9977^n) ([Theoretical Computer Science, 10th Italian Conference (ICTCS 2007), World Scientific, pp. 70–81](https://doi.org/10.1142/9789812770998_0010)) | approved 2026-11-22 |
-| `dominating-set--k--dorn-2006-planar` | abstract | Dynamic Programming and Fast Matrix Multiplication ([14th Annual European Symposium on Algorithms (ESA 2006), LNCS, pp. 280–291](https://doi.org/10.1007/11841036_27)) | not yet approved |
-| `dominating-set--n--dorn-2006-planar` | abstract | Dynamic Programming and Fast Matrix Multiplication ([14th Annual European Symposium on Algorithms (ESA 2006), LNCS, pp. 280–291](https://doi.org/10.1007/11841036_27)) | not yet approved |
+| `shortest-vector-problem--n--gao-feng-hu-2026-bdgl` | abstract | Discrete Gaussian Sampling Meets BDGL Decoding: Solving the Shortest Vector Problem in 2^{0.5596n+o(n)} Time ([Cryptology ePrint Archive, Paper 2026/1844](https://eprint.iacr.org/2026/1844)) | not yet approved |
+| `shortest-vector-problem--n--gao-feng-hu-2026-superlattices` | abstract | Solving the Shortest Vector Problem in 2^{0.7314n+o(n)} Time via Discrete Gaussian Sampling on Superlattices ([Cryptology ePrint Archive, Paper 2026/1587](https://eprint.iacr.org/2026/1587)) | not yet approved |
 | `convex-recoloring` (complexity.source) | abstract | Quadratic Kernelization for Convex Recoloring of Trees ([13th Annual International Computing and Combinatorics Conference (COCOON 2007), LNCS, pp. 86–96](https://doi.org/10.1007/978-3-540-73545-8_11); [Algorithmica 61(2), pp. 362–388](https://doi.org/10.1007/s00453-010-9404-2)) | not yet approved |
 
 ## 2. Entered on Serge's confirmation, paper not read (0)
 
 None.
 
-## 3. Marked unverified (13)
+## 3. Marked unverified (14)
 
 Shown in Details only, never in the Overview.
 
@@ -31,6 +28,7 @@ Shown in Details only, never in the Overview.
 - paper `anthropic-2026-eth`: A $2^{o(n)}$ Time Algorithm for 3-SAT
 - paper `gaspers-2026-pathwidth`: Path Decompositions of Sparse Graphs via Gaussian Sweeps and Faster Exponential Algorithms
 - paper `gaspers-2026`: Monotone Local Search with Sample-Dependent Running Times
+- paper `kloks-2012`: A Note on Triangle Partitions
 - paper `kundu-panolan-saurabh-xue-zehavi-2026`: Reverse Reductions: From Faster SAT to Subexponential Algorithms
 - paper `meijer-2023`: 3-coloring in Time $O^*(1.3217^n)$
 - paper `openai-2026-eth`: The Exponential Time Hypothesis is False
@@ -41,7 +39,7 @@ Shown in Details only, never in the Overview.
 - paper `yamano-shibuya-2026`: Faster Exact Algorithms for 3- and 4-Coloring: Deterministic Improvements and Further Randomized Speedups
 - paper `zamir-2026`: k-Coloring is Faster than Computing the Chromatic Number
 
-## 4. `TODO(verify)` markers (107)
+## 4. `TODO(verify)` markers (110)
 
 | Record | Field | Text |
 | --- | --- | --- |
@@ -51,6 +49,9 @@ Shown in Details only, never in the Overview.
 | `balanced-biclique--n--binkele-raible-fernau-gaspers-2010` | `source.note` | …rtex Cover). Statement and page numbers from the authors' preprint (submitted to Elsevier, 25 October 2010) at the URL; TODO(verify) that they match the published version. |
 | `capacitated-dominating-set--tcw--ganian-kim-szeider-2015` | `source.note` | …e of width at most twice the optimum, removes this condition, but its running time is not included in the stated bound (TODO(verify)). Capacitated Dominating Set is W[1]-hard parameterized by treewidth and solution size together (Dom, Loksh… |
 | `clique-width--tw--espelage-gurski-wanke-2001` | `source.note` | … most $k$ in linear time). Linear time is meant for a fixed tree-width bound; the paper gives no explicit function $f$ (TODO(verify) that the algorithm is uniform in the tree-width, as $f(tw) \cdot n$ claims). Every graph of tree-width at m… |
+| `closest-vector-problem--n--reis-rothvoss-2023-linf` | `source.note` | … numbers, and membership and a separating hyperplane (from the gradient of the norm) are computable in polynomial time. TODO(verify): Theorem 5 asks for a separation oracle; for irrational $p$-th roots the oracle is approximate, and the pap… |
+| `closest-vector-problem--n--reis-rothvoss-2023` | `source.note` | … numbers, and membership and a separating hyperplane (from the gradient of the norm) are computable in polynomial time. TODO(verify): Theorem 5 asks for a separation oracle; for irrational $p$-th roots the oracle is approximate, and the pap… |
+| `cluster-deletion--nd--italiano-konstantinidis-papadopoulos-2025` | `properties.space.note` | Not stated; educated guess: polynomial. It solves integer linear programs with a number of variables bounded by a function of nd (Lenstra-type algorithms run in polynomial space); no dynamic programming over subsets found. TODO(verify) |
 | `cluster-vertex-deletion--n--tsur-2019-cvd` | `source.note` | …ithm gives $O(1.477^n)$ this way, improving the previously fastest exact algorithm (Fomin et al. 2010, as cited there). TODO(verify): Serge to say whether this monotone-local-search application should instead come from the technique (add Cl… |
 | `cluster-vertex-deletion--tw--sau-souza-2020` | `source.note` | … is not shown), and the statement and proof were read in the LaTeX of the current arXiv version (v2, 8 September 2022). TODO(verify): the hidden constant in $O(tw)$ is not explicit. |
 | `crossing-number--k--lokshtanov-panolan-saurabh-2025` | `source.note` | … is mentioned. Read in the accepted manuscript (White Rose); the SODA 2025 version (extended abstract) was not checked. TODO(verify): deterministic. |

@@ -1,0 +1,27 @@
+id: steiner-tree--t--fuchs-kern-molle-richter-rossmanith-wang-2007
+problem: steiner-tree
+proved_for: weighted
+bound:
+  as_stated: 'O^*((2 + \delta)^{t}) \text{ for every } \delta > 0'
+  notation: O*
+  parameters:
+  - t
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Not stated; educated guess: exponential. Dynamic programming over subsets of an extended terminal set (Algorithm ASC computes $T(X)$ for all small $X$ with Dreyfus–Wagner, then composes larger sets), with a table over these subsets.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: fuchs-kern-molle-richter-rossmanith-wang-2007
+  statements:
+    journal:
+      statement: Theorem 2
+      page: 496
+  note: 'Theorem 2: "For $Y \subseteq V$ and $k = |Y|$ Algorithm ASC runs in time $O^*((2 + \delta)^k)$ for any $0 < \delta < 1$ for an appropriate choice of $\varepsilon > 0$. In particular, the running time can be bounded by $O((2 + \delta)^k n^{-11 \ln(\delta)/\delta})$." Edge costs $c \colon E \to \mathbb{R}_{+}$ (Introduction); $k$ is written $t$ here. Stored as the first form, for every $\delta > 0$ (for $\delta \ge 1$ it follows from $\delta = 1/2$); the polynomial factor $n^{-11 \ln(\delta)/\delta}$ grows as $\delta \to 0$. Section 3 (p. 499) refines the polynomial factor to $(2 + \delta)^k n^{O(1/(\delta/\ln(1/\delta))^{\zeta})}$ for any $1/2 < \zeta \le 1$ and sufficiently small $\delta$; not entered.'
+formal:
+  status: informal
+status: valid
