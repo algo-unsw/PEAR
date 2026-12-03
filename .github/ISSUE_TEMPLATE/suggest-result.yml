@@ -44,6 +44,14 @@ body:
       placeholder: e.g. Dominating Set
     validations:
       required: false
+  - type: input
+    id: bound
+    attributes:
+      label: Running time (optional)
+      description: The bound and its parameter, as stated in the paper.
+      placeholder: e.g. O(2^k · n)
+    validations:
+      required: false
   - type: textarea
     id: details
     attributes:

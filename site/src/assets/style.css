@@ -188,6 +188,11 @@ ul.impls ul { margin: 2px 0 0; padding-left: 20px; font-size: 16px; list-style: 
 .submit label { display: block; font-weight: 700; }
 .submit .row { display: flex; gap: 8px; margin-top: 8px; }
 .submit input { flex: 1; min-width: 0; font: inherit; font-size: 16px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 4px; background: var(--bg); color: var(--text); }
+.submit .lead { margin: 0; font-weight: 700; }
+.submit .fields { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 12px; align-items: center; margin-top: 8px; max-width: 640px; }
+.submit .fields label { font-weight: 400; }
+.submit .row { align-items: center; }
+@media (max-width: 700px) { .submit .fields { grid-template-columns: minmax(0, 1fr); gap: 4px; } .submit .fields input { margin-bottom: 8px; } }
 .submit button, .primary {
   font: inherit; font-size: 16px; font-weight: 600; min-height: 44px; padding: 0 16px;
   border: 0; border-radius: 4px; background: var(--boxHead); color: #FFFFFF; cursor: pointer;
