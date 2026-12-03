@@ -1,0 +1,23 @@
+id: minimum-fill-in--mw--fomin-liedloff-montealegre-todinca-2014
+problem: minimum-fill-in
+proved_for: optimisation
+bound:
+  as_stated: "O^*(1.7347^{mw})"
+  notation: O*
+  parameters: [mw]
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: "Not stated; educated guess: exponential. The algorithm lists all potential maximal cliques ($O^*(4^{vc})$ or $O^*(1.7347^{mw})$ of them, Theorems 3 and 4) and runs a dynamic programming over them (Propositions 8 and 9)."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: fomin-liedloff-montealegre-todinca-2014
+  statements:
+    arxiv-v1: { statement: 'Theorem 5: "Problems Max Induced Subgraph of tw $\le t$ satisfiying $\varphi$, (Weighted) Treewidth, (Weighted) Minimum Fill-In, Treelength can be solved in time $O^*(4^{vc})$ and in time $O^*(1.7347^{mw})$."', page: 14 }
+  note: 'Minimum Fill-In is named in the theorem. The SWAT 2014 and Algorithmica 2018 versions were not read.'
+formal: { status: informal }
+status: valid

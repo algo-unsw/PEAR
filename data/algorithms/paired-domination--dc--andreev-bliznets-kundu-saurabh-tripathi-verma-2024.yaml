@@ -1,0 +1,23 @@
+id: paired-domination--dc--andreev-bliznets-kundu-saurabh-tripathi-verma-2024
+problem: paired-domination
+proved_for: optimisation
+bound:
+  as_stated: "O^*(4^{dc})"
+  notation: O*
+  parameters: [dc]
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: "Not stated; educated guess: exponential in $dc$. For each of the $2^{dc}$ subsets $D_1$ of the modulator, a dynamic programming over the vertices of the cluster graph with a table indexed by subsets $S' \\subseteq X \\setminus N[D_1]$ and $D' \\subseteq D_1$."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: andreev-bliznets-kundu-saurabh-tripathi-verma-2024
+  statements:
+    iwoca: { statement: 'Theorem 5: "Paired Domination can be solved in $O^*(4^d)$ time, where $d$ is the distance of the input graph to a cluster graph."' }
+  note: 'The proof first finds a minimum modulator to cluster graphs in $O^*(3^d)$ time, so the modulator need not be given.'
+formal: { status: informal }
+status: valid

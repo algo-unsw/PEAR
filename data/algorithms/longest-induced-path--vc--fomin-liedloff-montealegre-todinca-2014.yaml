@@ -1,0 +1,23 @@
+id: longest-induced-path--vc--fomin-liedloff-montealegre-todinca-2014
+problem: longest-induced-path
+proved_for: optimisation
+bound:
+  as_stated: "O^*(4^{vc})"
+  notation: O*
+  parameters: [vc]
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: "Not stated; educated guess: exponential. The algorithm lists all potential maximal cliques ($O^*(4^{vc})$ or $O^*(1.7347^{mw})$ of them, Theorems 3 and 4) and runs a dynamic programming over them (Propositions 8 and 9)."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: fomin-liedloff-montealegre-todinca-2014
+  statements:
+    arxiv-v1: { statement: 'Theorem 5: "Problems Max Induced Subgraph of tw $\le t$ satisfiying $\varphi$, (Weighted) Treewidth, (Weighted) Minimum Fill-In, Treelength can be solved in time $O^*(4^{vc})$ and in time $O^*(1.7347^{mw})$."', page: 14 }
+  note: 'Longest Induced Path is a case of Max Induced Subgraph of tw \$\\le t\$ satisfying \$\\varphi\$ with \$t = 1\$, \$X = F\$ and \$\\varphi\$ saying that \$G[F]\$ is a path; the paper names it among the problems this generalises (page 14, after Theorem 5). The polynomial factors are "typically between \$n^5\$ to \$n^7\$". The SWAT 2014 and Algorithmica 2018 versions were not read.'
+formal: { status: informal }
+status: valid

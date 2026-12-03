@@ -1,0 +1,25 @@
+id: paired-domination--tw--andreev-bliznets-kundu-saurabh-tripathi-verma-2024
+problem: paired-domination
+proved_for: optimisation
+bound:
+  as_stated: "O(4^{tw} n^{O(1)})"
+  notation: O
+  parameters: [tw, n]
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: "Not stated; educated guess: exponential. Dynamic programming over a nice tree decomposition with tables indexed by labellings of the bag, and subset convolution at join nodes."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+given:
+- tree-decomposition
+source:
+  paper: andreev-bliznets-kundu-saurabh-tripathi-verma-2024
+  statements:
+    iwoca: { statement: 'Theorem 3: "Given a graph $G$ of treewidth tw, Paired Domination can be solved in $O(4^{\mathrm{tw}} \cdot |V(G)|^{O(1)})$ time."' }
+  note: 'Section 3 uses "a nice tree decomposition of $G$ with an edge introduce node", so the decomposition is taken as given. The proofs are omitted: "The correctness proofs of each recurrence and running time analysis are omitted due to space constraints." Theorem 4 rules out $O^*((4 - \epsilon)^{pw})$ by pathwidth, assuming SETH (whose status is under review). It computes a minimum paired dominating set.'
+formal: { status: informal }
+status: valid

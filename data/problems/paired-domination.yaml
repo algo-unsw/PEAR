@@ -17,6 +17,8 @@ objects:
   N: total encoding length of the input
 parameters:
   k: { meaning: "the solution size: the integer $k$ in the input (decision, search), or the minimum size of a paired dominating set (optimisation)" }
+  tw: { shared: treewidth }
+  dc: { shared: distance-to-cluster }
 constraints:
   - { constraint: "k \\le n", because: "Every instance with $k \\ge n$ is a yes-instance: as no vertex is isolated, the vertex set of a maximal matching is a paired dominating set." }
   - { constraint: "m \\le n(n - 1)/2", because: "A simple graph has at most $n(n-1)/2$ edges." }
