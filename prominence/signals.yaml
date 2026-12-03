@@ -1729,31 +1729,20 @@ problems:
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 72
+  sharp-feedback-vertex-set:
+    phrases:
+    - '#Feedback Vertex Set'
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 1146
+    openlibrary_books: 147
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 40
 errors:
-- 429 https://en.wikipedia.org/w/api.php?action=query&titles=4-coloring+problem&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
-- 429 https://en.wikipedia.org/w/api.php?action=query&titles=4-colouring&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
-- 429 https://en.wikipedia.org/w/api.php?action=query&titles=4-Colouring+problem&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
-- 429 https://www.googleapis.com/books/v1/volumes?q=%224-Coloring%22&maxResults=1
-- 429 https://www.googleapis.com/books/v1/volumes?q=%224-Colouring%22&maxResults=1
-- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Achromatic+number&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
-- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Achromatic+number+problem&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
-- 429 https://www.googleapis.com/books/v1/volumes?q=%22Achromatic+Number%22&maxResults=1
-- 429 https://www.googleapis.com/books/v1/volumes?q=%22b-Coloring%22&maxResults=1
-- 429 https://www.googleapis.com/books/v1/volumes?q=%22b-Colouring%22&maxResults=1
-- skipped www.googleapis.com after 5 failures in a row
-- 429 https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/B-coloring/monthly/2025120100/2026113000
-- 429 https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=%22b-Coloring%22&srwhat=text&srinfo=totalhits&srlimit=1&format=json
-- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Balanced+biclique&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
-- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Balanced+biclique+problem&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
-- 429 https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=%22Balanced+Biclique%22&srwhat=text&srinfo=totalhits&srlimit=1&format=json
-- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Bipartite+Dimension&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
-- 429 https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=%22Book+Embedding%22&srwhat=text&srinfo=totalhits&srlimit=1&format=json
-- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Bounded-degree+vertex+deletion&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
-- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Boxicity&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
-- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Boxicity+problem&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
-- 429 https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=%22Capacitated+Dominating+Set%22&srwhat=text&srinfo=totalhits&srlimit=1&format=json
-- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Capacitated+Vehicle+Routing&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
-- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Capacitated+vehicle+routing&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
-- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Capacitated+Vehicle+Routing+problem&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
-- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Capacitated+vehicle+routing+problem&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
-- skipped en.wikipedia.org after 5 failures in a row
+- 429 https://en.wikipedia.org/w/api.php?action=query&titles=%23Feedback+Vertex+Set&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
+- 429 https://en.wikipedia.org/w/api.php?action=query&titles=%23feedback+vertex+set&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
+- 429 https://en.wikipedia.org/w/api.php?action=query&titles=%23Feedback+Vertex+Set+problem&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
+- 429 https://www.googleapis.com/books/v1/volumes?q=%22%23Feedback+Vertex+Set%22&maxResults=1
+- 429 https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=%22%23Feedback+Vertex+Set%22&srwhat=text&srinfo=totalhits&srlimit=1&format=json
