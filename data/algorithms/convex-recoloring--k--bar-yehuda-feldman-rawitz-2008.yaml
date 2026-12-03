@@ -1,0 +1,21 @@
+id: convex-recoloring--k--bar-yehuda-feldman-rawitz-2008
+problem: convex-recoloring
+proved_for: optimisation
+bound:
+  as_stated: "O(n^{2} + n k 2^{k})"
+  notation: O
+  parameters: [k, n]
+properties:
+  randomized: false
+  space: { class: exponential, note: "Not stated; educated guess: exponential. Only the abstract was read; the exact algorithm runs in $O(n^2 + n \\cdot n^* \\cdot \\Delta^{n^*+1})$ for $n^*$ colors violating convexity, which suggests dynamic programming over sets of colors at each vertex." }
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: bar-yehuda-feldman-rawitz-2008
+  statements:
+    journal: { statement: "Abstract" }
+  note: 'Abstract: an algorithm for an optimal convex recoloring in $O(n^2 + n \cdot n^* \cdot \Delta^{n^*+1})$ time, whose "parameterized complexity" is $O(n^2 + n \cdot k \cdot 2^k)$. Bodlaender et al. (Algorithmica 2011, Section 1) cite it as an exact algorithm for Convex Recoloring with this bound in $k$. Entered from the abstract; the full text was not read.'
+formal: { status: informal }
+status: valid

@@ -29,7 +29,7 @@ versions:
     kind: decision
     input: "A graph $G = (V, E)$ and an integer $k$."
     question: "Is there a set $S \\subseteq V$ with $|S| \\le k$ such that every vertex is in $S$ or has a neighbour in $S$?"
-    generalises: [decision-max-degree-3]
+    generalises: [decision-max-degree-3, decision-planar]
   optimisation:
     kind: optimisation
     input: "A graph $G = (V, E)$."
@@ -56,12 +56,26 @@ versions:
     input: "A graph $G = (V, E)$ of maximum degree at most $3$ and vertex weights $w \\colon V \\to \\mathbb{Z}_{\\ge 1}$."
     goal: "Find the minimum weight $\\sum_{v \\in S} w(v)$ of a set $S \\subseteq V$ such that every vertex is in $S$ or has a neighbour in $S$."
     generalises: [optimisation-max-degree-3]
+  decision-planar:
+    kind: decision
+    input: "A planar graph $G = (V, E)$ and an integer $k$."
+    question: "Is there a set $S \\subseteq V$ with $|S| \\le k$ such that every vertex is in $S$ or has a neighbour in $S$?"
+  optimisation-planar:
+    kind: optimisation
+    input: "A planar graph $G = (V, E)$."
+    goal: "Find the minimum size of a set $S \\subseteq V$ such that every vertex is in $S$ or has a neighbour in $S$."
+  search-planar:
+    kind: search
+    input: "A planar graph $G = (V, E)$ and an integer $k$."
+    goal: "Find a set $S \\subseteq V$ with $|S| \\le k$ such that every vertex is in $S$ or has a neighbour in $S$, or report that none exists."
 default_version: decision
 shared_bounds:
   - versions: [decision, optimisation, search]
     because: "Binary search on $k$ and self-reducibility."
   - versions: [decision-max-degree-3, optimisation-max-degree-3]
     because: "Binary search on $k$."
+  - versions: [decision-planar, optimisation-planar, search-planar]
+    because: "Binary search on $k$ and self-reducibility: a vertex $v$ is put in the solution by attaching two new pendant vertices to it, which keeps the graph planar."
 related:
   - { problem: set-cover, relation: generalisation }
   - { problem: connected-dominating-set, relation: variant }

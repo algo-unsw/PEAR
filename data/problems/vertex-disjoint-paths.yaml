@@ -30,6 +30,7 @@ versions:
     kind: decision
     input: "A graph $G = (V, E)$ and $k$ pairs $(s_1, t_1), \\dots, (s_k, t_k)$ of vertices."
     question: "Are there pairwise vertex-disjoint paths $P_1, \\dots, P_k$ such that $P_i$ connects $s_i$ and $t_i$ for every $i$?"
+    generalises: [decision-planar]
   search:
     kind: search
     input: "A graph $G = (V, E)$ and $k$ pairs $(s_1, t_1), \\dots, (s_k, t_k)$ of vertices."
@@ -39,9 +40,19 @@ versions:
     input: "A graph $G = (V, E)$ and $k$ pairs $(s_1, t_1), \\dots, (s_k, t_k)$ of vertices."
     goal: "Find the maximum size of a set $I \\subseteq \\{1, \\dots, k\\}$ for which there are pairwise vertex-disjoint paths $P_i$ ($i \\in I$) such that $P_i$ connects $s_i$ and $t_i$ for every $i \\in I$."
     generalises: [decision]
+  decision-planar:
+    kind: decision
+    input: "A planar graph $G = (V, E)$ and $k$ pairs $(s_1, t_1), \\dots, (s_k, t_k)$ of vertices."
+    question: "Are there pairwise vertex-disjoint paths $P_1, \\dots, P_k$ such that $P_i$ connects $s_i$ and $t_i$ for every $i$?"
+  search-planar:
+    kind: search
+    input: "A planar graph $G = (V, E)$ and $k$ pairs $(s_1, t_1), \\dots, (s_k, t_k)$ of vertices."
+    goal: "Find pairwise vertex-disjoint paths $P_1, \\dots, P_k$ such that $P_i$ connects $s_i$ and $t_i$ for every $i$, or report that none exist."
 default_version: decision
 shared_bounds:
   - versions: [decision, search]
     because: "Self-reducibility: delete an edge and test again; the edges that remain once no deletion keeps a yes-instance form the paths."
+  - versions: [decision-planar, search-planar]
+    because: "Self-reducibility as for general graphs: deleting an edge keeps the graph planar."
 related:
   - { problem: edge-disjoint-paths, relation: variant }

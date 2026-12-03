@@ -1,0 +1,16 @@
+id: cho-oh-oh-2023
+title: "Parameterized Algorithm for the Disjoint Path Problem on Planar Graphs: Exponential in $k^2$ and Linear in $n$"
+authors: [Kyungjin Cho, Eunjin Oh, Seunghyeok Oh]
+versions:
+  arxiv-v2:
+    kind: preprint
+    title: "Parameterized Algorithm for the Planar Disjoint Paths Problem: Exponential in $k^2$, and Linear in $n$"
+    arxiv: "2211.03341v2"
+    year: 2022
+    open_access: true
+  soda:
+    kind: conference
+    venue: "Proceedings of the 2023 Annual ACM-SIAM Symposium on Discrete Algorithms (SODA 2023), pp. 3734–3758"
+    year: 2023
+    doi: "10.1137/1.9781611977554.ch144"
+    open_access: false

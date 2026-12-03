@@ -1,0 +1,16 @@
+id: bodlaender-fellows-langston-ragan-rosamond-weyer-2011
+title: "Quadratic Kernelization for Convex Recoloring of Trees"
+authors: [Hans L. Bodlaender, Michael R. Fellows, Michael A. Langston, Mark A. Ragan, Frances A. Rosamond, Mark Weyer]
+versions:
+  cocoon:
+    kind: conference
+    venue: "13th Annual International Computing and Combinatorics Conference (COCOON 2007), LNCS, pp. 86–96"
+    year: 2007
+    doi: "10.1007/978-3-540-73545-8_11"
+    open_access: false
+  journal:
+    kind: journal
+    venue: "Algorithmica 61(2), pp. 362–388"
+    year: 2011
+    doi: "10.1007/s00453-010-9404-2"
+    open_access: true

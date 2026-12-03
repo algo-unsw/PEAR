@@ -1,0 +1,21 @@
+id: interval-completion--n--bodlaender-et-al-2009-polyspace
+problem: interval-completion
+proved_for: optimisation
+bound:
+  as_stated: "O^*(4^{n})"
+  notation: O*
+  parameters: [n]
+properties:
+  randomized: false
+  space: { class: polynomial, note: "Polynomial space, as stated in Theorem 10 (a Gurevich–Shelah-type divide and conquer)." }
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: bodlaender-et-al-2009
+  statements:
+    journal: { statement: "Theorem 10", page: 429 }
+  note: 'Theorem 10, item 2: Minimum Interval Graph Completion (with Treewidth, Minimum Fill-In, Pathwidth, Sum Cut, Cutwidth and others) can be solved in $O^*(4^{n})$ time and polynomial space. Section 5.4 writes it as the Sum Cut vertex ordering problem.'
+formal: { status: informal }
+status: valid

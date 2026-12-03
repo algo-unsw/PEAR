@@ -1,0 +1,21 @@
+id: edge-clique-partition--k--feldmann-issac-rai-2020
+problem: edge-clique-partition
+proved_for: decision
+bound:
+  as_stated: "k^{k^{3/2} + O(k)} + O(n^{2} \\log n)"
+  notation: O
+  parameters: [k, n]
+properties:
+  randomized: false
+  space: { class: polynomial, note: "Not stated; educated guess: polynomial. After the kernel (Theorem 2), Loop 1 enumerates the $w$-limited $k \times k$ binary matrices one at a time (Lemma 19), and each iteration fills an $n \times k$ matrix with ExtendBasis, checking at most $2^k$ vectors in $O(k 2^k n^2)$ time; no memoization or dynamic programming found (Section 3)." }
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: feldmann-issac-rai-2020
+  statements:
+    arxiv-v3: { statement: "Theorem 1" }
+  note: 'Stated as $(2e)^{(k^{3/2} + O(k)) \log_{2e}(k)} + O(n^2 \log n)$ (Theorem 1, the case $w = 1$ of Theorem 3), which equals $k^{k^{3/2} + O(k)} + O(n^2 \log n)$ since $(2e)^{x \log_{2e} k} = k^{x}$; the bound language has no constant $e$ or logarithm base, so the equal form is stored. Read in arXiv version 3.'
+formal: { status: informal }
+status: valid

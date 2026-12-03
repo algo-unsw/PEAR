@@ -1,0 +1,21 @@
+id: convex-recoloring--b--ponta-hueffner-niedermeier-2008-subset-convolution
+problem: convex-recoloring
+proved_for: optimisation
+bound:
+  as_stated: "O(2^{b} b^{4} n^{2} \\log^{2} n)"
+  notation: O
+  parameters: [b, n]
+properties:
+  randomized: false
+  space: { class: exponential, note: "Not stated; educated guess: exponential. Fast subset convolution over tables indexed by subsets of the bad colors (abstract; the full text was not read)." }
+  algebraic: true
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: ponta-hueffner-niedermeier-2008
+  statements:
+    tamc: { statement: "Abstract" }
+  note: 'Abstract: for integer weights bounded by $M$, fast subset convolution gives $O(2^{\beta} \cdot \beta^4 n^2 M \log^2(nM))$ in the uniformly weighted case; stored for unit weights ($M = 1$, the unweighted problem), $\beta$ written $b$. Entered from the abstract; the full text was not read.'
+formal: { status: informal }
+status: valid

@@ -1,0 +1,21 @@
+id: dominating-set--n--dorn-2006-planar
+problem: dominating-set
+proved_for: optimisation-planar
+bound:
+  as_stated: "O(2^{3.99 \\sqrt{n}})"
+  notation: O
+  parameters: [n]
+properties:
+  randomized: false
+  space: { class: exponential, note: "Not stated; educated guess: exponential. Dynamic programming over a branch decomposition, with tables exponential in the branchwidth (abstract; the full text was not read)." }
+  algebraic: true
+  fast_matrix_multiplication: true
+  constructive: true
+  quantum: false
+source:
+  paper: dorn-2006
+  statements:
+    esa: { statement: "Abstract" }
+  note: 'Abstract: "for PLANAR DOMINATING SET of runtime exact $O(2^{3.99\sqrt{n}})$"; the technique reduces the dynamic programming over branch decompositions to fast matrix multiplication, and the exponent depends on the matrix multiplication exponent (then $\omega < 2.376$). Entered from the abstract; the full text was not read, so the exponent is stored as stated and does not improve with $\omega$.'
+formal: { status: informal }
+status: valid
