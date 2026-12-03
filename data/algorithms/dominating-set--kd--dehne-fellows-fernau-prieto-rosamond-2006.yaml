@@ -1,0 +1,22 @@
+id: dominating-set--kd--dehne-fellows-fernau-prieto-rosamond-2006
+problem: dominating-set
+proved_for: decision
+bound:
+  as_stated: "O^*(1.4123^{kd})"
+  notation: O*
+  parameters: [kd]
+properties:
+  randomized: false
+  space: { class: exponential, note: "Exponential space, as stated (\"time (and space)\", Corollary 4)." }
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: dehne-fellows-fernau-prieto-rosamond-2006
+  statements:
+    sofsem: { statement: "Corollary 4", page: 242 }
+  note: 'Corollary 4: "By using exponential space, nonblocker can be solved in time (and space) $O^*(1.4123^{k_d})$", from the time–space trade-off of Fomin, Grandoni and Kratsch applied to the kernel of at most $5/3 \cdot k_d$ vertices. Read in the conference version (author copy). Wikipedia (Nonblocker) gives $O(2.5154^{k} + n)$ for algorithms on this kernel, a value not stated in the conference version.'
+formal: { status: informal }
+status: flagged
+status_note: "Proposed flag, for Serge Gaspers's approval (3 December 2026). The paper gives no derivation for Corollary 4 beyond pointing to the time–space trade-offs of Fomin, Grandoni and Kratsch. Since $kd \\le n$, the bound would solve Dominating Set in $O^*(1.4123^{n})$ time, faster than the later exponential-space bound of Iwata (2011), $O^*(1.4689^{n})$. For comparison, Corollary 3 is $1.5260^{5/3} \\approx 2.0226$, and $1.4123^{2} \\approx 1.9946$. The value looks like a square root, not a kernel-size power of an exponential-space bound."

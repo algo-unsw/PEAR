@@ -1,6 +1,6 @@
 id: dominating-set
 name: Dominating Set
-aliases: [Minimum Dominating Set, MDS, DS]
+aliases: [Minimum Dominating Set, MDS, DS, Nonblocker]
 category: graphs
 complexity:
   class: NP-complete
@@ -17,9 +17,11 @@ objects:
   N: total encoding length of the input
 parameters:
   k: { meaning: "the solution size: the integer $k$ in the input (decision, search), or the minimum size of a dominating set (optimisation)" }
+  kd: { meaning: "the dual parameter $n - k$: the size of a nonblocker (a set whose vertices all have a neighbour outside it), the Nonblocker parameterization; in the optimisation version, $n$ minus the optimum" }
   tw: { shared: treewidth }
 constraints:
   - { constraint: "k \\le n", because: "Every instance with $k \\ge n$ is a yes-instance ($S = V$), answered in polynomial time." }
+  - { constraint: "kd \\le n", because: "$kd = n - k$ with $k \\ge 0$." }
   - { constraint: "m \\le n(n - 1)/2", because: "A simple graph has at most $n(n-1)/2$ edges." }
   - { constraint: "tw \\le n", because: "A single bag containing all vertices is a tree decomposition of width $n - 1$." }
 versions:

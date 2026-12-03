@@ -5,6 +5,30 @@ authors:
 - Johan M. M. van Rooij
 - Thomas C. van Dijk
 versions:
+  esa:
+    kind: conference
+    title: "Inclusion/Exclusion Meets Measure and Conquer: Exact Algorithms for Counting Dominating Sets"
+    authors: [Johan M. M. van Rooij, Jesper Nederlof, Thomas C. van Dijk]
+    venue: "17th Annual European Symposium on Algorithms (ESA 2009), LNCS 5757, pp. 554–565"
+    year: 2009
+    doi: 10.1007/978-3-642-04128-0_50
+    open_access: false
+  ciac:
+    kind: conference
+    title: "Polynomial Space Algorithms for Counting Dominating Sets and the Domatic Number"
+    authors: [Johan M. M. van Rooij]
+    venue: "7th International Conference on Algorithms and Complexity (CIAC 2010), LNCS 6078, pp. 73–84"
+    year: 2010
+    doi: 10.1007/978-3-642-13073-1_8
+    open_access: false
+  ipec:
+    kind: conference
+    title: "Inclusion/Exclusion Branching for Partial Dominating Set and Set Splitting"
+    authors: [Jesper Nederlof, Johan M. M. van Rooij]
+    venue: "5th International Symposium on Parameterized and Exact Computation (IPEC 2010), LNCS 6478, pp. 204–215"
+    year: 2010
+    doi: 10.1007/978-3-642-17493-3_20
+    open_access: false
   journal:
     kind: journal
     venue: Algorithmica 69(3), pp. 685–740

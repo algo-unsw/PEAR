@@ -147,7 +147,7 @@ Shown in Details only, never in the Overview.
 | `target-set-selection` | `complexity.source.note` | …ex Cover with thresholds $\mathrm{thr}(v) = \deg(v)$ (`vertex-cover--to--target-set-selection`) also shows NP-hardness. TODO(verify): Serge to choose the source to cite (Chen, SIAM J. Discrete Math. 2009, or Centeno et al., Theoret. Comput.… |
 | `treedepth` | `complexity.source.note` | …13]") cite the same report. Wikipedia and Kobayashi and Tamaki give the report number as CS-88-13, Trimble as CS 88-16 (TODO(verify)). No open copy was found. |
 
-## 5. Classic results accepted from attestations (85)
+## 5. Classic results accepted from attestations (86)
 
 Rule 2 accepts these without reading the paper (at least three independent sources each). Listed for completeness.
 
@@ -224,6 +224,7 @@ Rule 2 accepts these without reading the paper (at least three independent sourc
 - `sat` (complexity.source): 3 attestations; The Complexity of Theorem-Proving Procedures ([Proceedings of the Third Annual ACM Symposium on Theory of Computing (STOC 1971), pp. 151–158](https://doi.org/10.1145/800157.805047))
 - `set-cover` (complexity.source): 3 attestations; Reducibility among Combinatorial Problems ([Complexity of Computer Computations (R. E. Miller, J. W. Thatcher, J. D. Bohlinger, eds.), Plenum Press, pp. 85–103](https://doi.org/10.1007/978-1-4684-2001-2_9))
 - `set-packing` (complexity.source): 3 attestations; Reducibility among Combinatorial Problems ([Complexity of Computer Computations (R. E. Miller, J. W. Thatcher, J. D. Bohlinger, eds.), Plenum Press, pp. 85–103](https://doi.org/10.1007/978-1-4684-2001-2_9))
+- `set-splitting` (complexity.source): 4 attestations; Computers and Intractability: A Guide to the Theory of NP-Completeness (W. H. Freeman and Company, New York)
 - `sharp-3-coloring` (complexity.source): 3 attestations; On the Computational Complexity of the Jones and Tutte Polynomials ([Mathematical Proceedings of the Cambridge Philosophical Society 108(1), pp. 35–53](https://doi.org/10.1017/S0305004100068936))
 - `sharp-3-sat` (complexity.source): 3 attestations; The Complexity of Enumeration and Reliability Problems ([SIAM Journal on Computing 8(3), pp. 410–421](https://doi.org/10.1137/0208032))
 - `sharp-4-coloring` (complexity.source): 3 attestations; On the Computational Complexity of the Jones and Tutte Polynomials ([Mathematical Proceedings of the Cambridge Philosophical Society 108(1), pp. 35–53](https://doi.org/10.1017/S0305004100068936))

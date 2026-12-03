@@ -1,0 +1,15 @@
+id: philip-raman-villanger-2010
+title: "A Quartic Kernel for Pathwidth-One Vertex Deletion"
+authors: [Geevarghese Philip, Venkatesh Raman, Yngve Villanger]
+versions:
+  arxiv:
+    kind: preprint
+    year: 2010
+    arxiv: "1009.0806v1"
+    open_access: true
+  wg:
+    kind: conference
+    venue: "36th International Workshop on Graph-Theoretic Concepts in Computer Science (WG 2010), LNCS 6410, pp. 196–207"
+    year: 2010
+    doi: "10.1007/978-3-642-16926-7_19"
+    open_access: false

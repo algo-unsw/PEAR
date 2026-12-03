@@ -1,0 +1,19 @@
+id: set-splitting--n--folklore
+problem: set-splitting
+proved_for: optimisation
+bound:
+  as_stated: "O^*(2^{n})"
+  notation: O*
+  parameters: [n]
+properties:
+  randomized: false
+  space: { class: polynomial, note: "Enumerates the sets $S \\subseteq U$ one at a time." }
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  folklore: true
+  note: "Brute force: try every $S \\subseteq U$ and count the sets of $\\mathcal{F}$ it splits."
+formal: { status: informal }
+status: valid

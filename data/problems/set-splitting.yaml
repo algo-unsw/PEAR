@@ -1,0 +1,42 @@
+id: set-splitting
+name: Set Splitting
+aliases: [Max Set Splitting, k-Set Splitting, Max Hypergraph 2-Coloring, Hypergraph 2-Colorability]
+category: sets
+complexity:
+  class: NP-complete
+  source:
+    paper: garey-johnson-1979
+    attested_by:
+      - "https://en.wikipedia.org/wiki/Set_splitting_problem"
+      - "https://arxiv.org/pdf/0909.4011"
+      - "https://arxiv.org/pdf/1610.03406"
+      - "https://faculty.cs.byu.edu/~barker/cs252/notes/40-npc/252-7-5b-npc30.txt"
+    note: "Problem SP4 in Garey and Johnson (split every set of the family), as on Wikipedia (Set splitting problem); this is the decision version with $k = m$. Adamaszek and Adamaszek (arXiv 0909.4011, Section 3) use Hypergraph 2-Colorability, \"also known as SET-SPLITTING\", as NP-complete citing [Garey–Johnson, Prob. SP4]; Barbero, Hella and Rönnholm (arXiv 1610.03406, Section 9) call Set Splitting NP-complete citing Garey and Johnson; course notes at BYU (CS 252) prove SET-SPLITTING NP-complete by a reduction from 3SAT."
+objects:
+  n: number of elements of the universe
+  m: number of sets in the family
+  N: total encoding length of the input
+parameters:
+  k: { meaning: "the number of split sets: the integer $k$ in the input (decision, search), or the maximum number of sets split by a partition of $U$ (optimisation)" }
+constraints:
+  - { constraint: "k \\le m", because: "At most $m$ sets can be split; an instance with $k > m$ is a no-instance." }
+versions:
+  decision:
+    kind: decision
+    input: "A finite universe $U$, a family $\\mathcal{F}$ of subsets of $U$, and an integer $k$."
+    question: "Is there a set $S \\subseteq U$ such that at least $k$ sets of $\\mathcal{F}$ contain an element of $S$ and an element of $U \\setminus S$?"
+  optimisation:
+    kind: optimisation
+    input: "A finite universe $U$ and a family $\\mathcal{F}$ of subsets of $U$."
+    goal: "Find the maximum number of sets of $\\mathcal{F}$ that contain an element of $S$ and an element of $U \\setminus S$, over all sets $S \\subseteq U$."
+  search:
+    kind: search
+    input: "A finite universe $U$, a family $\\mathcal{F}$ of subsets of $U$, and an integer $k$."
+    goal: "Find a set $S \\subseteq U$ such that at least $k$ sets of $\\mathcal{F}$ contain an element of $S$ and an element of $U \\setminus S$, or report that none exists."
+default_version: decision
+shared_bounds:
+  - versions: [decision, optimisation, search]
+    because: "Binary search on $k$, and self-reducibility: fix the side of one element at a time."
+related:
+  - { problem: max-cut, relation: special-case }
+  - { problem: nae-sat, relation: generalisation }
