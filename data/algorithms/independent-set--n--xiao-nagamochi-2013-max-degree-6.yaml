@@ -1,0 +1,21 @@
+id: independent-set--n--xiao-nagamochi-2013-max-degree-6
+problem: independent-set
+proved_for: optimisation-max-degree-6
+bound:
+  as_stated: '1.1893^{n} n^{O(1)}'
+  notation: O
+  parameters: [n]
+properties:
+  randomized: false
+  space: { class: polynomial, note: 'Polynomial space: the abstract of Technical Report 2013-006 states polynomial space for the general algorithm, and the degree-6 case uses the same branching (measure and conquer).' }
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: xiao-nagamochi-2013
+  statements:
+    techreport: { statement: 'Theorem 11: "A maximum independent set in an hmBcvertex graph with maximum degree $\theta \in \{6, 7, 8\}$ can be found in time of .1893^n n^{O(1)}$ for $\theta = 6$, .1970^n n^{O(1)}$ for $\theta = 7$, and .1996^n n^{O(1)}$ for $\theta = 8$."', page: 12 }
+  note: 'The case $\theta = 6 of Theorem 11, read in Kyoto University Technical Report 2013-006; the Information and Computation 2017 version was not read.'
+formal: { status: informal }
+status: valid

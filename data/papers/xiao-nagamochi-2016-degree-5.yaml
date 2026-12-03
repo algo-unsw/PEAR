@@ -1,0 +1,22 @@
+id: xiao-nagamochi-2016-degree-5
+title: "An Exact Algorithm for Maximum Independent Set in Degree-5 Graphs"
+authors: [Mingyu Xiao, Hiroshi Nagamochi]
+versions:
+  techreport:
+    kind: technical-report
+    venue: "Technical Report 2013-003, Department of Applied Mathematics and Physics, Kyoto University (11 April 2013)"
+    year: 2013
+    url: "http://www.amp.i.kyoto-u.ac.jp/tecrep/ps_file/2013/2013-003.pdf"
+    open_access: true
+  faw-aaim:
+    kind: conference
+    venue: "Frontiers in Algorithmics and Algorithmic Aspects in Information and Management (FAW-AAIM 2013), LNCS, pp. 72–83"
+    year: 2013
+    doi: "10.1007/978-3-642-38756-2_10"
+    open_access: false
+  journal:
+    kind: journal
+    venue: "Discrete Applied Mathematics 199, pp. 137–155"
+    year: 2016
+    doi: "10.1016/j.dam.2014.07.009"
+    open_access: false
