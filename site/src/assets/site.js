@@ -183,6 +183,13 @@
   }));
   applyUnverified();
 
+  // Suggestion box: name the issue after the problem when one is given.
+  document.querySelectorAll("[data-suggest]").forEach((f) => f.addEventListener("submit", () => {
+    const problem = f.querySelector("[name=problem]");
+    const title = f.querySelector("[name=title]");
+    if (problem && title && problem.value.trim()) title.value = "Result for " + problem.value.trim();
+  }));
+
   // Search: names and aliases; "vc k" style shorthand picks the problem from the first words.
   const form = document.querySelector("[data-search]");
   const indexEl = document.getElementById("search-index");
