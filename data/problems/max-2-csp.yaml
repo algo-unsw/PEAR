@@ -21,7 +21,7 @@ versions:
     kind: decision
     input: "An integer $r \\ge 2$, a graph $G = (V, E)$ (the constraint graph, whose vertices are the variables), integer score functions $s_v \\colon [r] \\to \\mathbb{Z}$ for $v \\in V$ and $s_{uv} \\colon [r]^2 \\to \\mathbb{Z}$ for $uv \\in E$, and an integer $k$."
     question: "Is there an assignment $\\phi \\colon V \\to [r]$ whose score $\\sum_{v \\in V} s_v(\\phi(v)) + \\sum_{uv \\in E} s_{uv}(\\phi(u), \\phi(v))$ is at least $k$?"
-    generalises: [decision-max-degree-4]
+    generalises: [decision-max-degree-4, decision-unary]
   optimisation:
     kind: optimisation
     input: "An integer $r \\ge 2$, a graph $G = (V, E)$ (the constraint graph, whose vertices are the variables), and integer score functions $s_v \\colon [r] \\to \\mathbb{Z}$ for $v \\in V$ and $s_{uv} \\colon [r]^2 \\to \\mathbb{Z}$ for $uv \\in E$."
@@ -55,6 +55,18 @@ versions:
     kind: search
     input: "An integer $r \\ge 2$, a graph $G = (V, E)$ (the constraint graph, whose vertices are the variables) of maximum degree at most $4$, integer score functions $s_v \\colon [r] \\to \\mathbb{Z}$ for $v \\in V$ and $s_{uv} \\colon [r]^2 \\to \\mathbb{Z}$ for $uv \\in E$, and an integer $k$."
     goal: "Find an assignment $\\phi \\colon V \\to [r]$ whose score $\\sum_{v \\in V} s_v(\\phi(v)) + \\sum_{uv \\in E} s_{uv}(\\phi(u), \\phi(v))$ is at least $k$, or report that none exists."
+  decision-unary:
+    kind: decision
+    input: "An integer $r \\ge 2$, a graph $G = (V, E)$ (the constraint graph, whose vertices are the variables), integer score functions $s_v \\colon [r] \\to \\mathbb{Z}$ for $v \\in V$ and $s_{uv} \\colon [r]^2 \\to \\mathbb{Z}$ for $uv \\in E$, all scores written in unary, and an integer $k$."
+    question: "Is there an assignment $\\phi \\colon V \\to [r]$ whose score $\\sum_{v \\in V} s_v(\\phi(v)) + \\sum_{uv \\in E} s_{uv}(\\phi(u), \\phi(v))$ is at least $k$?"
+  optimisation-unary:
+    kind: optimisation
+    input: "An integer $r \\ge 2$, a graph $G = (V, E)$ (the constraint graph, whose vertices are the variables), and integer score functions $s_v \\colon [r] \\to \\mathbb{Z}$ for $v \\in V$ and $s_{uv} \\colon [r]^2 \\to \\mathbb{Z}$ for $uv \\in E$, all scores written in unary."
+    goal: "Find the maximum score $\\sum_{v \\in V} s_v(\\phi(v)) + \\sum_{uv \\in E} s_{uv}(\\phi(u), \\phi(v))$ of an assignment $\\phi \\colon V \\to [r]$."
+  search-unary:
+    kind: search
+    input: "An integer $r \\ge 2$, a graph $G = (V, E)$ (the constraint graph, whose vertices are the variables), integer score functions $s_v \\colon [r] \\to \\mathbb{Z}$ for $v \\in V$ and $s_{uv} \\colon [r]^2 \\to \\mathbb{Z}$ for $uv \\in E$, all scores written in unary, and an integer $k$."
+    goal: "Find an assignment $\\phi \\colon V \\to [r]$ whose score $\\sum_{v \\in V} s_v(\\phi(v)) + \\sum_{uv \\in E} s_{uv}(\\phi(u), \\phi(v))$ is at least $k$, or report that none exists."
 default_version: decision
 shared_bounds:
   - versions: [decision, optimisation, search]
@@ -63,6 +75,8 @@ shared_bounds:
     because: "Binary search on $k$ (the scores are integers in binary, so polynomially many steps suffice) and self-reducibility: fix variables one at a time; fixing a variable deletes it from the constraint graph, so the maximum degree stays at most $3$."
   - versions: [decision-max-degree-4, optimisation-max-degree-4, search-max-degree-4]
     because: "Binary search on $k$ (the scores are integers in binary, so polynomially many steps suffice) and self-reducibility: fix variables one at a time; fixing a variable deletes it from the constraint graph, so the maximum degree stays at most $4$."
+  - versions: [decision-unary, optimisation-unary, search-unary]
+    because: "Try every target score (at most $N$ in absolute value, since the scores are in unary) and self-reducibility: fix variables one at a time."
 related:
   - { problem: max-2-sat, relation: special-case }
   - { problem: max-cut, relation: special-case }
