@@ -1,0 +1,16 @@
+id: wahlstrom-2011
+title: New Plain-Exponential Time Classes for Graph Homomorphism
+authors: [Magnus Wahlström]
+versions:
+  csr:
+    kind: conference
+    venue: "Computer Science – Theory and Applications (CSR 2009), LNCS 5675"
+    year: 2009
+    doi: 10.1007/978-3-642-03351-3_32
+    open_access: false
+  journal:
+    kind: journal
+    venue: "Theory of Computing Systems 49, pp. 273–282"
+    year: 2011
+    doi: 10.1007/s00224-010-9261-z
+    open_access: false

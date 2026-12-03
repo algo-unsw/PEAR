@@ -421,6 +421,11 @@ def tends_to_minus_infinity(terms: list[Term], above: tuple) -> bool:
             return False
         if approx:
             return False  # approximately 0: no evidence
+        if any(k == "family" and v < 0 for k, v in parts) and not any(k == "shift" for k, _ in parts):
+            # A's δ on a level where everything else cancels exactly: every member of A's
+            # family exceeds B by δ times this level, for its own fixed δ > 0, which outgrows
+            # every lower level, as for (2 + δ)^t against 2^t W (3 December 2026)
+            return True
         if any(k in ("family", "shift") for k, _ in parts):
             return False  # an infinitesimal: no evidence
         if any(k == "small" and v < 0 for k, v in parts):

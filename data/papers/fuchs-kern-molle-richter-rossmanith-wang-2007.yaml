@@ -1,0 +1,10 @@
+id: fuchs-kern-molle-richter-rossmanith-wang-2007
+title: Dynamic Programming for Minimum Steiner Trees
+authors: [B. Fuchs, W. Kern, D. Mölle, S. Richter, Peter Rossmanith, X. Wang]
+versions:
+  journal:
+    kind: journal
+    venue: "Theory of Computing Systems 41, pp. 493–500"
+    year: 2007
+    doi: 10.1007/s00224-007-1324-4
+    open_access: false

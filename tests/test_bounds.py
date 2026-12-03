@@ -715,3 +715,20 @@ def test_comparator_big_o_through_linear_constraints():
     assert rel(r"2^{O(p)} n^{O(1)}", r"2^{k} n^{O(1)}") == Relation.INCOMPARABLE
     ctx2 = build_context(syms, [r"t \le k + 1", r"k \le n"])
     assert rel(r"2^{O(t)} n^{O(1)}", slow, ctx2) == Relation.BETTER
+
+
+def test_a_family_beyond_an_exact_level_is_a_witness():
+    # (2 + δ)^t for every δ > 0 (Fuchs et al. 2007) against 2^t W and Vygen's
+    # 2^{t + log t log n}: each member of the family exceeds 2^t by (1 + δ/2)^t, so both
+    # pairs are incomparable, not undecided (3 December 2026)
+    from pear.bounds.compare import build_context
+
+    syms = ("t", "n", "W")
+    ctx = build_context(syms, [r"t \le n"], not_poly_bounded=["W"])
+    fam = parse_bound(r"O^*((2 + \delta)^{t}) \text{ for every } \delta > 0", syms)
+    for other in (r"O^*(2^{t} W)", r"O(n t 2^{t + \log t \log n})"):
+        assert compare(fam, parse_bound(other, syms), ctx) == Relation.INCOMPARABLE
+    assert compare(fam, parse_bound(r"O^*(2^{t})", syms), ctx) == Relation.WORSE
+    assert compare(fam, parse_bound(r"O^*(2.1^{t})", syms), ctx) == Relation.BETTER
+    # B's own o(·) at that level is no witness: 2^{t + o(t)} is not refuted this way
+    assert compare(fam, parse_bound(r"O^*(2^{t + o(t)})", syms), ctx) != Relation.INCOMPARABLE

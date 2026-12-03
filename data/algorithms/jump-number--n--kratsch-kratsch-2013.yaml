@@ -1,0 +1,27 @@
+id: jump-number--n--kratsch-kratsch-2013
+problem: jump-number
+proved_for: optimisation
+bound:
+  as_stated: O(1.8638^{n})
+  notation: O
+  parameters:
+  - n
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Not stated; educated guess: exponential. A refinement of dynamic programming over subsets (downsets) of the poset (Section 2), with tables over these subsets.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: kratsch-kratsch-2013
+  statements:
+    ipec:
+      statement: Theorem 1
+      page: 234
+  note: 'Theorem 1: "Jump Number can be solved in time $O(1.8638^n)$." For arbitrary posets; the first improvement over the $O^*(2^n)$ dynamic programming over subsets. Improved by Kozma (SWAT 2020) to $O(1.824^n)$.'
+formal:
+  status: informal
+status: valid

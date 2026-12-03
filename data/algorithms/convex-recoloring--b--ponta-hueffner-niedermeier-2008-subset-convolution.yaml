@@ -7,7 +7,7 @@ bound:
   parameters: [b, n]
 properties:
   randomized: false
-  space: { class: exponential, note: "Not stated; educated guess: exponential. Fast subset convolution over tables indexed by subsets of the bad colors (abstract; the full text was not read)." }
+  space: { class: exponential, note: "The conclusion (p. 500) says the space consumption of the algorithms is exponential. Fast subset convolution over tables indexed by subsets of the bad colors." }
   algebraic: true
   fast_matrix_multiplication: false
   constructive: true
@@ -15,7 +15,7 @@ properties:
 source:
   paper: ponta-hueffner-niedermeier-2008
   statements:
-    tamc: { statement: "Abstract" }
-  note: 'Abstract: for integer weights bounded by $M$, fast subset convolution gives $O(2^{\beta} \cdot \beta^4 n^2 M \log^2(nM))$ in the uniformly weighted case; stored for unit weights ($M = 1$, the unweighted problem), $\beta$ written $b$. Entered from the abstract; the full text was not read.'
+    tamc: { statement: "Theorem 5", page: 498 }
+  note: 'Theorem 5: "The uniformly weighted Convex Recoloring problem with integer weights bounded by $M$ can be solved in $O(2^\beta \cdot \beta^4 n^2 M \log^2(nM))$ time for a tree with $n$ vertices and $\beta$ bad colors." Stored for unit weights ($M = 1$, the unweighted problem), $\beta$ written $b$.'
 formal: { status: informal }
 status: valid

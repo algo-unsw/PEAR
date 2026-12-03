@@ -1,0 +1,17 @@
+id: xiao-nagamochi-2016-tsp-degree-4
+title: An Improved Exact Algorithm for TSP in Graphs of Maximum Degree 4
+authors: [Mingyu Xiao, Hiroshi Nagamochi]
+versions:
+  cocoon:
+    kind: conference
+    title: An Improved Exact Algorithm for TSP in Degree-4 Graphs
+    venue: "Computing and Combinatorics (COCOON 2012), LNCS 7434, pp. 74–85"
+    year: 2012
+    doi: 10.1007/978-3-642-32241-9_7
+    open_access: false
+  journal:
+    kind: journal
+    venue: "Theory of Computing Systems 58, pp. 241–272"
+    year: 2016
+    doi: 10.1007/s00224-015-9612-x
+    open_access: false
