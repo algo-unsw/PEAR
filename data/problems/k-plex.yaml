@@ -29,6 +29,7 @@ versions:
     kind: decision
     input: "A graph $G = (V, E)$ and integers $s \\ge 1$ and $k$."
     question: "Is there a set $S \\subseteq V$ with $|S| \\ge k$ such that every vertex of $S$ is adjacent to at least $|S| - s$ vertices of $S$ (an $s$-plex)?"
+    generalises: [{ version: decision-s-2, parameter_map: { s: "2" } }, { version: decision-s-3, parameter_map: { s: "3" } }, { version: decision-s-4, parameter_map: { s: "4" } }, { version: decision-s-5, parameter_map: { s: "5" } }]
   optimisation:
     kind: optimisation
     input: "A graph $G = (V, E)$ and an integer $s \\ge 1$."
@@ -37,10 +38,66 @@ versions:
     kind: search
     input: "A graph $G = (V, E)$ and integers $s \\ge 1$ and $k$."
     goal: "Find a set $S \\subseteq V$ with $|S| \\ge k$ such that every vertex of $S$ is adjacent to at least $|S| - s$ vertices of $S$ (an $s$-plex), or report that none exists."
+  decision-s-2:
+    kind: decision
+    input: "A graph $G = (V, E)$ and an integer $k$ ($s = 2$ is fixed)."
+    question: "Is there a set $S \\subseteq V$ with $|S| \\ge k$ such that every vertex of $S$ is adjacent to at least $|S| - 2$ vertices of $S$ (a $2$-plex)?"
+  optimisation-s-2:
+    kind: optimisation
+    input: "A graph $G = (V, E)$ ($s = 2$ is fixed)."
+    goal: "Find the maximum size of a set $S \\subseteq V$ such that every vertex of $S$ is adjacent to at least $|S| - 2$ vertices of $S$ (a $2$-plex)."
+  search-s-2:
+    kind: search
+    input: "A graph $G = (V, E)$ and an integer $k$ ($s = 2$ is fixed)."
+    goal: "Find a set $S \\subseteq V$ with $|S| \\ge k$ such that every vertex of $S$ is adjacent to at least $|S| - 2$ vertices of $S$ (a $2$-plex), or report that none exists."
+  decision-s-3:
+    kind: decision
+    input: "A graph $G = (V, E)$ and an integer $k$ ($s = 3$ is fixed)."
+    question: "Is there a set $S \\subseteq V$ with $|S| \\ge k$ such that every vertex of $S$ is adjacent to at least $|S| - 3$ vertices of $S$ (a $3$-plex)?"
+  optimisation-s-3:
+    kind: optimisation
+    input: "A graph $G = (V, E)$ ($s = 3$ is fixed)."
+    goal: "Find the maximum size of a set $S \\subseteq V$ such that every vertex of $S$ is adjacent to at least $|S| - 3$ vertices of $S$ (a $3$-plex)."
+  search-s-3:
+    kind: search
+    input: "A graph $G = (V, E)$ and an integer $k$ ($s = 3$ is fixed)."
+    goal: "Find a set $S \\subseteq V$ with $|S| \\ge k$ such that every vertex of $S$ is adjacent to at least $|S| - 3$ vertices of $S$ (a $3$-plex), or report that none exists."
+  decision-s-4:
+    kind: decision
+    input: "A graph $G = (V, E)$ and an integer $k$ ($s = 4$ is fixed)."
+    question: "Is there a set $S \\subseteq V$ with $|S| \\ge k$ such that every vertex of $S$ is adjacent to at least $|S| - 4$ vertices of $S$ (a $4$-plex)?"
+  optimisation-s-4:
+    kind: optimisation
+    input: "A graph $G = (V, E)$ ($s = 4$ is fixed)."
+    goal: "Find the maximum size of a set $S \\subseteq V$ such that every vertex of $S$ is adjacent to at least $|S| - 4$ vertices of $S$ (a $4$-plex)."
+  search-s-4:
+    kind: search
+    input: "A graph $G = (V, E)$ and an integer $k$ ($s = 4$ is fixed)."
+    goal: "Find a set $S \\subseteq V$ with $|S| \\ge k$ such that every vertex of $S$ is adjacent to at least $|S| - 4$ vertices of $S$ (a $4$-plex), or report that none exists."
+  decision-s-5:
+    kind: decision
+    input: "A graph $G = (V, E)$ and an integer $k$ ($s = 5$ is fixed)."
+    question: "Is there a set $S \\subseteq V$ with $|S| \\ge k$ such that every vertex of $S$ is adjacent to at least $|S| - 5$ vertices of $S$ (a $5$-plex)?"
+  optimisation-s-5:
+    kind: optimisation
+    input: "A graph $G = (V, E)$ ($s = 5$ is fixed)."
+    goal: "Find the maximum size of a set $S \\subseteq V$ such that every vertex of $S$ is adjacent to at least $|S| - 5$ vertices of $S$ (a $5$-plex)."
+  search-s-5:
+    kind: search
+    input: "A graph $G = (V, E)$ and an integer $k$ ($s = 5$ is fixed)."
+    goal: "Find a set $S \\subseteq V$ with $|S| \\ge k$ such that every vertex of $S$ is adjacent to at least $|S| - 5$ vertices of $S$ (a $5$-plex), or report that none exists."
 default_version: decision
 shared_bounds:
   - versions: [decision, optimisation, search]
     because: "Binary search on $k$ and self-reducibility."
+  - versions: [decision-s-2, optimisation-s-2, search-s-2]
+    because: "Binary search on $k$ and self-reducibility; the self-reduction only deletes vertices and keeps $s = 2$."
+  - versions: [decision-s-3, optimisation-s-3, search-s-3]
+    because: "Binary search on $k$ and self-reducibility; the self-reduction only deletes vertices and keeps $s = 3$."
+  - versions: [decision-s-4, optimisation-s-4, search-s-4]
+    because: "Binary search on $k$ and self-reducibility; the self-reduction only deletes vertices and keeps $s = 4$."
+  - versions: [decision-s-5, optimisation-s-5, search-s-5]
+    because: "Binary search on $k$ and self-reducibility; the self-reduction only deletes vertices and keeps $s = 5$."
 related:
   - { problem: clique, relation: special-case }
   - { problem: bounded-degree-vertex-deletion, relation: dual }

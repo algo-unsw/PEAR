@@ -1,0 +1,21 @@
+id: k-plex--n--chang-yao-2024-s-3
+problem: k-plex
+proved_for: optimisation-s-3
+bound:
+  as_stated: "O^*(1.8886^{n})"
+  notation: O*
+  parameters: [n]
+properties:
+  randomized: false
+  space: { class: polynomial, note: "Not stated; educated guess: polynomial. A branch-and-bound algorithm (kPlexBB, Algorithm 1) with two branches per node and reduction rules RR1–RR3; no memoization or dynamic programming found." }
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: chang-yao-2024
+  statements:
+    journal: { statement: 'Lemma 3.5: "The time complexity of Algorithm 1 is $O(C \times \gamma_k^n)$ and $O^*(\gamma_k^n)$", with Lemma 3.4: "$1 < \gamma_k < 2$ is the largest real root of $x^{k+3} - 2x^{k+2} + x^2 - x + 1 = 0$. For example $\gamma_2 = 1.7549$, $\gamma_3 = 1.8886$, $\gamma_4 = 1.9479$, and $\gamma_5 = 1.9751$."', page: 11 }
+  note: 'The paper''s $k$ is $s$ here (Definition 2.1: every vertex has at least $|V(g)| - k$ neighbours in $g$). Algorithm 1 (kPlexBB) returns a maximum $k$-plex. Lemma 3.4 is on page 63:9. The site checked the stated value: the largest real root for $s = 3$ is at most 1.8886 (largest roots computed by the site: 1.754878, 1.888519, 1.947892, 1.975042 for $s = 2, 3, 4, 5$). It beats the $\gamma_s$ of Wang, Zhou and Xiao (k-plex--n--wang-zhou-xiao-2022).'
+formal: { status: informal }
+status: valid
