@@ -1,0 +1,21 @@
+id: partition-into-triangles--n--kloks-2012
+problem: partition-into-triangles
+proved_for: decision
+bound:
+  as_stated: "O^*(1.7549^{n})"
+  notation: O*
+  parameters: [n]
+properties:
+  randomized: false
+  space: { class: exponential, note: "Not stated; educated guess: exponential. It is Koivisto's dynamic programming algorithm (see partition-into-triangles--n--koivisto-2009) with a sharper analysis." }
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: kloks-2012
+  statements:
+    arxiv-v1: { statement: "Theorem 1, with Lemma 2" }
+  note: 'Theorem 1: "There exists an $O^*(1.7549^n)$ time algorithm that check if the vertices of a graph can be partitioned into vertex-disjoint triangles", by Koivisto''s dynamic program, whose running time is proportional to $\sum_{k=1}^{n/3} \binom{n-k}{2k}$, and Lemma 2, which bounds this sum by $O^*(1.7549^n)$. The proof of Lemma 2 has a flaw that does not invalidate it (checked on 3 December 2026, as Serge suspected): its two tail bounds ($\beta \le 1/3$ and $\beta \ge 2/3$) use $\binom{a}{b} \le 2^b$, which is false (the terms reach about $1.726^n$ at $\alpha = 1/7$ and $1.61^n$ at $\alpha = 1/4$). The bound $\binom{n-k}{2k} \le 2^{(n-k) H(2k/(n-k))}$ holds for every $k$, and its exponent $\frac{2}{3-\gamma} f(\gamma)$ (the paper''s $g$, with $\gamma = (1-3\alpha)/(1-\alpha)$) has its global maximum at $\gamma \approx 0.56984$ ($\alpha \approx 0.177$), inside the middle case, with value $\ln 1.7548777$ ($1.7548777$ is the largest root of $x^3 - 2x^2 + x - 1$). So the lemma holds as stated. Unrefereed preprint.'
+formal: { status: informal }
+status: valid

@@ -23,7 +23,7 @@ Read the paper; record the theorem; check the bound, the problem version, random
 
 None.
 
-## 3. Marked unverified (13)
+## 3. Marked unverified (14)
 
 Shown in Details only, never in the Overview.
 
@@ -31,6 +31,7 @@ Shown in Details only, never in the Overview.
 - paper `anthropic-2026-eth`: A $2^{o(n)}$ Time Algorithm for 3-SAT
 - paper `gaspers-2026-pathwidth`: Path Decompositions of Sparse Graphs via Gaussian Sweeps and Faster Exponential Algorithms
 - paper `gaspers-2026`: Monotone Local Search with Sample-Dependent Running Times
+- paper `kloks-2012`: A Note on Triangle Partitions
 - paper `kundu-panolan-saurabh-xue-zehavi-2026`: Reverse Reductions: From Faster SAT to Subexponential Algorithms
 - paper `meijer-2023`: 3-coloring in Time $O^*(1.3217^n)$
 - paper `openai-2026-eth`: The Exponential Time Hypothesis is False
