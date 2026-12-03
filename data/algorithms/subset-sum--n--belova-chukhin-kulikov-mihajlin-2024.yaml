@@ -1,0 +1,24 @@
+id: subset-sum--n--belova-chukhin-kulikov-mihajlin-2024
+problem: subset-sum
+proved_for: decision
+bound:
+  as_stated: "O^*(2^{0.5 n})"
+  notation: O*
+  parameters: [n]
+properties:
+  randomized: true
+  space:
+    class: exponential
+    bound: "O^*(2^{0.246 n})"
+    note: 'Stated: $O^*(2^{0.246n})$ space (Theorem 1.4).'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: belova-chukhin-kulikov-mihajlin-2024
+  statements:
+    arxiv-v3: { statement: 'Theorem 1.4: "There exists a Monte Carlo algorithm with constant success probability that solves Subset Sum for instances with $n$ integers of absolute value at most $2^{O(n)}$ in time $O^*(2^{0.5n})$ and space $O^*(2^{0.246n})$."', page: 5 }
+  note: 'A combination of two results, written by the site (approved by Serge Gaspers, 3 December 2026): Theorem 1.4 is stated for integers of absolute value at most $2^{O(n)}$; the paper (Section 1) and Nederlof and Węgrzycki (Section 2, record subset-sum--n--nederlof-wegrzycki-2021) reduce general instances to that case by standard hashing, which gives the stored bound for all instances. Improves the space $O^*(2^{0.249999n})$ of Nederlof and Węgrzycki at the same time. Monte Carlo, as stated. Read in arXiv v3 (1 August 2024); no refereed version was read.'
+formal: { status: informal }
+status: valid
