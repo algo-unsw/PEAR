@@ -47,6 +47,19 @@ DECIMALS = 4  # bases computed for derived bounds are rounded up to this many pl
 def ostar(b: Bound, ctx: Context) -> Bound:
     """The O* form: drop factors polynomial in N, then terms dominated by another term.
     Constants that O(·) or O*(·) hide are dropped too (hide_constants)."""
+    return _through_cache("ostar", (b,), ctx, lambda: _ostar(b, ctx))
+
+
+def _through_cache(table: str, args: tuple, ctx: Context, compute):  # noqa: ANN001, ANN202
+    from . import cache
+    from .compare import modes
+
+    if not cache.ENABLED[0]:
+        return compute()
+    return cache.memo(table, (*args, cache.fingerprint(ctx), modes()), compute)
+
+
+def _ostar(b: Bound, ctx: Context) -> Bound:
     expr = hide_constants(b.expr, ctx)
     terms = [t for _, t in expr.terms] if isinstance(expr, Add) else [expr]
     kept = [_drop_poly_factors(t, ctx) for t in terms]
@@ -532,12 +545,30 @@ def _exact_power(c: Fraction, a: Fraction) -> Num | None:
         value = c ** int(a)
     else:
         guess = Fraction(round(float(c) ** float(a) * scale), scale)
-        if guess <= 0 or guess ** a.denominator != c ** a.numerator:
+        if guess <= 0 or not _maybe_equal_powers(guess, a.denominator, c, a.numerator):
+            return None
+        if guess ** a.denominator != c ** a.numerator:
             return None
         value = guess
     if (value * scale).denominator != 1:
         return None
     return num(value)
+
+
+_PRIMES = (2**61 - 1, 2**31 - 1)
+
+
+def _maybe_equal_powers(x: Fraction, p: int, y: Fraction, q: int) -> bool:
+    """False if x^p != y^q, decided modulo two primes: exact powers with large exponents
+    (the denominator of a = 1/1000003) took seconds to compare (3 December 2026)."""
+    if p < 0 or q < 0:
+        return True
+    for m in _PRIMES:
+        lhs = pow(x.numerator, p, m) * pow(y.denominator, q, m)
+        rhs = pow(y.numerator, q, m) * pow(x.denominator, p, m)
+        if (lhs - rhs) % m:
+            return False
+    return True
 
 
 def _rounded_up_power(c: Fraction, a: Fraction) -> Num:
@@ -600,6 +631,10 @@ def display(b: Bound, ctx: Context, derived: bool = False, notation: str | None 
     pseudo-polynomial bounds are shown exactly (exact_shape): a stated one as stated, in its
     notation; a derived one with the constants that O(·) hides hidden and dominated terms
     (such as a reduction's time) dropped."""
+    return _through_cache("display", (b, derived, notation), ctx, lambda: _display(b, ctx, derived, notation))
+
+
+def _display(b: Bound, ctx: Context, derived: bool, notation: str | None) -> Display:
     if exact_shape(b, ctx):
         if b.notation is None and notation is not None:
             b = Bound(notation, b.expr, b.family)  # the record's notation field, as stated

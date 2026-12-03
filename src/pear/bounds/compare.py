@@ -523,7 +523,48 @@ class Analysed:
     fixed: frozenset[str] = frozenset()  # stated for every fixed value of these (ε_k)
 
 
+_ANALYSED: dict[Bound, Analysed] = {}
+
+
+def modes() -> tuple:
+    """The comparator's global modes: an O* form being computed, the binomial-theorem estimate
+    in force. Answers can depend on them, so cached answers are keyed by them (cache.py)."""
+    from .growth import BINOMIAL_THEOREM
+
+    return (_IN_OSTAR[0], BINOMIAL_THEOREM[0])
+
+
+_PLAIN = (False, None)
+
+
 def analyse(b: Bound) -> Analysed:
+    """The bound's terms. In the plain modes the answer is kept, so one bound has one
+    Analysed: that object is what the cached comparisons below accept (_canonical)."""
+    if modes() != _PLAIN:
+        return _analyse(b)
+    got = _ANALYSED.get(b)
+    if got is None:
+        if len(_ANALYSED) > 500000:
+            _ANALYSED.clear()
+        got = _ANALYSED[b] = _analyse(b)
+    return got
+
+
+def _canonical(a: Analysed) -> bool:
+    return _ANALYSED.get(a.bound) is a
+
+
+def _cached(table: str, a: Analysed, b: Analysed, ctx: Context, mode: str, compute):  # noqa: ANN001, ANN202
+    """compute() through the cache, for analysed bounds as `analyse` returns them (other
+    Analysed objects, such as raised or witness forms, are computed afresh)."""
+    from . import cache
+
+    if not cache.ENABLED[0] or not (_canonical(a) and _canonical(b)):
+        return compute()
+    return cache.memo(table, (a.bound, b.bound, cache.fingerprint(ctx), mode, modes()), compute)
+
+
+def _analyse(b: Bound) -> Analysed:
     from .display import hide_constants  # local import: display imports this module
 
     fixed = fixed_parameters(b.expr)
@@ -539,6 +580,10 @@ def analyse(b: Bound) -> Analysed:
 def le(a: Analysed, b: Analysed, ctx: Context, mode: str) -> bool:
     """A = O(B): every term of A is dominated by a single term of B (bounds §5.1), possibly
     after raising A's variables along the constraints (bounds §5, item 9)."""
+    return _cached("le", a, b, ctx, mode, lambda: _le(a, b, ctx, mode))
+
+
+def _le(a: Analysed, b: Analysed, ctx: Context, mode: str) -> bool:
     if a.fixed != b.fixed:
         # a bound for every fixed k (ε_k, hidden constants depending on k) is compared only
         # with bounds fixed in the same parameters (bounds §2, 17 November 2026)
@@ -844,6 +889,10 @@ def refuted(a: Analysed, b: Analysed, ctx: Context, mode: str) -> str | None:
     in O* mode). If the normal forms give none, the witness forms are tried, with polynomial
     sums such as k - 2 or m - k evaluated exactly along the slice (3 December 2026): they
     give lower estimates where the normal form has none, as for (k - 2)^{k} or \\log(m - k)."""
+    return _cached("refuted", a, b, ctx, mode, lambda: _refuted_any(a, b, ctx, mode))
+
+
+def _refuted_any(a: Analysed, b: Analysed, ctx: Context, mode: str) -> str | None:
     got = _refuted(a, b, ctx, mode)
     if got is None:
         wa, wb = _witness_analysed(a), _witness_analysed(b)
@@ -1058,10 +1107,16 @@ def explain(a: Bound | Analysed, b: Bound | Analysed, ctx: Context, mode: str = 
     """Why A ⪯ B holds, for readers (certificates on the site, Serge, 1 December 2026): the
     rule that proved it and, for a term-by-term proof, which term of B covers each term of A
     and the checked certificate of each step. None if A ⪯ B is not proved."""
-    from .decide import bounded_below
+    import copy
 
     a = a if isinstance(a, Analysed) else analyse(a)
     b = b if isinstance(b, Analysed) else analyse(b)
+    return copy.deepcopy(_cached("explain", a, b, ctx, mode, lambda: _explain(a, b, ctx, mode)))
+
+
+def _explain(a: Analysed, b: Analysed, ctx: Context, mode: str) -> dict | None:
+    from .decide import bounded_below
+
     if not le(a, b, ctx, mode):
         return None
 

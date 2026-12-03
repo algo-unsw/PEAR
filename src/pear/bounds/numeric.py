@@ -199,7 +199,17 @@ def _logsumexp(xs: list[float]) -> float:
 def samples(symbols: Iterable[str], constraints: Iterable[str], constants: dict[str, tuple[float, float]],
             count: int = 400, seed: int = 0) -> list[dict[str, float]]:
     """Points with every variable at least 1 that satisfy the constraints (small ≤ large),
-    at several scales; each named constant at both ends of its known range."""
+    at several scales; each named constant at both ends of its known range. Kept in the cache
+    (cache.py) when it is on: the points are a function of the arguments."""
+    from . import cache
+
+    symbols, constraints = tuple(sorted(set(symbols))), tuple(constraints)
+    key = (symbols, constraints, tuple(sorted(constants.items())), count, seed)
+    return [dict(p) for p in cache.memo("samples", key, lambda: _samples(symbols, constraints, constants, count, seed))]
+
+
+def _samples(symbols: Iterable[str], constraints: Iterable[str], constants: dict[str, tuple[float, float]],
+             count: int, seed: int) -> list[dict[str, float]]:
     syms = sorted(set(symbols))
     parsed = []
     for text in constraints:

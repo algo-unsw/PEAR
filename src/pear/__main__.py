@@ -73,16 +73,18 @@ def main(argv: list[str] | None = None) -> int:
 
         cache.load(cache_dir)
     result = run(data)
-    if cache_dir is not None:
-        cache.save(cache_dir)
     if args.command == "site":
         from .site import build
 
         site_data = build(data, result, args.out, signals_path=args.signals)
+        if cache_dir is not None:
+            cache.save(cache_dir)  # after the pages: they render bounds through the cache too
         print(f"OK: {len(site_data['pages'])} problem pages, written to {args.out}.")
         return 0
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(to_json(data, result), indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    if cache_dir is not None:
+        cache.save(cache_dir)
     kept = sum(len(v) for v in result.results.values())
     derived = sum(1 for v in result.results.values() for r in v if r.derived)
     for line in result.log:
