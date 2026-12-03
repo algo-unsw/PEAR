@@ -7,7 +7,7 @@ bound:
   parameters: [n]
 properties:
   randomized: false
-  space: { class: exponential, note: "Not stated; educated guess: exponential. Dynamic programming over a branch decomposition, with tables exponential in the branchwidth (abstract; the full text was not read)." }
+  space: { class: exponential, note: "Not stated; educated guess: exponential. Dynamic programming over a branch decomposition, with tables exponential in the branchwidth; the paper states no space bound." }
   algebraic: true
   fast_matrix_multiplication: true
   constructive: true
@@ -15,7 +15,7 @@ properties:
 source:
   paper: dorn-2006
   statements:
-    esa: { statement: "Abstract" }
-  note: 'Abstract: "for PLANAR DOMINATING SET of runtime exact $O(2^{3.99\sqrt{n}})$"; the technique reduces the dynamic programming over branch decompositions to fast matrix multiplication, and the exponent depends on the matrix multiplication exponent (then $\omega < 2.376$). Entered from the abstract; the full text was not read, so the exponent is stored as stated and does not improve with $\omega$.'
+    esa: { statement: "Table 1 and Section 5", page: 283 }
+  note: 'Table 1 (p. 283): Planar Dominating Set in $O(2^{3.99\sqrt{n}})$, with $\omega < 2.376$. Section 5 (p. 289): dynamic programming over a sphere-cut branch decomposition in $O(m \cdot 3^{\omega\, bw/2})$ time ($= O(m \cdot 3.688^{bw})$), and planar graphs have branchwidth at most $2.122\sqrt{n}$. The exponent depends on $\omega$ but is stored as stated, so it does not improve with $\omega$.'
 formal: { status: informal }
 status: valid
