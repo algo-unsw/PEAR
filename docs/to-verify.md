@@ -36,6 +36,7 @@ Shown in Details only, never in the Overview.
 - paper `robson-2001`: Finding a maximum independent set in time $O(2^{n/4})$
 - paper `scheffler-1994`: A Practical Linear Time Algorithm for Disjoint Paths in Graphs with Bounded Tree-width
 - paper `sukruth-2026`: Subexponential parameterized algorithms from the claimed refutation of ETH
+- paper `wu-wang-2026`: Counting Feedback Vertex Sets of All Sizes in Subexponential Time, Conditionally
 - paper `yamano-shibuya-2026`: Faster Exact Algorithms for 3- and 4-Coloring: Deterministic Improvements and Further Randomized Speedups
 - paper `zamir-2026`: k-Coloring is Faster than Computing the Chromatic Number
 

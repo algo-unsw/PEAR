@@ -1,0 +1,25 @@
+id: sharp-feedback-vertex-set--n--wu-wang-2026
+problem: sharp-feedback-vertex-set
+proved_for: counting
+bound:
+  as_stated: '(n + m)^{O(1)} 2^{O(n (\log\log(n+4))^{2} / \sqrt{\log(n+2)})}'
+  notation: O
+  parameters:
+  - n
+  - m
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Stated: polynomial working space (Theorem 1).'
+  algebraic: true
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: wu-wang-2026
+  statements:
+    arxiv-v1:
+      statement: 'Theorem 1, under Hypothesis 1'
+      page: 1
+  note: 'Stated as $\mathrm{poly}(n+m)\, 2^{O(n (\log\log(n+4))^2/\sqrt{\log(n+2)})}$, with $\mathrm{poly}(n+m)$ written here as $(n+m)^{O(1)}$; deterministic, for all feedback vertex set cardinality counts of a simple graph; also gives a minimum feedback vertex set and unranking. Conditional: Hypothesis 1 is Theorem D.1 (Boolean tensor contraction) of OpenAI''s unrefereed preprint "The Exponential Time Hypothesis is False" (`openai-2026-eth`, 25 October 2026 version), which the authors assume rather than reprove; it is not covered by OpenAI''s Lean formalization. The dependence is recorded in this note only (decided by Serge Gaspers, 3 December 2026).'

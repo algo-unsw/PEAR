@@ -90,4 +90,5 @@ shared_bounds:
   - versions: [decision-max-degree-6, optimisation-max-degree-6, search-max-degree-6]
     because: "Binary search on $k$ and self-reducibility; the self-reduction only deletes vertices, so the maximum degree stays at most $6$."
 related:
+  - { problem: sharp-feedback-vertex-set, relation: counting }
   - { problem: odd-cycle-transversal, relation: variant }
