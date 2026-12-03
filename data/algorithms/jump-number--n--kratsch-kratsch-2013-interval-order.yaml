@@ -1,0 +1,27 @@
+id: jump-number--n--kratsch-kratsch-2013-interval-order
+problem: jump-number
+proved_for: optimisation-interval-order
+bound:
+  as_stated: 'O(1.7593^{n})'
+  notation: O
+  parameters:
+  - n
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Not stated; educated guess: exponential. Dynamic programming over initial sets (downsets) of the order, with a table over them.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: kratsch-kratsch-2013
+  statements:
+    ipec:
+      statement: Theorem 3
+      page: 236
+  note: 'Theorem 3: "The Jump Number problem on interval orders is solvable in time $O(1.7593^n)$." The $O^*(2^w)$ algorithm when the width is small, and otherwise an algorithm exponential in $n - w$, balanced at $c_0 \approx 0.8149$.'
+formal:
+  status: informal
+status: valid

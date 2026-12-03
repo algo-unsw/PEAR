@@ -199,8 +199,16 @@ def test_failed_article_lookup_is_not_zero_views():
 def test_every_problem_has_fetched_signals(data):
     """A problem without external signals is ordered by its PEAR entries alone, which put
     k-Path Vertex Cover third in Graph theory (3 December 2026): fetch signals for every new
-    problem (`python -m pear prominence fetch --only <id>`)."""
+    problem (`python -m pear prominence fetch --only <id>`).
+
+    Required: OpenAlex (literature), Open Library (books) and Stack Exchange, which answer
+    from every environment so far. Not required: Google Books, which has answered HTTP 429 to
+    every fetch since the first snapshot (null for every problem, so the books group rests on
+    Open Library alone, alike for all problems), and Wikipedia, which rate-limits the cloud
+    machines that run the fetch; a missing signal is left out of the average (`scores`), never
+    counted as 0 (3 December 2026)."""
     signals = pm.load_signals(ROOT / "prominence" / "signals.yaml")
     rows = (signals or {}).get("problems", {})
-    missing = sorted(pid for pid in data.problems if rows.get(pid, {}).get("openalex_works") is None)
-    assert missing == [], f"no prominence signals for {missing}"
+    for key in ("openalex_works", "openlibrary_books", "stackexchange_questions"):
+        missing = sorted(pid for pid in data.problems if rows.get(pid, {}).get(key) is None)
+        assert missing == [], f"no {key} for {missing}"

@@ -26,7 +26,7 @@ problems:
     openalex_works: 39
     openlibrary_books: 12
     google_books: null
-    wikipedia_pageviews: null
+    wikipedia_pageviews: 0
     wikipedia_mentions: 0
     stackexchange_questions: 7
   bandwidth:
@@ -49,7 +49,7 @@ problems:
     openalex_works: 19
     openlibrary_books: 0
     google_books: null
-    wikipedia_pageviews: null
+    wikipedia_pageviews: 0
     wikipedia_mentions: 0
     stackexchange_questions: 0
   chromatic-number:
@@ -118,7 +118,7 @@ problems:
     openlibrary_books: 17
     google_books: null
     wikipedia_pageviews: 0
-    wikipedia_mentions: null
+    wikipedia_mentions: 2
     stackexchange_questions: 1
   cluster-vertex-deletion:
     phrases:
@@ -128,7 +128,7 @@ problems:
     openalex_works: 88
     openlibrary_books: 3
     google_books: null
-    wikipedia_pageviews: null
+    wikipedia_pageviews: 0
     wikipedia_mentions: 1
     stackexchange_questions: 1
   connected-dominating-set:
@@ -172,8 +172,8 @@ problems:
     openalex_works: 86
     openlibrary_books: 10
     google_books: null
-    wikipedia_pageviews: null
-    wikipedia_mentions: null
+    wikipedia_pageviews: 0
+    wikipedia_mentions: 3
     stackexchange_questions: 2
   directed-steiner-tree:
     phrases:
@@ -184,7 +184,7 @@ problems:
     openlibrary_books: 52
     google_books: null
     wikipedia_pageviews: 0
-    wikipedia_mentions: null
+    wikipedia_mentions: 2
     stackexchange_questions: 6
   dominating-set:
     phrases:
@@ -205,8 +205,8 @@ problems:
     openalex_works: 20
     openlibrary_books: 4
     google_books: null
-    wikipedia_pageviews: null
-    wikipedia_mentions: null
+    wikipedia_pageviews: 0
+    wikipedia_mentions: 2
     stackexchange_questions: 0
   edge-clique-cover:
     phrases:
@@ -216,7 +216,7 @@ problems:
     openalex_works: 96
     openlibrary_books: 11
     google_books: null
-    wikipedia_pageviews: null
+    wikipedia_pageviews: 0
     wikipedia_mentions: 4
     stackexchange_questions: 7
   edge-coloring:
@@ -273,7 +273,7 @@ problems:
     openalex_works: 28
     openlibrary_books: 2
     google_books: null
-    wikipedia_pageviews: null
+    wikipedia_pageviews: 0
     wikipedia_mentions: 1
     stackexchange_questions: 0
   feedback-vertex-set:
@@ -317,8 +317,8 @@ problems:
     openalex_works: 208
     openlibrary_books: 10
     google_books: null
-    wikipedia_pageviews: null
-    wikipedia_mentions: null
+    wikipedia_pageviews: 0
+    wikipedia_mentions: 0
     stackexchange_questions: 1
   group-steiner-tree:
     phrases:
@@ -328,7 +328,7 @@ problems:
     openalex_works: 167
     openlibrary_books: 33
     google_books: null
-    wikipedia_pageviews: null
+    wikipedia_pageviews: 0
     wikipedia_mentions: 1
     stackexchange_questions: 1
   hamiltonian-cycle:
@@ -430,8 +430,8 @@ problems:
     openalex_works: 96
     openlibrary_books: 44
     google_books: null
-    wikipedia_pageviews: null
-    wikipedia_mentions: null
+    wikipedia_pageviews: 0
+    wikipedia_mentions: 1
     stackexchange_questions: 6
   max-cut:
     phrases:
@@ -453,8 +453,8 @@ problems:
     openalex_works: 12
     openlibrary_books: 9
     google_books: null
-    wikipedia_pageviews: null
-    wikipedia_mentions: null
+    wikipedia_pageviews: 0
+    wikipedia_mentions: 3
     stackexchange_questions: 0
   maximum-common-subgraph:
     phrases:
@@ -476,8 +476,8 @@ problems:
     openalex_works: 118
     openlibrary_books: 58
     google_books: null
-    wikipedia_pageviews: null
-    wikipedia_mentions: null
+    wikipedia_pageviews: 0
+    wikipedia_mentions: 4
     stackexchange_questions: 3
   minimum-fill-in:
     phrases:
@@ -487,8 +487,8 @@ problems:
     openalex_works: 136
     openlibrary_books: 148
     google_books: null
-    wikipedia_pageviews: null
-    wikipedia_mentions: null
+    wikipedia_pageviews: 0
+    wikipedia_mentions: 4
     stackexchange_questions: 2
   minimum-linear-arrangement:
     phrases:
@@ -498,8 +498,8 @@ problems:
     openalex_works: 132
     openlibrary_books: 31
     google_books: null
-    wikipedia_pageviews: null
-    wikipedia_mentions: null
+    wikipedia_pageviews: 0
+    wikipedia_mentions: 0
     stackexchange_questions: 2
   multicut:
     phrases:
@@ -509,8 +509,8 @@ problems:
     openalex_works: 810
     openlibrary_books: 330
     google_books: null
-    wikipedia_pageviews: null
-    wikipedia_mentions: null
+    wikipedia_pageviews: 0
+    wikipedia_mentions: 9
     stackexchange_questions: 18
   multiway-cut:
     phrases:
@@ -520,8 +520,8 @@ problems:
     openalex_works: 337
     openlibrary_books: 47
     google_books: null
-    wikipedia_pageviews: null
-    wikipedia_mentions: null
+    wikipedia_pageviews: 0
+    wikipedia_mentions: 0
     stackexchange_questions: 7
   odd-cycle-transversal:
     phrases:
@@ -555,8 +555,8 @@ problems:
     openalex_works: 6
     openlibrary_books: 0
     google_books: null
-    wikipedia_pageviews: null
-    wikipedia_mentions: null
+    wikipedia_pageviews: 0
+    wikipedia_mentions: 0
     stackexchange_questions: 1
   precoloring-extension:
     phrases:
@@ -578,8 +578,8 @@ problems:
     openalex_works: 186
     openlibrary_books: 25
     google_books: null
-    wikipedia_pageviews: null
-    wikipedia_mentions: null
+    wikipedia_pageviews: 0
+    wikipedia_mentions: 3
     stackexchange_questions: 5
   red-blue-dominating-set:
     phrases:
@@ -589,8 +589,8 @@ problems:
     openalex_works: 23
     openlibrary_books: 4
     google_books: null
-    wikipedia_pageviews: null
-    wikipedia_mentions: null
+    wikipedia_pageviews: 0
+    wikipedia_mentions: 0
     stackexchange_questions: 0
   sat:
     phrases:
@@ -636,8 +636,8 @@ problems:
     openalex_works: 290
     openlibrary_books: 45
     google_books: null
-    wikipedia_pageviews: null
-    wikipedia_mentions: null
+    wikipedia_pageviews: 0
+    wikipedia_mentions: 5
     stackexchange_questions: 4
   steiner-tree:
     phrases:
@@ -669,8 +669,8 @@ problems:
     openalex_works: 67
     openlibrary_books: 3
     google_books: null
-    wikipedia_pageviews: null
-    wikipedia_mentions: null
+    wikipedia_pageviews: 0
+    wikipedia_mentions: 0
     stackexchange_questions: 0
   subset-sum:
     phrases:

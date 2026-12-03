@@ -1,0 +1,27 @@
+id: jump-number--w--kratsch-kratsch-2013-interval-order
+problem: jump-number
+proved_for: optimisation-interval-order
+bound:
+  as_stated: 'O^*(2^{w})'
+  notation: O*
+  parameters:
+  - w
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Not stated; educated guess: exponential. Dynamic programming over initial sets (downsets) of the order, with a table over them.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: kratsch-kratsch-2013
+  statements:
+    ipec:
+      statement: Theorem 2
+      page: 235
+  note: 'First part of Theorem 2: "Jump Number on interval orders can be solved in time $O^*(2^w)$ where $w$ denotes the width of the given poset." Dynamic programming over the initial sets (downsets), restricted to the $O(n \cdot 2^w)$ initial sets of an interval order (Lemma 1).'
+formal:
+  status: informal
+status: valid
