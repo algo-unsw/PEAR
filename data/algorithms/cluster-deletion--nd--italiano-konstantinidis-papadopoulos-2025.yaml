@@ -1,0 +1,21 @@
+id: cluster-deletion--nd--italiano-konstantinidis-papadopoulos-2025
+problem: cluster-deletion
+proved_for: optimisation
+bound:
+  as_stated: "2^{2^{O(nd)}} n^{O(1)}"
+  notation: O
+  parameters: [nd, n]
+properties:
+  randomized: false
+  space: { class: polynomial, note: "Not stated; educated guess: polynomial. It solves integer linear programs with a number of variables bounded by a function of nd (Lenstra-type algorithms run in polynomial space); no dynamic programming over subsets found. TODO(verify)" }
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: italiano-konstantinidis-papadopoulos-2025
+  statements:
+    journal: { statement: 'Theorem 4: "Cluster Deletion can be solved in $2^{2^{O(nd)}} \cdot n^{O(1)}$ time, where nd is the neighborhood diversity of the input graph."', page: 975 }
+  note: 'A minimum partition into type classes is found in polynomial time (Lampis); an integer linear program with a bounded number of variables chooses maximum cliques in an auxiliary graph of bounded size. The WALCOM 2023 version was not read.'
+formal: { status: informal }
+status: valid

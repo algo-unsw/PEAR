@@ -1,0 +1,7 @@
+# Definition as in Italiano, Konstantinidis and Papadopoulos, Algorithmica 87 (2025), Definition 1, which credits the
+# notion to Ganian.
+id: twin-cover-number
+name: Twin Cover Number
+symbol: tc
+aliases: [twin cover]
+definition: "The minimum size of a twin cover of the graph: a set $X \\subseteq V$ such that for every edge $uv$, $u \\in X$ or $v \\in X$, or $u$ and $v$ are true twins ($N[u] = N[v]$)."
