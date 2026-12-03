@@ -1,0 +1,21 @@
+id: heggernes-van-t-hof-leveque-lokshtanov-paul-2014
+title: "Contracting Graphs to Paths and Trees"
+authors: [Pinar Heggernes, Pim van 't Hof, Benjamin Lévêque, Daniel Lokshtanov, Christophe Paul]
+versions:
+  arxiv-v1:
+    kind: preprint
+    arxiv: "1104.3677v1"
+    year: 2011
+    open_access: true
+  ipec:
+    kind: conference
+    venue: "6th International Symposium on Parameterized and Exact Computation (IPEC 2011), LNCS, pp. 55–66"
+    year: 2012
+    doi: "10.1007/978-3-642-28050-4_5"
+    open_access: false
+  journal:
+    kind: journal
+    venue: "Algorithmica 68(1), pp. 109–132"
+    year: 2014
+    doi: "10.1007/s00453-012-9670-2"
+    open_access: false

@@ -5,13 +5,19 @@ Generated from `data/` by `python -m pear verify-list`; do not edit by hand (a t
 Papers we tried and failed to read, and that have no record yet, are listed in the research notes (`unreachable/` ledger), not here.
 
 
-## 1. Entered from an abstract or title only (1)
+## 1. Entered from an abstract or title only (7)
 
 Read the paper; record the theorem; check the bound, the problem version, randomness and space; drop the `TODO(verify)` markers.
 
 | Record | Based on | Paper | Approval |
 | --- | --- | --- | --- |
+| `convex-recoloring--b--ponta-hueffner-niedermeier-2008-subset-convolution` | abstract | Speeding up Dynamic Programming for Some NP-Hard Graph Recoloring Problems ([5th International Conference on Theory and Applications of Models of Computation (TAMC 2008), LNCS, pp. 490–501](https://doi.org/10.1007/978-3-540-79228-4_43)) | not yet approved |
+| `convex-recoloring--b--ponta-hueffner-niedermeier-2008` | abstract | Speeding up Dynamic Programming for Some NP-Hard Graph Recoloring Problems ([5th International Conference on Theory and Applications of Models of Computation (TAMC 2008), LNCS, pp. 490–501](https://doi.org/10.1007/978-3-540-79228-4_43)) | not yet approved |
+| `convex-recoloring--k--bar-yehuda-feldman-rawitz-2008` | abstract | Improved Approximation Algorithm for Convex Recoloring of Trees ([Theory of Computing Systems 43(1), pp. 3–18](https://doi.org/10.1007/s00224-007-9069-7)) | not yet approved |
 | `directed-feedback-vertex-set--n--razgon-2007` | title | Computing Minimum Directed Feedback Vertex Set in O*(1.9977^n) ([Theoretical Computer Science, 10th Italian Conference (ICTCS 2007), World Scientific, pp. 70–81](https://doi.org/10.1142/9789812770998_0010)) | approved 2026-11-22 |
+| `dominating-set--k--dorn-2006-planar` | abstract | Dynamic Programming and Fast Matrix Multiplication ([14th Annual European Symposium on Algorithms (ESA 2006), LNCS, pp. 280–291](https://doi.org/10.1007/11841036_27)) | not yet approved |
+| `dominating-set--n--dorn-2006-planar` | abstract | Dynamic Programming and Fast Matrix Multiplication ([14th Annual European Symposium on Algorithms (ESA 2006), LNCS, pp. 280–291](https://doi.org/10.1007/11841036_27)) | not yet approved |
+| `convex-recoloring` (complexity.source) | abstract | Quadratic Kernelization for Convex Recoloring of Trees ([13th Annual International Computing and Combinatorics Conference (COCOON 2007), LNCS, pp. 86–96](https://doi.org/10.1007/978-3-540-73545-8_11); [Algorithmica 61(2), pp. 362–388](https://doi.org/10.1007/s00453-010-9404-2)) | not yet approved |
 
 ## 2. Entered on Serge's confirmation, paper not read (0)
 
@@ -147,7 +153,7 @@ Shown in Details only, never in the Overview.
 | `target-set-selection` | `complexity.source.note` | …ex Cover with thresholds $\mathrm{thr}(v) = \deg(v)$ (`vertex-cover--to--target-set-selection`) also shows NP-hardness. TODO(verify): Serge to choose the source to cite (Chen, SIAM J. Discrete Math. 2009, or Centeno et al., Theoret. Comput.… |
 | `treedepth` | `complexity.source.note` | …13]") cite the same report. Wikipedia and Kobayashi and Tamaki give the report number as CS-88-13, Trimble as CS 88-16 (TODO(verify)). No open copy was found. |
 
-## 5. Classic results accepted from attestations (85)
+## 5. Classic results accepted from attestations (86)
 
 Rule 2 accepts these without reading the paper (at least three independent sources each). Listed for completeness.
 
@@ -224,6 +230,7 @@ Rule 2 accepts these without reading the paper (at least three independent sourc
 - `sat` (complexity.source): 3 attestations; The Complexity of Theorem-Proving Procedures ([Proceedings of the Third Annual ACM Symposium on Theory of Computing (STOC 1971), pp. 151–158](https://doi.org/10.1145/800157.805047))
 - `set-cover` (complexity.source): 3 attestations; Reducibility among Combinatorial Problems ([Complexity of Computer Computations (R. E. Miller, J. W. Thatcher, J. D. Bohlinger, eds.), Plenum Press, pp. 85–103](https://doi.org/10.1007/978-1-4684-2001-2_9))
 - `set-packing` (complexity.source): 3 attestations; Reducibility among Combinatorial Problems ([Complexity of Computer Computations (R. E. Miller, J. W. Thatcher, J. D. Bohlinger, eds.), Plenum Press, pp. 85–103](https://doi.org/10.1007/978-1-4684-2001-2_9))
+- `set-splitting` (complexity.source): 4 attestations; Computers and Intractability: A Guide to the Theory of NP-Completeness (W. H. Freeman and Company, New York)
 - `sharp-3-coloring` (complexity.source): 3 attestations; On the Computational Complexity of the Jones and Tutte Polynomials ([Mathematical Proceedings of the Cambridge Philosophical Society 108(1), pp. 35–53](https://doi.org/10.1017/S0305004100068936))
 - `sharp-3-sat` (complexity.source): 3 attestations; The Complexity of Enumeration and Reliability Problems ([SIAM Journal on Computing 8(3), pp. 410–421](https://doi.org/10.1137/0208032))
 - `sharp-4-coloring` (complexity.source): 3 attestations; On the Computational Complexity of the Jones and Tutte Polynomials ([Mathematical Proceedings of the Cambridge Philosophical Society 108(1), pp. 35–53](https://doi.org/10.1017/S0305004100068936))

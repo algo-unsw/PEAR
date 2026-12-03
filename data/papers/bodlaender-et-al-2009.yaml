@@ -14,4 +14,4 @@ versions:
     venue: "Theory of Computing Systems 50(3), pp. 420–432"
     year: 2012
     doi: "10.1007/s00224-011-9312-0"
-    open_access: false
+    open_access: true

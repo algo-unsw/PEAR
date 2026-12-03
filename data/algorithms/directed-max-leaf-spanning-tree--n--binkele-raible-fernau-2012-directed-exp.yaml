@@ -1,0 +1,21 @@
+id: directed-max-leaf-spanning-tree--n--binkele-raible-fernau-2012-directed-exp
+problem: directed-max-leaf-spanning-tree
+proved_for: optimisation
+bound:
+  as_stated: "O^*(1.8139^{n})"
+  notation: O*
+  parameters: [n]
+properties:
+  randomized: false
+  space: { class: exponential, bound: 'O^*(1.6563^{n})', note: '$O^*(1.6563^n)$ space, as stated in Theorem 2 (memoization over induced subgraphs on at most $0.141 n$ vertices).' }
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: binkele-raible-fernau-2012-directed
+  statements:
+    arxiv-v2: { statement: "Theorem 2" }
+  note: 'Theorem 2: "Directed Maximum Leaf Spanning Tree can be solved in time $O^*(1.8139^n)$ consuming $O^*(1.6563^n)$ space." Read in arXiv version 2 (Section 4.1); the journal version (J. Discrete Algorithms 2012) was not read.'
+formal: { status: informal }
+status: valid

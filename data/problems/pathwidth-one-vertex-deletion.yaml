@@ -1,0 +1,39 @@
+id: pathwidth-one-vertex-deletion
+name: Pathwidth-One Vertex Deletion
+aliases: [POVD, Pathwidth One Vertex Deletion, Caterpillar Forest Vertex Deletion]
+category: graphs
+complexity:
+  class: NP-complete
+  source:
+    paper: philip-raman-villanger-2010
+    statements:
+      arxiv: { statement: "Theorem 1" }
+    note: "Theorem 1 (arXiv version): the problem is NP-complete, by the theorem of Lewis and Yannakakis (J. Comput. Syst. Sci. 1980) that deleting at most $k$ vertices to reach a nontrivial hereditary property that can be tested in polynomial time is NP-complete; graphs of pathwidth at most 1 form such a property."
+objects:
+  n: number of vertices
+  m: number of edges
+  N: total encoding length of the input
+parameters:
+  k: { meaning: "the solution size: the integer $k$ in the input (decision, search), or the minimum number of vertices whose deletion leaves a graph of pathwidth at most 1 (optimisation)" }
+constraints:
+  - { constraint: "k \\le n", because: "Every instance with $k \\ge n$ is a yes-instance ($S = V$), answered in polynomial time." }
+  - { constraint: "m \\le n(n - 1)/2", because: "A simple graph has at most $n(n-1)/2$ edges." }
+versions:
+  decision:
+    kind: decision
+    input: "A graph $G = (V, E)$ and an integer $k$."
+    question: "Is there a set $S \\subseteq V$ with $|S| \\le k$ such that $G - S$ has pathwidth at most 1, that is, every component of $G - S$ is a caterpillar?"
+  optimisation:
+    kind: optimisation
+    input: "A graph $G = (V, E)$."
+    goal: "Find the minimum size of a set $S \\subseteq V$ such that $G - S$ has pathwidth at most 1, that is, every component of $G - S$ is a caterpillar."
+  search:
+    kind: search
+    input: "A graph $G = (V, E)$ and an integer $k$."
+    goal: "Find a set $S \\subseteq V$ with $|S| \\le k$ such that $G - S$ has pathwidth at most 1, that is, every component of $G - S$ is a caterpillar, or report that none exists."
+default_version: decision
+shared_bounds:
+  - versions: [decision, optimisation, search]
+    because: "Binary search on $k$ and self-reducibility: a vertex $v$ is in some solution of size at most $k$ if and only if $(G - v, k - 1)$ is a yes-instance."
+related:
+  - { problem: feedback-vertex-set, relation: variant }

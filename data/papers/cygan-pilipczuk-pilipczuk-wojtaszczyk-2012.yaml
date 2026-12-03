@@ -1,0 +1,17 @@
+id: cygan-pilipczuk-pilipczuk-wojtaszczyk-2012
+title: "An Improved FPT Algorithm and a Quadratic Kernel for Pathwidth One Vertex Deletion"
+authors: [Marek Cygan, Marcin Pilipczuk, Michał Pilipczuk, Jakub Onufry Wojtaszczyk]
+versions:
+  ipec:
+    kind: conference
+    title: "An Improved FPT Algorithm and Quadratic Kernel for Pathwidth One Vertex Deletion"
+    venue: "5th International Symposium on Parameterized and Exact Computation (IPEC 2010), LNCS 6478, pp. 95–106"
+    year: 2010
+    doi: "10.1007/978-3-642-17493-3_11"
+    open_access: false
+  journal:
+    kind: journal
+    venue: "Algorithmica 64(1), pp. 170–188"
+    year: 2012
+    doi: "10.1007/s00453-011-9578-2"
+    open_access: true

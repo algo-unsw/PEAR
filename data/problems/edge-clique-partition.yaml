@@ -1,0 +1,39 @@
+id: edge-clique-partition
+name: Edge Clique Partition
+aliases: [Clique Partition, ECP, Edge Clique Decomposition, Clique Partition of Edges]
+category: graphs
+complexity:
+  class: NP-complete
+  source:
+    paper: feldmann-issac-rai-2020
+    statements:
+      arxiv-v3: { statement: "Section 1" }
+    note: "Section 1 (arXiv version 3): \"ECP is known to be NP-hard even in $K_4$-free graphs and chordal graphs\", citing Ma, Wallis and Wu. Membership in NP is clear."
+objects:
+  n: number of vertices
+  m: number of edges
+  N: total encoding length of the input
+parameters:
+  k: { meaning: "the number of cliques: the integer $k$ in the input (decision, search), or the minimum number of cliques that partition the edges (optimisation)" }
+constraints:
+  - { constraint: "k \\le m", because: "Every edge is a clique, so every instance with $k \\ge m$ is a yes-instance." }
+  - { constraint: "m \\le n(n - 1)/2", because: "A simple graph has at most $n(n-1)/2$ edges." }
+versions:
+  decision:
+    kind: decision
+    input: "A graph $G = (V, E)$ and an integer $k$."
+    question: "Can the edge set $E$ be partitioned into at most $k$ cliques of $G$ (every edge in exactly one clique)?"
+  optimisation:
+    kind: optimisation
+    input: "A graph $G = (V, E)$."
+    goal: "Find the minimum number of cliques of $G$ whose edge sets partition $E$."
+  search:
+    kind: search
+    input: "A graph $G = (V, E)$ and an integer $k$."
+    goal: "Find at most $k$ cliques of $G$ whose edge sets partition $E$, or report that none exist."
+default_version: decision
+shared_bounds:
+  - versions: [decision, optimisation, search]
+    because: "Binary search on $k$ and self-reducibility."
+related:
+  - { problem: edge-clique-cover, relation: variant }

@@ -1,0 +1,40 @@
+id: directed-max-leaf-spanning-tree
+name: Directed Max Leaf Spanning Tree
+aliases: [Directed Maximum Leaf, Directed Max Leaf, Directed k-Leaf, Maximum Leaf Out-Branching, DMLST]
+category: networks
+complexity:
+  class: NP-complete
+  source:
+    paper: daligault-gutin-kim-yeo-2010
+    statements:
+      arxiv-v3: { statement: "Section 1" }
+    note: "Section 1 (arXiv version): \"Directed Max Leaf restricted to acyclic digraphs is still NP-hard\", citing Alon, Fomin, Gutin, Krivelevich and Saurabh (SIAM J. Discrete Math. 23, 2009). Membership in NP is clear: whether a digraph has an out-branching can be decided in $O(n + m)$ time (Lemma 1.1)."
+objects:
+  n: number of vertices
+  m: number of arcs
+  N: total encoding length of the input
+parameters:
+  k: { meaning: "the number of leaves (vertices of out-degree zero in the out-branching): the integer $k$ in the input (decision, search), or the maximum number of leaves of an out-branching (optimisation)" }
+constraints:
+  - { constraint: "k \\le n", because: "An out-branching has at most $n - 1$ leaves (for $n \\ge 2$)." }
+  - { constraint: "m \\le n(n - 1)", because: "A directed graph without loops or parallel arcs has at most $n(n-1)$ arcs." }
+versions:
+  decision:
+    kind: decision
+    input: "A directed graph $D = (V, A)$ and an integer $k$."
+    question: "Does $D$ have an out-branching (a spanning tree whose arcs are all directed away from a root, the only vertex of in-degree zero) with at least $k$ leaves (vertices of out-degree zero)?"
+  optimisation:
+    kind: optimisation
+    input: "A directed graph $D = (V, A)$ that has an out-branching."
+    goal: "Find the maximum number of leaves (vertices of out-degree zero) of an out-branching of $D$."
+  search:
+    kind: search
+    input: "A directed graph $D = (V, A)$ and an integer $k$."
+    goal: "Find an out-branching of $D$ with at least $k$ leaves (vertices of out-degree zero), or report that none exists."
+default_version: decision
+shared_bounds:
+  - versions: [decision, optimisation, search]
+    because: "Binary search on $k$ and self-reducibility."
+related:
+  - { problem: max-leaf-spanning-tree, relation: undirected }
+  - { problem: directed-max-internal-spanning-tree, relation: variant }

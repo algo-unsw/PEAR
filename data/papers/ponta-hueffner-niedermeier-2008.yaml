@@ -1,0 +1,10 @@
+id: ponta-hueffner-niedermeier-2008
+title: "Speeding up Dynamic Programming for Some NP-Hard Graph Recoloring Problems"
+authors: [Oriana Ponta, Falk Hüffner, Rolf Niedermeier]
+versions:
+  tamc:
+    kind: conference
+    venue: "5th International Conference on Theory and Applications of Models of Computation (TAMC 2008), LNCS, pp. 490–501"
+    year: 2008
+    doi: "10.1007/978-3-540-79228-4_43"
+    open_access: false

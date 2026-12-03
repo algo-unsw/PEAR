@@ -1,0 +1,21 @@
+id: path-contraction--n--agrawal-fomin-lokshtanov-saurabh-tale-2020
+problem: path-contraction
+proved_for: optimisation
+bound:
+  as_stated: "O^*(1.99987^{n})"
+  notation: O*
+  parameters: [n]
+properties:
+  randomized: false
+  space: { class: exponential, note: "Not stated; educated guess: exponential. The subroutine Enum-Partial-PC (Algorithm 4.1) fills a table $\\Gamma$ indexed by connected vertex sets $S$ with $|N[S]| \\le \\rho n$, by dynamic programming." }
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: agrawal-fomin-lokshtanov-saurabh-tale-2020
+  statements:
+    arxiv-v1: { statement: "Theorem 21" }
+  note: 'Theorem 21: "Path Contraction admits an algorithm running in time $O^\star(1.99987^n)$, where n is the number of vertices in the input graph." It outputs the largest $t$ such that $G$ is contractible to $P_t$ (the minimum number of contractions is $n - t$). Read in arXiv version 1, the full version of the ICALP 2019 paper.'
+formal: { status: informal }
+status: valid

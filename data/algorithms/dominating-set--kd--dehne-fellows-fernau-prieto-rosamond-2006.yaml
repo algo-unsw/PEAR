@@ -1,0 +1,22 @@
+id: dominating-set--kd--dehne-fellows-fernau-prieto-rosamond-2006
+problem: dominating-set
+proved_for: decision
+bound:
+  as_stated: "O^*(1.4123^{kd})"
+  notation: O*
+  parameters: [kd]
+properties:
+  randomized: false
+  space: { class: exponential, note: "Exponential space, as stated (\"time (and space)\", Corollary 4)." }
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: dehne-fellows-fernau-prieto-rosamond-2006
+  statements:
+    sofsem: { statement: "Corollary 4", page: 242 }
+  note: 'Corollary 4: "By using exponential space, nonblocker can be solved in time (and space) $O^*(1.4123^{k_d})$", from the time–space trade-off of Fomin, Grandoni and Kratsch applied to the kernel of at most $5/3 \cdot k_d$ vertices. Read in the conference version (author copy). Wikipedia (Nonblocker) gives $O(2.5154^{k} + n)$ for algorithms on this kernel, a value not stated in the conference version.'
+formal: { status: informal }
+status: flagged
+status_note: "Flag approved by Serge Gaspers on 3 December 2026: the bound is wrong. Diagnosis (Serge): the authors used the Set Cover base without squaring it. Dominating Set on $n'$ vertices is Set Cover with $n'$ elements and $n'$ sets, so a Set Cover bound $c^{|U|+|\\mathcal{S}|}$ gives $c^{2n'}$. The stated base matches $c^{5/3}$ for $c = 1.2302$ ($1.2302^{5/3} \\approx 1.4123$) on the kernel of $n' \\le 5/3 \\cdot kd$ vertices; with the square, $1.4123^{2} \\approx 1.9946$. Corollary 4 only points to the trade-offs of Fomin, Grandoni and Kratsch and does not name the Set Cover bound it used. As stated, and since $kd \\le n$, the bound would solve Dominating Set in $O^*(1.4123^{n})$, faster than the later exponential-space bound of Iwata (2011), $O^*(1.4689^{n})$. Paper: https://doi.org/10.1007/11611257_21 (author copy https://people.scs.carleton.ca/~dehne/papers/2-79.pdf)."

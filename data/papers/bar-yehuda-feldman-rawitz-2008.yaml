@@ -1,0 +1,10 @@
+id: bar-yehuda-feldman-rawitz-2008
+title: "Improved Approximation Algorithm for Convex Recoloring of Trees"
+authors: [Reuven Bar-Yehuda, Ido Feldman, Dror Rawitz]
+versions:
+  journal:
+    kind: journal
+    venue: "Theory of Computing Systems 43(1), pp. 3–18"
+    year: 2008
+    doi: "10.1007/s00224-007-9069-7"
+    open_access: false

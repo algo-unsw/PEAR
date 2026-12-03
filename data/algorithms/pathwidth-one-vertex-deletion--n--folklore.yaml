@@ -1,0 +1,19 @@
+id: pathwidth-one-vertex-deletion--n--folklore
+problem: pathwidth-one-vertex-deletion
+proved_for: optimisation
+bound:
+  as_stated: "O^*(2^{n})"
+  notation: O*
+  parameters: [n]
+properties:
+  randomized: false
+  space: { class: polynomial, note: "Enumerates the sets $S \\subseteq V$ one at a time." }
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  folklore: true
+  note: "Brute force: try every $S \\subseteq V$ and test in polynomial time whether every component of $G - S$ is a caterpillar."
+formal: { status: informal }
+status: valid

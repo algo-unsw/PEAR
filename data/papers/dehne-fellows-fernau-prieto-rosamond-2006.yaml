@@ -1,0 +1,11 @@
+id: dehne-fellows-fernau-prieto-rosamond-2006
+title: "nonblocker: Parameterized Algorithmics for minimum dominating set"
+authors: [Frank Dehne, Michael Fellows, Henning Fernau, Elena Prieto, Frances Rosamond]
+versions:
+  sofsem:
+    kind: conference
+    venue: "32nd Conference on Current Trends in Theory and Practice of Computer Science (SOFSEM 2006), LNCS 3831, pp. 237–245"
+    year: 2006
+    doi: "10.1007/11611257_21"
+    url: "https://people.scs.carleton.ca/~dehne/papers/2-79.pdf"
+    open_access: true

@@ -1,0 +1,21 @@
+id: directed-max-internal-spanning-tree--k--zehavi-2015
+problem: directed-max-internal-spanning-tree
+proved_for: decision
+bound:
+  as_stated: "O^*(5.139^{k})"
+  notation: O*
+  parameters: [k]
+properties:
+  randomized: false
+  space: { class: exponential, note: "Not stated; educated guess: exponential. The algorithm computes representative families of partial solutions (Appendix A.1–A.2), stored in tables; Björklund, Kamat, Kowalik and Zehavi (arXiv 1501.00563v2, Table 1) list it as exponential space." }
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: zehavi-2015-mixing
+  statements:
+    arxiv-v3: { statement: "Theorem 3" }
+  note: 'Theorem 3: "Relying on Strategy I, k-IOB can be solved in deterministic time $O^*(5.139^k)$." Reduces to finding a small out-tree together with paths on 2 nodes, computes a family of partial solutions with representative sets, and extends each by a maximum matching. Read in arXiv version 3.'
+formal: { status: informal }
+status: valid

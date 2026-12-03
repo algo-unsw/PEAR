@@ -1,0 +1,16 @@
+id: bliznets-fomin-pilipczuk-pilipczuk-2016
+title: "Subexponential Parameterized Algorithm for Interval Completion"
+authors: [Ivan Bliznets, Fedor V. Fomin, Marcin Pilipczuk, Michał Pilipczuk]
+versions:
+  arxiv-v3:
+    kind: preprint
+    title: "A subexponential parameterized algorithm for Interval Completion"
+    arxiv: "1402.3473v3"
+    year: 2014
+    open_access: true
+  soda:
+    kind: conference
+    venue: "Proceedings of the Twenty-Seventh Annual ACM-SIAM Symposium on Discrete Algorithms (SODA 2016), pp. 1116–1131"
+    year: 2016
+    doi: "10.1137/1.9781611974331.ch78"
+    open_access: false

@@ -1,0 +1,10 @@
+id: dorn-2006
+title: "Dynamic Programming and Fast Matrix Multiplication"
+authors: [Frederic Dorn]
+versions:
+  esa:
+    kind: conference
+    venue: "14th Annual European Symposium on Algorithms (ESA 2006), LNCS, pp. 280–291"
+    year: 2006
+    doi: "10.1007/11841036_27"
+    open_access: false

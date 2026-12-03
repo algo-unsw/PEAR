@@ -1,0 +1,15 @@
+id: feldmann-issac-rai-2020
+title: "Fixed-Parameter Tractability of the Weighted Edge Clique Partition Problem"
+authors: [Andreas Emil Feldmann, Davis Issac, Ashutosh Rai]
+versions:
+  arxiv-v3:
+    kind: preprint
+    arxiv: "2002.07761v3"
+    year: 2020
+    open_access: true
+  ipec:
+    kind: conference
+    venue: "15th International Symposium on Parameterized and Exact Computation (IPEC 2020), LIPIcs 180, 17"
+    year: 2020
+    doi: "10.4230/LIPIcs.IPEC.2020.17"
+    open_access: true

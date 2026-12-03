@@ -1,0 +1,15 @@
+id: daligault-gutin-kim-yeo-2010
+title: "FPT Algorithms and Kernels for the Directed $k$-Leaf Problem"
+authors: [Jean Daligault, Gregory Gutin, Eun Jung Kim, Anders Yeo]
+versions:
+  arxiv-v3:
+    kind: preprint
+    arxiv: "0810.4946v3"
+    year: 2009
+    open_access: true
+  journal:
+    kind: journal
+    venue: "Journal of Computer and System Sciences 76(2), pp. 144–152"
+    year: 2010
+    doi: "10.1016/j.jcss.2009.06.005"
+    open_access: false

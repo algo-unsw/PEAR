@@ -1,0 +1,39 @@
+id: convex-recoloring
+name: Convex Recoloring of Trees
+aliases: [Convex Recoloring, Convex Recolouring, CR, Minimum Convex Recoloring]
+category: graphs
+complexity:
+  class: NP-complete
+  source:
+    paper: bodlaender-fellows-langston-ragan-rosamond-weyer-2011
+    statements:
+      journal: { statement: "Abstract" }
+    note: "Abstract (Algorithmica version): the problem \"was introduced by Moran and Snir (J. Comput. Syst. Sci. 73:1078–1089, 2007; J. Comput. Syst. Sci. 74:850–869, 2008) who showed that CR is NP-hard\". Membership in NP is clear."
+objects:
+  n: number of vertices of the tree
+  N: total encoding length of the input
+parameters:
+  k: { meaning: "the number of recolored vertices: the integer $k$ in the input (decision, search), or the minimum number of vertices whose recoloring makes the coloring convex (optimisation)" }
+  c: { meaning: "the number of colors used by the input coloring" }
+  b: { meaning: "the number of bad colors: colors that do not induce a connected subtree in the input coloring" }
+constraints:
+  - { constraint: "k \\le n", because: "Recoloring all vertices with one color gives a convex coloring." }
+  - { constraint: "b \\le c", because: "Every bad color is a color of the input coloring." }
+  - { constraint: "c \\le n", because: "Each color is used by at least one vertex." }
+versions:
+  decision:
+    kind: decision
+    input: "A tree $T = (V, E)$, a coloring $C \\colon V \\to \\mathcal{C}$ and an integer $k$."
+    question: "Can at most $k$ vertices be recolored so that the coloring is convex (each color class induces a connected subtree)?"
+  optimisation:
+    kind: optimisation
+    input: "A tree $T = (V, E)$ and a coloring $C \\colon V \\to \\mathcal{C}$."
+    goal: "Find the minimum number of vertices that must be recolored so that the coloring is convex (each color class induces a connected subtree)."
+  search:
+    kind: search
+    input: "A tree $T = (V, E)$, a coloring $C \\colon V \\to \\mathcal{C}$ and an integer $k$."
+    goal: "Find a convex recoloring (each color class induces a connected subtree) that recolors at most $k$ vertices, or report that none exists."
+default_version: decision
+shared_bounds:
+  - versions: [decision, optimisation, search]
+    because: "Binary search on $k$ and self-reducibility."

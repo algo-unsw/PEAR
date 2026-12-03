@@ -1,0 +1,21 @@
+id: dominating-set--kd--dehne-fellows-fernau-prieto-rosamond-2006-polyspace
+problem: dominating-set
+proved_for: decision
+bound:
+  as_stated: "O^*(2.0226^{kd})"
+  notation: O*
+  parameters: [kd]
+properties:
+  randomized: false
+  space: { class: polynomial, note: "Polynomial space, as stated in Corollary 3." }
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: dehne-fellows-fernau-prieto-rosamond-2006
+  statements:
+    sofsem: { statement: "Corollary 3", page: 242 }
+  note: 'Corollary 3: Nonblocker "can be solved in time $O^*(2.0226^{k_d})$ with polynomial space", by running the Minimum Dominating Set algorithm of Fomin, Grandoni and Kratsch on the kernel of at most $5/3 \cdot k_d$ vertices (Corollary 1). Read in the conference version (author copy).'
+formal: { status: informal }
+status: valid

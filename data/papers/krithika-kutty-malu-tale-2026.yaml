@@ -1,0 +1,15 @@
+id: krithika-kutty-malu-tale-2026
+title: "Revisiting Path Contraction and Cycle Contraction"
+authors: [R. Krithika, V. K. Kutty Malu, Prafullkumar Tale]
+versions:
+  arxiv-v1:
+    kind: preprint
+    arxiv: "2403.06290v1"
+    year: 2024
+    open_access: true
+  journal:
+    kind: journal
+    venue: "Journal of Computer and System Sciences 156, 103724"
+    year: 2026
+    doi: "10.1016/j.jcss.2025.103724"
+    open_access: false

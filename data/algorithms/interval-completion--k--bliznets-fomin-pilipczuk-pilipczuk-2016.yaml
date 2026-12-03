@@ -1,0 +1,21 @@
+id: interval-completion--k--bliznets-fomin-pilipczuk-pilipczuk-2016
+problem: interval-completion
+proved_for: decision
+bound:
+  as_stated: "k^{O(\\sqrt{k})} n^{O(1)}"
+  notation: O
+  parameters: [k, n]
+properties:
+  randomized: false
+  space: { class: exponential, note: "Not stated; educated guess: exponential. The algorithm is a dynamic program whose states are built from $k^{O(\\sqrt{k})}$ enumerated candidate structures (Sections 3–8)." }
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: bliznets-fomin-pilipczuk-pilipczuk-2016
+  statements:
+    arxiv-v3: { statement: "Theorem 1.1" }
+  note: 'Theorem 1.1: "Interval Completion is solvable in time $k^{O(\sqrt{k})} \cdot n^{O(1)}$." Read in arXiv version 3.'
+formal: { status: informal }
+status: valid

@@ -1,0 +1,21 @@
+id: interval-completion--n--bodlaender-et-al-2009
+problem: interval-completion
+proved_for: optimisation
+bound:
+  as_stated: "O^*(2^{n})"
+  notation: O*
+  parameters: [n]
+properties:
+  randomized: false
+  space: { class: exponential, bound: "O^*(2^{n})", note: "$O^*(2^n)$ space, as stated in Theorem 10 (Held–Karp-type dynamic programming over vertex subsets)." }
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: bodlaender-et-al-2009
+  statements:
+    journal: { statement: "Theorem 10", page: 429 }
+  note: 'Theorem 10, item 1: Minimum Interval Graph Completion (with Treewidth, Minimum Fill-In, Pathwidth, Sum Cut, Cutwidth and others) can be solved in $O^*(2^{n})$ time and $O^*(2^n)$ space. Section 5.4 writes it as the Sum Cut vertex ordering problem.'
+formal: { status: informal }
+status: valid

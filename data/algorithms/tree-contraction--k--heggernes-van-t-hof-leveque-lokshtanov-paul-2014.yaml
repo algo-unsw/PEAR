@@ -1,0 +1,21 @@
+id: tree-contraction--k--heggernes-van-t-hof-leveque-lokshtanov-paul-2014
+problem: tree-contraction
+proved_for: decision
+bound:
+  as_stated: "4.98^{k} n^{O(1)}"
+  notation: O
+  parameters: [k, n]
+properties:
+  randomized: false
+  space: { class: exponential, note: "Not stated; educated guess: exponential. It derandomizes Theorem 3 with $(n, 2k - d + 2)$-universal sets constructed explicitly by the algorithm of Naor, Schulman and Srinivasan (Theorem 4), of size $n 2^{t + 12 \\log^2 t + 2}$; if the family were stored rather than generated one function at a time, the space would be exponential. No other exponential-space technique was found." }
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: heggernes-van-t-hof-leveque-lokshtanov-paul-2014
+  statements:
+    journal: { statement: "Theorem 5" }
+  note: 'Theorem 5: "TREE CONTRACTION can be solved in time $4.98^k n^{O(1)}$." Read in the Algorithmica version.'
+formal: { status: informal }
+status: valid
