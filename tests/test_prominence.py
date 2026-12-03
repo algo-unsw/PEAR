@@ -177,3 +177,30 @@ def test_site_reveals_nothing_about_prominence(data, tmp_path):
     templates = ROOT / "site" / "src"
     for f in list(templates.rglob("*.njk")) + list(templates.rglob("*.css")) + list(templates.rglob("*.js")):
         assert "prominen" not in f.read_text(encoding="utf-8").lower(), f
+
+
+def test_failed_article_lookup_is_not_zero_views():
+    """A rate-limited Wikipedia lookup is unknown (None), not an article with 0 views
+    (3 December 2026: 81 problems got 0 views after HTTP 429s)."""
+    import urllib.error
+
+    def fake(url: str):
+        raise urllib.error.HTTPError(url, 429, "Too Many Requests", None, None)
+    f = pm.Fetcher(delay=0, opener=fake)
+    assert f.wikipedia_article(["Domatic number"]) == (None, None)
+    assert f.article_lookup_failed
+    def missing(url: str):
+        return {"query": {"pages": {"-1": {"ns": 0, "title": "Nothing", "missing": ""}}}}
+    g = pm.Fetcher(delay=0, opener=missing)
+    assert g.wikipedia_article(["Nothing"]) == (None, None)
+    assert not g.article_lookup_failed
+
+
+def test_every_problem_has_fetched_signals(data):
+    """A problem without external signals is ordered by its PEAR entries alone, which put
+    k-Path Vertex Cover third in Graph theory (3 December 2026): fetch signals for every new
+    problem (`python -m pear prominence fetch --only <id>`)."""
+    signals = pm.load_signals(ROOT / "prominence" / "signals.yaml")
+    rows = (signals or {}).get("problems", {})
+    missing = sorted(pid for pid in data.problems if rows.get(pid, {}).get("openalex_works") is None)
+    assert missing == [], f"no prominence signals for {missing}"
