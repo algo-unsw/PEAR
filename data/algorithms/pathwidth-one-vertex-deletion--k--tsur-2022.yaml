@@ -1,0 +1,21 @@
+id: pathwidth-one-vertex-deletion--k--tsur-2022
+problem: pathwidth-one-vertex-deletion
+proved_for: decision
+bound:
+  as_stated: "O^*(3.888^{k})"
+  notation: O*
+  parameters: [k]
+properties:
+  randomized: false
+  space: { class: polynomial, note: "Not stated; educated guess: polynomial. A branching algorithm with reduction and branching rules; no dynamic programming or tables found." }
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: tsur-2022-povd
+  statements:
+    journal: { statement: 'Theorem 27: "There is an $O^*(3.888^k)$-time algorithm for POVD."', page: 74 }
+  note: 'Some branching numbers (Rules (7)–(12) and (15)) were computed by a script (footnote: github.com/dekelts/povd); "the largest branching number is at most 3.888". The paper defines $O^*(f(k)) = O(f(k) \cdot n^{O(1)})$.'
+formal: { status: informal }
+status: valid

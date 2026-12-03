@@ -1,0 +1,21 @@
+id: independent-set--n--fomin-hoie-2006-max-degree-3
+problem: independent-set
+proved_for: optimisation-max-degree-3
+bound:
+  as_stated: "O^*(2^{n/6})"
+  notation: O*
+  parameters: [n]
+properties:
+  randomized: false
+  space: { class: exponential, note: "Not stated; educated guess: exponential. Dynamic programming over a path decomposition of width at most $(1/6 + \\varepsilon) n$ (Theorem 5), with tables exponential in the width." }
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: fomin-hoie-2006
+  statements:
+    journal: { statement: 'Corollary 6: "On graphs of maximum degree $\le 3$, Maximum Independent Set is solvable in time $O^*(2^{n/6})$."', page: 194 }
+  note: 'It combines Theorem 5 with the $O(2^{\ell} n)$ algorithm for treewidth $\ell$. Theorem 5: for every $\varepsilon > 0$ and every large enough graph of maximum degree at most 3, the pathwidth is at most $(1/6 + \varepsilon) n$, and the proof gives a polynomial-time construction of the decomposition (Section 4). Stored as stated; with width $(1/6 + \varepsilon) n$ the argument gives $O^*(2^{(1/6 + \varepsilon) n})$ for every $\varepsilon > 0$.'
+formal: { status: informal }
+status: valid

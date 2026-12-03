@@ -1,0 +1,21 @@
+id: jump-number--k--mccartin-2001
+problem: jump-number
+proved_for: decision
+bound:
+  as_stated: "O^*(k^{2} k!)"
+  notation: O*
+  parameters: [k]
+properties:
+  randomized: false
+  space: { class: polynomial, note: "Not stated; educated guess: polynomial. A bounded search tree over the maximally accessible elements, with adjacency lists of size $O((k+1)n)$; no tables found." }
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: mccartin-2001
+  statements:
+    journal: { statement: 'Section 1: "a constructive algorithm that outputs $L(P)$ with $s_L(P) \le k$ if the answer is yes, and outputs no otherwise, and that runs in time $O(k^2 k! n)$, where $n = |P|$" (no numbered statement; repeated in Section 4, page 91).', page: 88 }
+  note: 'The paper takes $P$ "input directly to our algorithm using an adjacency list representation" of its Hasse diagram (Section 1), so the stated $O(k^2 k! n)$ does not count computing the Hasse diagram (the transitive reduction) of the input graph; that takes polynomial time, hence the record is stored with $O^*$ (written by the site). It outputs a linear extension with at most $k$ jumps if one exists.'
+formal: { status: informal }
+status: valid

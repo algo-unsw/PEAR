@@ -1,0 +1,10 @@
+id: vygen-2011
+title: Faster algorithm for optimum Steiner trees
+authors: [Jens Vygen]
+versions:
+  journal:
+    kind: journal
+    venue: "Information Processing Letters 111(21–22), pp. 1075–1079"
+    year: 2011
+    doi: 10.1016/j.ipl.2011.08.005
+    open_access: false
