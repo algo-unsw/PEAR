@@ -42,7 +42,7 @@ Shown in Details only, never in the Overview.
 - paper `yamano-shibuya-2026`: Faster Exact Algorithms for 3- and 4-Coloring: Deterministic Improvements and Further Randomized Speedups
 - paper `zamir-2026`: k-Coloring is Faster than Computing the Chromatic Number
 
-## 4. `TODO(verify)` markers (108)
+## 4. `TODO(verify)` markers (107)
 
 | Record | Field | Text |
 | --- | --- | --- |
@@ -149,7 +149,6 @@ Shown in Details only, never in the Overview.
 | `partition-into-triangles` | `complexity.source.note` | … immediate). The general problem is Garey and Johnson's GT11 (as cited for Triangle Packing and Cycle Packing in PEAR). TODO(verify): Wikipedia's choice of source (Wikipedia was not fetched). |
 | `planar-vertex-deletion` | `complexity.source.note` | …d Yannakakis ("The node-deletion problem for hereditary properties is NP-complete", J. Comput. Syst. Sci. 20(2), 1980). TODO(verify): Serge to choose whether to cite Lewis–Yannakakis directly (no open copy checked here; it would need three … |
 | `qbf` | `complexity.source.note` | …edia's article, read in the Wikiwand mirror, gives no citation for the theorem itself; its proof follows Sipser (2006). TODO(verify): whether to cite the original or the textbook. |
-| `sharp-feedback-vertex-set` | `complexity.source.note` | Membership in #P is immediate. TODO(verify): no source found for undirected graphs. Perrot, "On the complexity of counting feedback arc sets" (arXiv:1909.03339v2, Section 5), shows that counting feedback vertex sets of a given size, and in … |
 | `sharp-independent-set` | `complexity.source.note` | …117/2017/09/dg00b.pdf) state it is #P-complete even on line graphs, citing Valiant 1979. Membership in #P is immediate. TODO(verify): add a paper file provan-ball-1983 with three attestations that cite it, or cite valiant-1979 as Wikipedia … |
 | `subgraph-isomorphism` | `complexity.source.note` | …plete. Wikipedia cites Cook (1971), whose Theorem 2 lists {subgraph pairs} among the sets P-reducible to {tautologies}. TODO(verify): switch to cook-1971 with a third independent attestation. |
 | `target-set-selection` | `complexity.source.note` | …ex Cover with thresholds $\mathrm{thr}(v) = \deg(v)$ (`vertex-cover--to--target-set-selection`) also shows NP-hardness. TODO(verify): Serge to choose the source to cite (Chen, SIAM J. Discrete Math. 2009, or Centeno et al., Theoret. Comput.… |

@@ -1,0 +1,18 @@
+id: barton-brown-pike-2022
+title: Acyclic polynomials of graphs
+authors:
+- Caroline Barton
+- Jason I. Brown
+- David A. Pike
+versions:
+  arxiv-v3:
+    kind: preprint
+    year: 2022
+    arxiv: 2011.01735v3
+    open_access: true
+  journal:
+    kind: journal
+    venue: Australasian Journal of Combinatorics 82(2), pp. 146–181
+    year: 2022
+    url: https://ajc.maths.uq.edu.au/pdf/82/ajc_v82_p146.pdf
+    open_access: true

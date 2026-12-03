@@ -5,8 +5,11 @@ category: graphs
 complexity:
   class: "#P-hard"
   source:
-    folklore: true
-    note: "Membership in #P is immediate. TODO(verify): no source found for undirected graphs. Perrot, \"On the complexity of counting feedback arc sets\" (arXiv:1909.03339v2, Section 5), shows that counting feedback vertex sets of a given size, and in total, is #P-complete in directed graphs (through the line digraph of a #P-complete feedback arc set count); the undirected case still needs a source. Draft definition (3 December 2026), awaiting Serge's agreement."
+    paper: barton-brown-pike-2022
+    statements:
+      journal: { statement: "Theorem 1.6 and the remark after it (p. 152)" }
+      arxiv-v3: { statement: "Theorem 1.6 and the remark after it" }
+    note: "The acyclic polynomial $A(G, x) = \\sum_i a_i x^i$ counts the induced forests of $G$ by size, so $a_i$ is the number of feedback vertex sets of size $n - i$. Theorem 1.6: evaluating $A(G, x)$ is intractable for every nonzero $x$, as $A(G + K_1, x) = A(G, x) + x I(G, x)$ (Corollary 1.5, $+$ the join) and evaluating the independence polynomial $I(G, x)$ is #P-hard for each nonzero $x$ (Brown and Hoshino, Discrete Math. 2009, cited there); the remark after it: computing $A(G, 1)$, the number of induced forests, is #P-hard. Hence counting feedback vertex sets, in total or by size, is #P-hard. Membership of the total count in #P is immediate. Draft definition (3 December 2026), awaiting Serge's agreement."
 objects:
   n: number of vertices
   m: number of edges
