@@ -2,10 +2,11 @@ id: 3-coloring--n--openai-2026
 problem: 3-coloring
 proved_for: decision
 bound:
-  as_stated: 2^{o(n)}
+  as_stated: (n + m)^{O(1)} 2^{O(n \log\log n / \sqrt{\log n})}
   notation: O
   parameters:
   - n
+  - m
 properties:
   randomized: false
   space:
@@ -19,6 +20,6 @@ source:
   paper: openai-2026-eth
   statements:
     preprint:
-      statement: Corollary 1.3
+      statement: Corollary 1.3, with Theorem 1.1 for $k = q$
       page: 2
-  note: Stated for counting proper $q$-colorings, for each fixed $q \ge 2$, in $2^{o(v)}$ time and $\mathrm{poly}_q(v, e)$ space, by a counting-preserving $q$-CNF encoding and Theorem 1.1; a positive count decides 3-Coloring.
+  note: 'Stated for counting proper $q$-colorings, for each fixed $q \ge 2$, in $2^{o(v)}$ time and $\mathrm{poly}_q(v, e)$ space, by a counting-preserving $q$-CNF encoding and Theorem 1.1; a positive count decides 3-Coloring. Theorem 1.1, applied to this $q$-CNF on $qn$ variables and $O_q(n + m)$ clauses, gives the bound recorded here (with $q$ fixed, $qn \log\log(qn)/\sqrt{\log(qn)} = O(n \log\log n/\sqrt{\log n})$, and $(n + m)^{O(1)}$ is absorbed as $m \le n^2$); Corollary 1.3 itself states $2^{o(v)}$. For $m \le Dn$ with fixed $D$, Theorem 1.1 gives $(n + m)^{O(1)} 2^{O(n/\sqrt{\log n})}$. Not covered by the Lean formalization. Unverified (claimed refutation of ETH).'
