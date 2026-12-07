@@ -373,8 +373,9 @@ def test_vertex_cover_by_m_uses_n_at_most_m(real):
 
 
 def _visible(e, mode):
-    """Mirrors site.js: the default view, the "include preprints and unverified" switch, and
-    every unverified result included one by one."""
+    """Mirrors site.js: the verified-only view (mode "default": the switch off, and the
+    no-JavaScript view), the "include preprints and unverified" switch (mode "all", the
+    JavaScript default since 7 December 2026), and every unverified result included one by one."""
     if mode == "all":
         return bool(e.get("in_all"))
     if mode == "each":
