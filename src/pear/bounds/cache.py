@@ -1,12 +1,18 @@
-"""Comparator results kept across runs (Serge, 1 December 2026: "add caching across runs").
+"""Comparator results kept across runs (Serge, 1 December 2026: "add caching across runs";
+3 December 2026: "add more to the cache").
 
-Two tables, both pure functions of their keys, so a stored answer is the answer a fresh run
-would compute:
+Every table holds a pure function of its key, so a stored answer is the answer a fresh run
+would compute. Keys hold the bounds themselves, a fingerprint of the context and the
+comparator's global modes (compare.modes()):
 
 - `decide`: whether a growth is bounded below on a problem's domain, with its certificates
-  (decide.bounded_below), keyed by the growth and a fingerprint of the context;
+  (decide.bounded_below);
 - `unordered`: incomparable or undecided, for pairs the comparator could not order
-  (compare._unordered), keyed by the two bounds and the context's fingerprint.
+  (compare._unordered);
+- `le`, `refuted`, `explain`: A ⪯ B proved, the witness that it fails, the proof for readers
+  (compare.le, compare.refuted, compare.explain), for analysed bounds as `analyse` returns them;
+- `ostar`, `display`: a bound's O* form and its rendering (display.ostar, display.display);
+- `samples`: the sample points of a problem's domain (numeric.samples).
 
 The file is tied to a hash of the comparator's source (`src/pear/bounds/*.py`): any change to
 the comparator starts a new cache, so a cached verdict never outlives the code that made it.
@@ -21,7 +27,8 @@ from pathlib import Path
 from typing import Any
 
 _HERE = Path(__file__).parent
-STORE: dict[str, dict[Any, Any]] = {"decide": {}, "unordered": {}}
+TABLES = ("decide", "unordered", "le", "refuted", "explain", "ostar", "display", "samples")
+STORE: dict[str, dict[Any, Any]] = {name: {} for name in TABLES}
 ENABLED = [False]
 _FP: dict[int, tuple[object, str]] = {}
 
@@ -58,6 +65,20 @@ def fingerprint(ctx) -> str:  # noqa: ANN001
     return fp
 
 
+_MISSING = object()
+
+
+def memo(table: str, key: Any, compute):  # noqa: ANN001, ANN201
+    """compute(), stored under `key` in `table` while the cache is on."""
+    if not ENABLED[0]:
+        return compute()
+    t = STORE.setdefault(table, {})
+    got = t.get(key, _MISSING)
+    if got is _MISSING:
+        got = t[key] = compute()
+    return got
+
+
 def path_for(cache_dir: Path) -> Path:
     return cache_dir / f"comparator-{code_hash()}.pickle"
 
@@ -69,8 +90,8 @@ def load(cache_dir: Path) -> int:
     if p.exists():
         try:
             got = pickle.loads(p.read_bytes())
-            for name in STORE:
-                STORE[name].update(got.get(name, {}))
+            for name, table in got.items():
+                STORE.setdefault(name, {}).update(table)
         except Exception:  # noqa: BLE001 - a damaged cache is ignored and rebuilt
             pass
     return sum(len(t) for t in STORE.values())

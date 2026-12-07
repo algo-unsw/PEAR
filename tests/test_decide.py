@@ -1,6 +1,7 @@
 """The comparison procedure of bounds §5 (21 November 2026): exact linear programming with
 certificates, Z3 for polynomial growths, witnesses for failures, and "undecided"."""
 
+import copy
 from fractions import Fraction
 
 import pytest
@@ -47,7 +48,9 @@ def test_certificate_is_checked_independently():
     assert cert.method == "lp" and (cert.weak or cert.lam)
     slots = _slots(g, {})
     assert verify(cert, slots, ctx)
-    # a tampered certificate is rejected: paying ten times as much as there is
+    # a tampered certificate is rejected: paying ten times as much as there is (on a copy:
+    # the decision is shared through the comparator cache)
+    cert = copy.deepcopy(cert)
     used = cert.weak or cert.lam
     for key in used:
         used[key] *= 10
