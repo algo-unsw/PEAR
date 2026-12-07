@@ -1,0 +1,27 @@
+id: sharp-3-coloring--n--anthropic-2026-theorem-1
+problem: sharp-3-coloring
+proved_for: counting
+bound:
+  as_stated: '2^{O(n \log\log n / \sqrt{\log n})}'
+  notation: O
+  parameters:
+  - n
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Educated guess: polynomial, as for Theorem 1 (sharp-3-sat--n--anthropic-2026): its tables are procedures evaluated when queried, not arrays (Section 8); the encodings are built in polynomial time and the leaves of any branching are handled one at a time. No memoization or dynamic programming found.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+uses:
+- sharp-3-sat--n--anthropic-2026
+source:
+  folklore: true
+  note: 'Anthropic''s Theorem 1 (with Corollary 11 and Theorem D(b), which state that the constant is absolute and the bound holds for every $k \ge 1$): the number of satisfying assignments of a $k$-CNF in which $n'' \ge 4$ variables occur is computed deterministically in time $2^{C k^2 n'' \log\log n''/\sqrt{\log n''}}$, with no polynomial factor; Theorem 1 is proved in Lean, this composition is not. Corollary 7''s proof: the proper colourings correspond one to one to the satisfying assignments of a 3-CNF on $3n$ variables (one per vertex and colour: exactly one colour per vertex, different colours at the ends of each edge); Theorem 1 with $k = 3$ and $n'' = 3n$ gives $2^{O(n \log\log n/\sqrt{\log n})}$. The encodings have size polynomial in $n$, so polynomial factors are absorbed. Site-written composition, written at Serge Gaspers''s request (7 December 2026). Unverified (claimed refutation of ETH).'
+  reference:
+    paper: anthropic-2026-eth
+    version: hexagon-v1
+    statement: Theorem 1 and the proof of Corollary 7
+unverified: true
