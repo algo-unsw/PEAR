@@ -22,6 +22,8 @@ Rule (widened by Serge on 1 December 2026): a parameter gets a lower bound $c$ w
 
 ### Suggestions from the site (GitHub issues)
 
+- Issue #52 (7 December 2026): Subset Sum in $O(2^{0.499997n})$ (Li and Ye, [arXiv:2610.10446v2](https://arxiv.org/abs/2610.10446), Theorem 4.1) and $O(2^{0.49n})$ (OpenAI, [4 October 2026 preprint](https://github.com/openai/math/blob/main/preprints/Subset-Sum-in-Time-2-power-0-49n-October-4-2026/subset-sum.pdf), Theorem 1.1), both randomized, entered as preprint results. Space not stated in either; exponential guessed (explicit lists in the representation technique). TODO(verify): Serge to confirm the space guesses.
+
 - Issue #45 (3 December 2026): [arXiv:2611.02548](https://arxiv.org/abs/2611.02548), Wu and Wang, entered as `sharp-feedback-vertex-set--n--wu-wang-2026` (Theorem 1, conditional on Hypothesis 1 = Theorem D.1 of [OpenAI's ETH preprint](https://github.com/openai/math/blob/main/preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026/paper.pdf)). The #Feedback Vertex Set definition (all sizes) was agreed by Serge on 3 December 2026. #P-hardness is cited from Barton, Brown and Pike ([AJC 82(2), 2022](https://ajc.maths.uq.edu.au/pdf/82/ajc_v82_p146.pdf), Theorem 1.6 and the remark after it). The dependence on Theorem D.1 is recorded in the result's note only (Serge, 3 December 2026). Not entered: Theorem 8 and Corollaries 9–10 (induced trees and paths, sparse Hamilton cycles, forests, Steiner edge-trees), which have no catalogue problems.
 
 ### Papers to read (Serge, 26 November 2026)

@@ -1,0 +1,11 @@
+id: openai-2026-subset-sum
+title: Subset Sum in Time $O(2^{0.49n})$
+authors:
+- OpenAI
+versions:
+  preprint:
+    kind: preprint
+    venue: OpenAI Math Release preprint, 4 October 2026
+    year: 2026
+    url: https://github.com/openai/math/blob/main/preprints/Subset-Sum-in-Time-2-power-0-49n-October-4-2026/subset-sum.pdf
+    open_access: true

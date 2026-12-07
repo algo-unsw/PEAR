@@ -1,0 +1,24 @@
+id: subset-sum--n--li-ye-2026
+problem: subset-sum
+proved_for: search
+bound:
+  as_stated: O(2^{0.499997 n})
+  notation: O
+  parameters:
+  - n
+properties:
+  randomized: true
+  space:
+    class: exponential
+    note: 'Not stated; educated guess: exponential. The representation technique lists the filtered sets $A$ and $B$ explicitly (Section 1.1; list sizes about $2^{h(s)n/3}$ in Section 2.2), built from meet-in-the-middle partial lists.'
+  algebraic: true
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: li-ye-2026
+  statements:
+    arxiv-v2:
+      statement: Theorem 4.1 (also Theorem 1.1)
+      page: 1
+  note: 'Randomized, worst case; $0.499997 = 1/2 - 1/450000$ (footnote 2). Section 2 solves the search version (find $c \in \{0,1\}^n$ with $c \cdot z = \tau$ or report none), assumes an input length of $2^{o(n)}$ bits, and counts bit operations. Algebraic: the partial match step uses a depth-2 linear circuit with cancellations (Section 3, via Alman and Li). arXiv v1 (7 October 2026) stated $O(2^{0.499999n})$ in Theorem 1.1 and $O(2^{0.499997n})$ bit operations in Theorem 4.1; v2 (2 November 2026) states $0.499997$ in both. Developed independently of OpenAI''s $O(2^{0.49n})$ preprint (Declaration, Section 1.4).'
