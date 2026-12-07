@@ -13,7 +13,7 @@ properties:
     note: 'Not stated (the model has "no separate workspace bound", Section 1.1); educated guess: exponential. The algorithm builds random block tables and two lists of table entries and samples matches between them (Sections 1.1 and 4), in the representation-technique framework.'
   algebraic: false
   fast_matrix_multiplication: false
-  constructive: false
+  constructive: true
   quantum: false
 source:
   paper: openai-2026-subset-sum
@@ -21,4 +21,4 @@ source:
     preprint:
       statement: Theorem 1.1
       page: 2
-  note: 'Theorem 1.1: a uniform randomized algorithm, correct with probability at least $2/3$, deciding Subset Sum in at most $C_c 2^{0.49n}$ word operations on every execution, for inputs with $b \le n^c$ bits per integer (any fixed $c$), on a word RAM with word length $w = \lceil 4(n + b + \log_2(n+2)) \rceil$ (equation (1.1)). The intermediate bound is $2^{0.489995n}\,\mathrm{poly}(n + b + 2)$ (Section 1.1). Positive integers $a_i$ and target $t \ge 0$; decision only (no search version stated, so not constructive).'
+  note: 'Theorem 1.1: a uniform randomized algorithm, correct with probability at least $2/3$, deciding Subset Sum in at most $C_c 2^{0.49n}$ word operations on every execution, for inputs with $b \le n^c$ bits per integer (any fixed $c$), on a word RAM with word length $w = \lceil 4(n + b + \log_2(n+2)) \rceil$ (equation (1.1)). The intermediate bound is $2^{0.489995n}\,\mathrm{poly}(n + b + 2)$ (Section 1.1). Positive integers $a_i$ and target $t \ge 0$; stated for the decision version.'
