@@ -142,17 +142,18 @@
     });
   }
 
-  // Results from preprints and unverified papers are left out of the Overview and the front
-  // page unless the reader includes them: all at once (one switch for the whole site, in the
-  // Overview and on the front page) or, for unverified results, one by one in Details. Both
-  // choices are stored in this browser only. An included result shows in its group and hides
+  // Results from preprints and unverified papers are included in the Overview and on the front
+  // page by default (Serge, 7 December 2026): one switch for the whole site, in the Overview and
+  // on the front page, which the reader can turn off; with it off, unverified results can still
+  // be included one by one in Details. Both choices are stored in this browser only. Without
+  // JavaScript the pages show the verified-only view. An included result shows in its group and hides
   // the entries it beats.
   const KEY = "pear-include-unverified";
   const ALL = "pear-include-preprints-unverified";
   let included = new Set();
-  let all = false;
   try { included = new Set(JSON.parse(localStorage.getItem(KEY) || "[]")); } catch (e) { /* none */ }
-  try { all = localStorage.getItem(ALL) === "1"; } catch (e) { /* none */ }
+  let all = true;
+  try { all = localStorage.getItem(ALL) !== "0"; } catch (e) { /* none */ }
   // With the switch on, the Overview computed with every result and ω at its best claimed
   // value is shown (data-all); otherwise the default one (ω at its best published value),
   // plus the unverified results included one by one, which hide the entries they beat.
