@@ -10,7 +10,7 @@ properties:
   randomized: true
   space:
     class: exponential
-    note: 'Not stated; educated guess: exponential. The representation technique lists the filtered sets $A$ and $B$ explicitly (Section 1.1; list sizes about $2^{h(s)n/3}$ in Section 2.2), built from meet-in-the-middle partial lists.'
+    note: 'Not stated (the paper discusses space only for earlier work); educated guess: exponential, about the running time. Exponential-space techniques found: the preliminary step keeps one representative prefix for each of the up to $2^{n/3}$ distinct prefix sums (Section 2.2); the surviving records are generated from four sorted half-lists (meet-in-the-middle enumeration after Mucha et al., Lemma 3.8), the left ones with at most $2^{5n/12+O(1)}$ entries and the right ones with at most $2^{(1/2-\xi/6)n+O(1)}$ (proof of Theorem 2.2); and the partial match step (proof of Corollary 3.3) implements its middle-gate counters "by sorting the generated coefficients", that is, all circuit edges at the surviving records, whose number is about the running time.'
   algebraic: true
   fast_matrix_multiplication: false
   constructive: true

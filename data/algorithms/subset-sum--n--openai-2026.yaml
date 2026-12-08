@@ -10,7 +10,7 @@ properties:
   randomized: true
   space:
     class: exponential
-    note: 'Not stated (the model has "no separate workspace bound", Section 1.1); educated guess: exponential. The algorithm builds random block tables and two lists of table entries and samples matches between them (Sections 1.1 and 4), in the representation-technique framework.'
+    note: 'Stated, as equal to the time: Section 6.2 (p. 26) allocates a word only when it is written, so "the number of allocated words cannot exceed (6.7)", the work bound $K_0 2^{0.489995n} (n+b+2)^K$. The stored lists are of about that size: the preliminary distinct-sum search keeps sorted lists capped at $2^{\lceil 0.489985n \rceil}$ (Section 2.2), the checksum estimator stores block tables and digit entries capped at $2^{\lceil (\tau + 20\epsilon)n \rceil}$ with $\tau + 20\epsilon = 0.4899602$ ((4.17)), and alias extraction stores at most $2^{\lceil \tau n \rceil} \mathrm{poly}(n)$ records, $\tau = 0.48996$ (Theorem 5.1). With no separate bound recorded, the space counts as the running time (rulebook §9b).'
   algebraic: false
   fast_matrix_multiplication: false
   constructive: true
