@@ -1,0 +1,24 @@
+id: subset-sum--n--openai-2026
+problem: subset-sum
+proved_for: decision
+bound:
+  as_stated: O(2^{0.49 n})
+  notation: O
+  parameters:
+  - n
+properties:
+  randomized: true
+  space:
+    class: exponential
+    note: 'Stated, as equal to the time: Section 6.2 (p. 26) allocates a word only when it is written, so "the number of allocated words cannot exceed (6.7)", the work bound $K_0 2^{0.489995n} (n+b+2)^K$. The stored lists are of about that size: the preliminary distinct-sum search keeps sorted lists capped at $2^{\lceil 0.489985n \rceil}$ (Section 2.2), the checksum estimator stores block tables and digit entries capped at $2^{\lceil (\tau + 20\epsilon)n \rceil}$ with $\tau + 20\epsilon = 0.4899602$ ((4.17)), and alias extraction stores at most $2^{\lceil \tau n \rceil} \mathrm{poly}(n)$ records, $\tau = 0.48996$ (Theorem 5.1). With no separate bound recorded, the space counts as the running time (rulebook §9b).'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: openai-2026-subset-sum
+  statements:
+    preprint:
+      statement: Theorem 1.1
+      page: 2
+  note: 'Theorem 1.1: a uniform randomized algorithm, correct with probability at least $2/3$, deciding Subset Sum in at most $C_c 2^{0.49n}$ word operations on every execution, for inputs with $b \le n^c$ bits per integer (any fixed $c$), on a word RAM with word length $w = \lceil 4(n + b + \log_2(n+2)) \rceil$ (equation (1.1)). The intermediate bound is $2^{0.489995n}\,\mathrm{poly}(n + b + 2)$ (Section 1.1). Positive integers $a_i$ and target $t \ge 0$; stated for the decision version.'
