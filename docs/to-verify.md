@@ -20,11 +20,19 @@ Read the paper; record the theorem; check the bound, the problem version, random
 
 None.
 
-## 3. Marked unverified (15)
+## 3. Marked unverified (23)
 
 Shown in Details only, never in the Overview.
 
+- algorithm `clique--n--anthropic-2026-theorem-1`
+- algorithm `dominating-set--n--anthropic-2026-theorem-1`
 - algorithm `feedback-vertex-set--k--kociumaka-pilipczuk-2014-arxiv`
+- algorithm `independent-set--n--anthropic-2026-theorem-1`
+- algorithm `sharp-3-coloring--n--anthropic-2026-theorem-1`
+- algorithm `sharp-4-coloring--n--anthropic-2026-theorem-1`
+- algorithm `sharp-dominating-set--n--anthropic-2026-theorem-1`
+- algorithm `sharp-independent-set--n--anthropic-2026-theorem-1`
+- algorithm `vertex-cover--n--anthropic-2026-theorem-1`
 - paper `anthropic-2026-eth`: A $2^{o(n)}$ Time Algorithm for 3-SAT
 - paper `gaspers-2026-pathwidth`: Path Decompositions of Sparse Graphs via Gaussian Sweeps and Faster Exponential Algorithms
 - paper `gaspers-2026`: Monotone Local Search with Sample-Dependent Running Times

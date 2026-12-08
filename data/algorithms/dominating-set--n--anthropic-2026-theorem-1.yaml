@@ -1,0 +1,27 @@
+id: dominating-set--n--anthropic-2026-theorem-1
+problem: dominating-set
+proved_for: decision
+bound:
+  as_stated: '2^{O(n \log\log n / (\log n)^{1/6})}'
+  notation: O
+  parameters:
+  - n
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Educated guess: polynomial, as for Theorem 1 (sharp-3-sat--n--anthropic-2026): its tables are procedures evaluated when queried, not arrays (Section 8); the encodings are built in polynomial time and the leaves of any branching are handled one at a time. No memoization or dynamic programming found.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+uses:
+- sharp-3-sat--n--anthropic-2026
+source:
+  folklore: true
+  note: 'Anthropic''s Theorem 1 (with Corollary 11 and Theorem D(b), which state that the constant is absolute and the bound holds for every $k \ge 1$): the number of satisfying assignments of a $k$-CNF in which $n'' \ge 4$ variables occur is computed deterministically in time $2^{C k^2 n'' \log\log n''/\sqrt{\log n''}}$, with no polynomial factor; Theorem 1 is proved in Lean, this composition is not. Corollary 7''s proof: a circuit with $O(n)$ fan-in-two gates tests $|S| = s$; one new variable per gate and clauses of at most 3 literals give a 3-CNF $\Gamma$ with $O(n)$ variables in which each $S$ of size $s$ extends to exactly one satisfying assignment. Add, for each vertex $v$, the clause of $x_v$ and $x_u$ for all neighbours $u$, and shorten these clauses as Corollary 7 does (Calabro, Impagliazzo and Paturi): while a clause has more than $w$ literals, branch on $w$ of them, either deleting its other literals or setting the $w$ literals to false. Each satisfying assignment survives in exactly one leaf; a path to a leaf takes the first branch at most $n$ times and the second at most $n/w$ times, so there are $2^{O(n \log w/w)}$ leaves, each a $w$-CNF on $O(n)$ variables. Theorem 1 with $k = w$ takes $2^{O(w^2 n \log\log n/\sqrt{\log n})}$ per leaf. With $w = \lceil (\log n)^{1/6} \rceil$ both terms are $O(n \log\log n/(\log n)^{1/6})$, for each size $s$ ($n + 1$ sizes). A nonzero count for some $s \le k$ decides Dominating Set. The encodings have size polynomial in $n$, so polynomial factors are absorbed. Site-written composition, written at Serge Gaspers''s request (7 December 2026). Unverified (claimed refutation of ETH).'
+  reference:
+    paper: anthropic-2026-eth
+    version: hexagon-v1
+    statement: Theorem 1 and the proof of Corollary 7
+unverified: true

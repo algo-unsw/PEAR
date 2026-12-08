@@ -1,0 +1,24 @@
+id: sharp-3-coloring--n--anthropic-2026
+problem: sharp-3-coloring
+proved_for: counting
+bound:
+  as_stated: 'O(2^{\delta n}) \text{ for every } \delta > 0'
+  notation: O
+  parameters:
+  - n
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Educated guess: polynomial. The paper does not state the space. Corollary 7 calls Corollary 6, which sparsifies (Dell et al.''s form of the Sparsification Lemma, formulas handled one at a time) and calls Theorem 2, whose tables are procedures evaluated when queried, not arrays (Section 8); the clause-shortening branching for Dominating Set has polynomial depth. No memoization or dynamic programming found.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: anthropic-2026-eth
+  statements:
+    hexagon-v1:
+      statement: Corollary 7
+      page: 21
+  note: 'Corollary 7: for all $\delta > 0$ and $k \ge 3$, deterministic algorithms that, given a graph on $n$ vertices with any number of edges and an integer $s$, compute in time $O(2^{\delta n})$ the number of its independent sets, cliques, vertex covers and dominating sets of size $s$ and of its proper $k$-colorings, and so decide Independent Set, Clique, Vertex Cover, Dominating Set and $k$-Coloring. The algorithm depends on $\delta$; no explicit rate is stated. Not covered by the Lean formalization (which proves Theorem 1). Here: $k = 3$; a 3-CNF on $3n$ variables (one per vertex and colour). Unverified (claimed refutation of ETH).'
