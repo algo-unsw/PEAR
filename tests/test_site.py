@@ -495,3 +495,16 @@ def test_omega_at_its_claimed_value_with_preprints_included(real):
     assert row["shown_all"] == "O^*(2^{0.75 n})"
     assert row["hover_all"] == "O^*(1.6818^{n})"
     assert all("shown_all" not in r for r in node["rows"] if "\\omega" not in r["shown"])
+
+
+def test_omega_at_its_claimed_value_in_chains_witnesses_and_certificates(real):
+    # review of PR 55: every place a result's bound is shown switches with the reader's switch
+    _, site, _ = real
+    pages = site["pages"]
+    rows = [r for p in pages.values() for n in p["nodes"].values() for r in n["rows"]]
+    chain = [i for r in rows for i in r["chain_items"] if "\\omega" in i.get("shown", "")]
+    assert chain and all(i["shown_all"] and "\\omega" not in i["shown_all"] for i in chain)
+    certs = [c for r in rows for c in r["certificates"] if "\\omega" in c["by_shown"]]
+    assert certs and all(c["by_shown_all"] and "\\omega" not in c["by_shown_all"] for c in certs)
+    wits = [w for p in pages.values() for n in p["nodes"].values() for w in n["witnesses"] if "\\omega" in w["a"]]
+    assert wits and all(w["a_all"] and "\\omega" not in w["a_all"] for w in wits)
