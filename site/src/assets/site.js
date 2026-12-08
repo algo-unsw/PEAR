@@ -170,6 +170,8 @@
     $$(".ov-entry[data-all]").forEach((el) => { el.hidden = !visible(el); });
     // the bound history follows the switch too (with ω at its best claimed value)
     $$("[data-history]").forEach((el) => { el.hidden = (el.dataset.history === "all") !== all; });
+    // bounds with ω show it at its best claimed value, 2.25, with the switch on (8 December 2026)
+    $$("[data-claimed]").forEach((el) => { el.hidden = (el.dataset.claimed === "1") !== all; });
     $$(".ov-group").forEach((g) => { g.hidden = !$$(".ov-entry", g).some((el) => !el.hidden); });
   }
   $$("[data-include-all]").forEach((c) => c.addEventListener("change", () => {

@@ -442,7 +442,9 @@ def history(rows: list[dict[str, Any]], bases: dict[str, float], include_all: bo
         for r in cands:
             b, (det, poly) = bases[r["id"]], kind(r)
             if b < best[(det, poly)] - 1e-12:
-                steps.append({"year": r["year"], "base": b, "row": r["id"], "shown": r["shown"],
+                steps.append({"year": r["year"], "base": b, "row": r["id"],
+                              # ω at its best claimed value with preprints included (8 December 2026)
+                              "shown": r.get("shown_all", r["shown"]) if include_all else r["shown"],
                               "refs": r["refs"], "derived": r["origin"] == "derived",
                               "deterministic": det, "polynomial_space": poly})
             for c in KINDS:
@@ -1130,7 +1132,7 @@ def build(data: Dataset, d: Derivation, out_dir: Path, signals_path: Path | None
         for group in page["nodes"].get(default_node, {}).get("overview", []):
             for entry in group["entries"]:
                 r = entry["cite"][0]
-                bounds.append({"shown": r["shown"], "params": group["symbols_tex"], "derived": r["origin"] == "derived",
+                bounds.append({"shown": r["shown"], "shown_all": r.get("shown_all"), "params": group["symbols_tex"], "derived": r["origin"] == "derived",
                                "deterministic": r["properties"]["deterministic"], "year": entry["year"],
                                "optional": bool(entry.get("optional")),
                                "id": " ".join(entry["members"]) if entry.get("optional") else r["id"],

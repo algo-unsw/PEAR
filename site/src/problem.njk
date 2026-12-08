@@ -12,8 +12,13 @@ eleventyComputed:
 {%- set tri -%}<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5 L10 6 L3 10.5 Z"></path></svg>{%- endset -%}
 {%- set tri14 -%}<svg width="14" height="14" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5 L10 6 L3 10.5 Z"></path></svg>{%- endset -%}
 {%- set pageUrl = ("/problems/" + p.id + "/") | url -%}
+{%- macro shownBound(shown, hover) -%}
+{%- if hover -%}<span class="hover" tabindex="0">{{ shown | tex | safe }}<span class="tip" role="tooltip">{{ hover | tex | safe }}</span></span>{%- else -%}{{ shown | tex | safe }}{%- endif -%}
+{%- endmacro -%}
 {%- macro bound(r) -%}
-{%- if r.hover -%}<span class="hover" tabindex="0">{{ r.shown | tex | safe }}<span class="tip" role="tooltip">{{ r.hover | tex | safe }}</span></span>{%- else -%}{{ r.shown | tex | safe }}{%- endif -%}
+{#- with preprints and unverified results included, named constants such as ω take their best claimed value (8 December 2026) #}
+{%- if r.shown_all -%}<span data-claimed="0">{{ shownBound(r.shown, r.hover) }}</span><span data-claimed="1" hidden>{{ shownBound(r.shown_all, r.hover_all) }}</span>
+{%- else -%}{{ shownBound(r.shown, r.hover) }}{%- endif -%}
 {%- if r.conditions and r.conditions.length %}<span class="cellnote" title="The result holds only for these instances.">{% for c in r.conditions %}{{ ("when $" + c + "$") | mathtext | safe }}{% if not loop.last %}, {% endif %}{% endfor %}</span>{% endif -%}
 {%- endmacro -%}
 {%- macro tags(r) -%}

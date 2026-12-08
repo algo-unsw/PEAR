@@ -653,6 +653,77 @@ def _display(b: Bound, ctx: Context, derived: bool, notation: str | None) -> Dis
     return Display(tex, hover if hover != tex else None)
 
 
+# --- a named constant at a value (8 December 2026) ---------------------------------
+
+
+def at_constants(b: Bound, values: dict[str, Fraction], rounded: bool = False) -> Bound | None:
+    """The bound with named constants replaced by numbers, its constant arithmetic done
+    exactly: with ω = 2.25, 2^{\\omega n/3} becomes 2^{0.75 n} and n^{\\omega k/3 + 2 - 2\\omega/3}
+    becomes n^{0.75 k + 0.5}. With rounded=True a base without variables that is not exactly
+    a short number, such as 1 + 3 \\cdot 2^{1.25}, is rounded up to DECIMALS places (for the
+    hover). None if the bound has none of the constants."""
+    if not any(isinstance(n, Const) and not n.deps and n.name in values for n in _walk(b.expr)):
+        return None
+    return Bound(b.notation, _arith(_at(b.expr, values), rounded), b.family)
+
+
+def _at(node: Node, values: dict[str, Fraction]) -> Node:
+    if isinstance(node, Const) and not node.deps and node.name in values:
+        return num(values[node.name])
+    return _map(node, lambda c: _at(c, values))
+
+
+def _plain(node: Node) -> bool:
+    """A number written as digits (not \\pi or \\mathrm{e})."""
+    return isinstance(node, Num) and not node.text.startswith("\\")
+
+
+def _arith(node: Node, rounded: bool) -> Node:
+    node = _map(node, lambda c: _arith(c, rounded))
+    if isinstance(node, Add):
+        nums = [(s, t) for s, t in node.terms if _plain(t)]
+        if len(nums) > 1:
+            total = sum((s * t.value for s, t in nums), Fraction(0))
+            rest = tuple((s, t) for s, t in node.terms if not _plain(t))
+            node = Add(rest + ((1 if total >= 0 else -1, num(abs(total))),))
+        return simplify(node)
+    if isinstance(node, Mul):
+        node = simplify(node)
+        if isinstance(node, Mul) and _plain(node.factors[0]):
+            # 2.25 (n/3) is 0.75 n
+            c, rest = node.factors[0].value, []
+            for f in node.factors[1:]:
+                if isinstance(f, Div) and _plain(f.den) and f.den.value != 0:
+                    c, f = c / f.den.value, f.num
+                rest.append(f)
+            out = ([num(c)] if c != 1 else []) + rest
+            return simplify(out[0] if len(out) == 1 else Mul(tuple(out)))
+        return node
+    if isinstance(node, Div) and _plain(node.den) and node.den.value != 0:
+        if _plain(node.num):
+            return num(node.num.value / node.den.value)
+        if isinstance(node.num, Mul) and _plain(node.num.factors[0]):
+            c = node.num.factors[0].value / node.den.value
+            rest = node.num.factors[1:]
+            return simplify(Mul((num(c),) + rest)) if c != 1 else (rest[0] if len(rest) == 1 else Mul(rest))
+        return node
+    if isinstance(node, Pow):
+        base, exp = node.base, node.exp
+        if _plain(base) and _plain(exp) and base.value > 0:
+            exact = _exact_power(base.value, exp.value)
+            if exact is not None:
+                return exact
+        if rounded and not _has_var(base) and not _plain(base) and _has_var(exp):
+            from .numeric import value
+
+            v = value(base, {})
+            if v is not None and v > 0:
+                scale = 10**DECIMALS
+                return Pow(num(Fraction(math.ceil(v * scale + 1e-9), scale)), exp)
+        return node
+    return node
+
+
 __all__ = [
     "ostar",
     "ostar_tex",
@@ -662,4 +733,5 @@ __all__ = [
     "fold",
     "Display",
     "display",
+    "at_constants",
 ]

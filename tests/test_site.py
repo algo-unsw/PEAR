@@ -484,3 +484,14 @@ def test_set_cover_defines_n_m_and_input_size(real):
     _, site, _ = real
     (decision,) = [v for v in site["pages"]["set-cover"]["versions"] if v["id"] == "decision"]
     assert [q["tex"] for q in decision["undefined_parameters"]] == ["n", "m", "N"]
+
+
+def test_omega_at_its_claimed_value_with_preprints_included(real):
+    # Serge, 8 December 2026: with preprints included, ω is replaced by its best claimed value
+    _, site, _ = real
+    node = site["pages"]["max-cut"]["nodes"]["decision+optimisation+search"]
+    rows = {r["shown"]: r for r in node["rows"]}
+    row = rows["O^*(2^{\\omega n/3})"]
+    assert row["shown_all"] == "O^*(2^{0.75 n})"
+    assert row["hover_all"] == "O^*(1.6818^{n})"
+    assert all("shown_all" not in r for r in node["rows"] if "\\omega" not in r["shown"])
