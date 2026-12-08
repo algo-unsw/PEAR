@@ -146,3 +146,22 @@ def test_lower_bounds_of_variables_come_from_constraints():
     assert compare(a, b, with_k3) == Relation.BETTER
     assert compare(a, b, without) == Relation.INCOMPARABLE  # witness k = 2
     assert compare(P(r"O^*(2.2356^{n})"), P(r"O^*(k^{n})"), with_k3) == Relation.BETTER
+
+
+# --- polynomial terms in exact mode (8 December 2026) ----------------------------------------
+
+
+def test_log_and_power_factor_edges_drop_dominated_terms():
+    from pear.bounds.display import display
+
+    ctx = build_context(SYMS, [r"k \le n", r"m \le n(n - 1)/2"], constants={"omega": (2.0, 2.371339)})
+    # m <= n^2: log m <= 2 log n + C (log of a constraint)
+    assert display(P(r"O(m + n^{2} n^{\omega (n - k)/3})"), ctx, derived=True).tex == r"O(n^{2} n^{\omega (n - k)/3})"
+    assert display(P(r"O(m + n^{3 k} k^{2})"), ctx, derived=True).tex == r"O(n^{3 k} k^{2})"
+    # k >= 2: k log n >= 2 log n (power factor), so n^k k^2 >= n^2
+    assert display(P(r"O(n^{2} + n^{k} k^{2})"), ctx, derived=True).tex == r"O(n^{k} k^{2})"
+    # n - k may be 0, so n^2 is not dominated by n^{n - k} (n - k)^2
+    assert display(P(r"O(m + n^{2} + n^{n - k} (n - k)^{2})"), ctx, derived=True).tex == r"O(n^{2} + n^{n - k} (n - k)^{2})"
+    # without a constraint, m is not dominated by n^2
+    free = build_context(SYMS, [r"k \le n"])
+    assert display(P(r"O(m + n^{3 k} k^{2})"), free, derived=True).tex == r"O(m + n^{3 k} k^{2})"

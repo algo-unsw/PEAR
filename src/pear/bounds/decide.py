@@ -226,10 +226,71 @@ def _edge(frm: Key, to: Key, ctx) -> Edge | None:  # noqa: ANN001
             if e is not None and e.kind == "strict" and _strict_in_each(pf, pt, [v for v, _ in lt], ctx):
                 best = e
     if best is None or best.kind != "strict":
+        e = _log_edge(frm, to, ctx)
+        if e is not None and (best is None or e.kappa < best.kappa):
+            best = e
+    if best is None or best.kind != "strict":
+        e = _factor_edge(frm, to, ctx)
+        if e is not None and (best is None or e.kappa < best.kappa):
+            best = e
+    if best is None or best.kind != "strict":
         e = _tower_edge(frm, to, ctx)
         if e is not None:
             best = e
     return best
+
+
+LOG: tuple[Fraction, Fraction, Fraction] = (Fraction(0), Fraction(1), Fraction(0))
+
+
+def _log_edge(frm: Key, to: Key, ctx) -> Edge | None:  # noqa: ANN001
+    """A weak edge into a logarithm (8 December 2026): log y <= p log x + log2 c on D for a
+    constraint y <= c x^p, and a factor Π z^{d_z} (d_z > 0) of the source is at least
+    Π L_z^{floor(d_z)} for the lower bounds L_z >= 2 of the variables. So log y <= κ K_from
+    + C with κ = p / Π L_z^{floor(d_z)}: O(m + n^2) = O(n^2) when m <= n^2, and
+    O(m + n^{3k}) = O(n^{3k}) as k >= 2."""
+    if len(to) != 1 or to[0][1] != LOG:
+        return None
+    y = to[0][0]
+    logs = [v for v, (a, b, d) in frm if (b, d) != (0, 0)]
+    if len(logs) != 1 or dict(frm)[logs[0]][1:] != LOG[1:] or is_tower(y):
+        return None
+    x = logs[0]
+    if any(is_tower(v) or a < 0 for v, (a, _, _) in frm):
+        return None
+    p = Fraction(1) if x == y else ctx.le.get((y, x))
+    loose = getattr(ctx, "loose", {}).get((y, x))
+    if loose is not None and (p is None or loose[0] < p):
+        p = loose[0]
+    if p is None or p <= 0:
+        return None
+    floor = Fraction(1)
+    for v, (a, _, _) in frm:
+        floor *= ctx.at_least(v) ** int(a)
+    if x == y and floor == 1:
+        return None  # the same monomial
+    return Edge("weak", p / floor, "log of a constraint")
+
+
+def _factor_edge(frm: Key, to: Key, ctx) -> Edge | None:  # noqa: ANN001
+    """K_from = K_to · Π x^{d_x} with every d_x > 0 (8 December 2026): the factor is at least
+    Π L_x^{floor(d_x)} for the lower bounds L_x >= 2 of the variables, so K_to <= κ K_from with
+    κ its inverse (k log n >= 2 log n, as k >= 2: O(n^k + n^2) = O(n^k))."""
+    f, t = dict(frm), dict(to)
+    if not t or any(is_tower(v) for v in f | t) or any(v not in f for v in t):
+        return None
+    floor = Fraction(1)
+    gained = False
+    for v, (a, b, d) in f.items():
+        a0, b0, d0 = t.get(v, (Fraction(0), Fraction(0), Fraction(0)))
+        if (b, d) != (b0, d0) or a < a0:
+            return None
+        if a > a0:
+            gained = True
+            floor *= ctx.at_least(v) ** int(a - a0)
+    if not gained:
+        return None
+    return Edge("weak", 1 / floor, "power factor")
 
 
 def _log_key(key: Key) -> Growth | None:
