@@ -732,3 +732,28 @@ def test_a_family_beyond_an_exact_level_is_a_witness():
     assert compare(fam, parse_bound(r"O^*(2.1^{t})", syms), ctx) == Relation.BETTER
     # B's own o(·) at that level is no witness: 2^{t + o(t)} is not refuted this way
     assert compare(fam, parse_bound(r"O^*(2^{t + o(t)})", syms), ctx) != Relation.INCOMPARABLE
+
+
+# --- named constants at a value: ω = 2.25 with preprints included (8 December 2026) ---------
+
+
+def test_at_constants_does_the_arithmetic_exactly():
+    from fractions import Fraction
+
+    from pear.bounds.display import at_constants
+
+    omega = {"omega": Fraction("2.25")}
+    syms = ["n", "k", "m", "tw"]
+
+    def at(src: str, rounded: bool = False) -> str | None:
+        b = at_constants(parse_bound(src, syms), omega, rounded)
+        return None if b is None else render_bound(b)
+
+    assert at("O^*(2^{\\omega n/3})") == "O^*(2^{0.75 n})"
+    assert at("O^*(m^{\\omega n/3/3})") == "O^*(m^{0.25 n})"
+    assert at("O(2^{4\\omega n} m n)") == "O(2^{9 n} m n)"
+    assert at("n^{\\omega k/3 + 2 - 2\\omega/3}") == "n^{0.75 k + 0.5}"
+    assert at("(1 + 3 \\cdot 2^{\\omega - 1})^{tw} n") == "(1 + 3 \\cdot 2^{1.25})^{\\mathit{tw}} n"
+    # the hover rounds a base without variables up
+    assert at("(1 + 3 \\cdot 2^{\\omega - 1})^{tw} n", rounded=True) == "8.1353^{\\mathit{tw}} n"
+    assert at("O^*(1.5^{n})") is None

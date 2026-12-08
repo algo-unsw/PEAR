@@ -12,8 +12,18 @@ eleventyComputed:
 {%- set tri -%}<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5 L10 6 L3 10.5 Z"></path></svg>{%- endset -%}
 {%- set tri14 -%}<svg width="14" height="14" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5 L10 6 L3 10.5 Z"></path></svg>{%- endset -%}
 {%- set pageUrl = ("/problems/" + p.id + "/") | url -%}
+{%- macro shownBound(shown, hover) -%}
+{%- if hover -%}<span class="hover" tabindex="0">{{ shown | tex | safe }}<span class="tip" role="tooltip">{{ hover | tex | safe }}</span></span>{%- else -%}{{ shown | tex | safe }}{%- endif -%}
+{%- endmacro -%}
+{#- a bound and, if it has ω, the same bound with ω at its best claimed value (8 December 2026) #}
+{%- macro texAll(shown, shownAll) -%}
+{%- if shownAll -%}<span data-claimed="0">{{ shown | tex | safe }}</span><span data-claimed="1" hidden>{{ shownAll | tex | safe }}</span>
+{%- else -%}{{ shown | tex | safe }}{%- endif -%}
+{%- endmacro -%}
 {%- macro bound(r) -%}
-{%- if r.hover -%}<span class="hover" tabindex="0">{{ r.shown | tex | safe }}<span class="tip" role="tooltip">{{ r.hover | tex | safe }}</span></span>{%- else -%}{{ r.shown | tex | safe }}{%- endif -%}
+{#- with preprints and unverified results included, named constants such as ω take their best claimed value (8 December 2026) #}
+{%- if r.shown_all -%}<span data-claimed="0">{{ shownBound(r.shown, r.hover) }}</span><span data-claimed="1" hidden>{{ shownBound(r.shown_all, r.hover_all) }}</span>
+{%- else -%}{{ shownBound(r.shown, r.hover) }}{%- endif -%}
 {%- if r.conditions and r.conditions.length %}<span class="cellnote" title="The result holds only for these instances.">{% for c in r.conditions %}{{ ("when $" + c + "$") | mathtext | safe }}{% if not loop.last %}, {% endif %}{% endfor %}</span>{% endif -%}
 {%- endmacro -%}
 {%- macro tags(r) -%}
@@ -42,7 +52,7 @@ eleventyComputed:
 <ol class="chain"{% if cid %} id="{{ cid }}"{% endif %}{% if hide %} hidden{% endif %}>
 {%- for i in r.chain_items %}
 {%- if i.kind == "start" %}
-<li><a href="{{ ('/problems/' + i.problem_id + '/') | url }}">{{ i.problem }}</a> in {{ i.shown | tex | safe }} {{ i.refs | refs | safe }}{% if i.statements.length %} ({{ i.statements | join("; ") | mathtext | safe }}){% endif %}, proved for the {{ i.proved_for }} version</li>
+<li><a href="{{ ('/problems/' + i.problem_id + '/') | url }}">{{ i.problem }}</a> in {{ texAll(i.shown, i.shown_all) }} {{ i.refs | refs | safe }}{% if i.statements.length %} ({{ i.statements | join("; ") | mathtext | safe }}){% endif %}, proved for the {{ i.proved_for }} version</li>
 {%- elif i.kind == "reduction" %}
 <li>Reduction from <a href="{{ ('/problems/' + i.from_id + '/') | url }}">{{ i.from }}</a> to <a href="{{ ('/problems/' + i.to_id + '/') | url }}">{{ i.to }}</a>, {{ i.type }}, {{ i.calls }}: {{ i.map | tex | safe }}{% if i.folklore %} (folklore){% endif %}{% if i.refs.length %} {{ i.refs | refs | safe }}{% endif %}{% if i.note %}<span class="cellnote">{{ i.note | mathtext | safe }}</span>{% endif %}</li>
 {%- elif i.kind == "technique" %}
@@ -52,7 +62,7 @@ eleventyComputed:
 {%- elif i.kind == "projection" %}
 <li>{% if i.text %}{{ i.text }}{% else %}Expressed in {{ i.onto | tex | safe }} alone, using {% for c in i.constraints %}{{ c | tex | safe }}{% if not loop.last %} and {% endif %}{% endfor %}{% endif %}</li>
 {%- elif i.kind == "end" %}
-<li>{{ i.problem }} in {{ i.shown | tex | safe }}</li>
+<li>{{ i.problem }} in {{ texAll(i.shown, i.shown_all) }}</li>
 {%- endif %}
 {%- endfor %}
 </ol>
@@ -134,7 +144,7 @@ eleventyComputed:
 <button type="button" class="disclose small" aria-expanded="false" aria-controls="{{ wid }}">{{ tri | safe }}Why these bounds are all kept ({{ node.witnesses.length }})</button>
 <div id="{{ wid }}" hidden><ul class="certs">
 {%- for w in node.witnesses %}
-<li>{{ w.a | tex | safe }} and {{ w.b | tex | safe }}:{% if w.ab %} the first is not at most the second {{ w.ab | mathtext | safe }}{% endif %}{% if w.ab and w.ba %};{% endif %}{% if w.ba %} the second is not at most the first {{ w.ba | mathtext | safe }}{% endif %}.</li>
+<li>{{ texAll(w.a, w.a_all) }} and {{ texAll(w.b, w.b_all) }}:{% if w.ab %} the first is not at most the second {{ w.ab | mathtext | safe }}{% endif %}{% if w.ab and w.ba %};{% endif %}{% if w.ba %} the second is not at most the first {{ w.ba | mathtext | safe }}{% endif %}.</li>
 {%- endfor %}
 </ul>
 <p class="small muted">A witness is a family of inputs along which one running time outgrows the other by more than any polynomial factor; the comparator checks that every constraint of the problem holds along it.</p></div>
@@ -177,7 +187,7 @@ eleventyComputed:
 {%- if r.certificates.length %}
 <tr class="extra" id="certrow-{{ rid }}" data-parent="{{ rid }}" hidden><td colspan="6"><ul class="certs">
 {%- for c in r.certificates %}
-<li>Beaten by {{ c.by_shown | tex | safe }}: {{ c.rule }}{% if c.raised %}, after raising to {{ c.raised | tex | safe }}{% endif %}.
+<li>Beaten by {{ texAll(c.by_shown, c.by_shown_all) }}: {{ c.rule }}{% if c.raised %}, after raising to {{ c.raised | tex | safe }}{% endif %}.
 {%- if c.steps.length %}<ul>{% for s in c.steps %}<li>{{ ("the term with $\\log_2$ equal to $" + s.term + "$ is covered by the term with $\\log_2$ equal to $" + s.covered_by + "$") | mathtext | safe }}{% for k in s.certificates %}; {% if k.method == "trivial" %}nothing to pay for{% elif k.method == "lp" %}checked linear-programming certificate{% if k.constraints_used %}, using {% for u in k.constraints_used %}{{ ("$" + u.nonnegative + " \\ge 0$") | mathtext | safe }}{% if u.times != "1" %} times {{ u.times }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}{% endif %}{% else %}{{ k.method }}{% endif %}{% if k.constants %} ({% for c in k.constants %}{{ ("$" + c.tex + " = " + c.value + "$") | mathtext | safe }}{% if not loop.last %}, {% endif %}{% endfor %}){% endif %}{% endfor %}{% if s.rule %}; {{ s.rule }}{% endif %}</li>{% endfor %}</ul>{% endif %}</li>
 {%- endfor %}
 </ul></td></tr>

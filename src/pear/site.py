@@ -22,7 +22,8 @@ from typing import Any, get_args
 
 from .bounds import display, ostar, parse_bound, parse_expr, render
 from .bounds.expr import Add, Const, Div, Mul, Node, Num, Pow, Sqrt, Var, variables
-from .derive import Derivation, node_key, to_json
+from .bounds.display import at_constants
+from .derive import Derivation, claimed_values, node_key, to_json
 from .prominence import load_signals, scores
 from .schema import (
     Category,
@@ -442,7 +443,9 @@ def history(rows: list[dict[str, Any]], bases: dict[str, float], include_all: bo
         for r in cands:
             b, (det, poly) = bases[r["id"]], kind(r)
             if b < best[(det, poly)] - 1e-12:
-                steps.append({"year": r["year"], "base": b, "row": r["id"], "shown": r["shown"],
+                steps.append({"year": r["year"], "base": b, "row": r["id"],
+                              # ω at its best claimed value with preprints included (8 December 2026)
+                              "shown": r.get("shown_all", r["shown"]) if include_all else r["shown"],
                               "refs": r["refs"], "derived": r["origin"] == "derived",
                               "deterministic": det, "polynomial_space": poly})
             for c in KINDS:
@@ -550,13 +553,17 @@ def chain_items(data: Dataset, d: Derivation, row: dict[str, Any], refs: Referen
     alg: Algorithm = data.entries["algorithms"][row["algorithm"]]  # type: ignore[assignment]
     src_problem = data.problems[alg.problem]
     ctx = d.contexts[alg.problem]
-    start = display(parse_bound(alg.bound.as_stated, src_problem.symbols()), ctx)
+    start_bound = parse_bound(alg.bound.as_stated, src_problem.symbols())
+    start = display(start_bound, ctx)
+    start_all = at_constants(start_bound, claimed_values(d.claimed.get(alg.problem)))
     current = set(variables(ostar(parse_bound(alg.bound.as_stated, src_problem.symbols()), ctx).expr))
     items = [{
         "kind": "start",
         "problem": src_problem.name,
         "problem_id": src_problem.id,
         "shown": start.tex,
+        # ω at its best claimed value with preprints included (8 December 2026)
+        "shown_all": display(start_all, ctx).tex if start_all is not None else None,
         "proved_for": version_label(alg.proved_for).lower(),
         **refs.source(alg.source),
     }]
@@ -650,7 +657,7 @@ def chain_items(data: Dataset, d: Derivation, row: dict[str, Any], refs: Referen
                 ]
                 items.append({"kind": "projection", "onto": render(Var(label)), "constraints": used})
                 current = {label}
-    items.append({"kind": "end", "problem": problem.name, "shown": row["shown"]})
+    items.append({"kind": "end", "problem": problem.name, "shown": row["shown"], "shown_all": row.get("shown_all")})
     return items
 
 
@@ -778,6 +785,7 @@ def problem_page(data: Dataset, d: Derivation, derived: dict[str, Any], pid: str
                 order[key] = max((order.get(v, 98) for v in row["parameter_variables"]), default=98) + 0.5
     overview: dict[str, list[dict]] = derived["overview"].get(pid, {})
     shown_of = {row["id"]: row["shown"] for rs in nodes_rows.values() for row in rs}
+    shown_all_of = {row["id"]: row["shown_all"] for rs in nodes_rows.values() for row in rs if row.get("shown_all")}
 
     def enrich(row: dict[str, Any]) -> dict[str, Any]:
         alg: Algorithm = data.entries["algorithms"][row["algorithm"]]  # type: ignore[assignment]
@@ -798,7 +806,7 @@ def problem_page(data: Dataset, d: Derivation, derived: dict[str, Any], pid: str
         out["param_order"] = [order.get(p, 99) for p in row["parameters"]]
         out["chain_items"] = chain_items(data, d, row, refs, problem) if row["chain"] else []
         out["certificates"] = [
-            {"by_shown": shown_of.get(c["by"], c["by"]), "rule": c["proof"]["rule"],
+            {"by_shown": shown_of.get(c["by"], c["by"]), "by_shown_all": shown_all_of.get(c["by"]), "rule": c["proof"]["rule"],
              "raised": c["proof"].get("raised"), "steps": c["proof"].get("steps", [])}
             for c in derived.get("certificates", {}).get(row["id"], [])
         ]
@@ -959,6 +967,7 @@ def problem_page(data: Dataset, d: Derivation, derived: dict[str, Any], pid: str
             "flagged": flagged,
             "witnesses": [
                 {"a": shown_of.get(w["a"], w["a"]), "b": shown_of.get(w["b"], w["b"]),
+                 "a_all": shown_all_of.get(w["a"]), "b_all": shown_all_of.get(w["b"]),
                  "ab": _slice_text(w["a_not_at_most_b"]), "ba": _slice_text(w["b_not_at_most_a"])}
                 for w in derived.get("witnesses", {}).get(pid, {}).get(node, [])
             ],
@@ -1130,7 +1139,7 @@ def build(data: Dataset, d: Derivation, out_dir: Path, signals_path: Path | None
         for group in page["nodes"].get(default_node, {}).get("overview", []):
             for entry in group["entries"]:
                 r = entry["cite"][0]
-                bounds.append({"shown": r["shown"], "params": group["symbols_tex"], "derived": r["origin"] == "derived",
+                bounds.append({"shown": r["shown"], "shown_all": r.get("shown_all"), "params": group["symbols_tex"], "derived": r["origin"] == "derived",
                                "deterministic": r["properties"]["deterministic"], "year": entry["year"],
                                "optional": bool(entry.get("optional")),
                                "id": " ".join(entry["members"]) if entry.get("optional") else r["id"],

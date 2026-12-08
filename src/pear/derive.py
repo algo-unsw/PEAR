@@ -1402,7 +1402,8 @@ def to_json(data: Dataset, d: Derivation) -> dict:
     for (pid, node), kept in sorted(d.results.items()):
         ctx = d.contexts[pid]
         order = data.problems[pid].reading_order()
-        rows = [_row(r, ctx, d.beaten_by.get(r.id, []), order) for r in kept]
+        claimed = claimed_values(d.claimed.get(pid))
+        rows = [_row(r, ctx, d.beaten_by.get(r.id, []), order, claimed) for r in kept]
         nodes.setdefault(pid, {})[node] = rows
     overview: dict[str, dict[str, list[dict]]] = {}
     for (pid, node), groups in sorted(d.overview.items()):
@@ -1414,7 +1415,8 @@ def to_json(data: Dataset, d: Derivation) -> dict:
     for (pid, node), entries in sorted(d.superseded.items()):
         ctx = d.contexts[pid]
         superseded.setdefault(pid, {})[node] = [
-            {**_row(r, ctx, [], data.problems[pid].reading_order()), "superseded_by": ids} for r, ids in entries
+            {**_row(r, ctx, [], data.problems[pid].reading_order(), claimed_values(d.claimed.get(pid))), "superseded_by": ids}
+            for r, ids in entries
         ]
     return {
         "rulebook_version": RULEBOOK_VERSION,
@@ -1441,7 +1443,30 @@ def to_json(data: Dataset, d: Derivation) -> dict:
     }
 
 
-def _row(r: Result, ctx: Context, beaten_by: list[str], order: list[str] | None = None) -> dict:
+def claimed_values(ctx: Context | None) -> dict[str, Fraction]:
+    """Named constants at their best claimed upper bound, for the bounds shown with preprints
+    and unverified results included (Serge, 8 December 2026: ω = 2.25 there)."""
+    if ctx is None:
+        return {}
+    return {name: Fraction(repr(hi)) for name, (_, hi) in ctx.constants.items() if math.isfinite(hi)}
+
+
+def shown_at(r: Result, ctx: Context, values: dict[str, Fraction]) -> dict:
+    """The bound as shown with named constants at the given values, and its hover; empty if
+    the bound has none of them."""
+    from .bounds.display import at_constants
+
+    exact = at_constants(r.bound, values)
+    if exact is None:
+        return {}
+    shown = display(exact, ctx, derived=r.derived, notation=r.stated_notation)
+    rounded = display(at_constants(r.bound, values, rounded=True), ctx, derived=True, notation=r.stated_notation)
+    hover = rounded.hover or rounded.tex
+    return {"shown_all": shown.tex, "hover_all": hover if hover != shown.tex else shown.hover}
+
+
+def _row(r: Result, ctx: Context, beaten_by: list[str], order: list[str] | None = None,
+         claimed: dict[str, Fraction] | None = None) -> dict:
     from .bounds import render_bound
     from .bounds.expr import fixed_parameters
 
@@ -1457,6 +1482,9 @@ def _row(r: Result, ctx: Context, beaten_by: list[str], order: list[str] | None 
         "exact": render_bound(_hide_in_derived(r.bound, ctx) if r.derived else r.bound),
         "shown": shown.tex,
         "hover": shown.hover,
+        # with preprints and unverified results included, named constants at their best
+        # claimed value (8 December 2026)
+        **shown_at(r, ctx, claimed or {}),
         # its variables ("k", "n"), or one composite expression in TeX ("m - k"); rulebook §7
         "parameters": sorted(p.key for p in params) if not composite else [p.key for p in params],
         "composite": composite,
