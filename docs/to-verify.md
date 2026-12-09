@@ -48,7 +48,7 @@ Shown in Details only, never in the Overview.
 - paper `yamano-shibuya-2026`: Faster Exact Algorithms for 3- and 4-Coloring: Deterministic Improvements and Further Randomized Speedups
 - paper `zamir-2026`: k-Coloring is Faster than Computing the Chromatic Number
 
-## 4. `TODO(verify)` markers (120)
+## 4. `TODO(verify)` markers (112)
 
 | Record | Field | Text |
 | --- | --- | --- |
@@ -78,8 +78,6 @@ Shown in Details only, never in the Overview.
 | `independent-dominating-set--n--bourgeois-escoffier-paschos-2009` | `source.note` | …edloff (arXiv 2010, DMTCS 2012); the paper itself compares with the $O^*(2^{0.441n})$ claimed in their WG 2006 version. TODO(verify): the statement in the journal version (DAM 2013), not opened. |
 | `independent-set--n--xiao-nagamochi-2013-max-degree-3` | `source.note` | Read in Kyoto University Technical Report 2012-002 (8 May 2012), 27 November 2026; the TCS 2013 version was not read (TODO(verify): its theorem number and constant; a later paper, arXiv 2205.08022, cites the journal bound as $O^*(1.083506^n… |
 | `independent-set--n--xiao-nagamochi-2017-max-degree-4` | `source.note` | … Report 2013-002 (8 April 2013), 27 November 2026; the Journal of Combinatorial Optimization 2017 version was not read (TODO(verify): its theorem number and constant; arXiv 2205.08022 cites the journal bound as $O^*(1.137595^n)$). Determini… |
-| `integer-linear-programming--m--jansen-rohwedder-2018-feasibility` | `properties.space.note` | Not stated. Educated guess: exponential: a dynamic programme over right-hand sides $b'$ in sets $D_0, \dots, D_\ell$ of $O(H)^m$ vectors, $H = O(\sqrt{m}\,\Delta)$ (Section 3), so space about $O(\sqrt{m}\,\Delta)^m$. TODO(verify) by Serge. |
-| `integer-linear-programming--m--jansen-rohwedder-2018` | `properties.space.note` | Not stated. Educated guess: exponential: a dynamic programme over right-hand sides $b'$ in sets $D_0, \dots, D_\ell$ of $O(H)^m$ vectors, $H = O(\sqrt{m}\,\Delta)$ (Section 3), so space about $O(\sqrt{m}\,\Delta)^m$. TODO(verify) by Serge. |
 | `integer-linear-programming--n--reis-rothvoss-2023` | `properties.space.note` | …ration in $2^{O(n)}$ time, Theorem 50, and lattice enumeration in subspaces) are not known to work in polynomial space. TODO(verify) by Serge. |
 | `k-cut--n--lokshtanov-saurabh-surianarayanan-2023` | `properties.space.note` | Not stated; educated guess: polynomial. The paper only notes that the enumeration in its Lemma 3 uses polynomial space; no dynamic programming over subsets or memoization was found in the text extraction. TODO(verify). |
 | `k-cut--n--lokshtanov-saurabh-surianarayanan-2023` | `source.note` | …bstract gives $\varepsilon > 10^{-50}$. The paper does not say explicitly whether the whole algorithm is deterministic; TODO(verify). |
@@ -92,12 +90,6 @@ Shown in Details only, never in the Overview.
 | `k-path-vertex-cover--k--cerveny-suchy-2021-d-6` | `source.note` | …t of arXiv v3 quotes $O(2.7^k \cdot n^{O(1)})$ for 5-PVC while Table 1 gives $O^*(2.636^k)$; the table value is stored. TODO(verify): the WG 2023 version was not opened (paywalled); its numbers may differ. |
 | `k-path-vertex-cover--k--cerveny-suchy-2021-d-7` | `source.note` | …t of arXiv v3 quotes $O(2.7^k \cdot n^{O(1)})$ for 5-PVC while Table 1 gives $O^*(2.636^k)$; the table value is stored. TODO(verify): the WG 2023 version was not opened (paywalled); its numbers may differ. |
 | `k-path-vertex-cover--k--cerveny-suchy-2021-d-8` | `source.note` | …t of arXiv v3 quotes $O(2.7^k \cdot n^{O(1)})$ for 5-PVC while Table 1 gives $O^*(2.636^k)$; the table value is stored. TODO(verify): the WG 2023 version was not opened (paywalled); its numbers may differ. |
-| `knapsack--p--he-xu-2023` | `properties.space.note` | Not stated. Educated guess: pseudo-polynomial, exponential in the input size, as for Theorem 4. TODO(verify) by Serge. |
-| `knapsack--p--jin-2023` | `properties.space.note` | Not stated. Educated guess: pseudo-polynomial, exponential in the input size (as for Theorem 1.1, through the reduction of Polak, Rohwedder and Węgrzycki, Section 4). TODO(verify) by Serge. |
-| `knapsack--t--bringmann-durr-polak-2024-balanced` | `properties.space.note` | Not stated. Educated guess: pseudo-polynomial, exponential in the input size, as for Theorem 1. TODO(verify) by Serge. |
-| `knapsack--t--bringmann-durr-polak-2024` | `properties.space.note` | Not stated. Educated guess: pseudo-polynomial, exponential in the input size: dynamic programming over capacities $0, \dots, t$ with rectangular monotone $(\max,+)$-convolutions. TODO(verify) by Serge. |
-| `knapsack--w--he-xu-2023` | `properties.space.note` | Not stated. Educated guess: pseudo-polynomial, exponential in the input size: dynamic programming over capacities with $(\max,+)$-convolutions of arrays indexed by weight (Section 2). TODO(verify) by Serge. |
-| `knapsack--w--jin-2023` | `properties.space.note` | …ver partial solutions indexed by weight (witness propagation, Section 3), with tables of size polynomial in $w_{\max}$. TODO(verify) by Serge. |
 | `matching-cut--k--aravind-saxena-2021` | `source.note` | …s et al.) is stated as a construction with a running time and no error probability, so it is recorded as deterministic (TODO(verify)). |
 | `matching-cut--n--komusiewicz-kratsch-le-2018-2` | `properties.space.note` | …al search with covering codes) on each; no memoization, dynamic programming or decompositions were found in this paper. TODO(verify) the space of Liu's algorithm. |
 | `matching-cut--nd--aravind-kalyanasundaram-kare-2017` | `properties.space.note` | …tion of $2^{2nd}$ cases with a polynomial-time check each, and no dynamic programming over a decomposition is involved. TODO(verify). |
