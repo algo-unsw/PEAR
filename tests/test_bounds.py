@@ -757,3 +757,69 @@ def test_at_constants_does_the_arithmetic_exactly():
     # the hover rounds a base without variables up
     assert at("(1 + 3 \\cdot 2^{\\omega - 1})^{tw} n", rounded=True) == "8.1353^{\\mathit{tw}} n"
     assert at("O^*(1.5^{n})") is None
+
+
+# --- Ω, Θ and little ω (§1, §2 item 4; 9 December 2026) --------------------------------
+
+
+@pytest.mark.parametrize(
+    ("src", "shown"),
+    [
+        (r"2^{n-\Omega(\sqrt{n/\log n})}", r"2^{n - \Omega(\sqrt{n/\log n})}"),
+        (r"O^*(2^{\Theta(\sqrt{k})})", r"O^*(2^{\Theta(\sqrt{k})})"),
+        (r"2^{n - \mathop{\omega}(\sqrt{n})}", r"2^{n - \mathop{\omega}(\sqrt{n})}"),
+        (r"2^{(1 - \Omega(1/\log n)) n}", r"2^{(1 - \Omega(1/\log n)) n}"),
+        (r"n^{\omega(n-k)/3}", r"n^{\omega (n - k)/3}"),  # \omega( is still the exponent ω times
+    ],
+)
+def test_asymptotic_notation_parses_and_renders(src, shown):
+    assert render_bound(P(src)) == shown
+
+
+@pytest.mark.parametrize(
+    "src",
+    [
+        r"2^{n + \Omega(\sqrt{n})}",  # an upper bound with Ω added bounds nothing
+        r"O(\Omega(n) \cdot 2^{n})",
+        r"2^{n - k(1 + \Omega(1))} \cdot 2^{\Omega(k)}",
+        r"2^{n - \mathop{\omega}(1)}",
+        r"2^{n/\Omega(\log n)}",
+    ],
+)
+def test_omega_only_subtracted_in_exponents(src):
+    with pytest.raises(BoundSyntaxError):
+        P(src)
+
+
+@pytest.mark.parametrize(
+    ("a", "b", "expected"),
+    [
+        (r"2^{n - \Omega(\sqrt{n/\log n})}", r"O^*(2^{n})", "<"),
+        (r"2^{n - \Omega(\sqrt{n/\log n})}", r"O(2^{n} n)", "<"),
+        (r"2^{n - \Omega(\sqrt{n/\log n})}", r"2^{n - \Omega(\sqrt{n/\log n})}", "="),
+        (r"O(2^{n - \Omega(\sqrt{n})} n^{2})", r"2^{n - \Omega(\sqrt{n})}", "="),  # each bound its own c
+        (r"2^{n - \Omega(\sqrt{n})}", r"2^{n - \Omega(\sqrt{n/\log n})}", "<"),
+        (r"2^{n - \sqrt{n}}", r"2^{n - \Omega(\sqrt{n})}", "<"),
+        (r"1.99^{n}", r"2^{n - \Omega(\sqrt{n})}", "<"),
+        (r"2^{(1 - \Omega(1/\log n)) n}", r"2^{n - \Omega(\sqrt{n})}", "<"),
+        (r"2^{n - \Omega(\sqrt{n})}", r"2^{n - \Omega(\sqrt{k})}", "<"),  # k <= n; k may stay 2
+        (r"2^{n - \Theta(\sqrt{n})}", r"2^{n - \Omega(\sqrt{n})}", "="),
+        (r"2^{\Theta(\sqrt{k})}", r"2^{O(\sqrt{k})}", "="),
+        (r"2^{\sqrt{k}}", r"2^{\Theta(\sqrt{k})}", "<"),
+        (r"2^{n - \mathop{\omega}(\sqrt{n})}", r"2^{n - 5\sqrt{n}}", "<"),
+        (r"2^{n - \sqrt{n}\log n}", r"2^{n - \mathop{\omega}(\sqrt{n})}", "<"),
+        (r"2^{n - \mathop{\omega}(\sqrt{n})}", r"2^{n - \Omega(\sqrt{n})}", "<"),
+        (r"2^{n - \Omega(n^{2/3})}", r"2^{n - \mathop{\omega}(\sqrt{n})}", "<"),
+        (r"2^{n - \mathop{\omega}(\sqrt{n})}", r"2^{n - \mathop{\omega}(\sqrt{n})}", "="),
+        (r"O((2-\varepsilon)^{n} n^{2})", r"O((2-\varepsilon)^{n})", "="),  # each bound its own ε
+    ],
+)
+def test_asymptotic_notation_compares(a, b, expected):
+    assert rel(a, b) == expected
+    assert rel(b, a) == {"<": ">", ">": "<", "=": "="}[expected]
+
+
+def test_asymptotic_notation_ostar_form():
+    assert ostar_tex(P(r"2^{n - \Omega(\sqrt{n/\log n})}"), CTX) == r"O^*(2^{n - \Omega(\sqrt{n/\log n})})"
+    assert ostar_tex(P(r"O^*(2^{n - \Theta(2\sqrt{n})})"), CTX) == r"O^*(2^{n - \Theta(\sqrt{n})})"
+    assert not is_monotone(P(r"2^{n - \Omega(\sqrt{n})}"))

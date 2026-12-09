@@ -76,7 +76,7 @@ class Log:
 
 @dataclass(frozen=True)
 class Asym:
-    kind: str  # "O" or "o"
+    kind: str  # "O", "o", "Omega", "Theta" or "omega" (little omega, written \mathop{\omega})
     arg: "Node"
 
 
@@ -419,6 +419,8 @@ class _Parser:
             return e
         if tok.kind == "letter" and tok.text in ("O", "o") and self.at("("):
             return Asym(tok.text, self.group("(", ")"))
+        if tok.text in ("\\Omega", "\\Theta") and self.at("("):
+            return Asym(tok.text[1:], self.group("(", ")"))
         if tok.kind == "letter" and tok.text in ("f", "g") and self.at("("):
             return Func(tok.text, self.group("(", ")"))
         if tok.kind == "letter" and tok.text == "B" and self.at("_"):
@@ -435,6 +437,13 @@ class _Parser:
         raise BoundSyntaxError(f"unexpected {tok.text!r}")
 
     def command(self, cmd: str) -> Node:
+        if cmd == "\\mathop":
+            # little omega, \mathop{\omega}(·): plain \omega is the matrix multiplication
+            # exponent, and \omega(n - k) is a product (9 December 2026)
+            self.expect("{")
+            self.expect("\\omega")
+            self.expect("}")
+            return Asym("omega", self.group("(", ")"))
         if cmd in _CONST_CMDS:
             name = _CONST_CMDS[cmd]
             if name == "varepsilon" and self.at("_"):
@@ -489,7 +498,37 @@ def parse_expr(src: str, symbols: Iterable[str]) -> Node:
     if p.peek() is not None:
         raise BoundSyntaxError(f"unexpected {p.peek().text!r}")  # type: ignore[union-attr]
     _check_vars(e, frozenset(symbols))
+    _check_asymptotics(e)
     return e
+
+
+def _check_asymptotics(node: Node, in_exponent: bool = False, sign: int = 1) -> None:
+    """Ω(·) and little ω(·) are lower bounds: in an upper bound they make sense only with a
+    minus sign in an exponent, as in 2^{n - Ω(\\sqrt{n})} or 2^{(1 - Ω(1/\\log n)) n}. Little ω
+    needs an argument with variables (bounds §1, 9 December 2026)."""
+    if isinstance(node, Asym):
+        if node.kind in ("Omega", "omega"):
+            name = "\\Omega" if node.kind == "Omega" else "\\mathop{\\omega}"
+            if not (in_exponent and sign < 0):
+                raise BoundSyntaxError(f"{name}(·) is allowed only with a minus sign in an exponent")
+            if node.kind == "omega" and not variables(node.arg):
+                raise BoundSyntaxError("\\mathop{\\omega}(·) needs an argument with variables")
+        _check_asymptotics(node.arg)
+    elif isinstance(node, Add):
+        for s, t in node.terms:
+            _check_asymptotics(t, in_exponent, sign * s)
+    elif isinstance(node, Mul):
+        for f in node.factors:
+            _check_asymptotics(f, in_exponent, sign)
+    elif isinstance(node, Div):
+        _check_asymptotics(node.num, in_exponent, sign)
+        _check_asymptotics(node.den)
+    elif isinstance(node, Pow):
+        _check_asymptotics(node.base)
+        _check_asymptotics(node.exp, True)
+    else:
+        for child in children(node):
+            _check_asymptotics(child)
 
 
 def _check_vars(node: Node, symbols: frozenset[str]) -> None:
@@ -514,6 +553,7 @@ def parse_bound(src: str, symbols: Iterable[str]) -> Bound:
     if p.peek() is not None:
         raise BoundSyntaxError(f"unexpected {p.peek().text!r}")  # type: ignore[union-attr]
     _check_vars(e, syms)
+    _check_asymptotics(e)
     if family and "delta" not in constants(e):
         raise BoundSyntaxError("'for every δ > 0' needs δ in the bound")
     if not family and "delta" in constants(e):
@@ -554,6 +594,7 @@ def _split_notation(toks: list[_Tok]) -> tuple[str | None, list[_Tok]]:
 # --- renderer (natural form, TeX) ---------------------------------------------
 
 _PREC_ADD, _PREC_MUL, _PREC_POW, _PREC_ATOM = 1, 2, 3, 4
+_ASYM_TEX = {"O": "O", "o": "o", "Omega": "\\Omega", "Theta": "\\Theta", "omega": "\\mathop{\\omega}"}
 
 
 def render(node: Node) -> str:
@@ -637,7 +678,7 @@ def _render(node: Node) -> str:
         simple = isinstance(arg, (Var, Num)) or (isinstance(arg, Log))
         return f"{head} {inner}" if simple else f"{head}({inner})"
     if isinstance(node, Asym):
-        return f"{node.kind}({_render(node.arg)})"
+        return f"{_ASYM_TEX[node.kind]}({_render(node.arg)})"
     if isinstance(node, Func):
         return f"{node.name}({_render(node.arg)})"
     if isinstance(node, Poly):
