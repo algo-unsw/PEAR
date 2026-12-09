@@ -812,6 +812,9 @@ def test_omega_only_subtracted_in_exponents(src):
         (r"2^{n - \Omega(n^{2/3})}", r"2^{n - \mathop{\omega}(\sqrt{n})}", "<"),
         (r"2^{n - \mathop{\omega}(\sqrt{n})}", r"2^{n - \mathop{\omega}(\sqrt{n})}", "="),
         (r"O((2-\varepsilon)^{n} n^{2})", r"O((2-\varepsilon)^{n})", "="),  # each bound its own ε
+        (r"2^{n - \Omega(n)}", r"2^{n - \varepsilon n}", "="),
+        (r"2^{n - \Omega(n)}", r"2^{n - 2\Omega(n)}", "="),
+        (r"2^{n - O(n)}", r"2^{n}", "="),  # O(·) holds nonnegative functions: h = 0
     ],
 )
 def test_asymptotic_notation_compares(a, b, expected):
@@ -823,3 +826,7 @@ def test_asymptotic_notation_ostar_form():
     assert ostar_tex(P(r"2^{n - \Omega(\sqrt{n/\log n})}"), CTX) == r"O^*(2^{n - \Omega(\sqrt{n/\log n})})"
     assert ostar_tex(P(r"O^*(2^{n - \Theta(2\sqrt{n})})"), CTX) == r"O^*(2^{n - \Theta(\sqrt{n})})"
     assert not is_monotone(P(r"2^{n - \Omega(\sqrt{n})}"))
+    # a subtracted asymptotic term absorbs nothing (review of PR #58)
+    assert ostar_tex(P(r"2^{n - \Omega(n)}"), CTX) == r"O^*(2^{n - \Omega(n)})"
+    assert ostar_tex(P(r"2^{n - O(n)}"), CTX) == r"O^*(2^{n - O(n)})"
+    assert ostar_tex(P(r"2^{n + \Theta(n) - n}"), CTX) == r"O^*(2^{\Theta(n) - n})"
