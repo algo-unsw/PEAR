@@ -1,0 +1,23 @@
+id: knapsack--w--jin-2023
+problem: knapsack
+proved_for: optimisation
+bound:
+  as_stated: 'O(n + W^{2} \log^{4} W)'
+  notation: O
+  parameters: [n, W]
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Not stated. Educated guess: pseudo-polynomial, exponential in the input size: a dynamic programme over partial solutions indexed by weight (witness propagation, Section 3), with tables of size polynomial in $w_{\max}$. TODO(verify) by Serge.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: jin-2023
+  statements:
+    arxiv-v2: { statement: 'Theorem 1.1: "The 0-1 Knapsack problem can be solved by a deterministic algorithm with time complexity $O(n + w_{\max}^2 \log^4 w_{\max})$."', page: 4 }
+  note: 'Computes the optimal total profit; a solution is recovered with back-pointers in the same time (Section 1.1). Word RAM: arithmetic on input numbers at unit cost. Read in arXiv v2 (1 April 2024), the substantially updated version; the STOC 2024 version was not read. Bringmann obtained $\tilde O(n + w_{\max}^2)$ independently (Section 1.1).'
+formal: { status: informal }
+status: valid

@@ -1,0 +1,21 @@
+id: integer-linear-programming--m--jansen-rohwedder-2018-feasibility
+problem: integer-linear-programming
+proved_for: feasibility-standard-form
+bound:
+  as_stated: O(\sqrt{m} D)^{(1 + o(1)) m} + O(n m)
+  notation: O
+  parameters: [m, D, n]
+properties:
+  randomized: false
+  space: {class: exponential, note: 'Not stated. Educated guess: exponential: a dynamic programme over right-hand sides $b''$ in sets $D_0, \dots, D_\ell$ of $O(H)^m$ vectors, $H = O(\sqrt{m}\,\Delta)$ (Section 3), so space about $O(\sqrt{m}\,\Delta)^m$. TODO(verify) by Serge.'}
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: jansen-rohwedder-2018
+  statements:
+    arxiv-v4: {statement: 'Section 1, Equation (3): finding a feasible solution "can be done in time $O(\sqrt{m}\Delta)^{(1+o(1))m} + O(nm)$"; proved in Section 3 (Boolean convolution by FFT, Equation (7)).', page: 3}
+  note: Feasibility of $Ax = b$, $x \in \mathbb{Z}^n_{\ge 0}$, with $\Delta$ the largest absolute value of an entry of $A$. Arithmetic on input numbers at unit cost (Section 1). Tight up to subpolynomial factors under SETH (Section 1, Theorem 16). Read in arXiv v4 (26 July 2022).
+formal: {status: informal}
+status: valid

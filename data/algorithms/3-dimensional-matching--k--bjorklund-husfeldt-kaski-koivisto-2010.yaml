@@ -1,0 +1,21 @@
+id: 3-dimensional-matching--k--bjorklund-husfeldt-kaski-koivisto-2010
+problem: 3-dimensional-matching
+proved_for: decision
+bound:
+  as_stated: "O^*(2^{k})"
+  notation: O*
+  parameters: [k]
+properties:
+  randomized: { error: one-sided }
+  space: { class: polynomial, note: "Polynomial space (abstract: \"using polynomial space\")." }
+  algebraic: true
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: bjorklund-husfeldt-kaski-koivisto-2010
+  statements:
+    arxiv-v1: { statement: 'Theorem 5: "The $q$-dimensional $p$-packing problem can be solved in time $O^*(2^{(q-2)p})$ by a randomized algorithm with constant, one-sided error."', page: 5 }
+  note: "Section 1.4 defines the $q$-dimensional $p$-packing problem as here: pairwise disjoint $U_1, \\dots, U_q$ of equal size, a family of sets meeting each $U_j$ once, and the question whether $p$ of them are pairwise disjoint; $q = 3$ and $p = k$ give $O^*(2^{k})$. The paper's $O^*$ hides factors polynomial in $n$ and $|\\mathcal{F}|$. A determinant sieve (Section 3); one-sided error as stated (a packing is never reported when none exists). For $p$ equal to the size of each $U_j$ (perfect matchings) it matches the running time of Björklund's algorithm, as the paper says. Read in arXiv v1 (7 July 2010); the JCSS 2017 version was not read."
+formal: { status: informal }
+status: valid

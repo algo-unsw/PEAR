@@ -1,0 +1,14 @@
+id: knapsack--to--subset-sum
+from: { problem: knapsack, version: decision }
+to: { problem: subset-sum, version: decision }
+type: polytime-deterministic
+calls: "N^{4}"
+time: "O(N^{6})"
+parameter_map: { n: "n" }
+source:
+  paper: nederlof-van-leeuwen-van-der-zwaan-2012
+  statements:
+    arxiv-v1: { statement: 'Theorem 2: "If there exists an algorithm that decides the Subset Sum problem in $O^*(t(n))$ time and $O^*(s(n))$ space, then there exists an algorithm that decides the Knapsack problem in $O^*(t(n))$ time and $O^*(s(n))$ space."', page: 6 }
+  note: "Proof of Theorem 2: Theorem 1 (shrinking intervals) replaces the conditions on the weight and the profit of a solution by $O(n^2 \\lg^2(nM))$ pairs of exact conditions, $M$ the largest input number, and each pair becomes one Subset Sum instance on the same $n$ items by concatenating the two numbers, $\\alpha_i(e) = \\nu_i(e) M (n+1) + \\omega_i(e)$. As $\\lg M \\le N$ and $n \\le N$, the number of calls is at most a constant times $n^2 N^2 \\le N^4$; each instance has $n$ numbers of $O(N)$ bits, so writing them all takes $O(n^3 N^3) \\subseteq O(N^6)$ time (generous bounds, written in $N$ alone; Theorem 1's algorithm is polynomial). The paper's Knapsack asks for weight at most $b$ and profit at least $t$, the decision version here. The targets of the produced instances are not bounded in terms of the Knapsack parameters, so only bounds in $n$ transfer. Bansal, Garg, Nederlof and Vyas (arXiv 1612.02788v1, Lemma 4.3) use this reduction to get their $O^*(2^{0.86n})$ polynomial-space algorithm for Knapsack. Read in arXiv v1; the MFCS 2012 version was not read."
+formal: { status: informal }
+status: valid

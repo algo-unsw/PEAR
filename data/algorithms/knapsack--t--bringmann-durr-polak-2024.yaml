@@ -1,0 +1,23 @@
+id: knapsack--t--bringmann-durr-polak-2024
+problem: knapsack
+proved_for: optimisation
+bound:
+  as_stated: '\tilde{O}(n + t \sqrt{P})'
+  notation: Õ
+  parameters: [n, t, P]
+properties:
+  randomized: true
+  space:
+    class: exponential
+    note: 'Not stated. Educated guess: pseudo-polynomial, exponential in the input size: dynamic programming over capacities $0, \dots, t$ with rectangular monotone $(\max,+)$-convolutions. TODO(verify) by Serge.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: bringmann-durr-polak-2024
+  statements:
+    arxiv-v2: { statement: 'Theorem 1: "There is a randomized algorithm for Knapsack that is correct with high probability and runs in time $\tilde O(n + t\sqrt{p_{\max}})$."', page: 2 }
+  note: 'Improves the $\tilde O(n + t\,p_{\max})$ of Bateni et al. (STOC 2018), as the paper says. Monte Carlo. Read in arXiv v2 (1 July 2024); the ESA 2024 version was not read.'
+formal: { status: informal }
+status: valid
