@@ -33,7 +33,7 @@ constant  := "\varepsilon" ["_" (variable | "{" variable {variable} "}")] | "\om
 variable  := a symbol the problem defines (objects or parameters)
 ```
 
-**Asymptotic notation in exponents** (proposed 9 December 2026): besides `O` and `o`, `\Theta(·)`, `\Omega(·)` and little omega, written `\mathop{\omega}(·)` since `\omega` is the matrix multiplication exponent (rule 10) and `\omega(n-k)` a product. `\Omega` and `\mathop{\omega}` only with a minus sign in an exponent, as in $2^{n-\Omega(\sqrt{n/\log n})}$; elsewhere they bound nothing from above, and the parser rejects them.
+**Asymptotic notation in exponents** (agreed with Serge, 10 December 2026): besides `O` and `o`, `\Theta(·)`, `\Omega(·)` and little omega, written `\mathop{\omega}(·)` since `\omega` is the matrix multiplication exponent (rule 10) and `\omega(n-k)` a product. `\Omega` and `\mathop{\omega}` only with a minus sign in an exponent, as in $2^{n-\Omega(\sqrt{n/\log n})}$; elsewhere they bound nothing from above, and the parser rejects them.
 
 **Factorials, Bell numbers, π and e** (20–21 November 2026): `k!` and `(tw + 1)!` are factorials, `B_{k}` (or `B_k`) is the $k$-th Bell number, the number of partitions of a $k$-element set (so `B` cannot be a problem's symbol), `\pi` is π, and `\mathrm{e}` is Euler's number e (added 21 November 2026; written `\mathrm{e}` so that `e` stays free as a symbol). Bounds stated with them are stored as stated.
 

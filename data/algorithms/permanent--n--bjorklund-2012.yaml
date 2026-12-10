@@ -1,0 +1,27 @@
+id: permanent--n--bjorklund-2012
+problem: permanent
+proved_for: counting
+bound:
+  as_stated: '2^{n - \Omega(\sqrt{n/\log n})}'
+  notation: O
+  parameters:
+  - n
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Not stated as a bound; exponential: the algorithm tabulates how often each $k \times k$ matrix over $\mathbb{Z}_p$ occurs (Algorithm 1, steps 5–10; the table has fewer than $2^{0.99n}$ entries), and the introduction asks whether "using almost as much space as time" leads to faster algorithms.'
+  algebraic: true
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: bjorklund-2012
+  statements:
+    swat: { statement: Theorem 10, page: 8 }
+    arxiv-v3: { statement: Theorem 10, page: 9 }
+    arxiv-v1: { statement: Theorem 10, page: 8 }
+  note: 'Theorem 10: "Any single $n \times n$ matrix instance of Permanent with poly(n)-bit integer elements can be solved deterministically in $2^{n-\Omega(\sqrt{n/\log n})}$ time." Self-reduction to $\mathrm{poly}(n) 2^{n-k}$ instances of size $k = \Omega(\sqrt{n/\log n})$ modulo small primes, tabulation, Ryser''s algorithm on the distinct small matrices, and the Chinese remainder theorem (Section 3.2). Theorem 11 gives the same bound for counting Hamiltonian cycles in directed multigraphs (not entered: no such problem yet). Year from arXiv v1 (2 November 2012); v3 corrected technical errors.'
+formal:
+  status: informal
+status: valid
