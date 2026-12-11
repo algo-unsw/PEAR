@@ -1,0 +1,22 @@
+id: permanent
+name: Permanent
+aliases: [Matrix Permanent, Permanent Evaluation, Computing the Permanent]
+category: algebra
+complexity:
+  class: "#P-hard"
+  source:
+    paper: valiant-1979-permanent
+    statements:
+      journal: { statement: "Theorem 1 (p. 194) and Proposition 3.4", page: 194 }
+    note: "Theorem 1: \"Computing the permanent of a (0, 1)-matrix is #P-complete\"; the (0, 1)-matrices are a special case of the integer matrices here. Wikipedia (\"Computing the permanent\") cites this paper for #P-hardness. The integer version is not in #P as stated, since a permanent may be negative."
+objects:
+  n: the number of rows (and columns) of the matrix
+  N: total encoding length of the input
+parameters: {}
+versions:
+  counting:
+    kind: counting
+    input: "An $n \\times n$ matrix $M$ whose entries are integers of at most $n^{c}$ bits each, for a fixed constant $c$."
+    goal: "Compute $\\mathrm{per}(M) = \\sum_{\\sigma \\in S_n} \\prod_{i=1}^{n} M_{i,\\sigma(i)}$, where $S_n$ is the set of permutations of $\\{1, \\dots, n\\}$."
+default_version: counting
+related: []

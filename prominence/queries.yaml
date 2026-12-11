@@ -19,6 +19,10 @@ clique:
   phrases: ["clique problem", "maximum clique"]
   wikipedia: Clique problem
   why: "Clique alone also matches social cliques."
+permanent:
+  phrases: ["matrix permanent", "permanent of a matrix"]
+  wikipedia: Computing the permanent
+  why: "Permanent alone matches ordinary English."
 sat:
   phrases: ["Boolean satisfiability", "satisfiability problem", "CNF satisfiability"]
   wikipedia: Boolean satisfiability problem

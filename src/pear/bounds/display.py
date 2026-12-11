@@ -149,12 +149,16 @@ def _absorb(node: Node, ctx: Context) -> Node:
     as (2e)^{k 2^k + o(k 2^k)}."""
     if not isinstance(node, Add):
         return node
-    asym = [t for _, t in node.terms if isinstance(t, Asym)]
+    # only an added O(g), o(g) or Θ(g) absorbs; a subtracted one, or Ω(g) and ω(g), cannot:
+    # n - Ω(n) is not -Ω(n) (9 December 2026). Θ(g) absorbs only added terms, as
+    # Θ(g) - h may be 0.
+    asym = [(a, s) for s, a in node.terms if isinstance(a, Asym) and s > 0 and a.kind in ("O", "o", "Theta")]
     if not asym:
         return node
     kept = tuple((s, t) for s, t in node.terms
                  if isinstance(t, Asym) or not _has_var(t)
-                 or not any(_smaller(_theta(t, ctx), a.arg, ctx, a.kind == "o") for a in asym))
+                 or not any((s > 0 or a.kind != "Theta") and _smaller(_theta(t, ctx), a.arg, ctx, a.kind == "o")
+                            for a, _ in asym))
     if len(kept) == len(node.terms):
         return node
     if len(kept) == 1 and kept[0][0] > 0:

@@ -1,6 +1,6 @@
 # Prominence signals, fetched by `python -m pear prominence fetch` (src/pear/prominence.py).
 # Generated: edit prominence/queries.yaml instead, then refetch.
-as_of: '2026-12-09'
+as_of: '2026-12-10'
 problems:
   3-coloring:
     phrases:
@@ -1825,3 +1825,24 @@ errors:
 - 429 https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Partition_problem/monthly/2025120100/2026113000
 - 429 https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=%22partition+problem%22&srwhat=text&srinfo=totalhits&srlimit=1&format=json
 - 429 https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=%22number+partitioning%22&srwhat=text&srinfo=totalhits&srlimit=1&format=json
+  permanent:
+    phrases:
+    - matrix permanent
+    - permanent of a matrix
+    wikipedia_title: Permanent (mathematics)
+    wikipedia_section: null
+    openalex_works: 176
+    openlibrary_books: 141
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 17
+errors:
+- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Computing+the+permanent&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
+- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Permanent+problem&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
+- 429 https://en.wikipedia.org/w/api.php?action=query&titles=matrix+permanent&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
+- 429 https://www.googleapis.com/books/v1/volumes?q=%22matrix+permanent%22&maxResults=1
+- 429 https://www.googleapis.com/books/v1/volumes?q=%22permanent+of+a+matrix%22&maxResults=1
+- 429 https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Permanent_%28mathematics%29/monthly/2025120100/2026113000
+- 429 https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=%22matrix+permanent%22&srwhat=text&srinfo=totalhits&srlimit=1&format=json
+- 429 https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=%22permanent+of+a+matrix%22&srwhat=text&srinfo=totalhits&srlimit=1&format=json

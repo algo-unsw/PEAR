@@ -56,7 +56,7 @@ Key = tuple[tuple[str, Shape], ...]  # sorted by variable; () is the constant mo
 
 @dataclass(frozen=True)
 class Coef:
-    kind: str  # exact | big | small | family | sym:<name> (a named constant such as ω)
+    kind: str  # exact | big | small | family | huge (little ω) | sym:<name> (a named constant such as ω)
     value: float  # exact: the real value; sym: the multiplier; otherwise the sign, +1 or -1
     shift: int = 0  # exact only: sign of an infinitesimal added to value
 
@@ -100,6 +100,8 @@ def coef_mul(a: Coef, b: Coef) -> Coef:
                 return Coef("small", a.sign * b.sign)  # ε · ω
             return Coef(b.kind, a.value * b.value)
         kind = b.kind
+        if b.kind == "huge" and a.infinitesimal:
+            raise UnsupportedBound("ε · ω(·)")
         if b.kind == "big" and a.infinitesimal:
             kind = "small"  # ε · O(1)
         return Coef(kind, a.sign * b.sign)
@@ -255,12 +257,19 @@ def value_growth(node: Node) -> Growth:
         inner = value_growth(node.arg)
         if not inner.all_nonnegative():
             raise UnsupportedBound(f"{node.kind}(·) of an expression with negative parts")
-        kind = "big" if node.kind == "O" else "small"
+        # O: an unknown constant; o: an unknown o(1). Ω and Θ, which the parser allows only with
+        # a minus sign in front (expr._check_asymptotics) or, for Θ, also with a plus sign:
+        # -Ω(φ) is -εφ for an unknown ε > 0, as in (2 - ε)^n; Θ is O when added and Ω when
+        # subtracted, as O(·) with a minus sign is dropped (compare.sided). Little ω: -ω(φ) is
+        # at most -Kφ + C_K for every K, an unknown constant that the other side's O(·)
+        # constant plays the part of ("huge", compare.sided) (9 December 2026).
+        kinds = {"O": ["big"], "o": ["small"], "Theta": ["big", "eps"], "Omega": ["eps"], "omega": ["huge"]}[node.kind]
         out = Growth()
         for k, cs in inner.terms.items():
-            if node.kind == "o" and k == ():
-                continue  # o(1) inside an exponent is a constant factor
-            out.add_term(k, Coef(kind, 1))
+            if node.kind in ("o", "omega") and k == ():
+                continue  # o(1) inside an exponent is a constant factor; ω(φ + 1) is ω(φ)
+            for kind in kinds:
+                out.add_term(k, exact(0, +1) if kind == "eps" else Coef(kind, 1))
         return out
     raise UnsupportedBound(f"{type(node).__name__} is not supported inside an exponent")
 
@@ -532,7 +541,9 @@ def log_growth(node: Node, upper: bool) -> Growth:
     if isinstance(node, Log):  # log2 of log_b(arg)^p = p · log2(log2 arg) + constant
         return _log_of(log_growth(node.arg, upper)).scale(exact(_log_power(node)))
     if isinstance(node, Asym):
-        if node.kind == "O" or upper:
+        if node.kind in ("Omega", "omega"):
+            raise UnsupportedBound("Ω(·) and ω(·) as a factor")
+        if node.kind in ("O", "Theta") or upper:
             return log_growth(node.arg, upper)  # constants are hidden by O
         raise UnsupportedBound("o(·) as a factor has no lower bound")
     if isinstance(node, Poly):
