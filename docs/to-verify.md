@@ -48,7 +48,7 @@ Shown in Details only, never in the Overview.
 - paper `yamano-shibuya-2026`: Faster Exact Algorithms for 3- and 4-Coloring: Deterministic Improvements and Further Randomized Speedups
 - paper `zamir-2026`: k-Coloring is Faster than Computing the Chromatic Number
 
-## 4. `TODO(verify)` markers (112)
+## 4. `TODO(verify)` markers (113)
 
 | Record | Field | Text |
 | --- | --- | --- |
@@ -160,12 +160,13 @@ Shown in Details only, never in the Overview.
 | `partition-into-triangles` | `complexity.source.note` | … immediate). The general problem is Garey and Johnson's GT11 (as cited for Triangle Packing and Cycle Packing in PEAR). TODO(verify): Wikipedia's choice of source (Wikipedia was not fetched). |
 | `planar-vertex-deletion` | `complexity.source.note` | …d Yannakakis ("The node-deletion problem for hereditary properties is NP-complete", J. Comput. Syst. Sci. 20(2), 1980). TODO(verify): Serge to choose whether to cite Lewis–Yannakakis directly (no open copy checked here; it would need three … |
 | `qbf` | `complexity.source.note` | …edia's article, read in the Wikiwand mirror, gives no citation for the theorem itself; its proof follows Sipser (2006). TODO(verify): whether to cite the original or the textbook. |
+| `sharp-directed-hamiltonian-cycle` | `complexity.source.note` | Directed Hamiltonian Circuit, one of Karp's 21 NP-complete problems, asks whether the count is nonzero. TODO(verify): a source for #P-completeness. |
 | `sharp-independent-set` | `complexity.source.note` | …117/2017/09/dg00b.pdf) state it is #P-complete even on line graphs, citing Valiant 1979. Membership in #P is immediate. TODO(verify): add a paper file provan-ball-1983 with three attestations that cite it, or cite valiant-1979 as Wikipedia … |
 | `subgraph-isomorphism` | `complexity.source.note` | …plete. Wikipedia cites Cook (1971), whose Theorem 2 lists {subgraph pairs} among the sets P-reducible to {tautologies}. TODO(verify): switch to cook-1971 with a third independent attestation. |
 | `target-set-selection` | `complexity.source.note` | …ex Cover with thresholds $\mathrm{thr}(v) = \deg(v)$ (`vertex-cover--to--target-set-selection`) also shows NP-hardness. TODO(verify): Serge to choose the source to cite (Chen, SIAM J. Discrete Math. 2009, or Centeno et al., Theoret. Comput.… |
 | `treedepth` | `complexity.source.note` | …13]") cite the same report. Wikipedia and Kobayashi and Tamaki give the report number as CS-88-13, Trimble as CS 88-16 (TODO(verify)). No open copy was found. |
 
-## 5. Classic results accepted from attestations (92)
+## 5. Classic results accepted from attestations (94)
 
 Rule 2 accepts these without reading the paper (at least three independent sources each). Listed for completeness.
 
@@ -198,6 +199,7 @@ Rule 2 accepts these without reading the paper (at least three independent sourc
 - `crossing-number` (complexity.source): 3 attestations; Crossing Number is NP-Complete ([SIAM Journal on Algebraic and Discrete Methods 4(3), pp. 312–316](https://doi.org/10.1137/0604033))
 - `cutwidth` (complexity.source): 3 attestations; Min Cut is NP-Complete for Edge Weighted Trees ([Theoretical Computer Science 58(1–3), pp. 209–229](https://doi.org/10.1016/0304-3975(88)90028-X))
 - `directed-feedback-vertex-set` (complexity.source): 3 attestations; Reducibility among Combinatorial Problems ([Complexity of Computer Computations (R. E. Miller, J. W. Thatcher, J. D. Bohlinger, eds.), Plenum Press, pp. 85–103](https://doi.org/10.1007/978-1-4684-2001-2_9))
+- `directed-hamiltonian-cycle` (complexity.source): 3 attestations; Reducibility among Combinatorial Problems ([Complexity of Computer Computations (R. E. Miller, J. W. Thatcher, J. D. Bohlinger, eds.), Plenum Press, pp. 85–103](https://doi.org/10.1007/978-1-4684-2001-2_9))
 - `directed-multiway-cut` (complexity.source): 3 attestations; Multiway Cuts in Node Weighted Graphs ([ICALP 1994, LNCS 820, pp. 487–498](https://doi.org/10.1007/3-540-58201-0_92); [Journal of Algorithms 50(1), pp. 49–61](https://doi.org/10.1016/S0196-6774(03)00111-1))
 - `domatic-number` (complexity.source): 3 attestations; Computers and Intractability: A Guide to the Theory of NP-Completeness (W. H. Freeman and Company, New York)
 - `dominating-set` (complexity.source): 3 attestations; Computers and Intractability: A Guide to the Theory of NP-Completeness (W. H. Freeman and Company, New York)
@@ -251,6 +253,7 @@ Rule 2 accepts these without reading the paper (at least three independent sourc
 - `sharp-3-coloring` (complexity.source): 3 attestations; On the Computational Complexity of the Jones and Tutte Polynomials ([Mathematical Proceedings of the Cambridge Philosophical Society 108(1), pp. 35–53](https://doi.org/10.1017/S0305004100068936))
 - `sharp-3-sat` (complexity.source): 3 attestations; The Complexity of Enumeration and Reliability Problems ([SIAM Journal on Computing 8(3), pp. 410–421](https://doi.org/10.1137/0208032))
 - `sharp-4-coloring` (complexity.source): 3 attestations; On the Computational Complexity of the Jones and Tutte Polynomials ([Mathematical Proceedings of the Cambridge Philosophical Society 108(1), pp. 35–53](https://doi.org/10.1017/S0305004100068936))
+- `sharp-directed-hamiltonian-cycle` (complexity.source): 3 attestations; Reducibility among Combinatorial Problems ([Complexity of Computer Computations (R. E. Miller, J. W. Thatcher, J. D. Bohlinger, eds.), Plenum Press, pp. 85–103](https://doi.org/10.1007/978-1-4684-2001-2_9))
 - `sharp-linear-extensions` (complexity.source): 4 attestations; Counting Linear Extensions ([Order 8(3), pp. 225–242](https://doi.org/10.1007/BF00383444))
 - `sharp-perfect-matching` (complexity.source): 4 attestations; The Complexity of Computing the Permanent ([Theoretical Computer Science 8(2), pp. 189–201](https://doi.org/10.1016/0304-3975(79)90044-6))
 - `steiner-tree` (complexity.source): 3 attestations; Reducibility among Combinatorial Problems ([Complexity of Computer Computations (R. E. Miller, J. W. Thatcher, J. D. Bohlinger, eds.), Plenum Press, pp. 85–103](https://doi.org/10.1007/978-1-4684-2001-2_9))

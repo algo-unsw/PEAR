@@ -24,6 +24,11 @@ versions:
     kind: counting
     input: "A graph $G = (V, E)$."
     goal: "Find the number of sets $S \\subseteq E$ such that every vertex is an endpoint of exactly one edge of $S$."
+    generalises: [counting-bipartite]
+  counting-bipartite:
+    kind: counting
+    input: "A bipartite graph $G = (V, E)$ together with a bipartition $V = A \\cup B$ such that every edge has one endpoint in $A$ and one in $B$."
+    goal: "Find the number of sets $S \\subseteq E$ such that every vertex is an endpoint of exactly one edge of $S$."
 default_version: counting
 related:
   - { problem: 3-dimensional-matching, relation: variant }

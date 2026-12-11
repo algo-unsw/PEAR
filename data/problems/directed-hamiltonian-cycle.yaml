@@ -1,0 +1,28 @@
+id: directed-hamiltonian-cycle
+name: Directed Hamiltonian Cycle
+aliases: [Directed Hamiltonian Circuit, Directed HAM-CYCLE, DHC]
+category: graphs
+complexity:
+  class: NP-complete
+  source:
+    paper: karp-1972
+    attested_by:
+      - "https://en.wikipedia.org/wiki/Karp%27s_21_NP-complete_problems"
+      - "https://arxiv.org/pdf/1902.10349"
+      - "https://www.iitg.ac.in/rinkulu/note/npprobs-note.pdf"
+    note: "Directed Hamiltonian Circuit is one of Karp's 21 NP-complete problems (Wikipedia, \"Karp's 21 NP-complete problems\"; arXiv 1902.10349, item 9; the IIT Guwahati notes list it as well)."
+objects:
+  n: number of vertices
+  m: number of arcs
+  N: total encoding length of the input
+parameters: {}
+constraints:
+  - { constraint: "m \\le n(n - 1)", because: "A digraph without loops or parallel arcs has at most $n(n-1)$ arcs." }
+versions:
+  decision:
+    kind: decision
+    input: "A directed graph $G = (V, A)$ without loops or parallel arcs."
+    question: "Is there a directed cycle in $G$ that contains every vertex exactly once?"
+default_version: decision
+related:
+  - { problem: hamiltonian-cycle, relation: undirected }

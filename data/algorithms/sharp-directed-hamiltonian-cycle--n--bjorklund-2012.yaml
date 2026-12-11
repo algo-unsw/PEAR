@@ -1,0 +1,27 @@
+id: sharp-directed-hamiltonian-cycle--n--bjorklund-2012
+problem: sharp-directed-hamiltonian-cycle
+proved_for: counting
+bound:
+  as_stated: '2^{n - \Omega(\sqrt{n/\log n})}'
+  notation: O
+  parameters:
+  - n
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Not stated as a bound; exponential, as for Permanent (Theorem 10): the small instances produced by the self-reduction (Lemma 4) are tabulated with their multiplicities, and the counting is done once per distinct small instance (Section 3).'
+  algebraic: true
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: bjorklund-2012
+  statements:
+    swat: { statement: Theorem 11, page: 8 }
+    arxiv-v3: { statement: Theorem 11, page: 9 }
+    arxiv-v1: { statement: Theorem 11, page: 8 }
+  note: 'Theorem 11: "Any single $n$-vertex directed graph instance of HamCycles with $\exp(\mathrm{poly}(n))$ number of arcs can be solved deterministically in $2^{n-\Omega(\sqrt{n/\log n})}$ time." HamCycles (Section 1): "Given an $n$-vertex directed multigraph, compute its number of Hamiltonian cycles"; simple digraphs are a special case. Self-reduction of Lemma 4 (Lemmas 5 and 8), tabulation, and the Chinese remainder theorem. Year from arXiv v1 (2 November 2012).'
+formal:
+  status: informal
+status: valid
