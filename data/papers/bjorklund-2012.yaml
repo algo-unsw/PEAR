@@ -1,0 +1,20 @@
+id: bjorklund-2012
+title: Below All Subsets for Some Permutational Counting Problems
+authors: [Andreas Björklund]
+versions:
+  arxiv-v1:
+    kind: preprint
+    year: 2012
+    arxiv: 1211.0391v1
+    open_access: true
+  arxiv-v3:
+    kind: preprint
+    year: 2013
+    arxiv: 1211.0391v3
+    open_access: true
+  swat:
+    kind: conference
+    venue: 15th Scandinavian Symposium and Workshops on Algorithm Theory (SWAT 2016), LIPIcs 53, pp. 17:1–17:11
+    year: 2016
+    doi: 10.4230/LIPIcs.SWAT.2016.17
+    open_access: true

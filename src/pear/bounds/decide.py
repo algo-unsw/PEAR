@@ -580,6 +580,13 @@ def _free(slots: dict[Key, _Slot], ctx, edges) -> dict[Key, set[str]]:  # noqa: 
                 out[to] |= {"exact", "a_big", "a_small", "a_family"}
             if e is not None and e.kind == "strict" and (s.b_small or s.b_family):
                 out[to] |= {"exact", "a_big", "a_small", "a_family"}
+            if s.v == 0 and s.s > 0:
+                # a positive infinitesimal, such as A's ε in 2^{n - Ω(\sqrt{n})}: a fixed
+                # positive leftover, which pays B's ε, A's o(·) and A's δ, and along a strict
+                # edge anything (9 December 2026)
+                out[to] |= {"eps", "a_small", "a_family"}
+                if e is not None and e.kind == "strict":
+                    out[to] |= {"exact", "a_big"}
             if s.b_small:
                 out[to] |= {"a_small"}
             if s.b_family:
@@ -655,7 +662,7 @@ def _reachable(slots, keys, nonneg, edges, free) -> bool:  # noqa: ANN001
                 frontier.append(t)
     for k in keys:
         s = slots[k]
-        if (s.v < 0 or (s.v == 0 and s.s < 0)) and "exact" not in free[k] and k not in reach:
+        if (s.v < 0 or (s.v == 0 and s.s < 0 and "eps" not in free[k])) and "exact" not in free[k] and k not in reach:
             return False
     return True
 
@@ -710,7 +717,7 @@ def _lp(slots, keys, nonneg, edges, free, positive, values) -> Certificate | Non
         # residual >= 0  <=>  -row·x <= const
         a_ub.append([-v for v in row])
         b_ub.append(const)
-        if slots[k].s < 0:
+        if slots[k].s < 0 and "eps" not in free[k]:
             a_ub.append([-v for v in row])
             b_ub.append(const - ETA)
     for k in positive:
@@ -774,7 +781,7 @@ def verify(cert: Certificate, slots: dict[Key, _Slot], ctx) -> bool:  # noqa: AN
             continue
         if r < 0:
             return False
-        if r == 0 and k in slots and slots[k].s < 0:
+        if r == 0 and k in slots and slots[k].s < 0 and "eps" not in free.get(k, set()):
             return False
     for (f, t), y in cert.strict.items():
         if "exact" not in free.get(t, set()) and res.get(f, Fraction(0)) <= 0:

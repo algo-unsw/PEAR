@@ -222,12 +222,18 @@ def _pmul(p: UPoly, q: UPoly) -> UPoly:
 
 
 def _sum_exact(cs: list[Coef]) -> list[Coef]:
-    """Add the exact coefficients (and their shifts) of merged monomials; keep the others."""
+    """Add the exact coefficients of merged monomials; keep the others. Shifts of both signs
+    stay apart: two unknown infinitesimals, such as A's and B's ε, do not cancel
+    (9 December 2026)."""
     v = sum(c.value for c in cs if c.kind == "exact")
-    sh = sum(c.shift for c in cs if c.kind == "exact")
+    shifts = {c.shift for c in cs if c.kind == "exact" and c.shift}
     out = [c for c in cs if c.kind != "exact"]
-    if v or sh:
-        out.append(Coef("exact", v, (sh > 0) - (sh < 0)))
+    if len(shifts) == 2:
+        if v:
+            out.append(Coef("exact", v))
+        out += [Coef("exact", 0.0, +1), Coef("exact", 0.0, -1)]
+    elif v or shifts:
+        out.append(Coef("exact", v, shifts.pop() if shifts else 0))
     return out
 
 
@@ -425,6 +431,12 @@ def tends_to_minus_infinity(terms: list[Term], above: tuple) -> bool:
             # A's δ on a level where everything else cancels exactly: every member of A's
             # family exceeds B by δ times this level, for its own fixed δ > 0, which outgrows
             # every lower level, as for (2 + δ)^t against 2^t W (3 December 2026)
+            return True
+        shifts = {v for k, v in parts if k == "shift"}
+        if shifts and all(v < 0 for v in shifts) and not any(k == "family" for k, _ in parts):
+            # only a negative infinitesimal left on this level, such as B's ε in
+            # 2^{t - Ω(\sqrt{t})}: a fixed ε > 0 times this level outgrows every lower level
+            # (9 December 2026)
             return True
         if any(k in ("family", "shift") for k, _ in parts):
             return False  # an infinitesimal: no evidence

@@ -339,22 +339,43 @@ def sided(g: Growth, side: str) -> Growth:
     the O(·) in A's 2^{2^{O(k)}} is not the one in B's, even when the two bounds are written
     alike (growth.py, double exponentials). An O(·) or o(·) with a minus sign in front is
     dropped: these classes hold only nonnegative functions (bounds §5 definition item 4), so
-    the term is at most 0, and 0 is both A's worst case and B's best choice."""
-    if not any(c.kind in ("big", "small") and c.value < 0 for cs in g.terms.values() for c in cs) and not any(
+    the term is at most 0, and 0 is both A's worst case and B's best choice. A little ω(·)
+    with a minus sign, -ω(φ), is at most -Kφ + C_K for every constant K: K is chosen by the
+    side that chooses the other bound's O(·) constants, so it becomes an O(·) constant of
+    that kind once A's side is subtracted ("huge" -> "big", 9 December 2026)."""
+    if not any(c.kind in ("big", "small", "huge") and c.value < 0 for cs in g.terms.values() for c in cs) and not any(
             is_tower(v) for k in g.terms for v, _ in k):
         return g
     out = Growth()
     for key, cs in g.terms.items():
         new_key = tuple(sorted(((f"{v}@{side}" if is_tower(v) and tower_unknown(v) else v), sh) for v, sh in key))
         for c in cs:
-            if not (c.kind in ("big", "small") and c.value < 0):
+            if c.kind == "huge":
+                out.add_term(new_key, Coef("big", c.value))
+            elif not (c.kind in ("big", "small") and c.value < 0):
                 out.add_term(new_key, c)
     return out
 
 
 def pair_diff(b: Growth, a: Growth) -> Growth:
-    """log2 B - log2 A, with the atoms of each side told apart."""
-    return sided(b, "B") - sided(a, "A")
+    """log2 B - log2 A, with the atoms of each side told apart. Each bound has its own ε
+    (bounds §2): where both carry an infinitesimal of the same sign on one monomial, the
+    difference is a positive infinitesimal, not 0, as B's ε may be chosen below A's in a
+    proof, and no witness may rely on its sign (9 December 2026)."""
+    sb, sa = sided(b, "B"), sided(a, "A")
+    out = sb - sa
+    for key in sb.terms.keys() & sa.terms.keys():
+        shb = {c.shift for c in sb.terms[key] if c.kind == "exact" and c.shift}
+        sha = {c.shift for c in sa.terms[key] if c.kind == "exact" and c.shift}
+        if shb and shb == sha and len(shb) == 1:
+            cs = out.terms.setdefault(key, [])
+            for i, c in enumerate(cs):
+                if c.kind == "exact":
+                    cs[i] = Coef("exact", c.value, +1)
+                    break
+            else:
+                cs.append(Coef("exact", 0.0, +1))
+    return out
 
 
 def term_le(a: Term, b: Term, ctx: Context, mode: str) -> bool:
@@ -1165,7 +1186,9 @@ def _growth_tex(g: Growth) -> str:
         mono = _key_tex(key) if key else ""
         for c in cs:
             neg = c.kind == "exact" and c.value < 0 or (c.kind != "exact" and c.sign < 0)
-            if c.kind == "exact":
+            if c.kind == "exact" and abs(c.value) <= 1e-12 and c.shift:
+                neg, coef = c.shift < 0, "\\varepsilon"  # an unknown ε > 0, as from Ω(·)
+            elif c.kind == "exact":
                 mag = f"{abs(c.value):.6g}"
                 coef = "" if mag == "1" and mono else mag
             elif c.kind.startswith("sym:"):
@@ -1173,7 +1196,7 @@ def _growth_tex(g: Growth) -> str:
                 sym = _sym_tex(c.kind[4:])
                 coef = sym if mag == "1" else f"{mag}\\,{sym}"
             else:
-                coef = {"big": "O(1)", "small": "o(1)", "family": "\\delta"}.get(c.kind, c.kind)
+                coef = {"big": "O(1)", "small": "o(1)", "family": "\\delta", "huge": "\\mathop{\\omega}(1)"}.get(c.kind, c.kind)
             piece = f"{coef} {mono}".strip() if coef else mono
             out += (" - " if neg else " + ") + piece if out else ("-" if neg else "") + piece
     return out or "0"
