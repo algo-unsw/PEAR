@@ -1,0 +1,41 @@
+id: knapsack
+name: Knapsack
+aliases: [0-1 Knapsack, Binary Knapsack, Knapsack Problem]
+category: mathematical-programming
+complexity:
+  class: NP-complete
+  source:
+    paper: karp-1972
+    attested_by:
+      - "https://en.wikipedia.org/wiki/Karp%27s_21_NP-complete_problems"
+      - "https://www.iitg.ac.in/rinkulu/note/npprobs-note.pdf"
+      - "https://arxiv.org/abs/1612.02788"
+    note: "Knapsack is one of Karp's 21 NP-complete problems (Wikipedia, Karp's 21 NP-complete problems; Inkulu's notes list it and define 0-1 Knapsack as here, \"weakly NP-hard\"). Bansal, Garg, Nederlof and Vyas (arXiv 1612.02788, Section 1) call Subset Sum and Knapsack \"two of the most basic NP-Complete problems\". Karp's own Knapsack is the Subset Sum form, the special case $p_i = w_i$, $v = t$; Wikipedia's Knapsack problem article says the decision version is NP-complete without a citation. Problem MP9 in Garey and Johnson."
+objects:
+  n: number of items
+  N: total encoding length of the input
+parameters:
+  t: { meaning: "the capacity $t$", poly_bounded: false }
+  W: { meaning: "the largest item weight $\\max_i w_i$", poly_bounded: false }
+  P: { meaning: "the largest item profit $\\max_i p_i$", poly_bounded: false }
+constraints: []
+versions:
+  decision:
+    kind: decision
+    input: "Items $1, \\dots, n$ with positive integer weights $w_1, \\dots, w_n$ and profits $p_1, \\dots, p_n$, a capacity $t$ and a target profit $v$."
+    question: "Is there a set $S \\subseteq \\{1, \\dots, n\\}$ with $\\sum_{i \\in S} w_i \\le t$ and $\\sum_{i \\in S} p_i \\ge v$?"
+  optimisation:
+    kind: optimisation
+    input: "Items $1, \\dots, n$ with positive integer weights $w_1, \\dots, w_n$ and profits $p_1, \\dots, p_n$, and a capacity $t$."
+    goal: "Find the maximum of $\\sum_{i \\in S} p_i$ over all sets $S \\subseteq \\{1, \\dots, n\\}$ with $\\sum_{i \\in S} w_i \\le t$."
+  search:
+    kind: search
+    input: "Items $1, \\dots, n$ with positive integer weights $w_1, \\dots, w_n$ and profits $p_1, \\dots, p_n$, a capacity $t$ and a target profit $v$."
+    goal: "Find a set $S \\subseteq \\{1, \\dots, n\\}$ with $\\sum_{i \\in S} w_i \\le t$ and $\\sum_{i \\in S} p_i \\ge v$, or report that none exists."
+default_version: decision
+shared_bounds:
+  - versions: [decision, optimisation, search]
+    because: "Binary search on $v$, and self-reducibility: drop an item if a solution remains without it."
+related:
+  - { problem: subset-sum, relation: special-case }
+  - { problem: integer-linear-programming, relation: generalisation }

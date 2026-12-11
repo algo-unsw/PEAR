@@ -1,0 +1,12 @@
+id: sharp-perfect-matching--to--permanent
+from: { problem: sharp-perfect-matching, version: counting-bipartite }
+to: { problem: permanent, version: counting }
+type: polytime-counting
+calls: 1
+time: "O(n^{2})"
+parameter_map: { n: "n/2" }
+source:
+  folklore: true
+  note: "If $|A| \\ne |B|$ there is no perfect matching and the answer is $0$. Otherwise, with $A = \\{a_1, \\dots, a_{n/2}\\}$ and $B = \\{b_1, \\dots, b_{n/2}\\}$, the biadjacency matrix $M$ ($M_{i,j} = 1$ if $a_i b_j \\in E$, else $0$) has $\\mathrm{per}(M)$ equal to the number of perfect matchings, since the permutations $\\sigma$ with $\\prod_i M_{i,\\sigma(i)} = 1$ are exactly the perfect matchings $\\{a_i b_{\\sigma(i)}\\}$. A counting reduction (rulebook §2a)."
+formal: { status: informal }
+status: valid

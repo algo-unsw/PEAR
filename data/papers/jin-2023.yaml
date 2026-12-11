@@ -1,0 +1,15 @@
+id: jin-2023
+title: 0-1 Knapsack in Nearly Quadratic Time
+authors: [Ce Jin]
+versions:
+  arxiv-v2:
+    kind: preprint
+    arxiv: 2308.04093v2
+    year: 2024
+    open_access: true
+  stoc:
+    kind: conference
+    venue: "56th Annual ACM Symposium on Theory of Computing (STOC 2024), pp. 271–282"
+    year: 2024
+    doi: "10.1145/3618260.3649618"
+    open_access: false

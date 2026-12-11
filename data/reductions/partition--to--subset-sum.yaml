@@ -1,0 +1,12 @@
+id: partition--to--subset-sum
+from: { problem: partition, version: decision }
+to: { problem: subset-sum, version: decision }
+type: polytime-deterministic
+calls: 1
+time: "O(N)"
+parameter_map: { n: "n" }
+source:
+  folklore: true
+  note: "With $\\sigma = \\sum_i a_i$: if $\\sigma$ is odd, output a fixed no-instance; otherwise the same integers with target $t = \\sigma/2$, since $\\sum_{i \\in S} a_i = \\sum_{i \\notin S} a_i$ if and only if $\\sum_{i \\in S} a_i = \\sigma/2$."
+formal: { status: informal }
+status: valid

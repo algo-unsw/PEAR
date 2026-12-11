@@ -1,0 +1,28 @@
+id: hamiltonian-cycle--n--es-lokshtanov-saurabh-xue-2026
+problem: hamiltonian-cycle
+proved_for: decision
+bound:
+  as_stated: '2^{O(n / (\log n)^{1/2 - \delta})} \text{ for every } \delta > 0'
+  notation: O
+  parameters:
+  - n
+properties:
+  randomized:
+    error: one-sided
+  space:
+    class: polynomial
+    note: 'The reduction of Theorem 1.4 is stated to use polynomial space and outputs the formulas one at a time; the bounded-width counting algorithm it calls runs in polynomial space (OpenAI, Theorem 1.1, stated; Anthropic, Theorem 1, an educated guess recorded on that entry).'
+  algebraic: true
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+uses:
+- sharp-3-sat--n--anthropic-2026
+source:
+  paper: es-lokshtanov-saurabh-xue-2026
+  statements:
+    arxiv-v1: { statement: 'Theorem 1.1, with Theorem 1.4', page: 1 }
+  note: 'Undirected graphs: Section 1 derives this case from the directed one by replacing every edge by its two orientations (the reduction to Directed Hamiltonian Cycle, entered separately). Theorem 1.1: "For every fixed $\delta \in (0, 1/2)$, there is a randomized algorithm with one-sided error that solves Hamiltonian Cycle and Hamiltonian Path on directed and undirected graphs with $n$ vertices in time $2^{O_\delta(n/\log^{1/2-\delta} n)}$." It assumes the counting algorithms for CNF formulas of fixed width $k$ on $N$ variables in time $2^{O_k(N \log\log N/\sqrt{\log N})}$ (OpenAI, Theorem 1.1; Anthropic, Theorem 1, which holds for every $k$; the entry used here is its case $k = 3$). Theorem 1.4 (unconditional) reduces the problem in $2^{O(n/\log n)} n^{O_\varepsilon(1)}$ time and polynomial space to $2^{O(n/\log n)} n^{O_\varepsilon(1)}$ formulas of width at most $2\lceil 6/\varepsilon \rceil$ with $O(n \log^{\varepsilon} n/\varepsilon)$ variables, counted modulo a prime $p = O(\log n)$; $\varepsilon = \delta/2$. Stated here for every $\delta > 0$: for $\delta \ge 1/2$ the bound is weaker than for smaller $\delta$. Preprint of 3 December 2026.'
+formal:
+  status: informal
+status: valid

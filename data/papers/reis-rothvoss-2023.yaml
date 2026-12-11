@@ -7,3 +7,9 @@ versions:
     arxiv: 2303.14605v5
     year: 2026
     open_access: true
+  focs:
+    kind: conference
+    venue: "64th IEEE Symposium on Foundations of Computer Science (FOCS 2023), pp. 974–988"
+    year: 2023
+    doi: "10.1109/FOCS57990.2023.00060"
+    open_access: false

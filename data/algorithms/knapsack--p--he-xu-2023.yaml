@@ -1,0 +1,23 @@
+id: knapsack--p--he-xu-2023
+problem: knapsack
+proved_for: optimisation
+bound:
+  as_stated: '\tilde{O}(n^{3/2} P)'
+  notation: Õ
+  parameters: [n, P]
+properties:
+  randomized: true
+  space:
+    class: exponential
+    note: 'Not stated. Educated guess: pseudo-polynomial, exponential in the input size, as for Theorem 4. Guess accepted by Serge Gaspers, 9 December 2026.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: he-xu-2023
+  statements:
+    arxiv-v1: { statement: 'Theorem 5: "There is an $\tilde O(n^{3/2} p_{\max})$-time randomized algorithm for 0-1 Knapsack that is correct w.h.p."', page: 4 }
+  note: 'Obtained from Theorem 4 "by known techniques" that exchange $w_{\max}$ and $p_{\max}$ (Section 2). Monte Carlo. Read in arXiv v1 (22 August 2023).'
+formal: { status: informal }
+status: valid

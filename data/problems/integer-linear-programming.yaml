@@ -1,0 +1,46 @@
+id: integer-linear-programming
+name: Integer Linear Programming
+aliases: [ILP, Integer Programming, IP, Integer Linear Program]
+category: mathematical-programming
+complexity:
+  class: NP-complete
+  source:
+    paper: karp-1972
+    attested_by:
+      - "https://en.wikipedia.org/wiki/Karp%27s_21_NP-complete_problems"
+      - "https://www.iitg.ac.in/rinkulu/note/npprobs-note.pdf"
+      - "https://en.wikipedia.org/wiki/Integer_programming"
+      - "https://arxiv.org/abs/1905.04612"
+    note: "0–1 integer programming is one of Karp's 21 NP-complete problems (Wikipedia, Karp's 21 NP-complete problems; Inkulu's notes), and Wikipedia's Integer programming article states that integer programming is NP-complete; arXiv 1905.04612 (Section 1) places 0-1 ILP feasibility among Karp's twenty-one NP-complete problems. Membership in NP (small solutions exist when any exists) is Papadimitriou's (J. ACM 1981), not read. Problem MP1 in Garey and Johnson."
+objects:
+  n: number of variables
+  m: number of constraints
+  N: total encoding length of the input
+parameters:
+  D: { meaning: "the largest absolute value of an entry of the constraint matrix $A$", poly_bounded: false }
+constraints: []
+versions:
+  decision:
+    kind: decision
+    input: "A matrix $A \\in \\mathbb{Z}^{m \\times n}$, vectors $b \\in \\mathbb{Z}^m$ and $c \\in \\mathbb{Z}^n$, and an integer $v$."
+    question: "Is there $x \\in \\mathbb{Z}^n$ with $Ax \\le b$ and $c^{\\mathsf{T}} x \\ge v$?"
+  optimisation:
+    kind: optimisation
+    input: "A matrix $A \\in \\mathbb{Z}^{m \\times n}$ and vectors $b \\in \\mathbb{Z}^m$ and $c \\in \\mathbb{Z}^n$."
+    goal: "Find the maximum of $c^{\\mathsf{T}} x$ over all $x \\in \\mathbb{Z}^n$ with $Ax \\le b$, or report that there is no such $x$ or that the maximum is unbounded."
+  decision-standard-form:
+    kind: decision
+    input: "A matrix $A \\in \\mathbb{Z}^{m \\times n}$, vectors $b \\in \\mathbb{Z}^m$ and $c \\in \\mathbb{Z}^n$, and an integer $v$."
+    question: "Is there $x \\in \\mathbb{Z}_{\\ge 0}^n$ with $Ax = b$ and $c^{\\mathsf{T}} x \\ge v$?"
+    generalises: [feasibility-standard-form]
+  feasibility-standard-form:
+    kind: decision
+    input: "A matrix $A \\in \\mathbb{Z}^{m \\times n}$ and a vector $b \\in \\mathbb{Z}^m$."
+    question: "Is there $x \\in \\mathbb{Z}_{\\ge 0}^n$ with $Ax = b$?"
+default_version: decision
+shared_bounds:
+  - versions: [decision, optimisation]
+    because: "The decision version asks whether the maximum is at least $v$ (or unbounded); conversely, binary search on $v$ finds a finite maximum, whose encoding length is polynomial in the input (Papadimitriou, J. ACM 1981; not read, TODO(verify))."
+related:
+  - { problem: knapsack, relation: special-case }
+  - { problem: closest-vector-problem, relation: variant }

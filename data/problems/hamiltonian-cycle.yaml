@@ -66,7 +66,8 @@ shared_bounds:
     because: "Self-reducibility: delete edges one at a time while a Hamiltonian cycle remains; deleting edges keeps the maximum degree at most $4$."
   - versions: [decision-max-degree-5, search-max-degree-5]
     because: "Self-reducibility: delete edges one at a time while a Hamiltonian cycle remains; deleting edges keeps the maximum degree at most $5$."
-related: []
+related:
+  - { problem: directed-hamiltonian-cycle, relation: directed }
 implementations:
   as_of: 2026-11-13
   ranked: [concorde, sagemath]

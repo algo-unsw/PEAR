@@ -1,0 +1,26 @@
+id: directed-hamiltonian-cycle--n--koana-kumabe-2026
+problem: directed-hamiltonian-cycle
+proved_for: decision
+bound:
+  as_stated: O(1.9133^{n})
+  notation: O
+  parameters:
+  - n
+properties:
+  randomized:
+    error: one-sided
+  space:
+    class: exponential
+    note: 'Stated: the parity-counting algorithm of Proposition 4, which Theorem 1 calls, "is randomized and uses exponential space" (Section 1).'
+  algebraic: true
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: koana-kumabe-2026
+  statements:
+    arxiv-v2: { statement: Theorem 1 }
+  note: 'Theorem 1: "Directed Hamiltonian Cycle on an $n$-vertex directed graph has a one-sided randomized algorithm with running time $O(1.9133^n)$." The proof gives $O^*((375/196)^n)$: isolation by random weights with $d = 3$ groups per vertex, and parity counting of weighted Hamiltonian $s$–$t$ paths in $(2 - 2^{-d})^n \mathrm{poly}(n, W)$ time (Proposition 4, from the Laplacian determinants of Björklund, Kaski and Koutis). One-sided error by deleting arcs one at a time (end of the proof of Theorem 1). Preprint.'
+formal:
+  status: informal
+status: valid

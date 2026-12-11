@@ -1,6 +1,6 @@
 # Prominence signals, fetched by `python -m pear prominence fetch` (src/pear/prominence.py).
 # Generated: edit prominence/queries.yaml instead, then refetch.
-as_of: '2026-12-10'
+as_of: '2026-12-11'
 problems:
   3-coloring:
     phrases:
@@ -1752,12 +1752,103 @@ problems:
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 17
+  3-dimensional-matching:
+    phrases:
+    - 3-dimensional matching
+    - three-dimensional matching
+    wikipedia_title: 3-dimensional matching
+    wikipedia_section: null
+    openalex_works: 140
+    openlibrary_books: 91
+    google_books: null
+    wikipedia_pageviews: 6369
+    wikipedia_mentions: 19
+    stackexchange_questions: 31
+  bin-packing:
+    phrases:
+    - Bin Packing
+    wikipedia_title: Bin packing problem
+    wikipedia_section: null
+    openalex_works: 5108
+    openlibrary_books: 1250
+    google_books: null
+    wikipedia_pageviews: 62479
+    wikipedia_mentions: null
+    stackexchange_questions: 227
+  integer-linear-programming:
+    phrases:
+    - integer linear programming
+    - integer programming
+    wikipedia_title: Integer programming
+    wikipedia_section: null
+    openalex_works: 53072
+    openlibrary_books: 8912
+    google_books: null
+    wikipedia_pageviews: 68333
+    wikipedia_mentions: null
+    stackexchange_questions: 266
+  knapsack:
+    phrases:
+    - knapsack problem
+    - 0-1 knapsack
+    wikipedia_title: Knapsack problem
+    wikipedia_section: null
+    openalex_works: 9247
+    openlibrary_books: 2303
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: 88
+    stackexchange_questions: 524
+  partition:
+    phrases:
+    - partition problem
+    - number partitioning
+    wikipedia_title: Partition problem
+    wikipedia_section: null
+    openalex_works: 6297
+    openlibrary_books: 1207
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 257
+  sharp-perfect-matching:
+    phrases:
+    - counting perfect matchings
+    - number of perfect matchings
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 406
+    openlibrary_books: 145
+    google_books: null
+    wikipedia_pageviews: 0
+    wikipedia_mentions: 20
+    stackexchange_questions: 18
+  directed-hamiltonian-cycle:
+    phrases:
+    - directed Hamiltonian cycle
+    - directed Hamiltonian circuit
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 69
+    openlibrary_books: 57
+    google_books: null
+    wikipedia_pageviews: 0
+    wikipedia_mentions: 5
+    stackexchange_questions: 15
+  sharp-directed-hamiltonian-cycle:
+    phrases:
+    - counting Hamiltonian cycles
+    - number of Hamiltonian cycles
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 127
+    openlibrary_books: 75
+    google_books: null
+    wikipedia_pageviews: 0
+    wikipedia_mentions: 7
+    stackexchange_questions: 12
 errors:
-- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Computing+the+permanent&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
-- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Permanent+problem&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
-- 429 https://en.wikipedia.org/w/api.php?action=query&titles=matrix+permanent&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
-- 429 https://www.googleapis.com/books/v1/volumes?q=%22matrix+permanent%22&maxResults=1
-- 429 https://www.googleapis.com/books/v1/volumes?q=%22permanent+of+a+matrix%22&maxResults=1
-- 429 https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Permanent_%28mathematics%29/monthly/2025120100/2026113000
-- 429 https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=%22matrix+permanent%22&srwhat=text&srinfo=totalhits&srlimit=1&format=json
-- 429 https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=%22permanent+of+a+matrix%22&srwhat=text&srinfo=totalhits&srlimit=1&format=json
+- 429 https://www.googleapis.com/books/v1/volumes?q=%22directed+Hamiltonian+cycle%22&maxResults=1
+- 429 https://www.googleapis.com/books/v1/volumes?q=%22directed+Hamiltonian+circuit%22&maxResults=1
+- 429 https://www.googleapis.com/books/v1/volumes?q=%22counting+Hamiltonian+cycles%22&maxResults=1
+- 429 https://www.googleapis.com/books/v1/volumes?q=%22number+of+Hamiltonian+cycles%22&maxResults=1

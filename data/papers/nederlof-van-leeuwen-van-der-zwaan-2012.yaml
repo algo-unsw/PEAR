@@ -1,0 +1,15 @@
+id: nederlof-van-leeuwen-van-der-zwaan-2012
+title: Reducing a Target Interval to a Few Exact Queries
+authors: [Jesper Nederlof, Erik Jan van Leeuwen, Ruben van der Zwaan]
+versions:
+  arxiv-v1:
+    kind: preprint
+    arxiv: 1208.4225v1
+    year: 2012
+    open_access: true
+  mfcs:
+    kind: conference
+    venue: "37th International Symposium on Mathematical Foundations of Computer Science (MFCS 2012), LNCS, pp. 718–727"
+    year: 2012
+    doi: "10.1007/978-3-642-32589-2_62"
+    open_access: false

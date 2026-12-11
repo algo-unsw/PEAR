@@ -64,3 +64,31 @@ travelling-salesperson:
   phrases: ["travelling salesman", "travelling salesperson"]
   wikipedia: Travelling salesman problem
   why: "PEAR says Salesperson (Serge, 21 November 2026), but most of the literature says Salesman."
+partition:
+  phrases: ["partition problem", "number partitioning"]
+  wikipedia: Partition problem
+  why: "Partition alone matches every kind of partition (graphs, sets, disks)."
+knapsack:
+  phrases: ["knapsack problem", "0-1 knapsack"]
+  wikipedia: Knapsack problem
+  why: "Knapsack alone also matches cryptography (knapsack cryptosystems) and camping gear."
+3-dimensional-matching:
+  phrases: ["3-dimensional matching", "three-dimensional matching"]
+  wikipedia: 3-dimensional matching
+  why: "The digit form is not how the name is always written."
+integer-linear-programming:
+  phrases: ["integer linear programming", "integer programming"]
+  wikipedia: Integer programming
+  why: "Wikipedia's article is titled Integer programming."
+sharp-perfect-matching:
+  phrases: ["counting perfect matchings", "number of perfect matchings"]
+  wikipedia: false
+  why: "Search engines drop the #, so #Perfect Matching would count every perfect-matching hit; Wikipedia has no article of its own (Perfect matching covers the decision problem)."
+directed-hamiltonian-cycle:
+  phrases: ["directed Hamiltonian cycle", "directed Hamiltonian circuit"]
+  wikipedia: false
+  why: "Wikipedia covers it in Hamiltonian path problem, together with the undirected problem."
+sharp-directed-hamiltonian-cycle:
+  phrases: ["counting Hamiltonian cycles", "number of Hamiltonian cycles"]
+  wikipedia: false
+  why: "Search engines drop the #; Wikipedia has no article of its own."

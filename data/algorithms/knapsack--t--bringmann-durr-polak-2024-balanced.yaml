@@ -1,0 +1,23 @@
+id: knapsack--t--bringmann-durr-polak-2024-balanced
+problem: knapsack
+proved_for: optimisation
+bound:
+  as_stated: '\tilde{O}(n + (n W P)^{1/3} t^{2/3})'
+  notation: Õ
+  parameters: [n, W, P, t]
+properties:
+  randomized: true
+  space:
+    class: exponential
+    note: 'Not stated. Educated guess: pseudo-polynomial, exponential in the input size, as for Theorem 1. Guess accepted by Serge Gaspers, 9 December 2026.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: bringmann-durr-polak-2024
+  statements:
+    arxiv-v2: { statement: 'Theorem 2: "There is a randomized algorithm for Knapsack that is correct with high probability and runs in time $\tilde O(n + (n w_{\max} p_{\max})^{1/3} \cdot t^{2/3})$."', page: 3 }
+  note: 'The weighted geometric mean of $\tilde O(n\,w_{\max})$ and Theorem 1''s $\tilde O(t\sqrt{p_{\max}})$, as the paper says. Monte Carlo. Read in arXiv v2 (1 July 2024). Theorems 3 and 4 (in terms of the optimal profit) are not entered: PEAR has no parameter for it.'
+formal: { status: informal }
+status: valid
