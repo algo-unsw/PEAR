@@ -839,3 +839,20 @@ def test_asymptotic_notation_ostar_form():
     assert ostar_tex(P(r"2^{n - \Omega(n)}"), CTX) == r"O^*(2^{n - \Omega(n)})"
     assert ostar_tex(P(r"2^{n - O(n)}"), CTX) == r"O^*(2^{n - O(n)})"
     assert ostar_tex(P(r"2^{n + \Theta(n) - n}"), CTX) == r"O^*(2^{\Theta(n) - n})"
+
+
+# --- infinitesimals in powers inside exponents (Serge, 13 December 2026) ----------------------
+
+
+@pytest.mark.parametrize(
+    ("a", "b", "expected"),
+    [
+        (r"2^{O(n / (\log n)^{1/2 - \delta})} \text{ for every } \delta > 0", r"O^*(1.657^{n})", "<"),
+        (r"2^{O(n / (\log n)^{1/2 - \delta})} \text{ for every } \delta > 0", r"2^{O(n / (\log n)^{1/4})}", "<"),
+        (r"2^{O(n / (\log n)^{1/2 - \delta})} \text{ for every } \delta > 0", r"2^{O(n/\sqrt{\log n})}", ">"),
+        (r"2^{O(n / (\log n)^{1/2 - \delta})} \text{ for every } \delta > 0", r"2^{O(n/\log n)}", ">"),
+        (r"2^{n^{1 + o(1)}}", r"2^{n}", ">"),
+    ],
+)
+def test_infinitesimal_powers_in_exponents(a, b, expected):
+    assert rel(a, b) == expected
