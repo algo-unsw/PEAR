@@ -276,6 +276,13 @@ def test_shown_bound_is_exact_and_hover_is_an_upper_bound():
         (r"f(k) n^{O(1)}", True),
         (r"O(k! 2^{o(k)} (n + m))", True),
         (r"O(B_{tw + 1}^{3} n)", True),
+        # eventually nondecreasing (Serge, 13 December 2026): a subtracted term in an exponent
+        # is allowed when a positive term in the same single variable dominates it
+        (r"2^{n - \Omega(\sqrt{n/\log n})}", True),
+        (r"O(2^{n \log n - n})", True),
+        (r"O(2^{n - o(n)})", False),
+        (r"O(2^{n - \sqrt{k}})", False),
+        (r"O(2^{n/2 - n})", False),
     ],
 )
 def test_monotone(src, monotone):
@@ -825,7 +832,9 @@ def test_asymptotic_notation_compares(a, b, expected):
 def test_asymptotic_notation_ostar_form():
     assert ostar_tex(P(r"2^{n - \Omega(\sqrt{n/\log n})}"), CTX) == r"O^*(2^{n - \Omega(\sqrt{n/\log n})})"
     assert ostar_tex(P(r"O^*(2^{n - \Theta(2\sqrt{n})})"), CTX) == r"O^*(2^{n - \Theta(\sqrt{n})})"
-    assert not is_monotone(P(r"2^{n - \Omega(\sqrt{n})}"))
+    # eventually nondecreasing, which A2 allows since 13 December 2026 (Serge)
+    assert is_monotone(P(r"2^{n - \Omega(\sqrt{n})}"))
+    assert not is_monotone(P(r"2^{n - \Omega(n \log n)}"))
     # a subtracted asymptotic term absorbs nothing (review of PR #58)
     assert ostar_tex(P(r"2^{n - \Omega(n)}"), CTX) == r"O^*(2^{n - \Omega(n)})"
     assert ostar_tex(P(r"2^{n - O(n)}"), CTX) == r"O^*(2^{n - O(n)})"

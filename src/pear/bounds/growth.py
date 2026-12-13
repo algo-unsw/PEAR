@@ -851,8 +851,28 @@ def _monotone_surrogate(node: Node) -> Node:
     return node
 
 
+def _dominated(key: tuple, g: Growth) -> bool:
+    """A subtracted monomial c·v^a (log v)^b (log log v)^d in one variable v is dominated
+    by a positive monomial of g in v alone with a positive power of v and a larger exponent
+    vector (lexicographically): their difference is eventually increasing in v, whatever
+    c > 0 is (rulebook A2, eventually nondecreasing bounds, Serge, 13 December 2026). So
+    n - Ω(√(n/log n)) in an exponent passes, n - k and n - n/2 do not."""
+    if len(key) != 1:
+        return False
+    v, power = key[0]
+    for other, cs in g.terms.items():
+        if len(other) != 1 or other[0][0] != v:
+            continue
+        p = other[0][1]
+        if p[0] > 0 and p > power and cs and all(c.sign > 0 and not c.infinitesimal for c in cs):
+            return True
+    return False
+
+
 def is_monotone(b: Bound) -> bool:
-    """Bounds A2: every term nondecreasing in every variable (sufficient check)."""
+    """Bounds A2: every term eventually nondecreasing in every variable (sufficient check).
+    A subtracted monomial is allowed only when a positive monomial in the same single
+    variable dominates it (`_dominated`)."""
     b = Bound(b.notation, _monotone_surrogate(b.expr), b.family)
     try:
         terms = bound_terms(b)
@@ -866,6 +886,8 @@ def is_monotone(b: Bound) -> bool:
                 if not key:
                     continue
                 if any(c.sign < 0 for c in cs):
+                    if all(c.sign < 0 for c in cs) and _dominated(key, g):
+                        continue
                     return False
                 if any(a < 0 or (a == 0 and (b < 0 or (b == 0 and d < 0))) for _, (a, b, d) in key):
                     return False
