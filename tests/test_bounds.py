@@ -276,6 +276,13 @@ def test_shown_bound_is_exact_and_hover_is_an_upper_bound():
         (r"f(k) n^{O(1)}", True),
         (r"O(k! 2^{o(k)} (n + m))", True),
         (r"O(B_{tw + 1}^{3} n)", True),
+        # eventually nondecreasing (Serge, 13 December 2026): a subtracted term in an exponent
+        # is allowed when a positive term in the same single variable dominates it
+        (r"2^{n - \Omega(\sqrt{n/\log n})}", True),
+        (r"O(2^{n \log n - n})", True),
+        (r"O(2^{n - o(n)})", False),
+        (r"O(2^{n - \sqrt{k}})", False),
+        (r"O(2^{n/2 - n})", False),
     ],
 )
 def test_monotone(src, monotone):
@@ -825,8 +832,27 @@ def test_asymptotic_notation_compares(a, b, expected):
 def test_asymptotic_notation_ostar_form():
     assert ostar_tex(P(r"2^{n - \Omega(\sqrt{n/\log n})}"), CTX) == r"O^*(2^{n - \Omega(\sqrt{n/\log n})})"
     assert ostar_tex(P(r"O^*(2^{n - \Theta(2\sqrt{n})})"), CTX) == r"O^*(2^{n - \Theta(\sqrt{n})})"
-    assert not is_monotone(P(r"2^{n - \Omega(\sqrt{n})}"))
+    # eventually nondecreasing, which A2 allows since 13 December 2026 (Serge)
+    assert is_monotone(P(r"2^{n - \Omega(\sqrt{n})}"))
+    assert not is_monotone(P(r"2^{n - \Omega(n \log n)}"))
     # a subtracted asymptotic term absorbs nothing (review of PR #58)
     assert ostar_tex(P(r"2^{n - \Omega(n)}"), CTX) == r"O^*(2^{n - \Omega(n)})"
     assert ostar_tex(P(r"2^{n - O(n)}"), CTX) == r"O^*(2^{n - O(n)})"
     assert ostar_tex(P(r"2^{n + \Theta(n) - n}"), CTX) == r"O^*(2^{\Theta(n) - n})"
+
+
+# --- infinitesimals in powers inside exponents (Serge, 13 December 2026) ----------------------
+
+
+@pytest.mark.parametrize(
+    ("a", "b", "expected"),
+    [
+        (r"2^{O(n / (\log n)^{1/2 - \delta})} \text{ for every } \delta > 0", r"O^*(1.657^{n})", "<"),
+        (r"2^{O(n / (\log n)^{1/2 - \delta})} \text{ for every } \delta > 0", r"2^{O(n / (\log n)^{1/4})}", "<"),
+        (r"2^{O(n / (\log n)^{1/2 - \delta})} \text{ for every } \delta > 0", r"2^{O(n/\sqrt{\log n})}", ">"),
+        (r"2^{O(n / (\log n)^{1/2 - \delta})} \text{ for every } \delta > 0", r"2^{O(n/\log n)}", ">"),
+        (r"2^{n^{1 + o(1)}}", r"2^{n}", ">"),
+    ],
+)
+def test_infinitesimal_powers_in_exponents(a, b, expected):
+    assert rel(a, b) == expected

@@ -27,7 +27,7 @@ from .bounds.numeric import dominates, samples, value
 from .schema import Algorithm, FolkloreSource, Hypothesis, PaperSource, Problem, Reduction, Variant
 from .validate import Dataset, problem_context, usable_condition
 
-RULEBOOK_VERSION = 10
+RULEBOOK_VERSION = 11
 LONG_CHAIN = 3  # rulebook §9: longer chains get a label (they are followed while they improve results)
 FORMAL_ORDER = {"informal": 0, "statement": 1, "proved": 2}
 
@@ -572,7 +572,13 @@ class Engine:
         # term dominates (n(n - 1)/2 - m grows like n^2). Substitution needs the bound itself
         # to be nondecreasing (A1, A2), so subtracted terms with variables are dropped first:
         # m ↦ (an upper bound on m) in n(n - 1)/2 - m would give a lower bound.
-        majorant = _monotone_majorant(b.expr)
+        # Subtracted terms in exponents that a positive term dominates make the bound only
+        # eventually nondecreasing, which A2 allows (Serge, 13 December 2026): keep them when
+        # the bound with them is still shown monotone, so 2^{n - Ω(√(n/log n))} is not
+        # weakened to 2^n.
+        majorant = _monotone_majorant(b.expr, keep_in_exponents=True)
+        if not is_monotone(Bound(b.notation, majorant, b.family)):
+            majorant = _monotone_majorant(b.expr)
         if majorant != b.expr:
             upper = Bound(b.notation, majorant, b.family)
             if compare(analyse(b), analyse(upper), ctx, witnesses=False) not in (Relation.BETTER, Relation.EQUAL):
@@ -1355,29 +1361,34 @@ def _has_var(node: Node) -> bool:
     return any(_has_var(c) for c in children(node))
 
 
-def _monotone_majorant(node: Node) -> Node:
+def _monotone_majorant(node: Node, keep_in_exponents: bool = False, in_exponent: bool = False) -> Node:
     """Drop subtracted terms that contain variables (all variables are nonnegative), outside
     denominators: an upper bound on node that is nondecreasing wherever node's growth
-    estimate is. Subtracted constants such as 1 or ε_k stay. Checked by the comparator."""
+    estimate is. Subtracted constants such as 1 or ε_k stay. Checked by the comparator.
+    With keep_in_exponents, subtracted terms inside an exponent stay too (the caller checks
+    that the result is eventually nondecreasing, rulebook A2)."""
+    def rec(t: Node, exp: bool = in_exponent) -> Node:
+        return _monotone_majorant(t, keep_in_exponents, exp)
     if isinstance(node, Add):
-        kept = [(s, _monotone_majorant(t)) for s, t in node.terms if s > 0 or not _has_var(t)]
+        keep = keep_in_exponents and in_exponent
+        kept = [(s, rec(t)) for s, t in node.terms if s > 0 or keep or not _has_var(t)]
         if not any(s > 0 for s, _ in kept):
             return node  # nothing positive left: leave it to the monotonicity check
         return kept[0][1] if len(kept) == 1 and kept[0][0] > 0 else Add(tuple(kept))
     if isinstance(node, Mul):
-        return Mul(tuple(_monotone_majorant(f) for f in node.factors))
+        return Mul(tuple(rec(f) for f in node.factors))
     if isinstance(node, Pow):
-        return Pow(_monotone_majorant(node.base), _monotone_majorant(node.exp))
+        return Pow(rec(node.base), rec(node.exp, True))
     if isinstance(node, Div):
-        return Div(_monotone_majorant(node.num), node.den)
+        return Div(rec(node.num), node.den)
     if isinstance(node, (Sqrt, Fact, Bell)):
-        return type(node)(_monotone_majorant(node.arg))
+        return type(node)(rec(node.arg))
     if isinstance(node, Binom):
         return node  # not monotone in general: left to the monotonicity check
     if isinstance(node, Log):
-        return replace(node, arg=_monotone_majorant(node.arg))
+        return replace(node, arg=rec(node.arg))
     if isinstance(node, Asym):
-        return Asym(node.kind, _monotone_majorant(node.arg))
+        return Asym(node.kind, rec(node.arg))
     return node
 
 

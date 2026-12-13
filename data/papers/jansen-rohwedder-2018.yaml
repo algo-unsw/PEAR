@@ -1,0 +1,22 @@
+id: jansen-rohwedder-2018
+title: On Integer Programming, Discrepancy, and Convolution
+authors: [Klaus Jansen, Lars Rohwedder]
+versions:
+  arxiv-v4:
+    kind: preprint
+    arxiv: 1803.04744v4
+    year: 2022
+    open_access: true
+  itcs:
+    kind: conference
+    title: On Integer Programming and Convolution
+    venue: "10th Innovations in Theoretical Computer Science Conference (ITCS 2019), LIPIcs, article 43"
+    year: 2019
+    doi: "10.4230/LIPIcs.ITCS.2019.43"
+    open_access: true
+  journal:
+    kind: journal
+    venue: "Mathematics of Operations Research 48, pp. 1481–1495"
+    year: 2023
+    doi: "10.1287/moor.2022.1308"
+    open_access: false

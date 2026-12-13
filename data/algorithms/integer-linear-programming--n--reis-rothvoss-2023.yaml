@@ -1,0 +1,21 @@
+id: integer-linear-programming--n--reis-rothvoss-2023
+problem: integer-linear-programming
+proved_for: optimisation
+bound:
+  as_stated: (\log n)^{O(n)} N^{O(1)}
+  notation: O
+  parameters: [n, N]
+properties:
+  randomized: true
+  space: {class: exponential, note: 'Not stated; educated guess: exponential. It follows Dadush''s framework (Dadush 2012, 2019), whose subroutines (computing a stable filtration in $2^{O(n)}$ time, Theorem 50, and lattice enumeration in subspaces) are not known to work in polynomial space. TODO(verify) by Serge.'}
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: reis-rothvoss-2023
+  statements:
+    arxiv-v5: {statement: 'Corollary 6: "Given $A \in \mathbb{Q}^{m \times n}$, $b \in \mathbb{Q}^m$ and $c \in \mathbb{Q}^n$, the integer linear program $\max\{c^{\mathsf{T}} x \mid Ax \le b, x \in \mathbb{Z}^n\}$ can be solved in time $(\log(2n))^{O(n)}$ times a polynomial in the encoding length of $A$, $b$ and $c$."', page: 5}
+  note: From Theorem 5 (a randomized algorithm that finds a lattice point in a convex body given by a separation oracle, or decides there is none, with high probability), following Dadush; the abstract calls the integer programming algorithm randomized. Improves Kannan's $n^{O(n)}$ and the $2^{O(n)} n^n$ of Dadush (2012) and of Dadush, Eisenbrand and Rothvoss (Section 1). Read in arXiv v5 (27 March 2026); the FOCS 2023 version was not read.
+formal: {status: informal}
+status: valid

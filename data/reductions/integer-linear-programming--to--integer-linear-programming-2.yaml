@@ -1,0 +1,12 @@
+id: integer-linear-programming--to--integer-linear-programming-2
+from: { problem: integer-linear-programming, version: decision-standard-form }
+to: { problem: integer-linear-programming, version: decision }
+type: polytime-deterministic
+calls: 1
+time: "O(N + n^{2})"
+parameter_map: { n: "n", m: "2m + n", D: "D" }
+source:
+  folklore: true
+  note: "Write $Ax = b$ as $Ax \\le b$ and $-Ax \\le -b$, and $x \\ge 0$ as $-x \\le 0$: $2m + n$ inequalities in the same $n$ variables, with the same objective; the largest absolute entry becomes $\\max(D, 1)$."
+formal: { status: informal }
+status: valid

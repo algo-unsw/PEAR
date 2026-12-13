@@ -1,0 +1,15 @@
+id: bjorklund-2011
+title: Counting Perfect Matchings as Fast as Ryser
+authors: [Andreas Björklund]
+versions:
+  arxiv-v2:
+    kind: preprint
+    arxiv: 1107.4466v2
+    year: 2011
+    open_access: true
+  soda:
+    kind: conference
+    venue: "23rd Annual ACM-SIAM Symposium on Discrete Algorithms (SODA 2012), pp. 914–921"
+    year: 2012
+    doi: "10.1137/1.9781611973099.73"
+    open_access: false

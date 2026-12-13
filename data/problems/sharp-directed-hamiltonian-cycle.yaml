@@ -1,0 +1,28 @@
+id: sharp-directed-hamiltonian-cycle
+name: "#Directed Hamiltonian Cycle"
+aliases: ["#DHC", "Counting Directed Hamiltonian Cycles", "HamCycles"]
+category: graphs
+complexity:
+  class: NP-hard
+  source:
+    paper: karp-1972
+    attested_by:
+      - "https://en.wikipedia.org/wiki/Karp%27s_21_NP-complete_problems"
+      - "https://arxiv.org/pdf/1902.10349"
+      - "https://www.iitg.ac.in/rinkulu/note/npprobs-note.pdf"
+    note: "Directed Hamiltonian Circuit, one of Karp's 21 NP-complete problems, asks whether the count is nonzero. TODO(verify): a source for #P-completeness."
+objects:
+  n: number of vertices
+  m: number of arcs
+  N: total encoding length of the input
+parameters: {}
+constraints:
+  - { constraint: "m \\le n(n - 1)", because: "A digraph without loops or parallel arcs has at most $n(n-1)$ arcs." }
+versions:
+  counting:
+    kind: counting
+    input: "A directed graph $G = (V, A)$ without loops or parallel arcs."
+    goal: "Find the number of directed cycles in $G$ that contain every vertex exactly once."
+default_version: counting
+related:
+  - { problem: directed-hamiltonian-cycle, relation: counting }

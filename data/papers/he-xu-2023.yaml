@@ -1,0 +1,15 @@
+id: he-xu-2023
+title: Simple and Faster Algorithms for Knapsack
+authors: [Qizheng He, Zhean Xu]
+versions:
+  arxiv-v1:
+    kind: preprint
+    arxiv: 2308.11307v1
+    year: 2023
+    open_access: true
+  sosa:
+    kind: conference
+    venue: "2024 Symposium on Simplicity in Algorithms (SOSA), pp. 56–62"
+    year: 2024
+    doi: "10.1137/1.9781611977936.6"
+    open_access: false

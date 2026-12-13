@@ -1,0 +1,34 @@
+id: sharp-perfect-matching
+name: "#Perfect Matching"
+aliases: ["#PM", "Counting Perfect Matchings", "Hafnian", "Permanent of a 0-1 matrix"]
+category: graphs
+complexity:
+  class: "#P-complete"
+  source:
+    paper: valiant-1979-permanent
+    attested_by:
+      - "https://en.wikipedia.org/wiki/%E2%99%AFP-complete"
+      - "https://en.wikipedia.org/wiki/Perfect_matching"
+      - "https://arxiv.org/abs/1107.4466"
+      - "https://www.csie.ntu.edu.tw/~lyuu/complexity/2008b/20090106.pdf"
+    note: "Counting perfect matchings is #P-complete, even in bipartite graphs, where it is the permanent of the biadjacency matrix; Wikipedia (♯P-complete) attributes this to Valiant, \"The Complexity of Computing the Permanent\" (1979). Wikipedia's Perfect matching article states #P-completeness even for bipartite graphs; Björklund (arXiv 1107.4466, Section 1) cites Valiant for #P-hardness of the permanent with nonnegative integer entries; Lyuu's complexity notes (National Taiwan University, 2008, Theorem 97) state \"(Valiant (1979)) 0/1 permanent, #bipartite perfect matching, and #cycle cover are #P-complete\"."
+objects:
+  n: number of vertices
+  m: number of edges
+  N: total encoding length of the input
+parameters: {}
+constraints:
+  - { constraint: "m \\le n(n - 1)/2", because: "A simple graph has at most $n(n-1)/2$ edges." }
+versions:
+  counting:
+    kind: counting
+    input: "A graph $G = (V, E)$."
+    goal: "Find the number of sets $S \\subseteq E$ such that every vertex is an endpoint of exactly one edge of $S$."
+    generalises: [counting-bipartite]
+  counting-bipartite:
+    kind: counting
+    input: "A bipartite graph $G = (V, E)$ together with a bipartition $V = A \\cup B$ such that every edge has one endpoint in $A$ and one in $B$."
+    goal: "Find the number of sets $S \\subseteq E$ such that every vertex is an endpoint of exactly one edge of $S$."
+default_version: counting
+related:
+  - { problem: 3-dimensional-matching, relation: variant }

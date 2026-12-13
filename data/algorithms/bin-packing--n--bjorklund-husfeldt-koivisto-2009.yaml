@@ -1,0 +1,21 @@
+id: bin-packing--n--bjorklund-husfeldt-koivisto-2009
+problem: bin-packing
+proved_for: decision
+bound:
+  as_stated: "O^*(2^{n})"
+  notation: O*
+  parameters: [n]
+properties:
+  randomized: false
+  space: { class: exponential, note: "A table of $a(X)$ for all $X \\subseteq N$, computed with the fast zeta transform (proof of Theorem 1); Section 5 says this table is the only part that is not in polynomial space." }
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: bjorklund-husfeldt-koivisto-2009
+  statements:
+    journal: { statement: 'Theorem 1 ("Counting Set Covers can be solved in $O^*(2^n)$ time"), with Section 1.1: "Perhaps the simplest application of our result is Bin Packing, where we are given a weight $w(x)$ for each $x \in N$, and $\mathcal{F}$ consists of the subsets $S \subseteq N$ satisfying $\sum_{x \in S} w(x) \le B$."', page: 6 }
+  note: "The family $\\mathcal{F}$ of item sets that fit in one bin is closed under taking subsets, so $k$ bins suffice if and only if the number $c_k(\\mathcal{F})$ of $k$-tuples of sets of $\\mathcal{F}$ that cover all items (Theorem 1) is nonzero; membership in $\\mathcal{F}$ is decided in polynomial time. The abstract lists bin packing among the problems solved in $2^n n^{O(1)}$ time. Counting decides; a packing is then found by self-reduction (merge two items and test again). Read in the SIAM J. Comput. version (open copy on the third author's page)."
+formal: { status: informal }
+status: valid

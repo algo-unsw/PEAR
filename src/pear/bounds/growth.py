@@ -217,8 +217,37 @@ ZERO = Fraction(0)
 # --- exponents: the value of an expression as a Growth -----------------------
 
 
-def value_growth(node: Node) -> Growth:
-    """Write the *value* of an exponent expression as a sum of monomials."""
+# A power inside an exponent whose own exponent is a number plus or minus an infinitesimal,
+# (log n)^{1/2 - δ} for every δ > 0 or x^{1 + o(1)} (13 December 2026, Serge: "yes" to δ in a
+# power of log n). For a growing base B, B^{c + o(1)} lies between B^c and B^{c + η} for every
+# fixed η > 0 (for large inputs), so the upper estimate uses c + η and the lower one c (and
+# symmetrically for c - o(1)). For "for every δ > 0" this is exact as a class: a function below
+# B^{c + δ} for every δ is below B^{c + o(1)}. Only proofs that need the gap to be at least η
+# are lost; nothing unsound is proved, since each side is a safe estimate.
+INFINITESIMAL_POWER = Fraction(1, 1000)
+
+
+def _split_infinitesimal(node: Node) -> tuple[Node, int] | None:
+    """c ± o(1) or c ± δ as (c, ±1); None if node has no such term."""
+    def small(t: Node) -> bool:
+        return (isinstance(t, Asym) and t.kind == "o" and not variables(t.arg)) or (
+            isinstance(t, Const) and t.name == "delta")
+    if small(node):
+        return Num(Fraction(0), "0"), 1
+    if not isinstance(node, Add):
+        return None
+    hits = [(s, t) for s, t in node.terms if small(t)]
+    if not hits:
+        return None
+    if len(hits) > 1:
+        raise UnsupportedBound("two infinitesimals in one power")
+    rest = tuple((s, t) for s, t in node.terms if not small(t))
+    return (rest[0][1] if len(rest) == 1 and rest[0][0] > 0 else Add(rest)), hits[0][0]
+
+
+def value_growth(node: Node, upper: bool | None = None) -> Growth:
+    """Write the *value* of an exponent expression as a sum of monomials. `upper` picks the
+    side of estimates where one is needed (a power c ± o(1), above); None: no estimate."""
     if isinstance(node, Num):
         return const(exact(node.value))
     if isinstance(node, Var):
@@ -229,22 +258,40 @@ def value_growth(node: Node) -> Growth:
         if node.name == "delta":
             return const(Coef("family", 1))
         return const(Coef(f"sym:{node.name}", 1))  # resolved by the comparator (data/constants)
+    flip = None if upper is None else not upper
     if isinstance(node, Add):
         out = Growth()
         for sign, t in node.terms:
-            g = value_growth(t)
+            g = value_growth(t, upper if sign > 0 else flip)
             out = out + (g if sign > 0 else -g)
         return out
     if isinstance(node, Mul):
         out = const(exact(1))
         for f in node.factors:
-            out = out * value_growth(f)
+            out = out * value_growth(f, upper)
         return out
     if isinstance(node, Div):
-        return value_growth(node.num) * _invert(value_growth(node.den))
+        return value_growth(node.num, upper) * _invert(value_growth(node.den, flip))
     if isinstance(node, Sqrt):
-        return _power(value_growth(node.arg), Fraction(1, 2))
+        return _power(value_growth(node.arg, upper), Fraction(1, 2))
     if isinstance(node, Pow):
+        split = _split_infinitesimal(node.exp)
+        if split is not None:
+            if upper is None:
+                raise UnsupportedBound("a power c ± o(1) needs a side for its estimate")
+            rest, sign = split
+            c = value_growth(rest).single()
+            base = value_growth(node.base, upper)
+            if c is None or c[0] != () or c[1].kind != "exact" or c[1].shift:
+                raise UnsupportedBound("a power c ± o(1) needs a number c")
+            b = base.single()
+            if b is None or not b[0] or b[1].kind != "exact" or b[1].value <= 0 or any(
+                    sh < (ZERO, ZERO, ZERO) for _, sh in b[0]):
+                raise UnsupportedBound("a power c ± o(1) needs a single growing monomial as its base")
+            r = Fraction(c[1].value).limit_denominator(10**6)
+            if (sign > 0) == upper:
+                r += sign * INFINITESIMAL_POWER
+            return _power(base, r)
         e = value_growth(node.exp)
         s = e.single()
         if s is None or s[0] != () or s[1].kind != "exact" or s[1].shift:
@@ -254,7 +301,7 @@ def value_growth(node: Node) -> Growth:
         g = log_growth(node.arg, True).scale(exact(_log_base_scale(node)))
         return _power(g, _log_power(node))
     if isinstance(node, Asym):
-        inner = value_growth(node.arg)
+        inner = value_growth(node.arg, upper)
         if not inner.all_nonnegative():
             raise UnsupportedBound(f"{node.kind}(·) of an expression with negative parts")
         # O: an unknown constant; o: an unknown o(1). Ω and Θ, which the parser allows only with
@@ -528,7 +575,7 @@ def log_growth(node: Node, upper: bool) -> Growth:
     if isinstance(node, Sqrt):
         return log_growth(node.arg, upper).scale(exact(Fraction(1, 2)))
     if isinstance(node, Pow):
-        e = value_growth(node.exp)
+        e = value_growth(node.exp, upper)
         base = _base_log(node.base, upper if e.all_nonnegative() else not upper)
         if not e.all_nonnegative() and not _is_constant(base):
             # an exponent with subtracted parts, such as n^{n - k}: exact when the base's
@@ -851,8 +898,28 @@ def _monotone_surrogate(node: Node) -> Node:
     return node
 
 
+def _dominated(key: tuple, g: Growth) -> bool:
+    """A subtracted monomial c·v^a (log v)^b (log log v)^d in one variable v is dominated
+    by a positive monomial of g in v alone with a positive power of v and a larger exponent
+    vector (lexicographically): their difference is eventually increasing in v, whatever
+    c > 0 is (rulebook A2, eventually nondecreasing bounds, Serge, 13 December 2026). So
+    n - Ω(√(n/log n)) in an exponent passes, n - k and n - n/2 do not."""
+    if len(key) != 1:
+        return False
+    v, power = key[0]
+    for other, cs in g.terms.items():
+        if len(other) != 1 or other[0][0] != v:
+            continue
+        p = other[0][1]
+        if p[0] > 0 and p > power and cs and all(c.sign > 0 and not c.infinitesimal for c in cs):
+            return True
+    return False
+
+
 def is_monotone(b: Bound) -> bool:
-    """Bounds A2: every term nondecreasing in every variable (sufficient check)."""
+    """Bounds A2: every term eventually nondecreasing in every variable (sufficient check).
+    A subtracted monomial is allowed only when a positive monomial in the same single
+    variable dominates it (`_dominated`)."""
     b = Bound(b.notation, _monotone_surrogate(b.expr), b.family)
     try:
         terms = bound_terms(b)
@@ -866,6 +933,8 @@ def is_monotone(b: Bound) -> bool:
                 if not key:
                     continue
                 if any(c.sign < 0 for c in cs):
+                    if all(c.sign < 0 for c in cs) and _dominated(key, g):
+                        continue
                     return False
                 if any(a < 0 or (a == 0 and (b < 0 or (b == 0 and d < 0))) for _, (a, b, d) in key):
                     return False

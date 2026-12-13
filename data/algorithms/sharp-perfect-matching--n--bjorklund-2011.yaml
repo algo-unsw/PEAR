@@ -1,0 +1,21 @@
+id: sharp-perfect-matching--n--bjorklund-2011
+problem: sharp-perfect-matching
+proved_for: counting
+bound:
+  as_stated: "O^*(2^{n/2})"
+  notation: O*
+  parameters: [n]
+properties:
+  randomized: false
+  space: { class: polynomial, note: "Stated: polynomial space (abstract and Corollary 2)." }
+  algebraic: true
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: bjorklund-2011
+  statements:
+    arxiv-v2: { statement: 'Corollary 2: "There is a polynomial space, $O^*(2^{n/2})$ time algorithm that computes the number of perfect matchings in an $n$-vertex graph."', page: 3 }
+  note: "From Theorem 1, the hafnian of a $2n \\times 2n$ matrix over a ring in polynomial space and $O(n^3 2^n)$ ring operations (here with $n/2$ in place of $n$), by evaluating polynomials at many points with interpolation. The paper's $O^*$ suppresses factors polylogarithmic in $f(n)$, that is polynomial in $n$. Matches, up to polynomial factors, Ryser's 1963 algorithm for the permanent, which counts perfect matchings of bipartite graphs. Read in arXiv v2 (14 October 2011); the SODA 2012 version was not read."
+formal: { status: informal }
+status: valid

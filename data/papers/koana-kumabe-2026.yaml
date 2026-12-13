@@ -1,0 +1,9 @@
+id: koana-kumabe-2026
+title: Breaking the $2^n$ barrier for directed hamiltonicity
+authors: [Tomohiro Koana, Soh Kumabe]
+versions:
+  arxiv-v2:
+    kind: preprint
+    year: 2026
+    arxiv: 2609.39062v2
+    open_access: true
