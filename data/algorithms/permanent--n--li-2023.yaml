@@ -9,7 +9,7 @@ properties:
   randomized: false
   space:
     class: exponential
-    note: 'Not stated as a bound; exponential: self-reduction and tabulation of $r$-order evaluations over a Kakeya set (Sections 1.2–1.4), as in Björklund''s and Björklund–Kaski–Williams''s algorithms that it improves.'
+    note: 'Not stated as a bound; exponential: self-reduction and tabulation of $r$-order evaluations over a Kakeya set (Sections 1.2–1.4), as in Björklund''s and Björklund–Kaski–Williams''s algorithms that it improves. Confirmed by Serge, 17 December 2026.'
   algebraic: true
   fast_matrix_multiplication: false
   constructive: true

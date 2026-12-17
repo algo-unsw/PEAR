@@ -9,7 +9,7 @@ properties:
   randomized: false
   space:
     class: polynomial
-    note: 'Not stated; educated guess: polynomial. Iterative compression replaced by recursive compression, with branching over orderings of the solution and important separators (Chen et al.); no memoization or dynamic programming tables found.'
+    note: 'Not stated; educated guess: polynomial. Iterative compression replaced by recursive compression, with branching over orderings of the solution and important separators (Chen et al.); no memoization or dynamic programming tables found. Confirmed by Serge, 17 December 2026.'
   algebraic: false
   fast_matrix_multiplication: false
   constructive: true

@@ -9,7 +9,7 @@ properties:
   randomized: false
   space:
     class: exponential
-    note: 'Not stated; exponential: the decision procedure builds and solves a system of linear equations over $\mathbb{F}_2$ whose variables are the possible sides of short descriptions of separators (Section 13), of size comparable to the running time.'
+    note: 'Not stated; exponential: the decision procedure builds and solves a system of linear equations over $\mathbb{F}_2$ whose variables are the possible sides of short descriptions of separators (Section 13), of size comparable to the running time. Confirmed by Serge, 17 December 2026.'
   algebraic: true
   fast_matrix_multiplication: false
   constructive: false

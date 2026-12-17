@@ -9,7 +9,7 @@ properties:
   randomized: false
   space:
     class: exponential
-    note: 'Not stated; educated guess: exponential. The search tree is explored by branching, but its subroutines include the lattice algorithms of Dadush (enumeration of lattice points in convex bodies with $M$-ellipsoid coverings, cited as [DK, Section 2], Theorem A.2), which use $2^{O(n)}$ space; interpolation over $2^{O(n)}$ evaluation points (Section 2) may also be stored. TODO(verify) by Serge.'
+    note: 'Not stated; educated guess: exponential. The search tree is explored by branching, but its subroutines include the lattice algorithms of Dadush (enumeration of lattice points in convex bodies with $M$-ellipsoid coverings, cited as [DK, Section 2], Theorem A.2), which use $2^{O(n)}$ space; interpolation over $2^{O(n)}$ evaluation points (Section 2) may also be stored. Confirmed by Serge, 17 December 2026.'
   algebraic: false
   fast_matrix_multiplication: false
   constructive: true

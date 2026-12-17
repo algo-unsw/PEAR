@@ -9,7 +9,7 @@ properties:
   randomized: false
   space:
     class: exponential
-    note: 'Not stated; exponential: a system of linear equations over $\mathbb{F}_2$ with a variable for each possible side of a short description of a separator (Section 13).'
+    note: 'Not stated; exponential: a system of linear equations over $\mathbb{F}_2$ with a variable for each possible side of a short description of a separator (Section 13). Confirmed by Serge, 17 December 2026.'
   algebraic: true
   fast_matrix_multiplication: false
   constructive: false

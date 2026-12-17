@@ -10,7 +10,7 @@ properties:
     error: two-sided
   space:
     class: exponential
-    note: 'Not stated; educated guess: exponential. The algorithms follow Reis and Rothvoss''s framework (Theorem 5 of arXiv:2303.14605), with lattice enumeration in projections and discrete Gaussian sampling for dense sublattices (Appendix A), which use $2^{O(n)}$ space. TODO(verify) by Serge.'
+    note: 'Not stated; educated guess: exponential. The algorithms follow Reis and Rothvoss''s framework (Theorem 5 of arXiv:2303.14605), with lattice enumeration in projections and discrete Gaussian sampling for dense sublattices (Appendix A), which use $2^{O(n)}$ space. Confirmed by Serge, 17 December 2026.'
   algebraic: false
   fast_matrix_multiplication: false
   constructive: true

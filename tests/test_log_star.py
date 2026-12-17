@@ -43,3 +43,23 @@ def test_estimates_order_against_other_shapes():
 def test_shared_log_star_as_free_variable():
     # 2^{k log* k + O(k)} ⪯ 2^{O(k(1 + log* k))}, which the estimates alone cannot show
     assert compare(P(r"2^{k \log^* k + O(k)} (n + m)"), P(r"2^{O(k (1 + \log^* k))} (n + m)"), CTX) == Relation.BETTER
+
+
+# Review of 17 December 2026: bounds stored exactly as stated.
+NSYMS = {"n", "N"}
+NCTX = build_context(NSYMS, [r"n \le N"])
+
+
+def test_near_power_of_two_base():
+    def cmp(a, b):
+        return compare(parse_bound(a, NSYMS), parse_bound(b, NSYMS), NCTX)
+    assert cmp(r"O^*((2 - 10^{-40})^{n})", r"O^*(2^{n})") == Relation.BETTER
+    assert cmp(r"O^*((2 + 10^{-40})^{n})", r"O^*(2^{n})") == Relation.WORSE
+    assert cmp(r"O^*((2 - 10^{-40})^{n})", r"O^*(2^{0.988737 n})") == Relation.WORSE
+
+
+def test_log_of_monomial_plus_constant():
+    def cmp(a, b):
+        return compare(parse_bound(a, NSYMS), parse_bound(b, NSYMS), NCTX)
+    assert cmp(r"2^{O(n)} (\log(2n))^{2n} N^{O(1)}", r"2^{O(n)} (\log n)^{2n} N^{O(1)}") == Relation.EQUAL
+    assert cmp(r"2^{O(n)} (\log(2n))^{2n} N^{O(1)}", r"2^{O(n)} N^{O(1)}") == Relation.WORSE

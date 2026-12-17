@@ -9,7 +9,7 @@ properties:
   randomized: false
   space:
     class: exponential
-    note: 'Not stated as a bound; exponential: the dynamic programme of Bouchitté and Todinca over the enumerated candidate potential maximal cliques (Lemma 2.1, Section 2) keeps a table over them.'
+    note: 'Not stated as a bound; exponential: the dynamic programme of Bouchitté and Todinca over the enumerated candidate potential maximal cliques (Lemma 2.1, Section 2) keeps a table over them. Confirmed by Serge, 17 December 2026.'
   algebraic: false
   fast_matrix_multiplication: false
   constructive: true

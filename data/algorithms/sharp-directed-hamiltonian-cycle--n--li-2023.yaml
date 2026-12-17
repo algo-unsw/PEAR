@@ -9,7 +9,7 @@ properties:
   randomized: false
   space:
     class: exponential
-    note: 'Not stated as a bound; exponential: tabulation over a Kakeya set, as for the permanent (Sections 1.2–1.4).'
+    note: 'Not stated as a bound; exponential: tabulation over a Kakeya set, as for the permanent (Sections 1.2–1.4). Confirmed by Serge, 17 December 2026.'
   algebraic: true
   fast_matrix_multiplication: false
   constructive: true

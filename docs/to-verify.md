@@ -48,7 +48,7 @@ Shown in Details only, never in the Overview.
 - paper `yamano-shibuya-2026`: Faster Exact Algorithms for 3- and 4-Coloring: Deterministic Improvements and Further Randomized Speedups
 - paper `zamir-2026`: k-Coloring is Faster than Computing the Chromatic Number
 
-## 4. `TODO(verify)` markers (121)
+## 4. `TODO(verify)` markers (117)
 
 | Record | Field | Text |
 | --- | --- | --- |
@@ -78,12 +78,9 @@ Shown in Details only, never in the Overview.
 | `independent-dominating-set--n--bourgeois-escoffier-paschos-2009` | `source.note` | …edloff (arXiv 2010, DMTCS 2012); the paper itself compares with the $O^*(2^{0.441n})$ claimed in their WG 2006 version. TODO(verify): the statement in the journal version (DAM 2013), not opened. |
 | `independent-set--n--xiao-nagamochi-2013-max-degree-3` | `source.note` | Read in Kyoto University Technical Report 2012-002 (8 May 2012), 27 November 2026; the TCS 2013 version was not read (TODO(verify): its theorem number and constant; a later paper, arXiv 2205.08022, cites the journal bound as $O^*(1.083506^n… |
 | `independent-set--n--xiao-nagamochi-2017-max-degree-4` | `source.note` | … Report 2013-002 (8 April 2013), 27 November 2026; the Journal of Combinatorial Optimization 2017 version was not read (TODO(verify): its theorem number and constant; arXiv 2205.08022 cites the journal bound as $O^*(1.137595^n)$). Determini… |
-| `integer-linear-programming--n--augustino-chakrabarti-2026` | `properties.space.note` | Not stated; educated guess: exponential, as for Reis and Rothvoss: the recursion of Dadush and of Reis–Rothvoss with lattice enumeration in subspaces. TODO(verify) by Serge. |
-| `integer-linear-programming--n--augustino-chakrabarti-2026` | `source.note` | …ast $1-\delta$." The paper's main results are quantum; this classical corollary is the baseline. Error type not stated (TODO(verify)). Luo (arXiv:2612.22721v1, Section 1) states it for pure integer programming. Stored with $\log n$ for $\lo… |
+| `integer-linear-programming--n--augustino-chakrabarti-2026` | `source.note` | …ast $1-\delta$." The paper's main results are quantum; this classical corollary is the baseline. Error type not stated (TODO(verify)). Luo (arXiv:2612.22721v1, Section 1) states it for pure integer programming. Stored with $N^{O(1)}$ for $\… |
 | `integer-linear-programming--n--dadush-2012` | `source.note` | …ed, Chapter 5). Luo (arXiv:2612.22721v1, Section 1) cites it as $O(n)^n\mathrm{poly}(L)$ for mixed-integer programming. TODO(verify): Serge to confirm the reduction from the oracle setting and determinism. |
-| `integer-linear-programming--n--letwin-reis-rothvoss-2026` | `properties.space.note` | …umeration in projections and discrete Gaussian sampling for dense sublattices (Appendix A), which use $2^{O(n)}$ space. TODO(verify) by Serge. |
 | `integer-linear-programming--n--letwin-reis-rothvoss-2026` | `source.note` | …orem 1.1, a lattice point in a convex body given by a separation oracle). Error type not stated; recorded as two-sided (TODO(verify)). The AI-use statement says the last steps were found with OpenAI's Astra 6.3. Preprint (Hexagon, 13 Decemb… |
-| `integer-linear-programming--n--luo-2026` | `properties.space.note` | …eorem A.2), which use $2^{O(n)}$ space; interpolation over $2^{O(n)}$ evaluation points (Section 2) may also be stored. TODO(verify) by Serge. |
 | `integer-linear-programming--n--reis-rothvoss-2023` | `properties.space.note` | …ration in $2^{O(n)}$ time, Theorem 50, and lattice enumeration in subspaces) are not known to work in polynomial space. TODO(verify) by Serge. |
 | `k-cut--n--lokshtanov-saurabh-surianarayanan-2023` | `properties.space.note` | Not stated; educated guess: polynomial. The paper only notes that the enumeration in its Lemma 3 uses polynomial space; no dynamic programming over subsets or memoization was found in the text extraction. TODO(verify). |
 | `k-cut--n--lokshtanov-saurabh-surianarayanan-2023` | `source.note` | …bstract gives $\varepsilon > 10^{-50}$. The paper does not say explicitly whether the whole algorithm is deterministic; TODO(verify). |
@@ -146,7 +143,6 @@ Shown in Details only, never in the Overview.
 | `directed-feedback-vertex-set` | `complexity.source.note` | …omplete problems; the abstracts of arXiv:2003.02483 (Göke, Marx, Mnich) and arXiv:1112.5359 (Kelk et al.) say the same. TODO(verify): the Wikipedia page and the IIT Guwahati note were returned by a web search on 20 November 2026 (and the no… |
 | `directed-multiway-cut` | `complexity.source.note` | …1507.04674v1, Remark 1.1, for the edge version) and Xiao (ESA 2024, page 104:1: "NP-complete with only two terminals"). TODO(verify): whether the original states it for vertex or edge deletion. Wikipedia has no article on the problem. Membe… |
 | `edge-bipartization` | `complexity.source.note` | … at most $m - k$ edges makes it bipartite (delete the edges that do not cross the cut). See the reduction from Max Cut. TODO(verify): Serge to choose a classic citation (no Wikipedia article on this problem was found). |
-| `euclidean-k-steiner-tree` | `complexity.source.note` | …ut contains the unrestricted problem, since a Steiner minimal tree on $n$ terminals has at most $n - 2$ Steiner points (TODO(verify): source for this bound and for GGJ's instances having coordinates polynomial in $n$, which the grid version… |
 | `feedback-arc-set-in-tournaments` | `complexity.source.note` | …t al. (arXiv:0907.2165v2, Section 1) also attribute the result to Alon (SIAM J. Discrete Math. 2006) and Charbit et al. TODO(verify): Wikipedia's choice of source (Alon 2006, Charbit et al. 2007, or both) could not be checked (page fetches … |
 | `feedback-arc-set` | `complexity.source.note` | Feedback Arc Set (on directed graphs) is one of Karp's 21 NP-complete problems. TODO(verify): the Wikipedia and MathWorld pages were returned by a web search for Karp's 21 problems and feedback arc set on 20 November 2026 but could not be o… |
 | `graph-burning` | `complexity.source.note` | …NP-completeness by Kobayashi and Otachi (arXiv 2007.08811, Section 1.1). No Wikipedia article on the problem was found (TODO(verify)). |
