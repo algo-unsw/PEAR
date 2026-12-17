@@ -1,0 +1,9 @@
+id: luo-2026
+title: "Integer Programming in Deterministic Singly Exponential Time"
+authors: [Jason Luo]
+versions:
+  arxiv-v1:
+    kind: preprint
+    year: 2026
+    arxiv: "2612.22721v1"
+    open_access: true

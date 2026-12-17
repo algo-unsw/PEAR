@@ -1,0 +1,9 @@
+id: fan-kang-2026
+title: "Counting Directed Hamiltonian Cycles in $2^{n-\\Omega(n)}$ Time"
+authors: [Chenglin Fan, Mingyu Kang]
+versions:
+  arxiv-v1:
+    kind: preprint
+    year: 2026
+    arxiv: "2612.22254v1"
+    open_access: true

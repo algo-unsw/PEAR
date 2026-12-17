@@ -1,0 +1,24 @@
+id: directed-feedback-vertex-set--k--lokshtanov-ramanujan-saurabh-2026
+problem: directed-feedback-vertex-set
+proved_for: search
+bound:
+  as_stated: '2^{O(k (1 + \log^* k))} (n + m)'
+  notation: O
+  parameters: [k, n, m]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Stated: "in $2^{O(k(1+\log^* k))}(n+m)$ time and polynomial space" (Theorem 1).'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: lokshtanov-ramanujan-saurabh-2026
+  statements:
+    arxiv-v1: { statement: 'Theorem 1 (LaTeX label thm:main), proved in Section 4 from Theorem 2 (compression) and the recursive compression framework of Lokshtanov, Ramanujan and Saurabh (SODA 2018 / JCTB 2026)' }
+  note: 'Theorem 1: "Given an $n$-vertex, $m$-arc digraph and an integer $k \ge 1$, we can find a minimum feedback vertex set if one of size at most $k$ exists, and correctly report failure otherwise, in $2^{O(k(1+\log^* k))}(n+m)$ time and polynomial space", $\log^*$ the iterated logarithm. Deterministic (important separators and branching only). The corollary labelled cor:dfas (Section 4) gives the same for Directed Feedback Arc Set with permitted arcs; Feedback Arc Set gets it through the existing reduction to this problem. Preprint of 14 December 2026; theorem numbers from the LaTeX source.'
+formal:
+  status: informal
+status: valid

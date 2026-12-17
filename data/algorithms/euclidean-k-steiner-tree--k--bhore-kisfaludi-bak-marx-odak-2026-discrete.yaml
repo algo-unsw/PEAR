@@ -1,0 +1,24 @@
+id: euclidean-k-steiner-tree--k--bhore-kisfaludi-bak-marx-odak-2026-discrete
+problem: euclidean-k-steiner-tree
+proved_for: discrete
+bound:
+  as_stated: '2^{O(k \log k)} N^{O(1)}'
+  notation: O
+  parameters: [k, N]
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Not stated; educated guess: exponential. The algorithm keeps representative families of partial solutions (Sections 2–4), of size $2^{O(k \log k)}$, as dynamic-programming tables. Confirmed by Serge, 17 December 2026.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: bhore-kisfaludi-bak-marx-odak-2026
+  statements:
+    arxiv-v1: { statement: 'Theorem 1.1 and its Turing-machine corollary (Section 4, LaTeX label cor:euclidean-bit-complexity)' }
+  note: 'Theorem 1.1: "For every fixed dimension, Discrete Euclidean $k$-Steiner Tree can be solved deterministically in $2^{O(k\log k)}n^{O(1)}$ time" (real RAM with square roots; the constant depends on $d$, written $2^{O_d(k\log k)}$ in the abstract). The corollary: "For every fixed dimension $d$, Discrete Euclidean $k$-Steiner Tree with fixed-point input coordinates can be solved deterministically in $2^{O(k\log k)}N^{O(1)}$ bit operations, where $N$ is the total binary encoding length of the coordinates of the terminal and candidate points." Stored in the bit model. Theorem 1.5: W[1]-hard in dimension $O(\log n)$. Preprint.'
+formal:
+  status: informal
+status: valid

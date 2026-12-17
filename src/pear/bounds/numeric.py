@@ -14,7 +14,7 @@ import math
 import random
 from typing import Iterable
 
-from .expr import Add, Asym, Bell, Binom, Const, Div, Fact, Func, Log, Mul, Node, Num, Poly, Pow, Sqrt, Var, parse_expr
+from .expr import Add, Asym, Bell, Binom, Const, Div, Fact, Func, Log, LogStar, Mul, Node, Num, Poly, Pow, Sqrt, Var, parse_expr
 
 
 def value(node: Node, env: dict[str, float]) -> float | None:
@@ -50,6 +50,9 @@ def value(node: Node, env: dict[str, float]) -> float | None:
             return None if a is None or a < 0 else math.sqrt(a)
         if isinstance(node, Log):
             return _log(node, env, value(node.arg, env))
+        if isinstance(node, LogStar):
+            a = value(node.arg, env)
+            return None if a is None else float(log_star(a))
         if isinstance(node, (Fact, Bell)):
             a = value(node.arg, env)
             if a is None or a < 0:
@@ -87,6 +90,14 @@ def _log_bell(x: float) -> float:
         return a + (x - lo) * (b - a)
     l, ll = math.log(x), math.log(math.log(x))
     return x * (l - ll - 1 + ll / l + 1 / l + (ll / l) ** 2 / 2)
+
+
+def log_star(x: float) -> int:
+    """The iterated logarithm, base 2: 0 for x <= 1, else 1 + log_star(log2 x)."""
+    k = 0
+    while x > 1:
+        x, k = math.log2(x), k + 1
+    return k
 
 
 def _log(node: Log, env: dict[str, float], arg: float | None) -> float | None:

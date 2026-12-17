@@ -33,6 +33,7 @@ from .expr import (
     Fact,
     Func,
     Log,
+    LogStar,
     Mul,
     Node,
     Num,
@@ -300,6 +301,20 @@ def value_growth(node: Node, upper: bool | None = None) -> Growth:
     if isinstance(node, Log):  # the value log_b(arg)^p
         g = log_growth(node.arg, True).scale(exact(_log_base_scale(node)))
         return _power(g, _log_power(node))
+    if isinstance(node, LogStar):
+        # the iterated logarithm (17 December 2026; bounds §2): estimated on each side, as
+        # 1 <= log^* x <= 2 + log log x for x >= 2, so only its order below log log x is lost.
+        # Proof by the tower t_0 = 1, t_j = 2^{t_{j-1}} (1, 2, 4, 16, 65536, ...): log^* x = j
+        # exactly for t_{j-1} < x <= t_j. If j <= 2, log^* x <= 2 <= 2 + log log x (x >= 2).
+        # If j >= 3, log log x > log log t_{j-1} = t_{j-3} >= j - 2, using i <= t_{i-1} for
+        # i >= 1 (induction: i + 1 <= 2^i). Tight as x -> 16 from above (4 against 4).
+        if upper is None:
+            raise UnsupportedBound("\\log^* needs a side for its estimate")
+        if not isinstance(node.arg, Var):
+            raise UnsupportedBound("\\log^* only of a variable")
+        if not upper:
+            return const(exact(1))
+        return mono(node.arg.name, (ZERO, ZERO, ONE)) + const(exact(2))
     if isinstance(node, Asym):
         inner = value_growth(node.arg, upper)
         if not inner.all_nonnegative():
@@ -462,7 +477,7 @@ def _atomize(node: Node) -> Node:
         return Pow(_atomize(node.base), _atomize(node.exp))
     if isinstance(node, Log):
         return Log(_atomize(node.arg), node.power, node.base)
-    if isinstance(node, (Sqrt, Fact, Bell)):
+    if isinstance(node, (Sqrt, LogStar, Fact, Bell)):
         return type(node)(_atomize(node.arg))
     if isinstance(node, Asym):
         return Asym(node.kind, _atomize(node.arg))
@@ -537,6 +552,26 @@ def _log_of(g: Growth) -> Growth:
     return out
 
 
+def _log_of_shifted(g: Growth, upper: bool) -> Growth:
+    """log2 of a single monomial, or of a monomial M = a · Π x^α (log x)^β plus a positive
+    constant c, such as log2(2n) = log n + 1 in Augustino and Chakrabarti's (log(2n))^{2n}
+    (17 December 2026): log2 M <= log2(M + c) <= log2 M + log2(1 + c/a), as M >= a once every
+    variable is at least 2. The unknown order of the gap is kept on the safe side."""
+    try:
+        return _log_of(g)
+    except UnsupportedBound:
+        if len(g.terms) != 2 or () not in g.terms:
+            raise
+        cs = g.terms[()]
+        (key, ms), = ((k, v) for k, v in g.terms.items() if k != ())
+        if (len(cs) != 1 or len(ms) != 1 or cs[0].kind != "exact" or ms[0].kind != "exact"
+                or cs[0].value <= EPS or ms[0].value <= EPS
+                or any(a < 0 or b < 0 or d != 0 for _, (a, b, d) in key)):
+            raise
+        out = _log_of(Growth({key: ms}))
+        return out + const(exact(math.log2(1 + cs[0].value / ms[0].value))) if upper else out
+
+
 def _log_base_scale(node: Log) -> float:
     if node.base is None:
         return 1.0
@@ -585,8 +620,10 @@ def log_growth(node: Node, upper: bool) -> Growth:
                     c.kind != "exact" for cs in base.terms.values() for c in cs):
                 raise UnsupportedBound("a growing base with a decreasing exponent")
         return e * base
+    if isinstance(node, LogStar):
+        raise UnsupportedBound("\\log^* as a factor")
     if isinstance(node, Log):  # log2 of log_b(arg)^p = p · log2(log2 arg) + constant
-        return _log_of(log_growth(node.arg, upper)).scale(exact(_log_power(node)))
+        return _log_of_shifted(log_growth(node.arg, upper), upper).scale(exact(_log_power(node)))
     if isinstance(node, Asym):
         if node.kind in ("Omega", "omega"):
             raise UnsupportedBound("Ω(·) and ω(·) as a factor")
@@ -713,12 +750,58 @@ def _constant_base(node: Node) -> Growth | None:
     if v is not None:
         if v <= 0:
             raise UnsupportedBound("bases must be positive")
+        near = _near_power_of_two(node)
+        if near is not None:
+            return const(near)
         return const(exact(math.log2(v)))
     # a stable name (1 December 2026): hash() of strings changes between runs, which broke the
     # comparator cache across runs and made certificates differ from run to run
     key = "expr#" + hashlib.sha256(repr(node).encode()).hexdigest()[:16]
     CONST_EXPRS[key] = node
     return const(Coef(f"sym:{key}", 1))
+
+
+def _exact_value(node: Node) -> Fraction | None:
+    """The exact rational value of a constant built from numbers by +, -, ·, / and integer
+    powers, or None."""
+    if isinstance(node, Num):
+        return node.value
+    if isinstance(node, Add):
+        parts = [_exact_value(t) for _, t in node.terms]
+        return None if None in parts else sum((s * v for (s, _), v in zip(node.terms, parts)), Fraction(0))
+    if isinstance(node, Mul):
+        out = Fraction(1)
+        for f in node.factors:
+            v = _exact_value(f)
+            if v is None:
+                return None
+            out *= v
+        return out
+    if isinstance(node, Div):
+        a, b = _exact_value(node.num), _exact_value(node.den)
+        return None if a is None or not b else a / b
+    if isinstance(node, Pow):
+        a, e = _exact_value(node.base), _exact_value(node.exp)
+        if a is None or e is None or e.denominator != 1 or abs(e) > 10_000 or (a == 0 and e <= 0):
+            return None
+        return a ** int(e)
+    return None
+
+
+def _near_power_of_two(node: Node) -> Coef | None:
+    """log2 of a rational base B within a relative 10^{-9} of 2^j but not equal to it, such as
+    Curticapean's 2 - 10^{-40}: j with an infinitesimal shift of the sign of B - 2^j. Floating
+    point would read it as exactly j, losing that B^n is below (or above) 2^{jn}. Reading the
+    gap as an infinitesimal keeps its sign and order against every other exact coefficient,
+    which differs from j by more than the comparator's tolerance (17 December 2026)."""
+    b = _exact_value(node)
+    if b is None or b <= 0:
+        return None
+    j = round(math.log2(b))
+    p = Fraction(2) ** j
+    if b == p or abs(b - p) > p / 10**9:
+        return None
+    return exact(j, 1 if b > p else -1)
 
 
 def _has_unknowns(node: Node) -> bool:
@@ -735,7 +818,7 @@ def _has_unknowns(node: Node) -> bool:
         return _has_unknowns(node.num) or _has_unknowns(node.den)
     if isinstance(node, Pow):
         return _has_unknowns(node.base) or _has_unknowns(node.exp)
-    if isinstance(node, (Sqrt, Log, Fact, Bell)):
+    if isinstance(node, (Sqrt, Log, LogStar, Fact, Bell)):
         return _has_unknowns(node.arg)
     if isinstance(node, Binom):
         return _has_unknowns(node.top) or _has_unknowns(node.bot)

@@ -1,0 +1,25 @@
+id: integer-linear-programming--n--letwin-reis-rothvoss-2026
+problem: integer-linear-programming
+proved_for: optimisation
+bound:
+  as_stated: '2^{O(n)} N^{O(1)}'
+  notation: O
+  parameters: [n, N]
+properties:
+  randomized:
+    error: two-sided
+  space:
+    class: exponential
+    note: 'Not stated; educated guess: exponential. The algorithms follow Reis and Rothvoss''s framework (Theorem 5 of arXiv:2303.14605), with lattice enumeration in projections and discrete Gaussian sampling for dense sublattices (Appendix A), which use $2^{O(n)}$ space. Confirmed by Serge, 17 December 2026.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: letwin-reis-rothvoss-2026
+  statements:
+    hexagon-v1: { statement: 'Corollary 1.2', page: 4 }
+  note: 'Corollary 1.2: given $A \in \mathbb{Q}^{m \times n}$, $b$ and $c$, one can find $x \in \mathbb{Z}^n$ with $Ax \le b$ or decide that none exists, and solve $\max\{c^\top x : Ax \le b, x \in \mathbb{Z}^n\}$ including infeasibility and unboundedness; "for $0 < \delta < 1/2$ and input of binary length $L$, both tasks take randomized time $2^{O(n)}\mathrm{poly}(L, \log(1/\delta))$ with success probability at least $1 - \delta$" (from Theorem 1.1, a lattice point in a convex body given by a separation oracle). Error type not stated; recorded as two-sided (TODO(verify)). The AI-use statement says the last steps were found with OpenAI''s Astra 6.3. Preprint (Hexagon, 13 December 2026).'
+formal:
+  status: informal
+status: valid

@@ -1,0 +1,24 @@
+id: integer-linear-programming--n--luo-2026
+problem: integer-linear-programming
+proved_for: optimisation
+bound:
+  as_stated: '2^{O(n)} N^{O(1)}'
+  notation: O
+  parameters: [n, N]
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Not stated; educated guess: exponential. The search tree is explored by branching, but its subroutines include the lattice algorithms of Dadush (enumeration of lattice points in convex bodies with $M$-ellipsoid coverings, cited as [DK, Section 2], Theorem A.2), which use $2^{O(n)}$ space; interpolation over $2^{O(n)}$ evaluation points (Section 2) may also be stored. Confirmed by Serge, 17 December 2026.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: luo-2026
+  statements:
+    arxiv-v1: { statement: 'Theorem 1.1' }
+  note: 'Theorem 1.1: for $Ax + By \le c$, $x \in \mathbb{Z}^n$, $y \in \mathbb{R}^p$ with rational data, "a deterministic algorithm finds a solution with $y \in \mathbb{Q}^p$ or reports infeasibility in $2^{O(n)}\mathrm{poly}(L)$ bit operations, where $L$ is the total input length in bits. Given also $w$ and $d$, the algorithm maximizes $w^\top x + d^\top y$ in the same time, returning an optimal solution [...] or reporting infeasibility or unboundedness." PEAR''s Integer Linear Programming is the case $p = 0$ with integer data; $L$ is $N$. Optimal up to the constant in the exponent unless FPT = W[P] (Section 1). Concurrent with Letwin, Reis and Rothvoss (randomized). Preprint.'
+formal:
+  status: informal
+status: valid
