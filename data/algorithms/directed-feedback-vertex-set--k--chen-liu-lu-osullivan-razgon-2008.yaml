@@ -1,0 +1,24 @@
+id: directed-feedback-vertex-set--k--chen-liu-lu-osullivan-razgon-2008
+problem: directed-feedback-vertex-set
+proved_for: search
+bound:
+  as_stated: 'O(n^{4} 4^{k} k^{3} k!)'
+  notation: O
+  parameters: [k, n]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated; educated guess: polynomial. Iterative compression over the vertices, guessing the intersection with the old solution and an ordering of it, then a bounded search tree for the skew separator problem whose steps are max-flow computations (Sections 3–5); no memoization or dynamic programming tables found.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: chen-liu-lu-osullivan-razgon-2008
+  statements:
+    journal: { statement: 'Theorem 5.2' }
+  note: 'Theorem 5.2: "The DFVS problem is solvable in time $O(n^4 4^k k^3 k!)$", for the version that constructs a feedback vertex set of at most $k$ vertices or reports that none exists (abstract). Remark 5.3 improves it to $O(n^3 4^k k^4 k! \log k \log\log k + n^{4.376} \log^2 n)$ by starting from the approximation algorithm of Even et al.; not entered (incomparable, and both are superseded by Lokshtanov, Ramanujan and Saurabh''s $O(k!\,4^k k^5 (n+m))$). The STOC 2008 version (Section 5) states the same theorem. Section 6 notes that the edge version (DFAS) follows with the same bound.'
+formal:
+  status: informal
+status: valid

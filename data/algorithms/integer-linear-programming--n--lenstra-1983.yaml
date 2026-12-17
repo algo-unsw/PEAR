@@ -1,0 +1,24 @@
+id: integer-linear-programming--n--lenstra-1983
+problem: integer-linear-programming
+proved_for: decision
+bound:
+  as_stated: 'N^{f(n)}'
+  notation: O
+  parameters: [n, N]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated; educated guess: polynomial. Recursion on the dimension, branching over the integer values of the last coordinate after a lattice basis reduction and a rounding of the polytope by linear programming (Sections 1–3); no tables are kept.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: lenstra-1983
+  statements:
+    journal: { statement: 'Abstract and introduction' }
+  note: 'Abstract: "the integer linear programming problem with a fixed number of variables is polynomially solvable"; the introduction adds that "the degree of the polynomial by which the running time of our algorithm can be bounded is an exponential function of $n$". Stated for feasibility of $Ax \le b$ with integral $A$, $b$; the decision version adds $c^{\mathsf{T}} x \ge v$ as one more inequality. Section 4 extends it to a fixed number $m$ of constraints (by reducing to $\min\{n, m\}$ variables) and Section 5 to mixed integer programming with a fixed number of integer variables. No explicit function of $n$ is stated.'
+formal:
+  status: informal
+status: valid
