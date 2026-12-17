@@ -75,6 +75,13 @@ class Log:
 
 
 @dataclass(frozen=True)
+class LogStar:
+    """The iterated logarithm \\log^* x: 0 for x <= 1, else 1 + \\log^*(\\log_2 x) (17 December 2026)."""
+
+    arg: "Node"
+
+
+@dataclass(frozen=True)
 class Asym:
     kind: str  # "O", "o", "Omega", "Theta" or "omega" (little omega, written \mathop{\omega})
     arg: "Node"
@@ -119,7 +126,7 @@ class Binom:
     bot: "Node"
 
 
-Node = Union[Num, Var, Const, Add, Mul, Div, Pow, Sqrt, Log, Asym, Func, Poly, Fact, Bell, Binom]
+Node = Union[Num, Var, Const, Add, Mul, Div, Pow, Sqrt, Log, LogStar, Asym, Func, Poly, Fact, Bell, Binom]
 
 # π is a number written \pi: its value is exact to double precision (20 November 2026)
 PI = Num(Fraction(math.pi), "\\pi")
@@ -160,7 +167,7 @@ def children(node: Node) -> Iterable[Node]:
         return [n for n in (node.arg, node.power, node.base) if n is not None]
     if isinstance(node, Binom):
         return [node.top, node.bot]
-    if isinstance(node, (Sqrt, Asym, Func, Poly, Fact, Bell)):
+    if isinstance(node, (Sqrt, LogStar, Asym, Func, Poly, Fact, Bell)):
         return [node.arg]
     return []
 
@@ -485,6 +492,13 @@ class _Parser:
                 base = self.exponent()
             if self.at("^"):
                 self.take()
+                if cmd == "\\log" and base is None and self.at("*"):
+                    self.take()  # \log^* x, the iterated logarithm (17 December 2026)
+                    return LogStar(self.factor())
+                if cmd == "\\log" and base is None and self.at("{") and [
+                        t.text if t else None for t in (self.peek(1), self.peek(2))] == ["*", "}"]:
+                    self.i += 3  # \log^{*} x
+                    return LogStar(self.factor())
                 power = self.exponent()
             return Log(self.factor(), power, base)
         raise BoundSyntaxError(f"unsupported command {cmd}")
@@ -656,7 +670,7 @@ def _render(node: Node) -> str:
         out = parts[0]
         for prev, part, f in zip(node.factors, parts[1:], node.factors[1:]):
             # an explicit dot where juxtaposition would misread: before a digit, after a log
-            sep = " \\cdot " if _starts_with_digit(f) or isinstance(prev, Log) else " "
+            sep = " \\cdot " if _starts_with_digit(f) or isinstance(prev, (Log, LogStar)) else " "
             out += sep + part
         return out
     if isinstance(node, Div):
@@ -677,6 +691,9 @@ def _render(node: Node) -> str:
         inner = _render(arg)
         simple = isinstance(arg, (Var, Num)) or (isinstance(arg, Log))
         return f"{head} {inner}" if simple else f"{head}({inner})"
+    if isinstance(node, LogStar):
+        inner = _render(node.arg)
+        return f"\\log^{{*}} {inner}" if isinstance(node.arg, (Var, Num)) else f"\\log^{{*}}({inner})"
     if isinstance(node, Asym):
         return f"{_ASYM_TEX[node.kind]}({_render(node.arg)})"
     if isinstance(node, Func):

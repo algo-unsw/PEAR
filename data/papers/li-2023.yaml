@@ -1,0 +1,20 @@
+id: li-2023
+title: "Counting Perfect Matchings and Hamiltonian Cycles Faster"
+authors: [Baitian Li]
+versions:
+  arxiv-v1:
+    kind: preprint
+    year: 2023
+    arxiv: "2309.15422v1"
+    open_access: true
+  arxiv-v2:
+    kind: preprint
+    year: 2026
+    arxiv: "2309.15422v2"
+    open_access: true
+  icalp:
+    kind: conference
+    venue: "53rd International Colloquium on Automata, Languages, and Programming (ICALP 2026), LIPIcs 374, 138:1–138:16"
+    year: 2026
+    doi: "10.4230/LIPIcs.ICALP.2026.138"
+    open_access: true

@@ -1,0 +1,25 @@
+id: integer-linear-programming--n--augustino-chakrabarti-2026
+problem: integer-linear-programming
+proved_for: optimisation
+bound:
+  as_stated: '2^{O(n)} (\log n)^{2n} N^{O(1)}'
+  notation: O
+  parameters: [n, N]
+properties:
+  randomized:
+    error: two-sided
+  space:
+    class: exponential
+    note: 'Not stated; educated guess: exponential, as for Reis and Rothvoss: the recursion of Dadush and of Reis–Rothvoss with lattice enumeration in subspaces. TODO(verify) by Serge.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: augustino-chakrabarti-2026
+  statements:
+    arxiv-v1: { statement: 'Corollary (classical integer programming, LaTeX label cor:classical-ip), Section 2' }
+  note: 'The corollary: "The recursion [Dadush 2012, Reis–Rothvoss 2023], with Theorem (constructive subspace flatness) as its flatness routine, runs in time $2^{O(n)}\Phi(n)^n\mathrm{poly}(L,\log(1/\delta)) = 2^{O(n)}(\log(2n))^{2n}\mathrm{poly}(L,\log(1/\delta))$ on every random tape and solves the integer program with probability at least $1-\delta$." The paper''s main results are quantum; this classical corollary is the baseline. Error type not stated (TODO(verify)). Luo (arXiv:2612.22721v1, Section 1) states it for pure integer programming. Stored with $\log n$ for $\log(2n)$: $(\log(2n))^{2n} \le (2\log n)^{2n} = 4^n (\log n)^{2n}$ for $n \ge 2$, absorbed by $2^{O(n)}$ (the comparator does not parse a power of $\log(2n)$ with a growing exponent). Preprint.'
+formal:
+  status: informal
+status: valid

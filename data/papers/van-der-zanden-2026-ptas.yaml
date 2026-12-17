@@ -1,0 +1,10 @@
+id: van-der-zanden-2026-ptas
+title: "A polynomial-time approximation scheme and a $2^{O(n^{1/4}(\\log n)^{3/2})}$-time algorithm for treewidth on planar graphs"
+authors: [Tom C. van der Zanden]
+versions:
+  hexagon-v1:
+    kind: preprint
+    venue: "Hexagon preprint 2612.01494v1 (13 December 2026)"
+    year: 2026
+    url: https://hexagonmath.org/2612.01494
+    open_access: true

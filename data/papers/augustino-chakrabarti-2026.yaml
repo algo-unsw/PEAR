@@ -1,0 +1,9 @@
+id: augustino-chakrabarti-2026
+title: "Quantum Speedups for Integer Linear Programming"
+authors: [Brandon Augustino, Shouvanik Chakrabarti]
+versions:
+  arxiv-v1:
+    kind: preprint
+    year: 2026
+    arxiv: "2611.41559v1"
+    open_access: true

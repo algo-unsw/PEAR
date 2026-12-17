@@ -1,6 +1,6 @@
 # Prominence signals, fetched by `python -m pear prominence fetch` (src/pear/prominence.py).
 # Generated: edit prominence/queries.yaml instead, then refetch.
-as_of: '2026-12-11'
+as_of: '2026-12-17'
 problems:
   3-coloring:
     phrases:
@@ -1847,8 +1847,20 @@ problems:
     wikipedia_pageviews: 0
     wikipedia_mentions: 7
     stackexchange_questions: 12
+  euclidean-k-steiner-tree:
+    phrases:
+    - Euclidean Steiner tree
+    - Euclidean k-Steiner tree
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 148
+    openlibrary_books: 37
+    google_books: null
+    wikipedia_pageviews: 0
+    wikipedia_mentions: null
+    stackexchange_questions: 9
 errors:
-- 429 https://www.googleapis.com/books/v1/volumes?q=%22directed+Hamiltonian+cycle%22&maxResults=1
-- 429 https://www.googleapis.com/books/v1/volumes?q=%22directed+Hamiltonian+circuit%22&maxResults=1
-- 429 https://www.googleapis.com/books/v1/volumes?q=%22counting+Hamiltonian+cycles%22&maxResults=1
-- 429 https://www.googleapis.com/books/v1/volumes?q=%22number+of+Hamiltonian+cycles%22&maxResults=1
+- 429 https://www.googleapis.com/books/v1/volumes?q=%22Euclidean+Steiner+tree%22&maxResults=1
+- 429 https://www.googleapis.com/books/v1/volumes?q=%22Euclidean+k-Steiner+tree%22&maxResults=1
+- 429 https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=%22Euclidean+Steiner+tree%22&srwhat=text&srinfo=totalhits&srlimit=1&format=json
+- 429 https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=%22Euclidean+k-Steiner+tree%22&srwhat=text&srinfo=totalhits&srlimit=1&format=json

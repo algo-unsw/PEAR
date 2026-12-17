@@ -33,6 +33,7 @@ from .expr import (
     Fact,
     Func,
     Log,
+    LogStar,
     Mul,
     Node,
     Num,
@@ -300,6 +301,17 @@ def value_growth(node: Node, upper: bool | None = None) -> Growth:
     if isinstance(node, Log):  # the value log_b(arg)^p
         g = log_growth(node.arg, True).scale(exact(_log_base_scale(node)))
         return _power(g, _log_power(node))
+    if isinstance(node, LogStar):
+        # the iterated logarithm (17 December 2026; bounds §2): estimated on each side, as
+        # 1 <= log^* x <= 2 + log log x for x >= 2 (log^* x = 1 + log^*(log x), and
+        # log^* y <= max(y, 1) for y > 0), so only its order below log log x is lost
+        if upper is None:
+            raise UnsupportedBound("\\log^* needs a side for its estimate")
+        if not isinstance(node.arg, Var):
+            raise UnsupportedBound("\\log^* only of a variable")
+        if not upper:
+            return const(exact(1))
+        return mono(node.arg.name, (ZERO, ZERO, ONE)) + const(exact(2))
     if isinstance(node, Asym):
         inner = value_growth(node.arg, upper)
         if not inner.all_nonnegative():
@@ -462,7 +474,7 @@ def _atomize(node: Node) -> Node:
         return Pow(_atomize(node.base), _atomize(node.exp))
     if isinstance(node, Log):
         return Log(_atomize(node.arg), node.power, node.base)
-    if isinstance(node, (Sqrt, Fact, Bell)):
+    if isinstance(node, (Sqrt, LogStar, Fact, Bell)):
         return type(node)(_atomize(node.arg))
     if isinstance(node, Asym):
         return Asym(node.kind, _atomize(node.arg))
@@ -585,6 +597,8 @@ def log_growth(node: Node, upper: bool) -> Growth:
                     c.kind != "exact" for cs in base.terms.values() for c in cs):
                 raise UnsupportedBound("a growing base with a decreasing exponent")
         return e * base
+    if isinstance(node, LogStar):
+        raise UnsupportedBound("\\log^* as a factor")
     if isinstance(node, Log):  # log2 of log_b(arg)^p = p · log2(log2 arg) + constant
         return _log_of(log_growth(node.arg, upper)).scale(exact(_log_power(node)))
     if isinstance(node, Asym):
@@ -735,7 +749,7 @@ def _has_unknowns(node: Node) -> bool:
         return _has_unknowns(node.num) or _has_unknowns(node.den)
     if isinstance(node, Pow):
         return _has_unknowns(node.base) or _has_unknowns(node.exp)
-    if isinstance(node, (Sqrt, Log, Fact, Bell)):
+    if isinstance(node, (Sqrt, Log, LogStar, Fact, Bell)):
         return _has_unknowns(node.arg)
     if isinstance(node, Binom):
         return _has_unknowns(node.top) or _has_unknowns(node.bot)

@@ -1,0 +1,9 @@
+id: yao-wang-liu-2026
+title: "An $O^*(1.9845^n)$ Algorithm for the Permanent over Commutative Rings"
+authors: [Zhihao Yao, Zhiwen Wang, Sichao Liu]
+versions:
+  arxiv-v1:
+    kind: preprint
+    year: 2026
+    arxiv: "2612.20782v1"
+    open_access: true

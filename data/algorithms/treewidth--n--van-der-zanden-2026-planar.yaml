@@ -1,0 +1,24 @@
+id: treewidth--n--van-der-zanden-2026-planar
+problem: treewidth
+proved_for: optimisation-planar
+bound:
+  as_stated: '2^{O(n^{1/4} (\log n)^{3/2})}'
+  notation: O
+  parameters: [n]
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Not stated; exponential: the decision procedure builds and solves a system of linear equations over $\mathbb{F}_2$ whose variables are the possible sides of short descriptions of separators (Section 13), of size comparable to the running time.'
+  algebraic: true
+  fast_matrix_multiplication: false
+  constructive: false
+  quantum: false
+source:
+  paper: van-der-zanden-2026-ptas
+  statements:
+    hexagon-v1: { statement: 'Theorem 1.2', page: 3 }
+  note: 'Theorem 1.2: "There is a deterministic algorithm that, given an $n$-vertex planar graph $G$ and an integer $K \ge 1$, decides whether $\mathrm{tw}(G) < K$ in time $n^{O(\sqrt{K\log(2K)})}$. Consequently $\mathrm{tw}(G)$ can be computed in time $2^{O(n^{1/4}(\log n)^{3/2})}$." It gives the value only: "Constructing an optimal decomposition within the same time bound remains a separate question" (Section 1.1). The complexity of planar treewidth is open (Section 1). The AI-use statement says the results were obtained primarily with ChatGPT 6.3 and that the contributor has not yet studied them. Preprint (Hexagon, 13 December 2026).'
+formal:
+  status: informal
+status: valid

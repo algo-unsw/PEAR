@@ -1,0 +1,22 @@
+id: treewidth--n--folklore-planar
+problem: treewidth
+proved_for: optimisation-planar
+bound:
+  as_stated: '2^{O(\sqrt{n} \log n)}'
+  notation: O
+  parameters: [n]
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'A dynamic programme over potential maximal cliques (Bouchitté–Todinca) or over separators (Arnborg–Corneil–Proskurowski).'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  folklore: true
+  note: 'A planar graph on $n$ vertices has treewidth $O(\sqrt n)$, so enumerating all $n^{O(\sqrt n)}$ vertex sets of size $O(\sqrt n)$ as candidate potential maximal cliques and running the dynamic programme of Bouchitté and Todinca, or the algorithm of Arnborg, Corneil and Proskurowski, gives time $n^{O(\sqrt n)} = 2^{O(\sqrt n \log n)}$. Stated as the previously fastest known algorithm by van der Zanden (hexagon 2612.00702v1 and v2, abstract; hexagon 2612.01494v1, Section 1).'
+formal:
+  status: informal
+status: valid

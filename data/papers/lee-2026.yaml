@@ -1,0 +1,10 @@
+id: lee-2026
+title: "A Nearly Single-Exponential Algorithm for Directed Feedback Vertex Set"
+authors: [Jongseo Lee]
+versions:
+  hexagon-v1:
+    kind: preprint
+    venue: "Hexagon preprint 2612.01896v1 (14 December 2026)"
+    year: 2026
+    url: https://hexagonmath.org/2612.01896v1
+    open_access: true

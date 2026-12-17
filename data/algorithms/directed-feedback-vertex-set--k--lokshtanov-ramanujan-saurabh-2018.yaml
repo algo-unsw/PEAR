@@ -1,0 +1,24 @@
+id: directed-feedback-vertex-set--k--lokshtanov-ramanujan-saurabh-2018
+problem: directed-feedback-vertex-set
+proved_for: search
+bound:
+  as_stated: 'O(k! 4^{k} k^{5} (n + m))'
+  notation: O
+  parameters: [k, n, m]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated; educated guess: polynomial. Iterative compression replaced by recursive compression, with branching over orderings of the solution and important separators (Chen et al.); no memoization or dynamic programming tables found.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: lokshtanov-ramanujan-saurabh-2018
+  statements:
+    arxiv-v1: { statement: 'Theorem 1 (Section 1, LaTeX label "thm: dfvs is dfpt")' }
+  note: 'Theorem 1 (arXiv v1): "There is an algorithm for DFVS running in time $O(k!\,4^k k^5 \cdot (n+m))$." Improves $O(k!\,4^k k^4 nm)$ of Chen, Liu, Lu, O''Sullivan and Razgon (JACM 2008), as the abstract says. The SODA 2018 and JCTB 2026 versions were not opened; later papers (Lokshtanov–Ramanujan–Saurabh, arXiv:2612.23251; Lee, hexagon 2612.01896) cite the same bound for them.'
+formal:
+  status: informal
+status: valid

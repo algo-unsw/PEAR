@@ -1,0 +1,9 @@
+id: lokshtanov-ramanujan-saurabh-2026
+title: "When Recursion is Better than Permutation: Breaking the Factorial Barrier for Directed Feedback Vertex Set"
+authors: [Daniel Lokshtanov, M. S. Ramanujan, Saket Saurabh]
+versions:
+  arxiv-v1:
+    kind: preprint
+    year: 2026
+    arxiv: "2612.23251v1"
+    open_access: true

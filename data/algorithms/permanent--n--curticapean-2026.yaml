@@ -1,0 +1,24 @@
+id: permanent--n--curticapean-2026
+problem: permanent
+proved_for: counting
+bound:
+  as_stated: 'O^*((2 - \varepsilon)^{n})'
+  notation: O*
+  parameters: [n]
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Not stated; exponential: a dynamic program over partial star structures (the Binet–Minc identity) whose states are kept, as for the algebraic branching program the theorem constructs (Section 1).'
+  algebraic: true
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: curticapean-2026
+  statements:
+    arxiv-v1: { statement: 'Theorem 1.1' }
+  note: 'Theorem 1.1: "Let $\varepsilon = 10^{-40}$. The permanent of an $n \times n$ matrix $A$ over any commutative ring with identity can be computed in $O^*((2-\varepsilon)^n)$ ring operations." Stored with the theorem''s $\varepsilon$, which PEAR reads as an unknown positive constant: a weaker statement than $\varepsilon = 10^{-40}$ (sound), chosen because $\log_2(2 - 10^{-40})$ equals 1 in double precision. Ring operations on $\mathrm{poly}(n)$-bit integers take polynomial time, as for Yao–Wang–Liu. A Lean companion verifies an earlier construction with ABP size $O^*(2^{0.999994n})$ (Yao, Wang and Liu, Section 2.1). Preprint.'
+formal:
+  status: informal
+status: valid
