@@ -1,0 +1,12 @@
+id: split-vertex-deletion--to--hitting-set
+from: { problem: split-vertex-deletion, version: decision }
+to: { problem: hitting-set, version: decision-d-5 }
+type: polytime-deterministic
+calls: 1
+time: "O(n^{5})"
+parameter_map: { n: "n", m: "n^{5}", k: "k" }
+source:
+  folklore: true
+  note: "Split graphs are exactly the $\\{2K_2, C_4, C_5\\}$-free graphs (Földes and Hammer, as cited by Cygan and Pilipczuk, Section 1). Universe $V$ and family of the vertex sets of the induced $2K_2$s, $C_4$s and $C_5$s (at most $n^5$ sets of size 4 or 5); as the class is hereditary, the solutions are exactly the hitting sets."
+  reference: { paper: cygan-pilipczuk-2012, version: arxiv-v1, statement: "Section 1" }
+status: valid
