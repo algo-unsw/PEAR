@@ -1,0 +1,26 @@
+id: connected-dominating-set--n--hajiaghayi-mittal-2026
+problem: connected-dominating-set
+proved_for: optimisation
+bound:
+  as_stated: '2^{O(n (\log\log n)^{3} / \sqrt{\log n})}'
+  notation: O
+  parameters: [n]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Stated: "in polynomial space" (Corollary 6.7).'
+  algebraic: true
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+uses:
+- sharp-3-sat--n--anthropic-2026
+source:
+  paper: hajiaghayi-mittal-2026-steiner
+  statements:
+    arxiv-v2: { statement: 'Corollary 6.7: "The following problems can be solved deterministically in polynomial space and time $\tau_{vw}(n, b)$ on $n$-vertex graphs with vertex costs of length $b$: Node-Weighted Steiner Tree; Connected Dominating Set; Connected $r$-Dominating Set for every $r \geq 2$; Weakly Connected Dominating Set; Connected Vertex Cover; Maximum-Weight Connected Subgraph with costs of either sign; Group Steiner Tree with $\ell = O(n)$ groups, which includes Tropical Connected Set; and Colorful Graph Motif. [...] With unit costs, this includes Steiner Tree minimizing the number of vertices, and Maximum Leaf Spanning Tree." Table 1: $\tau_{vw}(n) = 2^{O(n(\log\log n)^3/\sqrt{\log n})}$, polynomial factors in the input length omitted.', page: 25 }
+  note: 'The polynomial-space solver (Theorem 5.5) applied to the input graph with domination clauses. Entered for unit costs. Uses the clique contraction algorithm of the Anthropic #3-SAT preprint (Section 5.1), hence `uses`. Unrefereed preprint, read in arXiv v2.'
+formal:
+  status: informal
+status: valid
