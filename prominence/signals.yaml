@@ -1853,7 +1853,7 @@ problems:
     wikipedia_title: null
     wikipedia_section: null
     openalex_works: 25
-    openlibrary_books: null
+    openlibrary_books: 1
     google_books: null
     wikipedia_pageviews: 0
     wikipedia_mentions: null
@@ -1864,7 +1864,7 @@ problems:
     wikipedia_title: null
     wikipedia_section: null
     openalex_works: 7
-    openlibrary_books: null
+    openlibrary_books: 0
     google_books: null
     wikipedia_pageviews: 0
     wikipedia_mentions: null
@@ -1919,7 +1919,7 @@ problems:
     wikipedia_title: null
     wikipedia_section: null
     openalex_works: 15
-    openlibrary_books: null
+    openlibrary_books: 0
     google_books: null
     wikipedia_pageviews: 0
     wikipedia_mentions: 0
@@ -1930,7 +1930,7 @@ problems:
     wikipedia_title: null
     wikipedia_section: null
     openalex_works: 9
-    openlibrary_books: null
+    openlibrary_books: 0
     google_books: null
     wikipedia_pageviews: 0
     wikipedia_mentions: null
@@ -1942,7 +1942,7 @@ problems:
     wikipedia_title: Branch-decomposition
     wikipedia_section: null
     openalex_works: 428
-    openlibrary_books: null
+    openlibrary_books: 185
     google_books: null
     wikipedia_pageviews: 2238
     wikipedia_mentions: 23
@@ -1966,7 +1966,7 @@ problems:
     wikipedia_title: null
     wikipedia_section: null
     openalex_works: 433
-    openlibrary_books: null
+    openlibrary_books: 33920
     google_books: null
     wikipedia_pageviews: null
     wikipedia_mentions: null
@@ -1977,7 +1977,7 @@ problems:
     wikipedia_title: null
     wikipedia_section: null
     openalex_works: 62
-    openlibrary_books: null
+    openlibrary_books: 127
     google_books: null
     wikipedia_pageviews: 0
     wikipedia_mentions: null
@@ -1989,7 +1989,7 @@ problems:
     wikipedia_title: null
     wikipedia_section: null
     openalex_works: 15
-    openlibrary_books: null
+    openlibrary_books: 1
     google_books: null
     wikipedia_pageviews: null
     wikipedia_mentions: null
@@ -2001,7 +2001,7 @@ problems:
     wikipedia_title: null
     wikipedia_section: null
     openalex_works: 287
-    openlibrary_books: null
+    openlibrary_books: 10
     google_books: null
     wikipedia_pageviews: 0
     wikipedia_mentions: null
@@ -2012,7 +2012,7 @@ problems:
     wikipedia_title: null
     wikipedia_section: null
     openalex_works: 61
-    openlibrary_books: null
+    openlibrary_books: 98
     google_books: null
     wikipedia_pageviews: 0
     wikipedia_mentions: null
@@ -2024,7 +2024,7 @@ problems:
     wikipedia_title: null
     wikipedia_section: null
     openalex_works: 1816
-    openlibrary_books: null
+    openlibrary_books: 46
     google_books: null
     wikipedia_pageviews: 0
     wikipedia_mentions: null
@@ -2037,7 +2037,7 @@ problems:
     wikipedia_title: null
     wikipedia_section: null
     openalex_works: 46
-    openlibrary_books: null
+    openlibrary_books: 5
     google_books: null
     wikipedia_pageviews: null
     wikipedia_mentions: null
@@ -2049,7 +2049,7 @@ problems:
     wikipedia_title: null
     wikipedia_section: null
     openalex_works: 217
-    openlibrary_books: null
+    openlibrary_books: 3
     google_books: null
     wikipedia_pageviews: 0
     wikipedia_mentions: null
@@ -2061,7 +2061,7 @@ problems:
     wikipedia_title: null
     wikipedia_section: null
     openalex_works: 20
-    openlibrary_books: null
+    openlibrary_books: 1
     google_books: null
     wikipedia_pageviews: 0
     wikipedia_mentions: null
@@ -2073,7 +2073,7 @@ problems:
     wikipedia_title: null
     wikipedia_section: null
     openalex_works: 25
-    openlibrary_books: null
+    openlibrary_books: 2
     google_books: null
     wikipedia_pageviews: 0
     wikipedia_mentions: null
@@ -2084,7 +2084,7 @@ problems:
     wikipedia_title: null
     wikipedia_section: null
     openalex_works: 2099
-    openlibrary_books: null
+    openlibrary_books: 482
     google_books: null
     wikipedia_pageviews: null
     wikipedia_mentions: null
@@ -2096,7 +2096,7 @@ problems:
     wikipedia_title: null
     wikipedia_section: null
     openalex_works: 92
-    openlibrary_books: null
+    openlibrary_books: 13
     google_books: null
     wikipedia_pageviews: 0
     wikipedia_mentions: null
@@ -2108,7 +2108,7 @@ problems:
     wikipedia_title: null
     wikipedia_section: null
     openalex_works: 0
-    openlibrary_books: null
+    openlibrary_books: 44
     google_books: null
     wikipedia_pageviews: 0
     wikipedia_mentions: null
@@ -2119,7 +2119,7 @@ problems:
     wikipedia_title: null
     wikipedia_section: null
     openalex_works: 79
-    openlibrary_books: null
+    openlibrary_books: 3
     google_books: null
     wikipedia_pageviews: 0
     wikipedia_mentions: null
@@ -2130,7 +2130,7 @@ problems:
     wikipedia_title: null
     wikipedia_section: null
     openalex_works: 52
-    openlibrary_books: null
+    openlibrary_books: 5
     google_books: null
     wikipedia_pageviews: 0
     wikipedia_mentions: null
@@ -2141,7 +2141,7 @@ problems:
     wikipedia_title: null
     wikipedia_section: null
     openalex_works: 32
-    openlibrary_books: null
+    openlibrary_books: 12
     google_books: null
     wikipedia_pageviews: null
     wikipedia_mentions: null
@@ -2152,7 +2152,7 @@ problems:
     wikipedia_title: null
     wikipedia_section: null
     openalex_works: 29
-    openlibrary_books: null
+    openlibrary_books: 6
     google_books: null
     wikipedia_pageviews: null
     wikipedia_mentions: null
@@ -2209,7 +2209,7 @@ problems:
     wikipedia_title: null
     wikipedia_section: null
     openalex_works: 11
-    openlibrary_books: null
+    openlibrary_books: 5
     google_books: null
     wikipedia_pageviews: 0
     wikipedia_mentions: null
@@ -2233,7 +2233,7 @@ problems:
     wikipedia_title: null
     wikipedia_section: null
     openalex_works: 903
-    openlibrary_books: null
+    openlibrary_books: 2473
     google_books: null
     wikipedia_pageviews: null
     wikipedia_mentions: null
@@ -2256,7 +2256,7 @@ problems:
     wikipedia_title: null
     wikipedia_section: null
     openalex_works: 27
-    openlibrary_books: null
+    openlibrary_books: 4
     google_books: null
     wikipedia_pageviews: null
     wikipedia_mentions: null
@@ -2292,7 +2292,7 @@ problems:
     wikipedia_title: null
     wikipedia_section: null
     openalex_works: 61
-    openlibrary_books: null
+    openlibrary_books: 6
     google_books: null
     wikipedia_pageviews: 0
     wikipedia_mentions: null
@@ -2303,7 +2303,7 @@ problems:
     wikipedia_title: null
     wikipedia_section: null
     openalex_works: 16
-    openlibrary_books: null
+    openlibrary_books: 1
     google_books: null
     wikipedia_pageviews: null
     wikipedia_mentions: null
@@ -2315,7 +2315,7 @@ problems:
     wikipedia_title: null
     wikipedia_section: null
     openalex_works: 14327350
-    openlibrary_books: null
+    openlibrary_books: 56
     google_books: null
     wikipedia_pageviews: 0
     wikipedia_mentions: null
@@ -2327,7 +2327,7 @@ problems:
     wikipedia_title: null
     wikipedia_section: null
     openalex_works: 92
-    openlibrary_books: null
+    openlibrary_books: 13
     google_books: null
     wikipedia_pageviews: 0
     wikipedia_mentions: null
@@ -2338,7 +2338,7 @@ problems:
     wikipedia_title: null
     wikipedia_section: null
     openalex_works: 67
-    openlibrary_books: null
+    openlibrary_books: 6
     google_books: null
     wikipedia_pageviews: 0
     wikipedia_mentions: null
@@ -2350,7 +2350,7 @@ problems:
     wikipedia_title: null
     wikipedia_section: null
     openalex_works: 0
-    openlibrary_books: null
+    openlibrary_books: 0
     google_books: null
     wikipedia_pageviews: 0
     wikipedia_mentions: null
@@ -2362,7 +2362,7 @@ problems:
     wikipedia_title: null
     wikipedia_section: null
     openalex_works: 215
-    openlibrary_books: null
+    openlibrary_books: 41
     google_books: null
     wikipedia_pageviews: 0
     wikipedia_mentions: null
