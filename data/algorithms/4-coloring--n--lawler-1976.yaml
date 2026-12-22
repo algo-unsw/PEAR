@@ -1,0 +1,27 @@
+id: 4-coloring--n--lawler-1976
+problem: 4-coloring
+proved_for: decision
+bound:
+  as_stated: O((m + n) 2^{n})
+  notation: O
+  parameters:
+  - n
+  - m
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated; polynomial: enumerates all $2^n$ bipartitions and tests both sides for bipartiteness.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: lawler-1976
+  statements:
+    journal:
+      statement: 'Section 6: form all $2^n$ partitions into two sets and check each induced subgraph for bipartiteness; "such a test can be made in $O((m + n)2^n)$ time."'
+      page: 67
+formal:
+  status: informal
+status: valid

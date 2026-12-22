@@ -18,6 +18,9 @@ properties:
 source:
   paper: bjorklund-husfeldt-koivisto-2009
   statements:
+    focs:
+      statement: 'Proposition 2: "The chromatic number can be found in time $\sum_{i=0}^n \binom{n}{i} T(i) = O(2.2461^n)$ and polynomial space."'
+      page: 579
     journal:
       statement: Proposition 7
   note: Polynomial space (as stated); deterministic.

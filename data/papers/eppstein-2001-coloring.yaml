@@ -1,0 +1,22 @@
+id: eppstein-2001-coloring
+title: Small Maximal Independent Sets and Faster Exact Graph Coloring
+authors: [David Eppstein]
+versions:
+  arxiv-v1:
+    kind: preprint
+    venue: arXiv
+    year: 2000
+    arxiv: cs/0011009v1
+    open_access: true
+  wads:
+    kind: conference
+    venue: "7th International Workshop on Algorithms and Data Structures (WADS 2001), LNCS, pp. 462–470"
+    year: 2001
+    doi: 10.1007/3-540-44634-6_42
+    open_access: false
+  journal:
+    kind: journal
+    venue: "Journal of Graph Algorithms and Applications 7(2), pp. 131–140"
+    year: 2003
+    doi: 10.7155/jgaa.00064
+    open_access: true

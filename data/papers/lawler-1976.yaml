@@ -1,0 +1,10 @@
+id: lawler-1976
+title: A note on the complexity of the chromatic number problem
+authors: [Eugene L. Lawler]
+versions:
+  journal:
+    kind: journal
+    venue: "Information Processing Letters 5(3), pp. 66–67"
+    year: 1976
+    doi: 10.1016/0020-0190(76)90065-X
+    open_access: false
