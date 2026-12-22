@@ -9,7 +9,7 @@ versions:
     open_access: true
   journal:
     kind: journal
-    venue: "Journal of Combinatorial Optimization 47"
+    venue: "Journal of Combinatorial Optimization 47(5), article 90"
     year: 2024
     doi: "10.1007/s10878-024-01186-y"
     open_access: false

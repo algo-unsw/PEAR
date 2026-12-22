@@ -9,7 +9,7 @@ versions:
     open_access: true
   esa:
     kind: conference
-    venue: "33rd Annual European Symposium on Algorithms (ESA 2026), LIPIcs, paper 53"
+    venue: "34th Annual European Symposium on Algorithms (ESA 2026), LIPIcs 388, pp. 53:1–53:22"
     year: 2026
     doi: "10.4230/LIPIcs.ESA.2026.53"
     open_access: true
