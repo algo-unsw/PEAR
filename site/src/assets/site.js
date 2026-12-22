@@ -118,6 +118,7 @@
           (!on.constr || tr.dataset.constr === "true") &&
           (!on.nonalg || tr.dataset.nonalg === "true") &&
           (!on.lean || tr.dataset.lean === "true") &&
+          (!on.nongal || tr.dataset.nongal === "true") &&
           (on.derived || tr.dataset.derived !== "true");
         tr.hidden = !ok;
         tr.dataset.filteredOut = String(!ok);

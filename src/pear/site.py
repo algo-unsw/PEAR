@@ -344,6 +344,8 @@ def property_words(row: dict[str, Any], alg: Algorithm, chain_randomized: bool) 
         short.append("quantum")
     if p["lean_verified"]:
         short.append("Lean")
+    if p["galactic"]:
+        short.append("galactic")  # Details only, for its filter (22 December 2026)
     return {"words": words, "sentence": _join(words), "short": ", ".join(short)}
 
 
@@ -544,7 +546,8 @@ def _repeats(m: dict[str, Any], d: dict[str, Any]) -> bool:
     if not m.get("papers") or not set(m["papers"]) <= set(d.get("papers") or []):
         return False
     p, q = m["properties"], d["properties"]
-    stronger = any(p.get(k) and not q.get(k) for k in FILTER_PROPERTIES) or (not p["algebraic"] and q["algebraic"])
+    stronger = any(p.get(k) and not q.get(k) for k in FILTER_PROPERTIES) or any(
+        q.get(k) and not p.get(k) for k in ("algebraic", "galactic"))
     return not stronger
 
 

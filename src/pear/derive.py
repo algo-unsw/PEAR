@@ -27,7 +27,7 @@ from .bounds.numeric import dominates, samples, value
 from .schema import Algorithm, FolkloreSource, Hypothesis, PaperSource, Problem, Reduction, Variant
 from .validate import Dataset, problem_context, usable_condition
 
-RULEBOOK_VERSION = 11
+RULEBOOK_VERSION = 12
 LONG_CHAIN = 3  # rulebook §9: longer chains get a label (they are followed while they improve results)
 FORMAL_ORDER = {"informal": 0, "statement": 1, "proved": 2}
 
@@ -81,6 +81,7 @@ class Props:
     conditional_on: frozenset[str] = frozenset()
     verified: bool = True  # False if any paper along the chain is marked unverified
     reviewed: bool = True  # False if any paper along the chain is a preprint
+    galactic: bool = False  # the algorithm, or a result it uses, is galactic (rulebook §8)
 
     def at_least(self, other: Props) -> bool:
         """Does self satisfy every filter that `other` satisfies?"""
@@ -90,6 +91,7 @@ class Props:
             and (self.constructive or not other.constructive)
             and (not self.algebraic or other.algebraic)
             and (not self.quantum or other.quantum)
+            and (not self.galactic or other.galactic)
             and (self.lean or not other.lean)
             and FORMAL_ORDER[self.formal] >= FORMAL_ORDER[other.formal]
             and self.conditional_on <= other.conditional_on
@@ -275,13 +277,13 @@ class Engine:
         return [seen[k] for k in sorted(seen)]
 
     def unverified(self, alg: Algorithm) -> bool:
-        papers = {alg.source.paper} if alg.source.paper else set()
+        papers = {alg.source.paper} if isinstance(alg.source, PaperSource) else set()
         checked = alg.formal.status == "proved" and alg.formal.statement_checked is not None
         return not checked and (alg.unverified or any(
             self.data.papers[p].unverified for p in papers if p in self.data.papers))
 
     def preprint(self, alg: Algorithm) -> bool:
-        papers = {alg.source.paper} if alg.source.paper else set()
+        papers = {alg.source.paper} if isinstance(alg.source, PaperSource) else set()
         checked = alg.formal.status == "proved" and alg.formal.statement_checked is not None
         return not checked and any(is_preprint(self.data.papers[p]) for p in papers if p in self.data.papers)
 
@@ -309,6 +311,7 @@ class Engine:
             algebraic=p.algebraic,
             fast_matrix_multiplication=p.fast_matrix_multiplication,
             quantum=p.quantum,
+            galactic=p.galactic or any(u.properties.galactic for u in used),
             formal=alg.formal.status,
             lean=alg.formal.status == "proved" and (alg.formal.prover or "").lower() == "lean",
             conditional_on=self.weakest(hyps),
@@ -1508,6 +1511,7 @@ def _row(r: Result, ctx: Context, beaten_by: list[str], order: list[str] | None 
             "algebraic": r.props.algebraic,
             "fast_matrix_multiplication": r.props.fast_matrix_multiplication,
             "quantum": r.props.quantum,
+            "galactic": r.props.galactic,
             "formal": r.props.formal,
             "lean_verified": r.props.lean,
         },

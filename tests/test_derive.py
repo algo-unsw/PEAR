@@ -688,7 +688,7 @@ def test_cli_writes_json(tmp_path):
     out = tmp_path / "derived.json"
     assert main(["derive", "tests/fixtures/valid", "--out", str(out)]) == 0
     payload = json.loads(out.read_text())
-    assert payload["rulebook_version"] == 11
+    assert payload["rulebook_version"] == 12
     chains = [[s["id"] for s in r["chain"]] for r in payload["problems"]["problem-b"]["decision"]]
     assert ["problem-b--to--problem-a"] in chains
 
@@ -1309,3 +1309,23 @@ def test_other_given_structures_are_dropped_by_projection_to_n():
     assert "given-path-decomposition" in direct["flags"]
     projected = [r for r in got if r["id"] != "a-alg" and r["shown"] == r"O^*(2^{n})"]
     assert projected and all("given-path-decomposition" not in r["flags"] for r in projected)
+
+
+def test_galactic_results_do_not_hide_others_and_pass_the_property_on():
+    # 22 December 2026: the non-galactic filter needs the best non-galactic bound to be kept,
+    # and a bound that uses or is derived from a galactic result is galactic
+    fast = alg("b-fast", "b", r"O^*(1.2^{k})")
+    fast["properties"].update(galactic=True, impractical_constants="Fixture.")
+    uses = alg("b-uses", "b", r"O^*(1.1^{k})")
+    uses["uses"] = ["b-fast"]
+    data = dataset(
+        problem("a"), problem("b"), fast, uses,
+        alg("b-slow", "b", r"O^*(2^{k})"), alg("b-slower", "b", r"O^*(3^{k})"),
+        red("a-to-b", "a", "b", {"k": "k"}),
+    )
+    expected = {r"O^*(1.1^{k})": True, r"O^*(2^{k})": False}
+    for pid in ("a", "b"):
+        assert {r["shown"]: r["properties"]["galactic"] for r in rows(data, pid)} == expected
+    # the Overview is unchanged: the best bound by any means
+    (entry,) = to_json(data, derive(data))["overview"]["b"]["decision"]
+    assert entry["members"] == ["b-uses"]

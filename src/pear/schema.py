@@ -444,12 +444,21 @@ class Properties(Model):
     fast_matrix_multiplication: bool
     constructive: bool
     impractical_constants: Text | None = None
+    # no better than brute force on any instance of practical size (Serge, 22 December 2026);
+    # inherited through `uses` and derivations, so only the first result of a line needs it
+    galactic: bool = False
     quantum: bool
 
     @model_validator(mode="after")
     def _fmm_is_algebraic(self) -> Properties:
         if self.fast_matrix_multiplication and not self.algebraic:
             raise ValueError("fast_matrix_multiplication is a sub-tag of algebraic")
+        return self
+
+    @model_validator(mode="after")
+    def _galactic_says_why(self) -> Properties:
+        if self.galactic and self.impractical_constants is None:
+            raise ValueError("galactic: true needs the reason in impractical_constants")
         return self
 
 
