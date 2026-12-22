@@ -25,7 +25,7 @@ from .bounds.growth import Shape, UnsupportedBound, bound_terms, is_monotone
 from .bounds.params import Parameter, listed_parameters
 from .bounds.numeric import dominates, samples, value
 from .schema import Algorithm, FolkloreSource, Hypothesis, PaperSource, Problem, Reduction, Variant
-from .validate import Dataset, problem_context, usable_condition
+from .validate import Dataset, constant_practical, problem_context, usable_condition
 
 RULEBOOK_VERSION = 12
 LONG_CHAIN = 3  # rulebook §9: longer chains get a label (they are followed while they improve results)
@@ -1417,7 +1417,7 @@ def to_json(data: Dataset, d: Derivation) -> dict:
         ctx = d.contexts[pid]
         order = data.problems[pid].reading_order()
         claimed = claimed_values(d.claimed.get(pid))
-        rows = [_row(r, ctx, d.beaten_by.get(r.id, []), order, claimed) for r in kept]
+        rows = [_row(r, ctx, d.beaten_by.get(r.id, []), order, claimed, practical_values(data)) for r in kept]
         nodes.setdefault(pid, {})[node] = rows
     overview: dict[str, dict[str, list[dict]]] = {}
     for (pid, node), groups in sorted(d.overview.items()):
@@ -1465,22 +1465,38 @@ def claimed_values(ctx: Context | None) -> dict[str, Fraction]:
     return {name: Fraction(repr(hi)) for name, (_, hi) in ctx.constants.items() if math.isfinite(hi)}
 
 
-def shown_at(r: Result, ctx: Context, values: dict[str, Fraction]) -> dict:
+def practical_values(data: Dataset) -> dict[str, Fraction]:
+    """Named constants at the value non-galactic algorithms reach (22 December 2026)."""
+    out = {}
+    for cid, const in data.entries["constants"].items():
+        v = constant_practical(const)  # type: ignore[arg-type]
+        if v is not None:
+            out[cid] = Fraction(const.practical.value)  # type: ignore[attr-defined]
+    return out
+
+
+def shown_at(r: Result, ctx: Context, values: dict[str, Fraction], key: str = "all") -> dict:
+    """With key "practical", numbers that are not short decimals are rounded (upwards in the
+    bound) to four places: ω = 2.7743 makes ω/3 = 27743/30000."""
     """The bound as shown with named constants at the given values, and its hover; empty if
     the bound has none of them."""
     from .bounds.display import at_constants
 
+    from .bounds.display import round_fractions
+
     exact = at_constants(r.bound, values)
     if exact is None:
         return {}
+    if key == "practical":
+        exact = Bound(exact.notation, round_fractions(exact.expr), exact.family)
     shown = display(exact, ctx, derived=r.derived, notation=r.stated_notation)
     rounded = display(at_constants(r.bound, values, rounded=True), ctx, derived=True, notation=r.stated_notation)
     hover = rounded.hover or rounded.tex
-    return {"shown_all": shown.tex, "hover_all": hover if hover != shown.tex else shown.hover}
+    return {f"shown_{key}": shown.tex, f"hover_{key}": hover if hover != shown.tex else shown.hover}
 
 
 def _row(r: Result, ctx: Context, beaten_by: list[str], order: list[str] | None = None,
-         claimed: dict[str, Fraction] | None = None) -> dict:
+         claimed: dict[str, Fraction] | None = None, practical: dict[str, Fraction] | None = None) -> dict:
     from .bounds import render_bound
     from .bounds.expr import fixed_parameters
 
@@ -1499,6 +1515,9 @@ def _row(r: Result, ctx: Context, beaten_by: list[str], order: list[str] | None 
         # with preprints and unverified results included, named constants at their best
         # claimed value (8 December 2026)
         **shown_at(r, ctx, claimed or {}),
+        # with "non-galactic" ticked in Details, named constants at their practical value
+        # (ω reached by an explicit recursive scheme; 22 December 2026)
+        **shown_at(r, ctx, practical or {}, "practical"),
         # its variables ("k", "n"), or one composite expression in TeX ("m - k"); rulebook §7
         "parameters": sorted(p.key for p in params) if not composite else [p.key for p in params],
         "composite": composite,

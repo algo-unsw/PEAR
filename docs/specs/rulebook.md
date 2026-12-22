@@ -94,7 +94,7 @@ A derived bound is:
 | constructive | only if every step is |
 | algebraic / uses fast matrix multiplication | if the algorithm is |
 | quantum | if the algorithm is (quantum bounds are filtered out of the start page anyway) |
-| galactic (version 12) | if the algorithm is, or any result it `uses` is |
+| galactic (version 12) | if the algorithm is, or any result it `uses` is; a named constant counts at every value from its best claimed one to its practical one (schema §11) when results are kept |
 | conditional on | all hypotheses along the chain, dropping any that another one in the set implies (via `implies`) |
 | Lean status | the weakest status along the chain |
 

@@ -518,3 +518,13 @@ def test_galactic_results_are_marked_in_details_with_the_best_others_kept(real):
     galactic = {r["algorithm"]: r["properties"]["galactic"] for r in rows}
     assert galactic["sharp-3-sat--n--anthropic-2026"] and not galactic["sharp-3-sat--n--kutzkov-2026"]
     assert all(("galactic" in r["props"]["short"]) == r["properties"]["galactic"] for r in rows)
+
+
+def test_omega_at_its_practical_value_with_non_galactic_ticked(real):
+    # Serge, 22 December 2026: with "non-galactic" ticked, ω takes the value non-galactic
+    # algorithms reach (Smirnov's scheme, 3 log_54 40 < 2.7743), rounded up to four places
+    _, site, _ = real
+    node = site["pages"]["max-cut"]["nodes"]["decision+optimisation+search"]
+    row = {r["shown"]: r for r in node["rows"]}["O^*(2^{\\omega n/3})"]
+    assert row["shown_practical"] == "O^*(2^{0.9248 n})"
+    assert not row["properties"]["galactic"]

@@ -41,4 +41,10 @@ bounds:
     sources:
       - folklore: true
         note: "Each of the $n^2$ entries of the product needs at least one arithmetic operation."
+practical:
+  value: "2.7743"
+  sources:
+    - paper: karstadt-schwartz-2017
+      statements: { journal: { statement: "Section 1.1", page: 2 } }
+      note: "Section 1.1 of the journal version: Smirnov's $\\langle 6, 3, 3; 40 \\rangle$-algorithm \"translates (using [37]) to a $\\langle 54, 54, 54; 40^3 \\rangle$-algorithm, namely, asymptotic arithmetic complexity of $O(n^{3 \\log_{54} 40})$, with exponent $\\omega_0 < 2.7743$\"; Ballard and Benson implemented it and \"demonstrated that in practice, these could outperform classical matrix multiplication, on modestly sized problems (up to $n \\approx 13{,}000$)\". The value non-galactic algorithms reach, used in Details when the reader ticks non-galactic (proposed 22 December 2026, awaiting Serge's choice). Pan's $\\langle 44, 44, 44; 36133 \\rangle$-algorithm ($\\omega_0 < 2.7734$, same section) has a smaller exponent, but we found no implementation of it."
 review: { approved_by: Serge Gaspers, date: 2026-11-07 }

@@ -671,6 +671,24 @@ def at_constants(b: Bound, values: dict[str, Fraction], rounded: bool = False) -
     return Bound(b.notation, _arith(_at(b.expr, values), rounded), b.family)
 
 
+def round_fractions(node: Node, up: bool = True) -> Node:
+    """Numbers that are not short decimals, such as 27743/30000 from ω = 2.7743 in ω/3, rounded
+    to DECIMALS places: up where a larger number gives a larger bound (a term added, or a factor
+    or exponent of such a term), down where it is subtracted or in a denominator, so the result
+    is still an upper bound for bases of at least 1 (22 December 2026)."""
+    if isinstance(node, Num):
+        if node.text.startswith("\\frac"):
+            scaled = node.value * 10**DECIMALS
+            r = math.ceil(scaled) if up else math.floor(scaled)
+            return num(Fraction(r, 10**DECIMALS))
+        return node
+    if isinstance(node, Add):
+        return Add(tuple((s, round_fractions(t, up if s > 0 else not up)) for s, t in node.terms))
+    if isinstance(node, Div):
+        return Div(round_fractions(node.num, up), round_fractions(node.den, not up))
+    return _map(node, lambda c: round_fractions(c, up))
+
+
 def _at(node: Node, values: dict[str, Fraction]) -> Node:
     if isinstance(node, Const) and not node.deps and node.name in values:
         return num(values[node.name])

@@ -595,6 +595,14 @@ class ConstantBound(Model):
     sources: list[Source] = Field(min_length=1)
 
 
+class PracticalValue(Model):
+    """The best value of a constant reached by algorithms that are not galactic, such as an
+    explicit fast matrix multiplication scheme applied recursively."""
+
+    value: Text  # a number in the bound language, e.g. "2.7743"
+    sources: list[Source] = Field(min_length=1)
+
+
 class NamedConstant(Model):
     """A constant such as ω that bounds may use symbolically (bounds §2)."""
 
@@ -604,6 +612,9 @@ class NamedConstant(Model):
     definition: Text
     definition_source: Source | None = None
     bounds: list[ConstantBound] = Field(min_length=1)
+    # the value that non-galactic algorithms reach (Serge, 22 December 2026): used in Details
+    # when the reader ticks "non-galactic"
+    practical: PracticalValue | None = None
     review: Review = Review()
 
 

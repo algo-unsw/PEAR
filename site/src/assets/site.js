@@ -122,6 +122,8 @@
           (on.derived || tr.dataset.derived !== "true");
         tr.hidden = !ok;
         tr.dataset.filteredOut = String(!ok);
+        // non-galactic: named constants such as ω at their practical value (22 December 2026)
+        $$("[data-practical]", tr).forEach((el) => { el.hidden = (el.dataset.practical === "1") !== !!on.nongal; });
         if (ok) shown++;
       });
       // one entry per bound: the first visible result of a group shows the bound
