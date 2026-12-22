@@ -18,7 +18,7 @@ source:
   paper: li-2023
   statements:
     arxiv-v2: { statement: 'Corollary 2' }
-  note: 'Theorem 1: the permanent of $A \in \mathbb{F}_q^{n \times n}$ in time $2^{n - \Omega(\sqrt n)} q^{O(1)}$. Corollary 2: "Given a $2n \times 2n$ symmetric matrix with integer entries having absolute values bounded by $M$, we can compute $\mathrm{haf}(A)$ (or $\mathrm{per}(A)$) in time $2^{n-\Omega(\sqrt n)}(\log M)^{O(1)}$"; the abstract (v1 and v2) states it for "the permanent of an $n \times n$ matrix of $\mathrm{poly}(n)$-bit integers ... in time $2^{n-\Omega(\sqrt{n})}$". Improves $2^{n-\Omega(\sqrt{n/\log\log n})}$ of Björklund, Kaski and Williams (Algorithmica 2019; not entered). Year from arXiv v1 (27 September 2023); the ICALP 2026 version was not opened.'
+  note: 'Theorem 1: the permanent of $A \in \mathbb{F}_q^{n \times n}$ in time $2^{n - \Omega(\sqrt n)} q^{O(1)}$. Corollary 2: "Given a $2n \times 2n$ symmetric matrix with integer entries having absolute values bounded by $M$, we can compute $\mathrm{haf}(A)$ (or $\mathrm{per}(A)$) in time $2^{n-\Omega(\sqrt n)}(\log M)^{O(1)}$"; the abstract (v1 and v2) states it for "the permanent of an $n \times n$ matrix of $\mathrm{poly}(n)$-bit integers ... in time $2^{n-\Omega(\sqrt{n})}$". Improves $2^{n-\Omega(\sqrt{n/\log\log n})}$ of Björklund, Kaski and Williams (Algorithmica 2019, Corollary 1), which needs entries bounded by a constant and is entered only for #Directed Hamiltonian Cycle. Year from arXiv v1 (27 September 2023); the ICALP 2026 version was not opened.'
 formal:
   status: informal
 status: valid
