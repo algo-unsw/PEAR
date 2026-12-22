@@ -1,0 +1,15 @@
+id: tarjan-trojanowski-1977
+title: "Finding a Maximum Independent Set"
+authors: [Robert Endre Tarjan, Anthony E. Trojanowski]
+versions:
+  techreport:
+    kind: technical-report
+    venue: "Stanford University, Computer Science Department, Technical Report STAN-CS-76-550 (June 1976)"
+    year: 1976
+    open_access: false
+  journal:
+    kind: journal
+    venue: "SIAM Journal on Computing 6(3), pp. 537–546"
+    year: 1977
+    doi: "10.1137/0206038"
+    open_access: false

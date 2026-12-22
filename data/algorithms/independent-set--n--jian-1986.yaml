@@ -1,0 +1,24 @@
+id: independent-set--n--jian-1986
+problem: independent-set
+proved_for: optimisation
+bound:
+  as_stated: 'O(2^{0.304 n})'
+  notation: O
+  parameters: [n]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Polynomial: a recursive branching algorithm; Section I notes its polynomial storage requirement, and the concluding section describes a time–space tradeoff (attributed to Berman) giving $O(2^{0.289n})$ with exponential space, not entered.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: jian-1986
+  statements:
+    journal: { statement: 'Title, and the analysis at the end of the paper: $T(n) < C_4 \cdot 1.235^n$ for some constant $C_4$.' }
+  note: 'Improves Tarjan and Trojanowski''s $O(2^{n/3})$ by a more detailed case analysis with domination.'
+formal:
+  status: informal
+status: valid

@@ -172,7 +172,7 @@ Shown in Details only, never in the Overview.
 | `target-set-selection` | `complexity.source.note` | …ex Cover with thresholds $\mathrm{thr}(v) = \deg(v)$ (`vertex-cover--to--target-set-selection`) also shows NP-hardness. TODO(verify): Serge to choose the source to cite (Chen, SIAM J. Discrete Math. 2009, or Centeno et al., Theoret. Comput.… |
 | `treedepth` | `complexity.source.note` | …13]") cite the same report. Wikipedia and Kobayashi and Tamaki give the report number as CS-88-13, Trimble as CS 88-16 (TODO(verify)). No open copy was found. |
 
-## 5. Classic results accepted from attestations (95)
+## 5. Classic results accepted from attestations (97)
 
 Rule 2 accepts these without reading the paper (at least three independent sources each). Listed for completeness.
 
@@ -181,6 +181,8 @@ Rule 2 accepts these without reading the paper (at least three independent sourc
 - `hamiltonian-cycle--n--bellman-1962`: 3 attestations; Dynamic Programming Treatment of the Travelling Salesman Problem ([Journal of the ACM 9(1), pp. 61–63](https://doi.org/10.1145/321105.321111))
 - `hamiltonian-cycle--n--held-karp-1962`: 3 attestations; A Dynamic Programming Approach to Sequencing Problems ([Journal of the Society for Industrial and Applied Mathematics 10(1), pp. 196–210](https://doi.org/10.1137/0110015))
 - `hamiltonian-cycle--n--karp-1982`: 3 attestations; Dynamic programming meets the principle of inclusion and exclusion ([Operations Research Letters 1(2), pp. 49–51](https://doi.org/10.1016/0167-6377(82)90044-X))
+- `independent-set--n--robson-1986`: 3 attestations; Algorithms for Maximum Independent Sets ([Journal of Algorithms 7(3), pp. 425–440](https://doi.org/10.1016/0196-6774(86)90032-5))
+- `independent-set--n--tarjan-trojanowski-1977`: 3 attestations; Finding a Maximum Independent Set (Stanford University, Computer Science Department, Technical Report STAN-CS-76-550 (June 1976); [SIAM Journal on Computing 6(3), pp. 537–546](https://doi.org/10.1137/0206038))
 - `permanent--n--ryser-1963`: 4 attestations; Combinatorial Mathematics (Carus Mathematical Monographs 14, Mathematical Association of America)
 - `subset-sum--n--horowitz-sahni-1974`: 3 attestations; Computing Partitions with Applications to the Knapsack Problem ([Journal of the ACM 21(2), pp. 277–292](https://doi.org/10.1145/321812.321823))
 - `subset-sum--n--schroeppel-shamir-1981`: 4 attestations; A T = O(2^{n/2}), S = O(2^{n/4}) Algorithm for Certain NP-Complete Problems ([SIAM Journal on Computing 10(3), pp. 456–464](https://doi.org/10.1137/0210033))

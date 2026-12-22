@@ -1,0 +1,24 @@
+id: independent-set--n--fomin-grandoni-kratsch-2006
+problem: independent-set
+proved_for: optimisation
+bound:
+  as_stated: 'O^*(2^{0.288 n})'
+  notation: O*
+  parameters: [n]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated in the theorem; polynomial: a branch-and-reduce algorithm (Algorithm mis) with no memoization; the paper contrasts it with Robson''s exponential-space algorithm.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: fomin-grandoni-kratsch-2006-mis
+  statements:
+    conference: { statement: 'Theorem 4.2: "Algorithm mis solves the maximum independent set problem in time $O^*(2^{0.288n})$."' }
+  note: 'Measure and Conquer. The journal version (J. ACM 56(5), 2009) states $O^*(1.2201^n)$ according to Kneis, Langer and Rossmanith and Bourgeois et al.; not read.'
+formal:
+  status: informal
+status: valid

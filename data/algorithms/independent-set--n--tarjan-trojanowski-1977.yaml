@@ -1,0 +1,26 @@
+id: independent-set--n--tarjan-trojanowski-1977
+problem: independent-set
+proved_for: optimisation
+bound:
+  as_stated: 'O(2^{n/3})'
+  notation: O
+  parameters: [n]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Polynomial space, as Fomin, Grandoni and Kratsch (SODA 2006) and Beigel (SODA 1999) state.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: tarjan-trojanowski-1977
+  attested_by:
+    - "https://en.wikipedia.org/wiki/Clique_problem"
+    - "https://arxiv.org/abs/1312.6260"
+    - "https://doi.org/10.1109/TC.1986.1676847"
+  note: 'Classic result; the paper was not opened (closed; the Stanford report could not be fetched). Wikipedia (Clique problem): "The algorithm of Tarjan & Trojanowski (1977) solves this problem in time $O(2^{n/3}) = O(1.2599^n)$." Xiao and Nagamochi (related work): "Tarjan and Trojanowski''s $2^{n/3} n^{O(1)}$-time algorithm in 1977". Jian (1986, Section I): Tarjan "improved the upper bound further to $O(2^{0.333n})$". Fomin, Grandoni and Kratsch (SODA 2006) and Beigel (SODA 1999) also give $O(2^{n/3})$ with polynomial space.'
+formal:
+  status: informal
+status: valid

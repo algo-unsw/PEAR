@@ -1,0 +1,24 @@
+id: independent-set--n--bourgeois-escoffier-paschos-van-rooij-2012
+problem: independent-set
+proved_for: optimisation
+bound:
+  as_stated: 'O^*(1.2114^{n})'
+  notation: O*
+  parameters: [n]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Stated: "All the results we present here are polynomial space algorithms" (Section 1).'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: bourgeois-escoffier-paschos-van-rooij-2012
+  statements:
+    journal: { statement: 'Theorem 4: "It is possible to optimally solve MAX INDEPENDENT SET in $O^*(1.2114^n)$."', page: 412 }
+  note: 'Bottom-up method combined with measure and conquer, building on Kneis, Langer and Rossmanith. Read in the journal version; the SWAT 2010 version (as "A Bottom-Up Method and Fast Algorithms for max independent set") gives $O^*(1.2127^n)$ with the $1.2201^n$ algorithm.'
+formal:
+  status: informal
+status: valid

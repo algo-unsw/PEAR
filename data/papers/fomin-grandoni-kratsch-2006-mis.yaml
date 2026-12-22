@@ -1,0 +1,9 @@
+id: fomin-grandoni-kratsch-2006-mis
+title: "Measure and Conquer: A Simple $O(2^{0.288n})$ Independent Set Algorithm"
+authors: [Fedor V. Fomin, Fabrizio Grandoni, Dieter Kratsch]
+versions:
+  conference:
+    kind: conference
+    venue: "17th Annual ACM-SIAM Symposium on Discrete Algorithms (SODA 2006), starting at p. 18"
+    year: 2006
+    open_access: false

@@ -1,0 +1,24 @@
+id: independent-set--m--beigel-1999
+problem: independent-set
+proved_for: search
+bound:
+  as_stated: '2^{0.114 m}'
+  notation: O
+  parameters: [m]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Stated: "All of our algorithms run in polynomial space."'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: beigel-1999
+  statements:
+    conference: { statement: '"Our first simple algorithm finds maximum independent sets in time $2^{0.114e}$ for graphs with $e$ edges" (Figure 1: "An algorithm that runs in time $2^{0.114e}$ on $e$-edge graphs").', page: S856 }
+  note: 'Two-page extended abstract; no proofs. The same algorithm gives $2^{0.171n}$ for maximum degree 3 and $2^{0.228n}$ for maximum degree 4.'
+formal:
+  status: informal
+status: valid

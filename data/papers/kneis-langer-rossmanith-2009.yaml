@@ -1,0 +1,10 @@
+id: kneis-langer-rossmanith-2009
+title: "A Fine-grained Analysis of a Simple Independent Set Algorithm"
+authors: [Joachim Kneis, Alexander Langer, Peter Rossmanith]
+versions:
+  conference:
+    kind: conference
+    venue: "IARCS Annual Conference on Foundations of Software Technology and Theoretical Computer Science (FSTTCS 2009), LIPIcs 4, pp. 287–298"
+    year: 2009
+    doi: "10.4230/LIPIcs.FSTTCS.2009.2326"
+    open_access: true

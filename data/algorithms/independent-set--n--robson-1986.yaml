@@ -1,0 +1,26 @@
+id: independent-set--n--robson-1986
+problem: independent-set
+proved_for: optimisation
+bound:
+  as_stated: 'O(2^{0.276 n})'
+  notation: O
+  parameters: [n]
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Exponential space, as all three attesting sources state.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: robson-1986
+  attested_by:
+    - "https://en.wikipedia.org/wiki/Clique_problem"
+    - "https://arxiv.org/abs/1312.6260"
+    - "https://doi.org/10.1007/s00453-010-9460-7"
+  note: 'Classic result; the paper was not opened (closed). Wikipedia (Clique problem): "Robson (1986) improved it to $O(2^{0.276n}) = O(1.2108^n)$ time, at the expense of greater space usage." Xiao and Nagamochi: "a $1.2109^n n^{O(1)}$-time exponential-space algorithm". Bourgeois, Escoffier, Paschos and van Rooij (Algorithmica 2012, Section 1): "the $O(1.2108^n)$ time bound in [Robson 1986] using exponential space". Fomin, Grandoni and Kratsch (SODA 2006) also give $O(2^{0.276n})$ with exponential space. The same paper''s polynomial-space $O(2^{0.296n})$ ($1.2278^n$; Fomin, Grandoni and Kratsch; Xiao and Nagamochi) is not entered: only two sources state it legibly.'
+formal:
+  status: informal
+status: valid

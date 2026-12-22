@@ -1,0 +1,9 @@
+id: beigel-1999
+title: "Finding Maximum Independent Sets in Sparse and General Graphs"
+authors: [Richard Beigel]
+versions:
+  conference:
+    kind: conference
+    venue: "10th Annual ACM-SIAM Symposium on Discrete Algorithms (SODA 1999), pp. S856–S857"
+    year: 1999
+    open_access: false
