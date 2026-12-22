@@ -1,0 +1,24 @@
+id: feedback-vertex-set--cw--bojikian-kratsch-2025
+problem: feedback-vertex-set
+proved_for: decision
+bound:
+  as_stated: 'O(6^{cw} n^{O(1)})'
+  notation: O
+  parameters: [cw, n]
+properties:
+  randomized: { error: one-sided }
+  space:
+    class: exponential
+    note: 'Not stated; educated guess: exponential, $6^{cw} n^{O(1)}$: dynamic programming over the clique-width expression with tables indexed by acyclicity representations of the labels, merged at union nodes (Section 4).'
+  algebraic: true
+  fast_matrix_multiplication: false
+  constructive: false
+  quantum: false
+source:
+  paper: bojikian-kratsch-2025
+  statements:
+    arxiv-v1: { statement: 'Theorem 2: "There exists a one-sided error Monte-Carlo algorithm that given a graph $G$ together with a $k$-clique expression of $G$ for some value $k \in \mathbb{N}$, and a positive integer $t \in \mathbb{N}$, decides whether $G$ contains a feedback vertex set of size $t$ in time $O(6^k n^c)$. Errors are limited to false negatives, and the correct answer is output with probability at least 1/2."', page: 2 }
+  note: 'The $k$-clique expression is part of the input. Counting modulo 2 with the isolation lemma (Theorem 1). SETH-tight: no $O((6-\varepsilon)^k n^c)$ algorithm, even given a linear $k$-expression (Theorem 3). Asks for a set of size exactly $t$, equivalent to at most $t$ since supersets of feedback vertex sets are feedback vertex sets. Read in arXiv v1.'
+formal:
+  status: informal
+status: valid
