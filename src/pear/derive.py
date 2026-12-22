@@ -20,7 +20,7 @@ from typing import Iterable
 from .bounds import Bound, Relation, compare, display, ostar, parse_bound, parse_expr
 from .bounds.compare import Analysed, Context, _resolve, analyse, compare_ostar, power_of
 from .bounds.display import hide_constants_exact, simplify, substitute
-from .bounds.expr import Add, Asym, Bell, Binom, Const, Div, Fact, Log, Mul, Node, Num, Pow, Sqrt, Var, children, variables
+from .bounds.expr import Add, Asym, Bell, Binom, Const, Div, Fact, Log, LogStar, Mul, Node, Num, Pow, Sqrt, Var, children, variables
 from .bounds.growth import Shape, UnsupportedBound, bound_terms, is_monotone
 from .bounds.params import Parameter, listed_parameters
 from .bounds.numeric import dominates, samples, value
@@ -1384,7 +1384,7 @@ def _monotone_majorant(node: Node, keep_in_exponents: bool = False, in_exponent:
         return Pow(rec(node.base), rec(node.exp, True))
     if isinstance(node, Div):
         return Div(rec(node.num), node.den)
-    if isinstance(node, (Sqrt, Fact, Bell)):
+    if isinstance(node, (Sqrt, LogStar, Fact, Bell)):
         return type(node)(rec(node.arg))
     if isinstance(node, Binom):
         return node  # not monotone in general: left to the monotonicity check

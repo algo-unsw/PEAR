@@ -1,0 +1,25 @@
+id: integer-linear-programming--n--augustino-chakrabarti-2026
+problem: integer-linear-programming
+proved_for: optimisation
+bound:
+  as_stated: '2^{O(n)} (\log(2n))^{2n} N^{O(1)}'
+  notation: O
+  parameters: [n, N]
+properties:
+  randomized:
+    error: one-sided
+  space:
+    class: exponential
+    note: 'Not stated; educated guess: exponential, as for Reis and Rothvoss: the recursion of Dadush and of Reis–Rothvoss with lattice enumeration in subspaces. Confirmed by Serge, 17 December 2026.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: augustino-chakrabarti-2026
+  statements:
+    arxiv-v1: { statement: 'Corollary (classical integer programming, LaTeX label cor:classical-ip), Section 2' }
+  note: 'The corollary: "The recursion [Dadush 2012, Reis–Rothvoss 2023], with Theorem (constructive subspace flatness) as its flatness routine, runs in time $2^{O(n)}\Phi(n)^n\mathrm{poly}(L,\log(1/\delta)) = 2^{O(n)}(\log(2n))^{2n}\mathrm{poly}(L,\log(1/\delta))$ on every random tape and solves the integer program with probability at least $1-\delta$." The paper''s main results are quantum; this classical corollary is the baseline. One-sided error (false reports of infeasibility only): Algorithm 1 returns its point "verified, or infeasible", and the proof of the corollary (Appendix C) shows that on a good setup, of probability at least $1 - \delta/8$, "the algorithm decides integer feasibility correctly". Luo (arXiv:2612.22721v1, Section 1) states it for pure integer programming. Stored with $N^{O(1)}$ for $\mathrm{poly}(L, \log(1/\delta))$ at constant $\delta$. Preprint.'
+formal:
+  status: informal
+status: valid

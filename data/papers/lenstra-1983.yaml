@@ -1,0 +1,10 @@
+id: lenstra-1983
+title: "Integer Programming with a Fixed Number of Variables"
+authors: [Hendrik W. Lenstra Jr.]
+versions:
+  journal:
+    kind: journal
+    venue: "Mathematics of Operations Research 8(4), pp. 538–548"
+    year: 1983
+    doi: "10.1287/moor.8.4.538"
+    open_access: false

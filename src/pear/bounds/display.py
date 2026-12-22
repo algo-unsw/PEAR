@@ -24,6 +24,7 @@ from .expr import (
     Fact,
     Func,
     Log,
+    LogStar,
     Mul,
     Node,
     Num,
@@ -195,7 +196,7 @@ def _map(node: Node, fn) -> Node:
         return Pow(fn(node.base), fn(node.exp))
     if isinstance(node, Log):
         return Log(fn(node.arg), node.power, node.base)
-    if isinstance(node, (Sqrt, Fact, Bell, Poly)):
+    if isinstance(node, (Sqrt, LogStar, Fact, Bell, Poly)):
         return type(node)(fn(node.arg))
     if isinstance(node, Binom):
         return Binom(fn(node.top), fn(node.bot))
@@ -408,6 +409,8 @@ def substitute(node: Node, mapping: dict[str, Node]) -> Node:
         return Sqrt(substitute(node.arg, mapping))
     if isinstance(node, Log):
         return Log(substitute(node.arg, mapping), node.power, node.base)
+    if isinstance(node, LogStar):
+        return LogStar(substitute(node.arg, mapping))
     if isinstance(node, Asym):
         return Asym(node.kind, substitute(node.arg, mapping))
     if isinstance(node, Func):

@@ -1,0 +1,24 @@
+id: directed-feedback-vertex-set--k--lee-2026
+problem: directed-feedback-vertex-set
+proved_for: search
+bound:
+  as_stated: '2^{k \log^* k + O(k)} (n + m)'
+  notation: O
+  parameters: [k, n, m]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated; educated guess: polynomial. Algorithm 1 branches over candidate families (Lemma 8, Theorem 11) and directed important separators enumerated one at a time, inside the recursive compression of Lokshtanov, Ramanujan and Saurabh (Theorem 3); no memoization, dynamic programming tables or decompositions found. Randomization appears only in the proof of the counting bound (Theorem 11), not in the algorithm (Appendix A). Confirmed by Serge, 17 December 2026.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: lee-2026
+  statements:
+    hexagon-v1: { statement: 'Theorem 2 (with Theorem 1)', page: 2 }
+  note: 'Theorem 1: "Given a digraph with $n$ vertices and $m$ arcs and an integer $k$, one can deterministically find a feedback vertex set of size at most $k$, or report that none exists, in $2^{O(k \log^* k)}(n+m)$ time." Theorem 2: "The algorithm of Theorem 1 runs in $2^{k \log^* k + O(k)}(n+m)$ time" (proved in Appendix A). Corollary 10 gives the same bounds for Directed Feedback Arc Set. The abstract says the proof was found by OpenAI''s GPT-Astra 6.3. Preprint (Hexagon, 14 December 2026).'
+formal:
+  status: informal
+status: valid

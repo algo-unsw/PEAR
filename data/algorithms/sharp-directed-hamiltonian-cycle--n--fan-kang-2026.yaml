@@ -1,0 +1,24 @@
+id: sharp-directed-hamiltonian-cycle--n--fan-kang-2026
+problem: sharp-directed-hamiltonian-cycle
+proved_for: counting
+bound:
+  as_stated: '2^{n - \Omega(n)}'
+  notation: O
+  parameters: [n]
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Stated: "The algorithm uses exponential space" (Section 1.2, after Theorem 1).'
+  algebraic: true
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: fan-kang-2026
+  statements:
+    arxiv-v1: { statement: 'Theorem 1' }
+  note: 'Theorem 1: "Given an $n \times n$ zero-one adjacency matrix, a deterministic algorithm counts directed Hamiltonian cycles in $2^{n-\Omega(n)}$ time. More generally, given an explicit nonnegative integer matrix $A$ of binary input length $N$, it computes $\mathrm{HC}(A)$ on a multitape Turing machine in $2^{(1-\varepsilon)n}\mathrm{poly}(N)$ bit operations, where $\varepsilon = 8/(2^{968}+63)$." Stored in the first form ($\varepsilon$ is far below double precision). "The improvement is asymptotic": ordinary inclusion–exclusion is used for $n < 2^{968} + 63$. Improves $2^{n-\Omega(\sqrt n)}$ of Li (ICALP 2026). Preprint.'
+formal:
+  status: informal
+status: valid

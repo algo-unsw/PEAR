@@ -1,0 +1,10 @@
+id: kannan-1987
+title: "Minkowski's Convex Body Theorem and Integer Programming"
+authors: [Ravi Kannan]
+versions:
+  journal:
+    kind: journal
+    venue: "Mathematics of Operations Research 12(3), pp. 415–440"
+    year: 1987
+    doi: "10.1287/moor.12.3.415"
+    open_access: false

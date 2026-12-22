@@ -1,0 +1,16 @@
+id: chen-liu-lu-osullivan-razgon-2008
+title: "A Fixed-Parameter Algorithm for the Directed Feedback Vertex Set Problem"
+authors: [Jianer Chen, Yang Liu, Songjian Lu, Barry O'Sullivan, Igor Razgon]
+versions:
+  stoc:
+    kind: conference
+    venue: "40th Annual ACM Symposium on Theory of Computing (STOC 2008), pp. 177–186"
+    year: 2008
+    doi: "10.1145/1374376.1374404"
+    open_access: false
+  journal:
+    kind: journal
+    venue: "Journal of the ACM 55(5), Article 21"
+    year: 2008
+    doi: "10.1145/1411509.1411511"
+    open_access: false
