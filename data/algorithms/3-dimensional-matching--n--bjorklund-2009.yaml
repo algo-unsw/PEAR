@@ -1,0 +1,21 @@
+id: 3-dimensional-matching--n--bjorklund-2009
+problem: 3-dimensional-matching
+proved_for: decision-perfect
+bound:
+  as_stated: "O^*(2^{n/3})"
+  notation: O*
+  parameters: [n]
+properties:
+  randomized: { error: one-sided }
+  space: { class: polynomial, note: "Stated: space polynomial in $n$ (Theorem 1.1)." }
+  algebraic: true
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: bjorklund-2009
+  statements:
+    arxiv: { statement: 'Theorem 1.1: "$k$-Dimensional Matching on $n$ vertices can be solved by a Monte Carlo algorithm with exponentially low probability of failure in $n$, using space polynomial in $n$, running in $O^*(2^{n(k-2)/k})$ time."', page: 1 }
+  note: "Stated for $k$-Dimensional Matching, the perfect version (a disjoint collection of hyperedges covering all vertices, abstract); $k = 3$ gives $O^*(2^{n/3})$, the entry $1.260$ of Table 1. Determinants of Tutte-like matrices inside an inclusion–exclusion sum (Section 3): a nonzero sum certifies a matching, so the error is one-sided. Read in arXiv v3 (3 February 2010), the STACS 2010 version, where the theorem is numbered 1.1."
+formal: { status: informal }
+status: valid

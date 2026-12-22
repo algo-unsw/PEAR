@@ -1,0 +1,21 @@
+id: integer-linear-programming--m--jansen-rohwedder-2018
+problem: integer-linear-programming
+proved_for: decision-standard-form
+bound:
+  as_stated: O(\sqrt{m} D)^{2m} + O(n m)
+  notation: O
+  parameters: [m, D, n]
+properties:
+  randomized: false
+  space: {class: exponential, note: 'Not stated. Educated guess: exponential: a dynamic programme over right-hand sides $b''$ in sets $D_0, \dots, D_\ell$ of $O(H)^m$ vectors, $H = O(\sqrt{m}\,\Delta)$ (Section 3), so space about $O(\sqrt{m}\,\Delta)^m$. Guess accepted by Serge Gaspers, 9 December 2026.'}
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: jansen-rohwedder-2018
+  statements:
+    arxiv-v4: {statement: 'Section 1, Equation (2): "We show that a solution to (1) can be found in time $O(\sqrt{m}\Delta)^{2m} + O(nm)$", for (1) $= \max\{c^{\mathsf{T}} x : Ax = b, x \in \mathbb{Z}^n_{\ge 0}\}$ with $A \in \mathbb{Z}^{m \times n}$ and $\Delta$ the largest absolute value of an entry of $A$; proved in Section 3, Equation (8).', page: 2}
+  note: 'Stated for the optimisation problem in standard form; its optimum answers the decision version. Arithmetic on the input numbers takes constant time (Section 1), so the bound counts arithmetic operations. Deterministic: divide and conquer over right-hand sides with $(\min,+)$-convolution, after solving the LP relaxation with a deterministic fixed-dimension algorithm. Improves Eisenbrand and Weismantel''s $n \cdot O(m\Delta)^{2m} \cdot \lVert b\rVert_1^2$ (Section 1). Read in arXiv v4 (26 July 2022); the ITCS 2019 version (base $O(m\Delta)$) and the journal version were not read.'
+formal: {status: informal}
+status: valid

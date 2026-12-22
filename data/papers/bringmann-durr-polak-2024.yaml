@@ -1,0 +1,15 @@
+id: bringmann-durr-polak-2024
+title: Even Faster Knapsack via Rectangular Monotone Min-Plus Convolution and Balancing
+authors: [Karl Bringmann, Anita Dürr, Adam Polak]
+versions:
+  arxiv-v2:
+    kind: preprint
+    arxiv: 2404.05681v2
+    year: 2024
+    open_access: true
+  esa:
+    kind: conference
+    venue: "32nd Annual European Symposium on Algorithms (ESA 2024), LIPIcs, article 33"
+    year: 2024
+    doi: "10.4230/LIPIcs.ESA.2024.33"
+    open_access: true

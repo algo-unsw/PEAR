@@ -1,0 +1,48 @@
+id: 3-dimensional-matching
+name: 3-Dimensional Matching
+aliases: [3DM, 3-D Matching, Tripartite Matching, 3-Dimensional Perfect Matching]
+category: sets
+complexity:
+  class: NP-complete
+  source:
+    paper: karp-1972
+    attested_by:
+      - "https://en.wikipedia.org/wiki/3-dimensional_matching"
+      - "https://www.iitg.ac.in/rinkulu/note/npprobs-note.pdf"
+      - "https://arxiv.org/abs/0910.0460"
+    note: "One of Karp's 21 NP-complete problems, as on Wikipedia (3-dimensional matching: the decision problem with $|M| \\ge k$ \"is one of Karp's 21 NP-complete problems\", citing Karp 1972; NP-complete even for $k = |X| = |Y| = |Z|$, citing Karp, Garey and Johnson SP1, and Korte and Vygen). Inkulu's notes define the perfect version as Karp's; Björklund (arXiv 0910.0460, Section 1) notes that $k$-Dimensional Matching is on Karp's list for $k \\ge 3$."
+objects:
+  n: "number of elements $|X| + |Y| + |Z| = 3q$"
+  m: "number of triples $|T|$"
+  N: total encoding length of the input
+parameters:
+  k: { meaning: "the solution size: the integer $k$ in the input (decision, search), or the maximum size of a matching (optimisation)" }
+constraints:
+  - { constraint: "k \\le n/3", because: "A matching has at most one triple per element of $X$, and $|X| = n/3$." }
+  - { constraint: "m \\le n^{3}/27", because: "$T \\subseteq X \\times Y \\times Z$ has at most $(n/3)^3$ triples." }
+versions:
+  decision:
+    kind: decision
+    input: "Pairwise disjoint sets $X$, $Y$, $Z$ with $|X| = |Y| = |Z| = q$, a set $T \\subseteq X \\times Y \\times Z$ of triples, and an integer $k$."
+    question: "Is there a set $S \\subseteq T$ with $|S| \\ge k$ such that no two triples of $S$ share an element?"
+    generalises:
+      - { version: decision-perfect, parameter_map: { k: "n/3" } }
+  optimisation:
+    kind: optimisation
+    input: "Pairwise disjoint sets $X$, $Y$, $Z$ with $|X| = |Y| = |Z| = q$ and a set $T \\subseteq X \\times Y \\times Z$ of triples."
+    goal: "Find the maximum size of a set $S \\subseteq T$ such that no two triples of $S$ share an element."
+  search:
+    kind: search
+    input: "Pairwise disjoint sets $X$, $Y$, $Z$ with $|X| = |Y| = |Z| = q$, a set $T \\subseteq X \\times Y \\times Z$ of triples, and an integer $k$."
+    goal: "Find a set $S \\subseteq T$ with $|S| \\ge k$ such that no two triples of $S$ share an element, or report that none exists."
+  decision-perfect:
+    kind: decision
+    input: "Pairwise disjoint sets $X$, $Y$, $Z$ with $|X| = |Y| = |Z| = q$ and a set $T \\subseteq X \\times Y \\times Z$ of triples."
+    question: "Is there a set $S \\subseteq T$ with $|S| \\ge q$ such that no two triples of $S$ share an element?"
+default_version: decision
+shared_bounds:
+  - versions: [decision, optimisation, search]
+    because: "Binary search on $k$, and self-reducibility: delete a triple and test again."
+related:
+  - { problem: set-packing, relation: generalisation }
+  - { problem: exact-cover, relation: generalisation }

@@ -1,0 +1,12 @@
+id: 3-dimensional-matching--to--set-packing
+from: { problem: 3-dimensional-matching, version: decision }
+to: { problem: set-packing, version: decision-max-set-size-3 }
+type: polytime-deterministic
+calls: 1
+time: "O(N)"
+parameter_map: { n: "n", m: "m", k: "k" }
+source:
+  folklore: true
+  note: "Each triple $(x, y, z) \\in T$ becomes the set $\\{x, y, z\\}$ over the universe $X \\cup Y \\cup Z$; triples share no element if and only if their sets are disjoint. The same $k$."
+formal: { status: informal }
+status: valid

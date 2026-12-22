@@ -1,0 +1,12 @@
+id: directed-hamiltonian-cycle--to--sharp-directed-hamiltonian-cycle
+from: { problem: directed-hamiltonian-cycle, version: decision }
+to: { problem: sharp-directed-hamiltonian-cycle, version: counting }
+type: polytime-deterministic
+calls: 1
+time: "O(1)"
+parameter_map: { n: "n", m: "m" }
+source:
+  folklore: true
+  note: "A counting algorithm answers the decision version (rulebook §2b, approved by Serge on 27 November 2026): the digraph is Hamiltonian exactly when its number of Hamiltonian cycles is nonzero."
+formal: { status: informal }
+status: valid

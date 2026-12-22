@@ -1,0 +1,14 @@
+id: hamiltonian-cycle--to--directed-hamiltonian-cycle
+from: { problem: hamiltonian-cycle, version: decision }
+to: { problem: directed-hamiltonian-cycle, version: decision }
+type: polytime-deterministic
+calls: 1
+time: "O(n + m)"
+parameter_map: { n: "n", m: "2m" }
+source:
+  paper: es-lokshtanov-saurabh-xue-2026
+  statements:
+    arxiv-v1: { statement: "Section 1, after Theorem 1.1", page: 1 }
+  note: "\"An undirected graph on $n \\ge 3$ vertices has a Hamiltonian cycle if and only if the digraph obtained by replacing every edge by its two orientations has one\" (a standard reduction). Graphs with at most two vertices are answered directly."
+formal: { status: informal }
+status: valid

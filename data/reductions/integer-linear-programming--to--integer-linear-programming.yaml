@@ -1,0 +1,12 @@
+id: integer-linear-programming--to--integer-linear-programming
+from: { problem: integer-linear-programming, version: decision }
+to: { problem: integer-linear-programming, version: decision-standard-form }
+type: polytime-deterministic
+calls: 1
+time: "O(N + n m)"
+parameter_map: { n: "2n + m", m: "m", D: "D" }
+source:
+  folklore: true
+  note: "Write $x = x^+ - x^-$ with $x^+, x^- \\ge 0$ and add slack variables $s \\ge 0$: $Ax \\le b$ becomes $A x^+ - A x^- + s = b$, and $c^{\\mathsf{T}} x \\ge v$ becomes $c^{\\mathsf{T}} x^+ - c^{\\mathsf{T}} x^- \\ge v$. The new matrix $(A, -A, I)$ has $m$ rows, $2n + m$ columns, and largest absolute entry $\\max(D, 1)$, which is $D$ unless $A$ is $0$ (the domain of the bound language has $D \\ge 2$)."
+formal: { status: informal }
+status: valid

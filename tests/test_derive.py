@@ -205,6 +205,18 @@ def test_non_monotone_bounds_do_not_transfer_but_their_projections_do():
     assert [s["kind"] for s in r["chain"]] == ["projection", "reduction"]
 
 
+def test_eventually_nondecreasing_bounds_transfer_with_their_subtracted_term():
+    # A2 (Serge, 13 December 2026): 2^{n - Ω(√(n/log n))} is eventually nondecreasing, so it
+    # transfers as it is, not weakened to 2^n
+    data = dataset(
+        problem("a"), problem("b"),
+        alg("b-alg", "b", r"2^{n - \Omega(\sqrt{n/\log n})}"), red("a-to-b", "a", "b", {"n": "n"}),
+    )
+    assert not any("monotone" in line for line in derive(data).log)
+    (r,) = derived(data, "a")
+    assert r"\Omega" in r["shown"]
+
+
 def test_substitution_uses_a_monotone_upper_bound():
     # A1, A2 (20 November 2026): the complement map m -> n(n - 1)/2 - m makes b's bound decrease
     # in m, a decrease its growth estimate hides; substituting the upper bound m -> n(n - 1)/2
@@ -676,7 +688,7 @@ def test_cli_writes_json(tmp_path):
     out = tmp_path / "derived.json"
     assert main(["derive", "tests/fixtures/valid", "--out", str(out)]) == 0
     payload = json.loads(out.read_text())
-    assert payload["rulebook_version"] == 10
+    assert payload["rulebook_version"] == 11
     chains = [[s["id"] for s in r["chain"]] for r in payload["problems"]["problem-b"]["decision"]]
     assert ["problem-b--to--problem-a"] in chains
 
