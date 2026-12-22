@@ -1,0 +1,26 @@
+id: max-2-sat--m--kojevnikov-kulikov-2006
+problem: max-2-sat
+proved_for: optimisation
+bound:
+  as_stated: O^*(2^{m/5.5})
+  notation: O*
+  parameters:
+  - m
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated; polynomial: a splitting algorithm analysed with variable weights, no memoization.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: kojevnikov-kulikov-2006
+  statements:
+    conference:
+      statement: 'Theorem 4.1: "Given a formula in 2-CNF, the algorithm MaxSatAlg returns the maximal possible number of simultaneously satisfiable clauses of this formula in time $2^{K/5.5}$, where K is the number of clauses in the formula."'
+  note: Polynomial factors are suppressed in the statement, so the record is read as $O^*$.
+formal:
+  status: informal
+status: valid

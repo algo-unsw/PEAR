@@ -1,0 +1,24 @@
+id: raible-fernau-2008-max-2-sat
+title: 'A New Upper Bound for Max-2-SAT: A Graph-Theoretic Approach'
+authors:
+- Daniel Raible
+- Henning Fernau
+versions:
+  arxiv-v2:
+    kind: preprint
+    venue: arXiv
+    year: 2008
+    arxiv: 0803.3531v2
+    open_access: true
+  mfcs:
+    kind: conference
+    venue: 33rd International Symposium on Mathematical Foundations of Computer Science (MFCS 2008), LNCS, pp. 551–562
+    year: 2008
+    doi: 10.1007/978-3-540-85238-4_45
+    open_access: false
+  journal:
+    kind: journal
+    venue: Journal of Discrete Algorithms 8(4), pp. 388–401
+    year: 2010
+    doi: 10.1016/j.jda.2010.06.001
+    open_access: false

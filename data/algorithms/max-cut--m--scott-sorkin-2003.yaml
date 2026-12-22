@@ -1,0 +1,28 @@
+id: max-cut--m--scott-sorkin-2003
+problem: max-cut
+proved_for: optimisation
+bound:
+  as_stated: O(m + n) 2^{m/5}
+  notation: O
+  parameters:
+  - m
+  - n
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Stated: space $O(m + n)$ (Theorem 2).'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: scott-sorkin-2003
+  statements:
+    conference:
+      statement: 'Theorem 2: "Let G be a connected graph with m edges and n vertices. There is an algorithm that finds a maximum cut of G in time $O(m + n) \min\{2^{m/5}, 2^{(m-n)/2}\}$, and in space $O(m + n)$."'
+      page: 382
+  note: Stated for connected graphs; components are solved separately. The other term, $2^{(m-n)/2}$, is in the excess $m - n$.
+formal:
+  status: informal
+status: valid
