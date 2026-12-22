@@ -92,3 +92,35 @@ sharp-directed-hamiltonian-cycle:
   phrases: ["counting Hamiltonian cycles", "number of Hamiltonian cycles"]
   wikipedia: false
   why: "Search engines drop the #; Wikipedia has no article of its own."
+bicluster-editing:
+  phrases: ["bicluster editing"]
+  wikipedia: false
+  why: "No Wikipedia article."
+cograph-deletion:
+  phrases: ["cograph deletion"]
+  wikipedia: false
+  why: "No Wikipedia article."
+cograph-editing:
+  phrases: ["cograph editing"]
+  wikipedia: false
+  why: "No Wikipedia article."
+interval-vertex-deletion:
+  phrases: ["interval vertex deletion"]
+  wikipedia: false
+  why: "No Wikipedia article."
+proper-interval-vertex-deletion:
+  phrases: ["proper interval vertex deletion"]
+  wikipedia: false
+  why: "No Wikipedia article."
+proper-interval-completion:
+  phrases: ["proper interval completion"]
+  wikipedia: false
+  why: "No Wikipedia article."
+split-vertex-deletion:
+  phrases: ["split vertex deletion"]
+  wikipedia: false
+  why: "No Wikipedia article."
+trivially-perfect-completion:
+  phrases: ["trivially perfect completion"]
+  wikipedia: false
+  why: "No Wikipedia article."

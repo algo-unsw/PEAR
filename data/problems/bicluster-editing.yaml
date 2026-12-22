@@ -1,0 +1,40 @@
+id: bicluster-editing
+name: Bicluster Editing
+aliases: [Bicluster Graph Editing, Biclique Partition Editing, Bipartite Correlation Clustering]
+category: graphs
+complexity:
+  class: NP-complete
+  source:
+    paper: lafond-2024
+    statements:
+      arxiv-v2: { statement: "Section 1" }
+    note: "Section 1 (arXiv version 2): if the input graph is not required to be bipartite, Bicluster Editing is NP-hard even on graphs of maximum degree 3 (citing Drange et al.), and on bipartite input with edges only allowed between the two sides it is still NP-hard (citing Amit). Membership in NP is immediate. TODO(verify): the cited hardness papers not read."
+objects:
+  n: number of vertices
+  m: number of edges
+  N: total encoding length of the input
+parameters:
+  k: { meaning: "the number of edits: the integer $k$ in the input (decision, search), or the minimum number of vertex pairs whose adjacency must be flipped (optimisation)" }
+constraints:
+  - { constraint: "k \\le m", because: "Deleting every edge gives an edgeless graph, which is a bicluster graph (no component has two or more vertices)." }
+  - { constraint: "m \\le n(n - 1)/2", because: "A simple graph has at most $n(n-1)/2$ edges." }
+versions:
+  decision:
+    kind: decision
+    input: "A graph $G = (V, E)$ and an integer $k$."
+    question: "Is there a set $F$ of at most $k$ pairs of vertices such that $(V, E \\triangle F)$ is a bicluster graph, that is, every connected component with at least two vertices is a complete bipartite graph?"
+  optimisation:
+    kind: optimisation
+    input: "A graph $G = (V, E)$."
+    goal: "Find the minimum size of a set $F$ of pairs of vertices such that $(V, E \\triangle F)$ is a bicluster graph."
+  bipartite:
+    kind: decision
+    input: "A bipartite graph $G = (V_1 \\cup V_2, E)$ with sides $V_1$, $V_2$, and an integer $k$."
+    question: "Is there a set $F \\subseteq V_1 \\times V_2$ with $|F| \\le k$ such that $(V_1 \\cup V_2, E \\triangle F)$ is a disjoint union of complete bipartite graphs, each with its sides in $V_1$ and $V_2$ (isolated vertices allowed)?"
+default_version: decision
+shared_bounds:
+  - versions: [decision, optimisation]
+    because: "Binary search on $k$."
+related:
+  - { problem: cluster-editing, relation: variant }
+  - { problem: cograph-editing, relation: variant }

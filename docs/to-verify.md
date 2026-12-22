@@ -48,7 +48,7 @@ Shown in Details only, never in the Overview.
 - paper `yamano-shibuya-2026`: Faster Exact Algorithms for 3- and 4-Coloring: Deterministic Improvements and Further Randomized Speedups
 - paper `zamir-2026`: k-Coloring is Faster than Computing the Chromatic Number
 
-## 4. `TODO(verify)` markers (113)
+## 4. `TODO(verify)` markers (120)
 
 | Record | Field | Text |
 | --- | --- | --- |
@@ -56,6 +56,7 @@ Shown in Details only, never in the Overview.
 | `b-coloring--n--panolan-philip-saurabh-2015-decision` | `source.note` | … binomial coefficients, so the implied $O(3^n n^4 \log n)$ is stored ($\binom{n}{k} 2^{n-k}$ is one term of $(1+2)^n$). TODO(verify): store the stated form once the bound language has binomial coefficients. Read in the LIPIcs PDF. |
 | `balanced-biclique--k--folklore` | `source.note` | …arXiv 1406.3700) shows that the problem is W[1]-hard parameterized by $k$, so no $f(k) n^{O(1)}$ algorithm is expected. TODO(verify): Serge to approve this XP baseline. |
 | `balanced-biclique--n--binkele-raible-fernau-gaspers-2010` | `source.note` | …rtex Cover). Statement and page numbers from the authors' preprint (submitted to Elsevier, 25 October 2010) at the URL; TODO(verify) that they match the published version. |
+| `bicluster-editing--k--tsur-2019-bicluster` | `source.note` | …s. Deterministic branching algorithm based on the Cograph Editing algorithm; polynomial space. Read in arXiv version 1. TODO(verify): the IPL 2021 version (reported elsewhere as $O^*(2.636^k)$) and Tsur's later $O^*(2.22^k)$ (Theoretical Co… |
 | `capacitated-dominating-set--tcw--ganian-kim-szeider-2015` | `source.note` | …e of width at most twice the optimum, removes this condition, but its running time is not included in the stated bound (TODO(verify)). Capacitated Dominating Set is W[1]-hard parameterized by treewidth and solution size together (Dom, Loksh… |
 | `clique-width--tw--espelage-gurski-wanke-2001` | `source.note` | … most $k$ in linear time). Linear time is meant for a fixed tree-width bound; the paper gives no explicit function $f$ (TODO(verify) that the algorithm is uniform in the tree-width, as $f(tw) \cdot n$ claims). Every graph of tree-width at m… |
 | `closest-vector-problem--n--reis-rothvoss-2023-linf` | `source.note` | … numbers, and membership and a separating hyperplane (from the gradient of the norm) are computable in polynomial time. TODO(verify): Theorem 5 asks for a separation oracle; for irrational $p$-th roots the oracle is approximate, and the pap… |
@@ -129,11 +130,14 @@ Shown in Details only, never in the Overview.
 | `total-dominating-set--n--van-rooij-2011` | `source.note` | Section 5.5 (Additional Results on Related Problems); Remark 5.1 notes that the analysis applies to Set Cover instances with at most $n$ sets and at most $n$ elements. TODO(verify): proved_for; the thesis says "solves Total Dominating Set". |
 | `tournament-fixing--s--liu-peng-xiao-2026` | `properties.space.note` | Not stated; TODO(verify): the proof was not read, polynomial space is a guess. |
 | `pulleyblank-1981` | `versions.report.venue` | Report, Institut für Ökonometrie und Operations Research, Universität Bonn (TODO(verify): report number) |
+| `bicluster-editing` | `complexity.source.note` | …e input with edges only allowed between the two sides it is still NP-hard (citing Amit). Membership in NP is immediate. TODO(verify): the cited hardness papers not read. |
 | `book-embedding` | `complexity.source.note` | …): by Bernhart and Kainen, book thickness at most 2 means subhamiltonian, and deciding subhamiltonicity is NP-complete. TODO(verify): Serge to choose whether to cite Chung–Leighton–Rosenberg directly (no open copy checked; it would need thr… |
 | `chordal-vertex-deletion` | `complexity.source.note` | …hnamoorthy and Deo (1979) and Lewis and Yannakakis (1980). Membership in NP: chordality is testable in polynomial time. TODO(verify): Serge to choose whether to cite Krishnamoorthy–Deo or Lewis–Yannakakis directly (no open copy checked; Wik… |
 | `cluster-deletion` | `complexity.source.note` | …iv 1904.09470, Section 1) state NP-hardness on general graphs. Wikipedia (Cluster graph) does not mention this problem. TODO(verify): no open copy of Shamir–Sharan–Tsur was found. |
 | `cluster-editing` | `complexity.source.note` | …ovach (arXiv 2001.06867, Section 2) and Böcker's J. Discrete Algorithms preprint (abstract) also state NP-completeness. TODO(verify): no open copy of Shamir–Sharan–Tsur was found (academia.edu copies need a login). |
 | `cluster-vertex-deletion` | `complexity.source.note` | …1980), as in Hüffner, Komusiewicz, Moser and Niedermeier (Theory Comput. Syst., author copy) and Le and Le (MFCS 2022). TODO(verify): Serge to choose between this folklore reduction and a citation of Lewis–Yannakakis (no open copy found; on… |
+| `cograph-deletion` | `complexity.source.note` | …plementation (cographs are closed under complement). The alias Cograph Completion refers to that complementary problem. TODO(verify): those papers not read. |
+| `cograph-editing` | `complexity.source.note` | Section 1 (arXiv version 3): the completion, deletion and editing problems for cographs are all NP-complete, citing Liu, Wang, Guo and Chen and El-Mallah and Colbourn. TODO(verify): those papers not read. |
 | `connected-feedback-vertex-set` | `complexity.source.note` | …eedback-vertex-set`); membership in NP is immediate. Grigoriev and Sitters (WG 2009) show NP-hardness on planar graphs. TODO(verify): Wikipedia has no page on the problem; no classic source was checked. |
 | `defective-coloring` | `complexity.source.note` | …um degree 7, citing a reference that was not identified (en.wikipedia.org could not be fetched; read through a mirror). TODO(verify) which source to cite. |
 | `directed-feedback-vertex-set` | `complexity.source.note` | …omplete problems; the abstracts of arXiv:2003.02483 (Göke, Marx, Mnich) and arXiv:1112.5359 (Kelk et al.) say the same. TODO(verify): the Wikipedia page and the IIT Guwahati note were returned by a web search on 20 November 2026 (and the no… |
@@ -147,6 +151,7 @@ Shown in Details only, never in the Overview.
 | `grundy-coloring` | `complexity.source.note` | … not opened: Unpaywall reports an open copy, but no URL for it was found by search, so it is in the unreachable ledger (TODO(verify): read it and replace the attestations by its statement). |
 | `induced-biclique` | `complexity.source.note` | … Raible (CTW 2009) state that maximum cardinality induced biclique is NP-complete on general graphs, citing Yannakakis. TODO(verify): add a paper file yannakakis-1978 with three attestations (Wikipedia could not be fetched). |
 | `integer-linear-programming` | `shared_bounds[0].because` | The decision version asks whether the maximum is at least $v$ (or unbounded); conversely, binary search on $v$ finds a finite maximum, whose encoding length is polynomial in the input (Papadimitriou, J. ACM 1981; not read, TODO(verify)). |
+| `interval-vertex-deletion` | `complexity.source.note` | … hereditary class"; interval graphs form such a class. Membership in NP: interval graphs are recognised in linear time. TODO(verify): Lewis and Yannakakis (J. Comput. Syst. Sci. 20(2), 1980) not read. |
 | `max-bisection` | `complexity.source.note` | …u/complexity/2005/20050602.pdf) prove that max bisection is NP-complete in the same way. Membership in NP is immediate. TODO(verify): Wikipedia's choice of source could not be checked (the page could not be fetched). |
 | `maximum-common-subgraph` | `complexity.source.note` | …ate that the problem is NP-complete, and remains so on forests. Wikipedia cites Garey and Johnson (1979), GT48, p. 202. TODO(verify): switch to garey-johnson-1979 with three attestations. |
 | `minimum-bisection` | `complexity.source.note` | …hnson and Stockmeyer (Theoretical Computer Science 1976), and the TRACER problem page states that Bisection is NP-hard. TODO(verify): Wikipedia's choice of source could not be checked (the page could not be fetched). |
@@ -159,12 +164,14 @@ Shown in Details only, never in the Overview.
 | `paired-domination` | `complexity.source.note` | …ection 1) and Henning, Pandey and Tripathi (arXiv 1904.00964, Section 3) cite it for NP-completeness on general graphs. TODO(verify): Wikipedia's choice of source (Wikipedia was not fetched). |
 | `partition-into-triangles` | `complexity.source.note` | … immediate). The general problem is Garey and Johnson's GT11 (as cited for Triangle Packing and Cycle Packing in PEAR). TODO(verify): Wikipedia's choice of source (Wikipedia was not fetched). |
 | `planar-vertex-deletion` | `complexity.source.note` | …d Yannakakis ("The node-deletion problem for hereditary properties is NP-complete", J. Comput. Syst. Sci. 20(2), 1980). TODO(verify): Serge to choose whether to cite Lewis–Yannakakis directly (no open copy checked here; it would need three … |
+| `proper-interval-completion` | `complexity.source.note` | Section 1 (arXiv version 1): Interval Completion and Proper Interval Completion "are known to be NP-hard", citing Yannakakis (SIAM J. Alg. Disc. Meth. 1981). TODO(verify): Yannakakis's paper not read for this problem. |
 | `qbf` | `complexity.source.note` | …edia's article, read in the Wikiwand mirror, gives no citation for the theorem itself; its proof follows Sipser (2006). TODO(verify): whether to cite the original or the textbook. |
 | `sharp-directed-hamiltonian-cycle` | `complexity.source.note` | Directed Hamiltonian Circuit, one of Karp's 21 NP-complete problems, asks whether the count is nonzero. TODO(verify): a source for #P-completeness. |
 | `sharp-independent-set` | `complexity.source.note` | …117/2017/09/dg00b.pdf) state it is #P-complete even on line graphs, citing Valiant 1979. Membership in #P is immediate. TODO(verify): add a paper file provan-ball-1983 with three attestations that cite it, or cite valiant-1979 as Wikipedia … |
 | `subgraph-isomorphism` | `complexity.source.note` | …plete. Wikipedia cites Cook (1971), whose Theorem 2 lists {subgraph pairs} among the sets P-reducible to {tautologies}. TODO(verify): switch to cook-1971 with a third independent attestation. |
 | `target-set-selection` | `complexity.source.note` | …ex Cover with thresholds $\mathrm{thr}(v) = \deg(v)$ (`vertex-cover--to--target-set-selection`) also shows NP-hardness. TODO(verify): Serge to choose the source to cite (Chen, SIAM J. Discrete Math. 2009, or Centeno et al., Theoret. Comput.… |
 | `treedepth` | `complexity.source.note` | …13]") cite the same report. Wikipedia and Kobayashi and Tamaki give the report number as CS-88-13, Trimble as CS 88-16 (TODO(verify)). No open copy was found. |
+| `trivially-perfect-completion` | `complexity.source.note` | Section 2 (arXiv version 2): "The decision version of the problem was shown to be NP-complete by Yannakakis." TODO(verify): Yannakakis's paper not read. |
 
 ## 5. Classic results accepted from attestations (94)
 

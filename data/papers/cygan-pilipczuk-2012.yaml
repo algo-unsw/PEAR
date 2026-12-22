@@ -1,0 +1,16 @@
+id: cygan-pilipczuk-2012
+title: "On fixed-parameter algorithms for Split Vertex Deletion"
+authors: [Marek Cygan, Marcin Pilipczuk]
+versions:
+  arxiv-v1:
+    kind: preprint
+    arxiv: "1208.1248v1"
+    year: 2012
+    open_access: true
+  journal:
+    kind: journal
+    title: "Split Vertex Deletion meets Vertex Cover: New fixed-parameter and exact exponential-time algorithms"
+    venue: "Information Processing Letters 113(5–6), pp. 179–182"
+    year: 2013
+    doi: "10.1016/j.ipl.2013.01.001"
+    open_access: false

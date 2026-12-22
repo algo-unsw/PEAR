@@ -1,0 +1,21 @@
+id: proper-interval-vertex-deletion--k--van-t-hof-villanger-2010
+problem: proper-interval-vertex-deletion
+proved_for: decision
+bound:
+  as_stated: "O(6^{k} k n^{6})"
+  notation: O
+  parameters: [k, n]
+properties:
+  randomized: false
+  space: { class: polynomial }
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: van-t-hof-villanger-2010
+  statements:
+    ipec: { statement: "Theorem 2" }
+  note: "Theorem 2: \"The Proper Interval Vertex Deletion problem can be solved in $O(6^k kn^6)$ time.\" Deterministic: branching on the forbidden induced subgraphs claw, net, tent, $C_4$, $C_5$, $C_6$, then a greedy linear-time algorithm on the resulting proper circular-arc components; polynomial space. Read in the IPEC 2010 version (author copy); the Algorithmica 2013 version not read."
+formal: { status: informal }
+status: valid

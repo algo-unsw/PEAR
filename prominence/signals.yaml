@@ -1,6 +1,6 @@
 # Prominence signals, fetched by `python -m pear prominence fetch` (src/pear/prominence.py).
 # Generated: edit prominence/queries.yaml instead, then refetch.
-as_of: '2026-12-11'
+as_of: '2026-12-22'
 problems:
   3-coloring:
     phrases:
@@ -1847,8 +1847,109 @@ problems:
     wikipedia_pageviews: 0
     wikipedia_mentions: 7
     stackexchange_questions: 12
+  bicluster-editing:
+    phrases:
+    - bicluster editing
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 25
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: 0
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  cograph-deletion:
+    phrases:
+    - cograph deletion
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 7
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: 0
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  cograph-editing:
+    phrases:
+    - cograph editing
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 13
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: 0
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  interval-vertex-deletion:
+    phrases:
+    - interval vertex deletion
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 14
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: 0
+    wikipedia_mentions: null
+    stackexchange_questions: 1
+  proper-interval-completion:
+    phrases:
+    - proper interval completion
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 12
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: 0
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  proper-interval-vertex-deletion:
+    phrases:
+    - proper interval vertex deletion
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 5
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: 0
+    wikipedia_mentions: 0
+    stackexchange_questions: 0
+  split-vertex-deletion:
+    phrases:
+    - split vertex deletion
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 15
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: 0
+    wikipedia_mentions: 0
+    stackexchange_questions: 0
+  trivially-perfect-completion:
+    phrases:
+    - trivially perfect completion
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 9
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: 0
+    wikipedia_mentions: null
+    stackexchange_questions: 0
 errors:
-- 429 https://www.googleapis.com/books/v1/volumes?q=%22directed+Hamiltonian+cycle%22&maxResults=1
-- 429 https://www.googleapis.com/books/v1/volumes?q=%22directed+Hamiltonian+circuit%22&maxResults=1
-- 429 https://www.googleapis.com/books/v1/volumes?q=%22counting+Hamiltonian+cycles%22&maxResults=1
-- 429 https://www.googleapis.com/books/v1/volumes?q=%22number+of+Hamiltonian+cycles%22&maxResults=1
+- 'TimeoutError: The read operation timed out https://openlibrary.org/search/inside.json?q=%22cograph+deletion%22'
+- 429 https://www.googleapis.com/books/v1/volumes?q=%22cograph+deletion%22&maxResults=1
+- 429 https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=%22cograph+deletion%22&srwhat=text&srinfo=totalhits&srlimit=1&format=json
+- 'TimeoutError: The read operation timed out https://openlibrary.org/search/inside.json?q=%22cograph+editing%22'
+- 429 https://www.googleapis.com/books/v1/volumes?q=%22cograph+editing%22&maxResults=1
+- 429 https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=%22cograph+editing%22&srwhat=text&srinfo=totalhits&srlimit=1&format=json
+- 'TimeoutError: The read operation timed out https://openlibrary.org/search/inside.json?q=%22interval+vertex+deletion%22'
+- 429 https://www.googleapis.com/books/v1/volumes?q=%22interval+vertex+deletion%22&maxResults=1
+- 429 https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=%22interval+vertex+deletion%22&srwhat=text&srinfo=totalhits&srlimit=1&format=json
+- 'TimeoutError: The read operation timed out https://openlibrary.org/search/inside.json?q=%22proper+interval+completion%22'
+- 429 https://www.googleapis.com/books/v1/volumes?q=%22proper+interval+completion%22&maxResults=1
+- 429 https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=%22proper+interval+completion%22&srwhat=text&srinfo=totalhits&srlimit=1&format=json
+- 'TimeoutError: The read operation timed out https://openlibrary.org/search/inside.json?q=%22proper+interval+vertex+deletion%22'
+- skipped openlibrary.org after 5 failures in a row
+- 429 https://www.googleapis.com/books/v1/volumes?q=%22proper+interval+vertex+deletion%22&maxResults=1
+- skipped www.googleapis.com after 5 failures in a row
+- 429 https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=%22trivially+perfect+completion%22&srwhat=text&srinfo=totalhits&srlimit=1&format=json

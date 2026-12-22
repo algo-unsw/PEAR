@@ -1,0 +1,24 @@
+id: cograph-deletion--n--white-ludwig-bocker-2017
+problem: cograph-deletion
+proved_for: optimisation
+bound:
+  as_stated: "O(3^{n} n)"
+  notation: O
+  parameters: [n]
+properties:
+  randomized: false
+  space:
+    class: exponential
+    bound: "O(2^{n})"
+    note: "Stated: $O(2^n)$ space (abstract and Section 2)."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: white-ludwig-bocker-2017
+  statements:
+    arxiv-v3: { statement: "Section 2" }
+  note: "Section 2 (titled \"An $O(3^n n)$-time and $O(2^n)$-space algorithm for weighted cograph editing, completion, and deletion problems\"): a dynamic program over vertex subsets for the edge-weighted editing problem, with simple modifications for completion and deletion; unweighted versions by unit weights. The abstract states $O(3^n n)$ time and $O(2^n)$ space. Deterministic. Read in arXiv version 3 (an unrefereed preprint)."
+formal: { status: informal }
+status: valid

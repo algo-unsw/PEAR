@@ -1,0 +1,40 @@
+id: proper-interval-vertex-deletion
+name: Proper Interval Vertex Deletion
+aliases: [Unit Interval Vertex Deletion, Proper Interval Deletion, PIVD]
+category: graphs
+complexity:
+  class: NP-complete
+  source:
+    paper: van-t-hof-villanger-2010
+    statements:
+      ipec: { statement: "Abstract and Section 1" }
+    note: "The abstract calls it \"the NP-complete problem Proper Interval Vertex Deletion\"; Section 1 attributes NP-hardness of vertex deletion to every nontrivial hereditary class to Lewis and Yannakakis. Membership in NP: proper interval graphs are recognised in linear time."
+objects:
+  n: number of vertices
+  m: number of edges
+  N: total encoding length of the input
+parameters:
+  k: { meaning: "the solution size: the integer $k$ in the input (decision, search), or the minimum number of vertices whose deletion leaves a proper interval graph (optimisation)" }
+constraints:
+  - { constraint: "k \\le n", because: "Every instance with $k \\ge n$ is a yes-instance ($S = V$), answered in polynomial time." }
+  - { constraint: "m \\le n(n - 1)/2", because: "A simple graph has at most $n(n-1)/2$ edges." }
+versions:
+  decision:
+    kind: decision
+    input: "A graph $G = (V, E)$ and an integer $k$."
+    question: "Is there a set $S \\subseteq V$ with $|S| \\le k$ such that $G - S$ is a proper interval graph (the intersection graph of intervals of the real line none of which properly contains another; equivalently, of unit intervals)?"
+  optimisation:
+    kind: optimisation
+    input: "A graph $G = (V, E)$."
+    goal: "Find the minimum size of a set $S \\subseteq V$ such that $G - S$ is a proper interval graph."
+  search:
+    kind: search
+    input: "A graph $G = (V, E)$ and an integer $k$."
+    goal: "Find a set $S \\subseteq V$ with $|S| \\le k$ such that $G - S$ is a proper interval graph, or report that none exists."
+default_version: decision
+shared_bounds:
+  - versions: [decision, optimisation, search]
+    because: "Binary search on $k$ and self-reducibility."
+related:
+  - { problem: interval-vertex-deletion, relation: variant }
+  - { problem: proper-interval-completion, relation: variant }

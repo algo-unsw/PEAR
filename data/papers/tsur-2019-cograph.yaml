@@ -1,0 +1,15 @@
+id: tsur-2019-cograph
+title: "Faster algorithms for cograph edge modification problems"
+authors: [Dekel Tsur]
+versions:
+  arxiv-v3:
+    kind: preprint
+    arxiv: "1908.01223v3"
+    year: 2019
+    open_access: true
+  journal:
+    kind: journal
+    venue: "Information Processing Letters 158, article 105946"
+    year: 2020
+    doi: "10.1016/j.ipl.2020.105946"
+    open_access: false

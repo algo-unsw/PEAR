@@ -1,0 +1,22 @@
+id: drange-fomin-pilipczuk-villanger-2013
+title: "Exploring Subexponential Parameterized Complexity of Completion Problems"
+authors: [Pål Grønås Drange, Fedor V. Fomin, Michał Pilipczuk, Yngve Villanger]
+versions:
+  arxiv-v2:
+    kind: preprint
+    arxiv: "1309.4022v2"
+    year: 2013
+    open_access: true
+  stacs:
+    kind: conference
+    venue: "31st International Symposium on Theoretical Aspects of Computer Science (STACS 2014), LIPIcs 25, pp. 288–299"
+    year: 2014
+    doi: "10.4230/LIPIcs.STACS.2014.288"
+    open_access: true
+  journal:
+    kind: journal
+    title: "Exploring the Subexponential Complexity of Completion Problems"
+    venue: "ACM Transactions on Computation Theory 7(4), article 14"
+    year: 2015
+    doi: "10.1145/2799640"
+    open_access: false
