@@ -1,0 +1,26 @@
+id: exact-cover--m--chen-jiang-zhu-2026
+problem: exact-cover
+proved_for: decision
+bound:
+  as_stated: '2^{O(m \log\log m / \sqrt{\log m})} N^{O(1)}'
+  notation: O
+  parameters: [m, N]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Stated: "in polynomial space".'
+  algebraic: true
+  fast_matrix_multiplication: false
+  constructive: false
+  quantum: false
+uses:
+- sharp-3-sat--n--openai-2026-lean
+source:
+  paper: chen-jiang-zhu-2026-xsat
+  statements:
+    arxiv-v1: { statement: 'Corollary 5.3 (Exact Cover): "For an Exact Cover instance of input length $L$ with $s$ indexed candidate sets, the number of exact covers can be computed deterministically in polynomial space and time $\mathrm{poly}(L+1)\, 2^{O(s \log\log(s+16)/\sqrt{\log(s+16)})}$. The decision problem has the same bound, without a restriction on the universe size or the number of incidences."', page: 14 }
+  note: 'Exact Cover is Exact-One Hitting Set on the transposed incidences (proof of Corollary 5.3), and Theorem 1.1 counts it through two 3-CNF counts on at most $2s$ variables with the fixed-width counting theorem of OpenAI, hence `uses`. Unrefereed preprint, read in arXiv v1.'
+formal:
+  status: informal
+status: valid

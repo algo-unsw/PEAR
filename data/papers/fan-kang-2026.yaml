@@ -1,0 +1,10 @@
+id: fan-kang-2026
+title: "Counting Hamiltonian Cycles and Perfect Matchings in $2^{n-\\Omega(n)}$ Time"
+authors: [Chenglin Fan, Mingyu Kang]
+identifiers: { dblp: null }
+versions:
+  arxiv-v2:
+    kind: preprint
+    arxiv: "2612.22254v2"
+    year: 2026
+    open_access: true

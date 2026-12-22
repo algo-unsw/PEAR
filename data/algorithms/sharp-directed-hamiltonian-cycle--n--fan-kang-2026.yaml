@@ -1,0 +1,24 @@
+id: sharp-directed-hamiltonian-cycle--n--fan-kang-2026
+problem: sharp-directed-hamiltonian-cycle
+proved_for: counting
+bound:
+  as_stated: '2^{n - \Omega(n)}'
+  notation: O
+  parameters: [n]
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Stated: "Both algorithms use exponential space" (Section 1, after Theorem 1).'
+  algebraic: true
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: fan-kang-2026
+  statements:
+    arxiv-v2: { statement: 'Theorem 1: "There are deterministic algorithms that count Hamiltonian cycles in $n$-vertex directed graphs and perfect matchings in $2n$-vertex undirected graphs in $2^{n-\Omega(n)}$ time. More generally, for an explicit integer matrix $A$ of binary input length $N$, the following bit bounds hold on a multitape Turing machine": $\mathrm{hc}(A)$ for $A \in \mathbb{Z}^{n \times n}$ in $2^{(1-\varepsilon_H)n}\,\mathrm{poly}(N)$ with $\varepsilon_H = 1/(10(2^{337}+37))$, and $\mathrm{haf}(A)$ for symmetric $A \in \mathbb{Z}^{2n \times 2n}$ in $2^{(1-\varepsilon_M)n}\,\mathrm{poly}(N)$ with $\varepsilon_M = 1/(10(2^{94}+10))$.', page: 2 }
+  note: 'The saving is $\varepsilon_H n$ with $\varepsilon_H = 1/(10(2^{337}+37))$. Improves the $\Omega(\sqrt{n})$ saving of Li (ICALP 2026). Unrefereed preprint, read in arXiv v2.'
+formal:
+  status: informal
+status: valid

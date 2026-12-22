@@ -1,0 +1,25 @@
+id: knapsack--t--seddighin-seddighin-2026
+problem: knapsack
+proved_for: optimisation
+bound:
+  as_stated: 'O(n + n t \log\log\log n / \log\log n)'
+  notation: O
+  parameters: [n, t]
+properties:
+  randomized: false
+  space:
+    class: exponential
+    bound: 'O(n + t)'
+    note: 'Stated: "The algorithm uses $O(n + t)$ words of memory" (Theorem 3.1): pseudo-polynomial, exponential in the input size. Reporting an optimal set uses $O(n + t + nt\log\log\log n/\log\log n)$ words.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: seddighin-seddighin-2026-knapsack
+  statements:
+    arxiv-v1: { statement: 'Theorem 3.1: "There is a deterministic algorithm that, given a knapsack instance with $n$ items and capacity $t$, computes OPT in time $O(n + nt\log\log\log n/\log\log n)$ on the word RAM with words of $\lambda \geq \log(n + t + 2)$ bits, provided that the total profit is smaller than $2^{\lambda/2}$. The algorithm uses $O(n + t)$ words of memory. Within the same running time, an optimal set of items can also be reported, using $O(n + t + nt\log\log\log n/\log\log n)$ words of memory."', page: 5 }
+  note: 'Word-RAM bound under the stated assumption that the total profit is below $2^{\lambda/2}$ (fits in half a word). The first improvement over Bellman''s $O(nt)$ that holds for every relation between $n$ and $t$ (Section 1). Unrefereed preprint, read in arXiv v1.'
+formal:
+  status: informal
+status: valid

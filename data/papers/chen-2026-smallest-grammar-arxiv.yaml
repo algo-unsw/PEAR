@@ -1,0 +1,10 @@
+id: chen-2026-smallest-grammar-arxiv
+title: "Exact Algorithms and Complexity of the Smallest Grammar Problem"
+authors: [Xiangle Chen]
+identifiers: { dblp: null }
+versions:
+  arxiv-v2:
+    kind: preprint
+    arxiv: "2610.32298v2"
+    year: 2026
+    open_access: true

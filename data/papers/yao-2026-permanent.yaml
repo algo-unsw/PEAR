@@ -1,0 +1,10 @@
+id: yao-2026-permanent
+title: "An $O^*(1.9845^n)$ Algorithm for the Permanent over Commutative Rings"
+authors: [Zhihao Yao]
+identifiers: { dblp: null }
+versions:
+  arxiv-v1:
+    kind: preprint
+    arxiv: "2612.20782v1"
+    year: 2026
+    open_access: true

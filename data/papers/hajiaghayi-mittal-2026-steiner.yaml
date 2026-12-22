@@ -1,0 +1,10 @@
+id: hajiaghayi-mittal-2026-steiner
+title: "Weighted Steiner Tree in Subexponential Time"
+authors: [MohammadTaghi Hajiaghayi, Danny Mittal]
+identifiers: { dblp: null }
+versions:
+  arxiv-v2:
+    kind: preprint
+    arxiv: "2612.02338v2"
+    year: 2026
+    open_access: true

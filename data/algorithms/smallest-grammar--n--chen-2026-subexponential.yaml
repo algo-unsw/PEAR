@@ -1,0 +1,24 @@
+id: smallest-grammar--n--chen-2026-subexponential
+problem: smallest-grammar
+proved_for: optimisation
+bound:
+  as_stated: '2^{O(n \log\log n / \sqrt{\log n})} n^{O(1)}'
+  notation: O
+  parameters: [n]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Stated: "in polynomial space" (Theorem 1.2).'
+  algebraic: true
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: chen-2026-smallest-grammar-arxiv
+  statements:
+    arxiv-v2: { statement: 'Theorem 1.2 (Uniform alphabet-sensitive algorithm): "Let $n \geq 2$, $2 \leq \sigma \leq n$, and $R = \log_\sigma n$. Using the Boolean tensor contraction theorem of OpenAI [7], SGP on strings over at most $\sigma$ symbols can be solved deterministically in polynomial space and time $n^{O(1)} 2^{O(n \log\log(n+2)/(\sqrt{R}\log(n+2)))}$. All constants are independent of $\sigma$." The abstract: "for arbitrary alphabets $2^{O(n \log\log n/\sqrt{\log n})}$, up to polynomial factors".', page: 2 }
+  note: 'Entered for arbitrary alphabets ($\sigma \le n$, so $R \ge 1$); for a fixed alphabet the exponent is $O(n \log\log n/(\log n)^{3/2})$, not entered as PEAR''s Smallest Grammar has no fixed-alphabet version. Rests on the Boolean tensor contraction theorem of OpenAI''s ETH preprint (paper `openai-2026-eth`), recorded in the note only, as for Wu–Wang. Unrefereed preprint, read in arXiv v2.'
+formal:
+  status: informal
+status: valid

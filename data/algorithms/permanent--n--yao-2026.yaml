@@ -1,0 +1,24 @@
+id: permanent--n--yao-2026
+problem: permanent
+proved_for: counting
+bound:
+  as_stated: 'O^*(2^{0.988737 n})'
+  notation: O*
+  parameters: [n]
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Stated for binary matrices: "in $O^*(2^{0.988737n})$ bit time and space" (Corollary 2); over rings the algorithm constructs and evaluates an algebraic branching program of that size (Theorem 1).'
+  algebraic: true
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: yao-2026-permanent
+  statements:
+    arxiv-v1: { statement: 'Theorem 1 (Uniform construction): "Given only the matrix order $n$, a deterministic algorithm constructs an elementary ABP of size $O^*(2^{0.988737n})$ in $O^*(2^{0.988737n})$ bit operations. The same program computes per $X$ for every $n \times n$ matrix $X$ over every commutative ring with identity. In particular, $O^*(2^{0.988737n})$ ring operations suffice." Corollary 2: the permanent of an $n \times n$ binary matrix "can be computed exactly and deterministically in $O^*(2^{0.988737n})$ bit time and space."', page: 2 }
+  note: '$2^{0.988737} \approx 1.984447 < 1.9845$. Builds on Curticapean''s dynamic program for the Binet–Minc identity (base $2 - 10^{-40}$), with three size cutoffs and budgets. A Lean formalization checks the main parameters (abstract; Section 7), not the whole algorithm. Unrefereed preprint, read in arXiv v1.'
+formal:
+  status: informal
+status: valid
