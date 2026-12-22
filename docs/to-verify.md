@@ -49,7 +49,7 @@ Shown in Details only, never in the Overview.
 - paper `yamano-shibuya-2026`: Faster Exact Algorithms for 3- and 4-Coloring: Deterministic Improvements and Further Randomized Speedups
 - paper `zamir-2026`: k-Coloring is Faster than Computing the Chromatic Number
 
-## 4. `TODO(verify)` markers (117)
+## 4. `TODO(verify)` markers (114)
 
 | Record | Field | Text |
 | --- | --- | --- |
@@ -79,9 +79,6 @@ Shown in Details only, never in the Overview.
 | `independent-dominating-set--n--bourgeois-escoffier-paschos-2009` | `source.note` | …edloff (arXiv 2010, DMTCS 2012); the paper itself compares with the $O^*(2^{0.441n})$ claimed in their WG 2006 version. TODO(verify): the statement in the journal version (DAM 2013), not opened. |
 | `independent-set--n--xiao-nagamochi-2013-max-degree-3` | `source.note` | Read in Kyoto University Technical Report 2012-002 (8 May 2012), 27 November 2026; the TCS 2013 version was not read (TODO(verify): its theorem number and constant; a later paper, arXiv 2205.08022, cites the journal bound as $O^*(1.083506^n… |
 | `independent-set--n--xiao-nagamochi-2017-max-degree-4` | `source.note` | … Report 2013-002 (8 April 2013), 27 November 2026; the Journal of Combinatorial Optimization 2017 version was not read (TODO(verify): its theorem number and constant; arXiv 2205.08022 cites the journal bound as $O^*(1.137595^n)$). Determini… |
-| `integer-linear-programming--n--augustino-chakrabarti-2026` | `source.note` | …ast $1-\delta$." The paper's main results are quantum; this classical corollary is the baseline. Error type not stated (TODO(verify)). Luo (arXiv:2612.22721v1, Section 1) states it for pure integer programming. Stored with $N^{O(1)}$ for $\… |
-| `integer-linear-programming--n--dadush-2012` | `source.note` | …ed, Chapter 5). Luo (arXiv:2612.22721v1, Section 1) cites it as $O(n)^n\mathrm{poly}(L)$ for mixed-integer programming. TODO(verify): Serge to confirm the reduction from the oracle setting and determinism. |
-| `integer-linear-programming--n--letwin-reis-rothvoss-2026` | `source.note` | …orem 1.1, a lattice point in a convex body given by a separation oracle). Error type not stated; recorded as two-sided (TODO(verify)). The AI-use statement says the last steps were found with OpenAI's Astra 6.3. Preprint (Hexagon, 13 Decemb… |
 | `integer-linear-programming--n--reis-rothvoss-2023` | `properties.space.note` | …ration in $2^{O(n)}$ time, Theorem 50, and lattice enumeration in subspaces) are not known to work in polynomial space. TODO(verify) by Serge. |
 | `k-cut--n--lokshtanov-saurabh-surianarayanan-2023` | `properties.space.note` | Not stated; educated guess: polynomial. The paper only notes that the enumeration in its Lemma 3 uses polynomial space; no dynamic programming over subsets or memoization was found in the text extraction. TODO(verify). |
 | `k-cut--n--lokshtanov-saurabh-surianarayanan-2023` | `source.note` | …bstract gives $\varepsilon > 10^{-50}$. The paper does not say explicitly whether the whole algorithm is deterministic; TODO(verify). |
