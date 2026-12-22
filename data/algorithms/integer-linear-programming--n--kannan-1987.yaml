@@ -1,0 +1,24 @@
+id: integer-linear-programming--n--kannan-1987
+problem: integer-linear-programming
+proved_for: decision
+bound:
+  as_stated: 'n^{O(n)} N^{O(1)}'
+  notation: O
+  parameters: [n, N]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated; educated guess: polynomial. The abstract describes a recursion that reduces an $n$-variable problem to $(2n)^{5i/2}$ problems in $n - i$ variables; such a search can be run depth-first. The paper was not read beyond its abstract.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: kannan-1987
+  statements:
+    journal: { statement: 'Abstract' }
+  note: 'Abstract: an algorithm for Integer Programming "whose running time depends on the number $n$ of variables as $n^{O(n)}$", by "reducing an $n$ variable problem to $(2n)^{5i/2}$ problems in $n - i$ variables". Luo (arXiv:2612.22721v1, Section 1) cites it as $n^{O(n)}\mathrm{poly}(L)$ for mixed-integer linear programming ([Kannan, p. 434]), which gives the $N^{O(1)}$ factor. Entered as the decision version; the abstract does not say whether the optimum is found.'
+formal:
+  status: informal
+status: valid

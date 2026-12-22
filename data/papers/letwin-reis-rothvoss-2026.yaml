@@ -1,0 +1,10 @@
+id: letwin-reis-rothvoss-2026
+title: "Integer Programming in Single-Exponential Time"
+authors: [Brayden Letwin, Victor Reis, Thomas Rothvoss]
+versions:
+  hexagon-v1:
+    kind: preprint
+    venue: "Hexagon preprint 2612.01564v1 (13 December 2026)"
+    year: 2026
+    url: https://hexagonmath.org/2612.01564
+    open_access: true

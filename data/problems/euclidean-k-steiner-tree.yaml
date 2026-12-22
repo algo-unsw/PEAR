@@ -1,0 +1,31 @@
+id: euclidean-k-steiner-tree
+name: Euclidean k-Steiner Tree
+aliases: [Euclidean Steiner Tree with k Steiner Points, Euclidean Steiner Minimal Tree, Discrete Euclidean k-Steiner Tree, Continuous Euclidean k-Steiner Tree]
+category: networks
+complexity:
+  class: NP-hard
+  source:
+    paper: garey-graham-johnson-1977
+    statements:
+      journal: { statement: "Abstract and Section 1", page: 835 }
+    confirmed_by: { by: Serge Gaspers, date: 2026-12-17 }
+    note: "Abstract: computing Steiner minimal trees for general planar point sets \"is inherently at least as difficult as any of the NP-complete problems\"; Section 1 (p. 837) proves NP-completeness of a discretized version (DESMT) for integer-coordinate points and notes that membership of the Euclidean problem in NP is unclear (irrational lengths). Read in the open copy on Ronald Graham's publication page. The $k$-Steiner version with $k$ in the input contains the unrestricted problem, since a Steiner minimal tree on $n$ terminals has at most $n - 2$ Steiner points. NP-hardness of the grid and discrete versions confirmed by Serge (17 December 2026); Bhore, Kisfaludi-Bak, Marx and Odak (arXiv:2612.24457v1, Theorem 1.5) prove W[1]-hardness in dimension $O(\\log n)$ only."
+objects:
+  n: "the number of input points: terminals (continuous version), or terminals and candidates (discrete version)"
+  N: total encoding length of the input
+parameters:
+  k: { meaning: "the Steiner-point budget: the integer $k$ in the input" }
+  L: { meaning: "the side length of the integer grid that contains the terminals (grid version)", poly_bounded: false }
+constraints: []
+versions:
+  grid:
+    kind: optimisation
+    input: "A set $P$ of $n$ points of the integer grid $\\{0, \\ldots, L\\}^2$ in the plane and an integer $k \\ge 1$."
+    goal: "Find a set $S \\subseteq \\mathbb{R}^2$ with $|S| \\le k$ that minimises the Euclidean length of a minimum spanning tree of $P \\cup S$."
+  discrete:
+    kind: optimisation
+    input: "For a dimension $d$ fixed by the problem (a constant, not part of the input or a parameter): a set $P \\subseteq \\mathbb{Q}^d$ of terminals and a set $Q \\subseteq \\mathbb{Q}^d$ of candidates, with fixed-point coordinates, $n = |P| + |Q|$, and an integer $k \\ge 0$."
+    goal: "Find a set $S \\subseteq Q$ with $|S| \\le k$ that minimises the Euclidean length of a minimum spanning tree of $P \\cup S$."
+default_version: grid
+related:
+  - { problem: steiner-tree, relation: variant }

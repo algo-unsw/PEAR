@@ -27,18 +27,35 @@ versions:
     kind: decision
     input: "A graph $G = (V, E)$ and an integer $k$."
     question: "Is there a tree decomposition of $G$ of width at most $k$, that is, a tree $T$ with a bag $B_t \\subseteq V$ for each node $t$ such that every vertex is in some bag, both endpoints of every edge are in a common bag, the nodes whose bags contain any given vertex form a connected subtree of $T$, and $\\max_t |B_t| - 1 \\le k$?"
+    generalises: [decision-planar]
   optimisation:
     kind: optimisation
     input: "A graph $G = (V, E)$."
     goal: "Find the minimum width $\\max_t |B_t| - 1$ of a tree decomposition of $G$, that is, a tree $T$ with a bag $B_t \\subseteq V$ for each node $t$ such that every vertex is in some bag, both endpoints of every edge are in a common bag, and the nodes whose bags contain any given vertex form a connected subtree of $T$."
+    generalises: [optimisation-planar]
   search:
     kind: search
     input: "A graph $G = (V, E)$ and an integer $k$."
     goal: "Find a tree decomposition of $G$ of width at most $k$, that is, a tree $T$ with a bag $B_t \\subseteq V$ for each node $t$ such that every vertex is in some bag, both endpoints of every edge are in a common bag, the nodes whose bags contain any given vertex form a connected subtree of $T$, and $\\max_t |B_t| - 1 \\le k$, or report that none exists."
+    generalises: [search-planar]
+  decision-planar:
+    kind: decision
+    input: "A planar graph $G = (V, E)$ and an integer $k$."
+    question: "Is there a tree decomposition of $G$ of width at most $k$?"
+  optimisation-planar:
+    kind: optimisation
+    input: "A planar graph $G = (V, E)$."
+    goal: "Find the treewidth of $G$, the minimum width of a tree decomposition of $G$."
+  search-planar:
+    kind: search
+    input: "A planar graph $G = (V, E)$ and an integer $k$."
+    goal: "Find a tree decomposition of $G$ of width at most $k$, or report that none exists."
 default_version: decision
 shared_bounds:
   - versions: [decision, optimisation, search]
     because: "Binary search on $k$ and self-reducibility."
+  - versions: [decision-planar, optimisation-planar]
+    because: "Binary search on $k$."
 related:
   - { problem: pathwidth, relation: variant }
   - { problem: treedepth, relation: variant }
