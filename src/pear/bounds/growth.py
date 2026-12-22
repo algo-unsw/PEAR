@@ -585,6 +585,12 @@ def _log_base_scale(node: Log) -> float:
 # --- factors: log2 of a factor's value ----------------------------------------
 
 
+def _contains_func(node: Node) -> bool:
+    from .expr import children
+
+    return isinstance(node, Func) or any(_contains_func(c) for c in children(node))
+
+
 class Unspecified(Exception):
     def __init__(self, var_names: set[str]):
         self.var_names = var_names
@@ -610,6 +616,10 @@ def log_growth(node: Node, upper: bool) -> Growth:
     if isinstance(node, Sqrt):
         return log_growth(node.arg, upper).scale(exact(Fraction(1, 2)))
     if isinstance(node, Pow):
+        if isinstance(node.base, Var) and _contains_func(node.exp):
+            # N^{f(k)}: unspecified like f(k), in k and the base's variable (bounds B3,
+            # extended 22 December 2026 for Lenstra's N^{f(n)})
+            raise Unspecified(variables(node))
         e = value_growth(node.exp, upper)
         base = _base_log(node.base, upper if e.all_nonnegative() else not upper)
         if not e.all_nonnegative() and not _is_constant(base):

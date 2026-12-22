@@ -63,3 +63,11 @@ def test_log_of_monomial_plus_constant():
         return compare(parse_bound(a, NSYMS), parse_bound(b, NSYMS), NCTX)
     assert cmp(r"2^{O(n)} (\log(2n))^{2n} N^{O(1)}", r"2^{O(n)} (\log n)^{2n} N^{O(1)}") == Relation.EQUAL
     assert cmp(r"2^{O(n)} (\log(2n))^{2n} N^{O(1)}", r"2^{O(n)} N^{O(1)}") == Relation.WORSE
+
+
+def test_power_with_unspecified_exponent_b3():
+    # bounds B3, extended 22 December 2026: N^{f(n)} is beaten by explicit bounds in n and N
+    def cmp(a, b):
+        return compare(parse_bound(a, NSYMS), parse_bound(b, NSYMS), NCTX)
+    assert cmp(r"N^{f(n)}", r"(\log n)^{O(n)} N^{O(1)}") == Relation.WORSE
+    assert cmp(r"n^{O(n)} N^{O(1)}", r"N^{f(n)}") == Relation.BETTER
