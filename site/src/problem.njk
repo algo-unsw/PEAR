@@ -160,6 +160,7 @@ eleventyComputed:
 <label><input type="checkbox" data-filter="constr"> constructive</label>
 <label><input type="checkbox" data-filter="nonalg"> non-algebraic</label>
 <label><input type="checkbox" data-filter="lean"> Lean-verified</label>
+<label title="Leaves out galactic algorithms, which are no better than brute force on any instance of practical size, and the bounds that rely on them."><input type="checkbox" data-filter="nongal"> non-galactic</label>
 <label><input type="checkbox" data-filter="derived" checked> include derived</label>
 </div>
 <div class="tablewrap">
@@ -168,9 +169,9 @@ eleventyComputed:
 <tbody>
 {%- for r in node.rows %}
 {%- set rid = v.id + "-" + r.id %}
-<tr data-row="{{ rid }}" data-group="{{ r.group }}"{% if not r.group_first %} class="cont"{% endif %} data-det="{{ r.properties.deterministic }}" data-poly="{{ r.properties.polynomial_space }}" data-constr="{{ r.properties.constructive }}" data-nonalg="{{ not r.properties.algebraic }}" data-lean="{{ r.properties.lean_verified }}" data-derived="{{ r.origin == 'derived' }}">
+<tr data-row="{{ rid }}" data-group="{{ r.group }}"{% if not r.group_first %} class="cont"{% endif %} data-det="{{ r.properties.deterministic }}" data-poly="{{ r.properties.polynomial_space }}" data-constr="{{ r.properties.constructive }}" data-nonalg="{{ not r.properties.algebraic }}" data-lean="{{ r.properties.lean_verified }}" data-nongal="{{ not r.properties.galactic }}" data-derived="{{ r.origin == 'derived' }}">
 <td><span class="gb">{{ r.param_tex | tex | safe }}</span></td>
-<td class="nowrap"><span class="gb">{{ bound(r) }}</span></td>
+<td class="nowrap"><span class="gb">{% if r.shown_practical %}<span data-practical="0">{{ bound(r) }}</span><span data-practical="1" hidden>{{ shownBound(r.shown_practical, r.hover_practical) }}</span>{% else %}{{ bound(r) }}{% endif %}</span></td>
 <td>{{ r.props.short }}</td>
 <td>{{ r.proved_for }}{% if r.proved_for_problem %} ({{ r.proved_for_problem }}){% endif %}</td>
 <td>{{ r.refs | refs | safe }}{% if r.statements.length %}, {{ r.statements | join("; ") | mathtext | safe }}{% endif %}{% for u in r.uses %}<span class="cellnote">uses the {% if not u.same %}<a href="{{ ('/problems/' + u.problem_id + '/') | url }}">{{ u.problem }}</a> {% endif %}result {{ u.refs | refs | safe }}{% if u.statements.length %}, {{ u.statements | join("; ") | mathtext | safe }}{% endif %}</span>{% endfor %}{% if r.source_note %}<br><button type="button" class="disclose small" aria-expanded="false" aria-controls="note-{{ rid }}">{{ tri | safe }}Note</button>{% endif %}</td>

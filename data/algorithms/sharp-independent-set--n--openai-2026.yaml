@@ -15,6 +15,8 @@ properties:
   algebraic: false
   fast_matrix_multiplication: false
   constructive: true
+  impractical_constants: 'No better than brute force on its first $2^{370}$ operations (Serge Gaspers, 22 December 2026).'
+  galactic: true
   quantum: false
 source:
   paper: openai-2026-eth

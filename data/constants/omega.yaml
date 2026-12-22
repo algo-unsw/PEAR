@@ -41,4 +41,10 @@ bounds:
     sources:
       - folklore: true
         note: "Each of the $n^2$ entries of the product needs at least one arithmetic operation."
+practical:
+  value: "2.7734"
+  sources:
+    - paper: karstadt-schwartz-2017
+      statements: { journal: { statement: "Section 1.1", page: 2 } }
+      note: "Section 1.1 of the journal version: among the fast matrix multiplication algorithms with a reasonably small base case, \"the fastest is Pan's $\\langle 44, 44, 44; 36133 \\rangle$-algorithm, with arithmetic complexity of $O(n^{\\omega_0})$ where $\\omega_0 = \\log_{44} 36133 < 2.7734$\". Chosen by Serge Gaspers on 22 December 2026 as the value non-galactic algorithms reach, used in Details when the reader ticks non-galactic. The same section gives Smirnov's $\\langle 6, 3, 3; 40 \\rangle$-algorithm ($\\omega_0 < 2.7743$), which has been implemented."
 review: { approved_by: Serge Gaspers, date: 2026-11-07 }

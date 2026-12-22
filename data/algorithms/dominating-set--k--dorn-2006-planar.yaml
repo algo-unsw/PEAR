@@ -11,6 +11,8 @@ properties:
   algebraic: true
   fast_matrix_multiplication: true
   constructive: true
+  impractical_constants: "The stated exponent uses $\\omega < 2.376$, which only galactic algorithms reach. (Serge Gaspers, 22 December 2026: fast matrix multiplication beyond the practical exponent is galactic.)"
+  galactic: true
   quantum: false
 source:
   paper: dorn-2006

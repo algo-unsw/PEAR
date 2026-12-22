@@ -1,0 +1,18 @@
+id: karstadt-schwartz-2017
+title: "Matrix Multiplication, a Little Faster"
+authors: [Elaye Karstadt, Oded Schwartz]
+identifiers: { dblp: null, openalex: null }
+versions:
+  conference:
+    kind: conference
+    venue: "Proceedings of the 29th ACM Symposium on Parallelism in Algorithms and Architectures (SPAA 2017), pp. 101–110"
+    year: 2017
+    doi: "10.1145/3087556.3087579"
+    open_access: false
+  journal:
+    kind: journal
+    venue: "Journal of the ACM 67(1), Article 1"
+    year: 2020
+    doi: "10.1145/3364504"
+    url: "https://www.cs.huji.ac.il/~odedsc/papers/JACM20-MatMul-a-Little-Faster.pdf"
+    open_access: true
