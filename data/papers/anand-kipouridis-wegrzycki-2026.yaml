@@ -1,0 +1,10 @@
+id: anand-kipouridis-wegrzycki-2026
+title: "Counting over Unbreakable Decompositions: A Single-Exponential Parameterized Algorithm for Minimum Bisection"
+authors: [Aditya Anand, Evangelos Kipouridis, Karol Węgrzycki]
+identifiers: { dblp: null }
+versions:
+  arxiv-v1:
+    kind: preprint
+    arxiv: "2611.08202v1"
+    year: 2026
+    open_access: true

@@ -1,0 +1,11 @@
+id: bansal-jacob-mandal-rai-raj-2026
+title: "Fast Parameterized Algorithms for Matching Cut and d-Cut"
+authors: [Ruchir Bansal, Dalu Jacob, Soumen Mandal, Ashutosh Rai, Navneet Raj]
+identifiers: { dblp: null }
+versions:
+  conference:
+    kind: conference
+    venue: "21st International Symposium on Parameterized and Exact Computation (IPEC 2026), LIPIcs 398, pp. 13:1–13:17"
+    year: 2026
+    doi: "10.4230/LIPIcs.IPEC.2026.13"
+    open_access: true

@@ -1,0 +1,10 @@
+id: koana-kumabe-nederlof-2026
+title: "Subexponential-Time Algorithms for k-Set Cover and Hamiltonicity via Containers"
+authors: [Tomohiro Koana, Soh Kumabe, Jesper Nederlof]
+identifiers: { dblp: null }
+versions:
+  arxiv-v2:
+    kind: preprint
+    arxiv: "2612.05927v2"
+    year: 2026
+    open_access: true

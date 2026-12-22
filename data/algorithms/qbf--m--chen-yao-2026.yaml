@@ -1,0 +1,24 @@
+id: qbf--m--chen-yao-2026
+problem: qbf
+proved_for: decision
+bound:
+  as_stated: 'O^*(1.685^{m})'
+  notation: O*
+  parameters: [m]
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Stated: "$O^*(1.685^m)$ time and space" (Theorem 1). Memoized search over states $(i, R)$ (Algorithm 1).'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: chen-yao-2026-qbf
+  statements:
+    arxiv-v1: { statement: 'Theorem 1 (page 2): "There exists an algorithm that returns the satisfiability of any QBF in deterministic $O^*(1.685^m)$ time and space."' }
+  note: 'Improves Williams''s $O(1.709^m)$ (SODA 2002). The bound is proved via Theorem 10 (time and space at most $\min\{T_1, T_2\}$ up to polynomial factors, from the minimum vertex cover of the prefix conflict graphs) and the binomial estimates of Lemma 11. Theorem 13 also gives $O^*(k^{vc})$ time and polynomial space for the size $vc$ of a minimum vertex cover of the global conflict graph, with clause width $k$ (not entered: PEAR has no such parameter). Unrefereed preprint, read in arXiv v1 (7 November 2026).'
+formal:
+  status: informal
+status: valid

@@ -1,0 +1,23 @@
+id: max-2-sat--p--iwata-oka-yoshida-2014
+problem: max-2-sat
+proved_for: decision
+bound:
+  as_stated: "O(4^{p} (n + m))"
+  notation: O
+  parameters: [p, n, m]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: "Not stated; educated guess: polynomial. A search tree of depth at most $2k$ over half-integral LP values, with network-flow updates of a linear-size network (Section 3); no memoization or tables found."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: iwata-oka-yoshida-2014
+  statements:
+    arxiv-v1: { statement: "Theorem 3 and Appendix A" }
+  note: "Theorem 3 (Section 1): BIP2 in $O(4^k(n + m))$ time; Example 3 (Appendix A) writes Almost 2-SAT as Binary BIP2 with a variable $x_v$ per variable and $z_C$ per clause, one constraint per clause; the introduction: \"Theorem 3 immediately implies linear-time FPT algorithms for Odd Cycle Transversal and Almost 2-SAT.\" Almost 2-SAT with $k$ deleted clauses is Max 2-SAT by $p = m - k$ (see `max-2-sat--p--lokshtanov-narayanaswamy-raman-ramanujan-saurabh-2012`). The paper also mentions Ramanujan and Saurabh's independent $O(4^k k^4 n)$ algorithm for Almost 2-SAT. Deterministic. Read in arXiv v1 (SODA 2014 version not read)."
+formal: { status: informal }
+status: valid

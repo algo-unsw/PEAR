@@ -5,6 +5,23 @@ type: polytime-deterministic
 calls: 1
 time: "O(n^{2})"
 parameter_map: { n: "n", m: "n (n - 1) / 2 - m", k: "n - k", d: "s - 1" }
+variants:
+  - id: s-2
+    note: "Fixed $s = 2$: the complement is an instance of Bounded-Degree Vertex Deletion with $d = s - 1 = 1$."
+    from: { problem: k-plex, version: decision-s-2 }
+    to: { problem: bounded-degree-vertex-deletion, version: decision-d-1 }
+    parameter_map: { n: "n", m: "n (n - 1) / 2 - m", k: "n - k" }
+    source:
+      folklore: true
+      note: "The same construction with $s = 2$ fixed (added at the literature search of 22 December 2026). Xiao, Lin, Dai and Zeng (AAAI 2017, Section 1) note that Maximum 2-Plex is solvable in $O^*(1.3656^n)$, citing Xiao and Kou (2016)."
+  - id: s-3
+    note: "Fixed $s = 3$: the complement is an instance of Bounded-Degree Vertex Deletion with $d = s - 1 = 2$."
+    from: { problem: k-plex, version: decision-s-3 }
+    to: { problem: bounded-degree-vertex-deletion, version: decision-d-2 }
+    parameter_map: { n: "n", m: "n (n - 1) / 2 - m", k: "n - k" }
+    source:
+      folklore: true
+      note: "The same construction with $s = 3$ fixed (added at the literature search of 22 December 2026)."
 source:
   paper: wang-zhou-luo-2023
   statements:

@@ -1,0 +1,19 @@
+id: iwata-oka-yoshida-2014
+title: Linear-Time FPT Algorithms via Network Flow
+authors:
+- Yoichi Iwata
+- Keigo Oka
+- Yuichi Yoshida
+identifiers: { dblp: conf/soda/IwataOY14 }
+versions:
+  arxiv-v1:
+    kind: preprint
+    year: 2013
+    arxiv: 1307.4927v1
+    open_access: true
+  conference:
+    kind: conference
+    venue: "25th Annual ACM-SIAM Symposium on Discrete Algorithms (SODA 2014), pp. 1749–1761"
+    year: 2014
+    doi: "10.1137/1.9781611973402.127"
+    open_access: false
