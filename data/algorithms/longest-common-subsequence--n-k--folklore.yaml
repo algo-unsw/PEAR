@@ -1,0 +1,23 @@
+id: longest-common-subsequence--n-k--folklore
+problem: longest-common-subsequence
+proved_for: optimisation
+bound:
+  as_stated: "O(k n^{k})"
+  notation: O
+  parameters: [k, n]
+properties:
+  randomized: false
+  space:
+    class: exponential
+    bound: "O(n^{k})"
+    note: "The dynamic programming table has one entry per tuple of prefix lengths."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  folklore: true
+  note: "Dynamic programming over all $(n+1)^k$ tuples of prefix lengths, each entry from its $k$ predecessors in $O(k)$ time. Abboud, Backurs and Vassilevska Williams (Section 1, arXiv version 2): \"A simple dynamic programming algorithm solves k-LCS in $O(n^k)$ time\" (for constant $k$; the factor $k$ is kept here as $k$ is part of the input). They show that an $O(n^{k-\\varepsilon})$ algorithm would refute SETH (SETH is claimed refuted; see CLAUDE.md rule 7)."
+  reference: { paper: abboud-backurs-vassilevska-williams-2015, version: arxiv-v2, statement: "Section 1" }
+formal: { status: informal }
+status: valid

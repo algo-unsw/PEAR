@@ -1,0 +1,30 @@
+id: sharp-2-sat
+name: "#2-SAT"
+aliases: ["#2SAT", "Counting 2-SAT", "Model counting for 2-CNF"]
+category: logic
+complexity:
+  class: "#P-complete"
+  source:
+    paper: valiant-1979
+    attested_by:
+      - "https://en.wikipedia.org/wiki/2-satisfiability"
+      - "https://arxiv.org/abs/2511.07337"
+      - "https://arxiv.org/abs/1403.1588"
+      - "https://dbai.tuwien.ac.at/staff/hecher/easy_sharp2sat.pdf"
+      - "https://theory.stanford.edu/~trevisan/cs278-08/lecture06.pdf"
+    note: "Wikipedia (2-satisfiability, section on counting): \"#2SAT is the problem of counting the number of satisfying assignments to a given 2-CNF formula. This counting problem is #P-complete\", citing Valiant (SIAM Journal on Computing 1979). arXiv 2511.07337v2 (Section 1): \"Valiant's classical theorem stating that #2-SAT is #P-complete\"; arXiv 1403.1588v2 (abstract): \"the classical problem #2-SAT\" is #P-complete. Bannach, Demaine, Gomez and Hecher (TU Wien author copy, abstract): \"The counting problem #2sat is complete for #P under Turing (many-call) reductions, which dates back to the seminal work by Valiant from 1979.\" Trevisan (Stanford CS278 lecture 6, 2008): counting the satisfying assignments of a 2CNF formula is #P-complete (under Turing reductions). Valiant's paper was not opened."
+objects:
+  n: number of variables
+  m: number of clauses
+  N: total encoding length of the input
+parameters: {}
+constraints:
+  - { constraint: "m \\le 4 n^{2}", because: "Up to duplicates, there are at most $(2n)^2$ clauses with at most two literals; duplicate clauses can be removed." }
+versions:
+  counting:
+    kind: counting
+    input: "A formula $\\varphi$ in conjunctive normal form over variables $x_1, \\dots, x_n$, with at most two literals per clause."
+    goal: "Find the number of assignments of the variables that satisfy every clause of $\\varphi$."
+default_version: counting
+related:
+  - { problem: sharp-3-sat, relation: variant }

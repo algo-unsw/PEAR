@@ -183,3 +183,31 @@ weighted-tardy-jobs-identical-machines:
   phrases: ["P||ΣwjUj", "weighted number of tardy jobs"]
   wikipedia: false
   why: "Scheduling problems are named by Graham notation."
+closest-string:
+  phrases: ["closest string problem", "closest string"]
+  wikipedia: Closest string
+longest-common-subsequence:
+  phrases: ["longest common subsequence"]
+  wikipedia: Longest common subsequence
+minimum-common-string-partition:
+  phrases: ["minimum common string partition"]
+  wikipedia: false
+  why: "No Wikipedia article."
+nonnegative-rank:
+  phrases: ["nonnegative rank", "nonnegative matrix factorization"]
+  wikipedia: Nonnegative rank (linear algebra)
+polynomial-systems-gf2:
+  phrases: ["polynomial systems over GF(2)", "multivariate quadratic equations"]
+  wikipedia: false
+  why: "No Wikipedia article of its own."
+sharp-2-sat:
+  phrases: ["#2-SAT", "#2SAT"]
+  wikipedia: 2-satisfiability
+  why: "Covered by the 2-satisfiability article."
+shortest-synchronizing-word:
+  phrases: ["shortest synchronizing word", "shortest reset word"]
+  wikipedia: Synchronizing word
+unique-label-cover:
+  phrases: ["unique label cover"]
+  wikipedia: Unique games conjecture
+  why: "Covered by the Unique games conjecture article."

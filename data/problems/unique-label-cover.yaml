@@ -1,0 +1,38 @@
+id: unique-label-cover
+name: Unique Label Cover
+aliases: [Unique Games (deletion version), ULC]
+category: graphs
+complexity:
+  class: NP-complete
+  source:
+    folklore: true
+    note: "NP-hard by the reduction from Odd Cycle Transversal: labels $\\Sigma = \\{0, 1\\}$ and the permutation $x \\mapsto 1 - x$ on every edge, so a vertex set whose deletion leaves a satisfiable instance is exactly an odd cycle transversal (vertex deletion); with edges, Edge Bipartization. Membership in NP: a labelling of the remaining graph is checked in polynomial time."
+objects:
+  n: number of vertices
+  m: number of edges
+  N: total encoding length of the input
+parameters:
+  k: { meaning: "the cost: the integer $k$ in the input (decision), or the minimum number of deleted vertices (resp. edges) (optimisation); $p$ in Iwata, Wahlström and Yoshida" }
+  s: { meaning: "the number of labels $|\\Sigma|$" }
+constraints:
+  - { constraint: "k \\le n", because: "Deleting all vertices leaves a satisfiable instance (vertex deletion); edge deletion has its own versions." }
+  - { constraint: "m \\le n(n - 1)/2", because: "A simple graph has at most $n(n-1)/2$ edges." }
+versions:
+  decision:
+    kind: decision
+    input: "A graph $G = (V, E)$, a finite label set $\\Sigma$, for each edge $uv$ (with an orientation) a permutation $\\pi_{uv}$ of $\\Sigma$, and an integer $k$."
+    question: "Is there a set $S \\subseteq V$ with $|S| \\le k$ and a labelling $\\varphi : V \\setminus S \\to \\Sigma$ with $\\varphi(u) = \\pi_{uv}(\\varphi(v))$ for every edge $uv$ of $G - S$?"
+  optimisation:
+    kind: optimisation
+    input: "A graph $G = (V, E)$, a finite label set $\\Sigma$, and for each edge $uv$ (with an orientation) a permutation $\\pi_{uv}$ of $\\Sigma$."
+    goal: "Find the minimum size of a set $S \\subseteq V$ such that some labelling $\\varphi : V \\setminus S \\to \\Sigma$ satisfies $\\varphi(u) = \\pi_{uv}(\\varphi(v))$ for every edge $uv$ of $G - S$."
+  edge-deletion:
+    kind: decision
+    input: "A graph $G = (V, E)$, a finite label set $\\Sigma$, for each edge $uv$ (with an orientation) a permutation $\\pi_{uv}$ of $\\Sigma$, and an integer $k$."
+    question: "Is there a set $F \\subseteq E$ with $|F| \\le k$ and a labelling $\\varphi : V \\to \\Sigma$ with $\\varphi(u) = \\pi_{uv}(\\varphi(v))$ for every edge $uv \\in E \\setminus F$?"
+default_version: decision
+shared_bounds:
+  - versions: [decision, optimisation]
+    because: "Binary search on $k$."
+related:
+  - { problem: odd-cycle-transversal, relation: variant }

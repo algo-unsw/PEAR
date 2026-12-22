@@ -1,0 +1,12 @@
+id: odd-cycle-transversal--to--unique-label-cover
+from: { problem: odd-cycle-transversal, version: decision }
+to: { problem: unique-label-cover, version: decision }
+type: polytime-deterministic
+calls: 1
+time: "O(n + m)"
+parameter_map: { n: "n", m: "m", k: "k", s: "2" }
+source:
+  folklore: true
+  note: "The same graph with labels $\\Sigma = \\{0, 1\\}$ and the permutation $x \\mapsto 1 - x$ on every edge: a labelling satisfies all remaining edges exactly when it is a proper 2-colouring, so the deletion sets are the odd cycle transversals."
+formal: { status: informal }
+status: valid

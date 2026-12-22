@@ -1,0 +1,34 @@
+id: minimum-common-string-partition
+name: Minimum Common String Partition
+aliases: [MCSP, Sequence Cover]
+category: miscellaneous
+complexity:
+  class: NP-complete
+  source:
+    paper: bulteau-komusiewicz-2013
+    statements:
+      arxiv-v2: { statement: "Section 1" }
+    note: "Section 1 (arXiv version 2): \"MCSP is NP-hard and APX-hard even when each letter occurs at most twice\", citing Goldstein, Kolman and Zheng (not opened). Membership in NP: a common partition is checked in polynomial time."
+objects:
+  n: length of each input string
+  N: total encoding length of the input
+parameters:
+  k: { meaning: "the partition size: the integer $k$ in the input (decision), or the minimum size of a common string partition (optimisation)" }
+  d: { meaning: "the maximum number of occurrences of a letter in either input string" }
+constraints:
+  - { constraint: "k \\le n", because: "Splitting into single letters is a common partition of size $n$ when one exists." }
+  - { constraint: "d \\le n", because: "A letter occurs at most $n$ times in a string of length $n$." }
+versions:
+  decision:
+    kind: decision
+    input: "Two strings $x$ and $y$ of length $n$ and an integer $k$."
+    question: "Can $x$ and $y$ be partitioned into substrings $x = x_1 \\cdots x_\\ell$ and $y = y_1 \\cdots y_\\ell$ with $\\ell \\le k$ such that $y_1, \\dots, y_\\ell$ is a permutation of $x_1, \\dots, x_\\ell$?"
+  optimisation:
+    kind: optimisation
+    input: "Two strings $x$ and $y$ of length $n$."
+    goal: "Find the minimum $\\ell$ such that $x = x_1 \\cdots x_\\ell$ and $y = y_1 \\cdots y_\\ell$ with $y_1, \\dots, y_\\ell$ a permutation of $x_1, \\dots, x_\\ell$, or report that none exists."
+default_version: decision
+shared_bounds:
+  - versions: [decision, optimisation]
+    because: "Binary search on $k \\le n$."
+related: []

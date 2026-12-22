@@ -1,0 +1,16 @@
+id: abboud-backurs-vassilevska-williams-2015
+title: "Quadratic-Time Hardness of LCS and other Sequence Similarity Measures"
+authors: [Amir Abboud, Arturs Backurs, Virginia Vassilevska Williams]
+versions:
+  arxiv-v2:
+    kind: preprint
+    arxiv: "1501.07053v2"
+    year: 2015
+    open_access: true
+  focs:
+    kind: conference
+    title: "Tight Hardness Results for LCS and Other Sequence Similarity Measures"
+    venue: "2015 IEEE 56th Annual Symposium on Foundations of Computer Science (FOCS 2015), pp. 59–78"
+    year: 2015
+    doi: "10.1109/FOCS.2015.14"
+    open_access: false
