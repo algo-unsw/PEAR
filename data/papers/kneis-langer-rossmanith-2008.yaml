@@ -1,0 +1,14 @@
+id: kneis-langer-rossmanith-2008
+title: "Improved Upper Bounds for Partial Vertex Cover"
+authors: [Joachim Kneis, Alexander Langer, Peter Rossmanith]
+versions:
+  author-copy:
+    kind: preprint
+    url: "https://tcs.rwth-aachen.de/users/langer/pub/partial-vc-wg08.pdf"
+    year: 2008
+    open_access: true
+  conference:
+    kind: conference
+    venue: "WG 2008"
+    year: 2008
+    open_access: false

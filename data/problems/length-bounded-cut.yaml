@@ -31,6 +31,10 @@ versions:
     kind: optimisation
     input: "A graph $G = (V, E)$, distinct vertices $s, t$, and an integer $L$."
     goal: "Find a minimum set $F \\subseteq E$ such that every $s$–$t$ path in $(V, E \\setminus F)$ has at least $L + 1$ edges."
+  decision-directed:
+    kind: decision
+    input: "A directed graph $D = (V, A)$, distinct vertices $s, t$, and integers $L$ and $k$."
+    question: "Is there a set $F \\subseteq A$ with $|F| \\le k$ such that every directed $s$–$t$ path in $(V, A \\setminus F)$ has at least $L + 1$ arcs?"
 default_version: optimisation
 shared_bounds:
   - versions: [decision, optimisation]

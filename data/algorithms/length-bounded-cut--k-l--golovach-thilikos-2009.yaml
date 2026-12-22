@@ -1,0 +1,23 @@
+id: length-bounded-cut--k-l--golovach-thilikos-2009
+problem: length-bounded-cut
+proved_for: decision-directed
+bound:
+  as_stated: "O(L^{k} m)"
+  notation: O
+  parameters: [k, L, m]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: "Not stated; educated guess: polynomial. A depth-$k$ branching algorithm with linear work per node; no tables were found."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: golovach-thilikos-2009
+  statements:
+    workshop: { statement: "Theorem 2" }
+  note: "Theorem 2: \"The BEDC$(k, l)$ problem can be solved by an FPT-algorithm that runs in $O(l^k \\cdot m)$ time\", BEDC being the directed edge version (Bounded Edge Directed $(s,t)$-Cut, Section 1), with $l = L$ here. Branching on the arcs of a shortest $s$–$t$ path of length at most $L$, one of which is in every cut. Deterministic. Read in the IWPEC 2009 version (hosted on the workshop's site); the Discrete Optimization 2011 version not read."
+formal: { status: informal }
+status: valid

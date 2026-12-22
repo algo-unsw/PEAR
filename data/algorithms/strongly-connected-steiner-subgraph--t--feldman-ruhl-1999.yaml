@@ -1,0 +1,24 @@
+id: strongly-connected-steiner-subgraph--t--feldman-ruhl-1999
+problem: strongly-connected-steiner-subgraph
+proved_for: optimisation
+bound:
+  as_stated: "(n + m)^{O(t)}"
+  notation: O
+  parameters: [t, n, m]
+properties:
+  randomized: false
+  space:
+    class: exponential
+    bound: "(n + m)^{O(t)}"
+    note: "Not stated; educated guess: $(n+m)^{O(t)}$, superpolynomial when $t$ grows. Shortest paths in a game graph whose vertices are tuples of $O(t)$ vertices of the input."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: feldman-ruhl-1999
+  statements:
+    conference: { statement: "Section 1; Section 6.3" }
+  note: "Section 1: \"We give an algorithm for $p$-SCSS that runs in time $O(mn^{2p-3} + n^{2p-2} \\log n)$, for any constant $p$\" ($p = t$ terminals), for the version minimising the number of vertices. Section 6.3: \"It is also easy to minimize the total edge weight in $H$. To do this, we make every vertex in $G$ have weight 0, and replace every edge $e$ by a new vertex having the weight of $e$\", which gives a graph with $n + m$ vertices and $2m$ arcs, so the arc version here takes $O(m (n+m)^{2t-3} + (n+m)^{2t-2} \\log(n+m))$ time for each constant $t$. Recorded as $(n+m)^{O(t)}$ because the theorem is stated for constant $p$ and its hidden constant may depend on $p$ (combination of the two statements made by PEAR). Token-game shortest paths. Deterministic. Read in the FOCS 1999 version (authors' page); the SIAM J. Comput. 2006 version not read."
+formal: { status: informal }
+status: valid

@@ -1,0 +1,23 @@
+id: planar-f-deletion--k--kim-langer-paul-reidl-rossmanith-sau-sikdar-2012
+problem: planar-f-deletion
+proved_for: decision
+bound:
+  as_stated: "2^{O(k)} n^{2}"
+  notation: O
+  parameters: [k, n]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: "Not stated; educated guess: polynomial. Branching (iterative compression) plus dynamic programming on protrusions of bounded treewidth, whose tables depend on the fixed family $F$ only; no tables exponential in $k$ were found."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: kim-langer-paul-reidl-rossmanith-sau-sikdar-2012
+  statements:
+    arxiv-v2: { statement: "Theorem II" }
+  note: "Theorem II: \"The parameterized Planar-F-Deletion problem can be solved in time $2^{O(k)} \\cdot n^2$\", for every fixed finite family $F$ containing a planar graph (not necessarily connected; Section 1 contrasts it with the $2^{O(k)} n \\log^2 n$ algorithm for connected families). Iterative compression with protrusion decompositions; the constant in $O(k)$ depends on $F$. Deterministic (no randomization was found). Read in arXiv version 2 (31 July 2012); the published versions not read."
+formal: { status: informal }
+status: valid

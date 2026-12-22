@@ -1,0 +1,23 @@
+id: partial-vertex-cover--t--kneis-langer-rossmanith-2008
+problem: partial-vertex-cover
+proved_for: decision
+bound:
+  as_stated: "O^*(1.396^{t})"
+  notation: O*
+  parameters: [t]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: "Not stated; educated guess: polynomial. A branching algorithm with polynomial work per node; no memoization or dynamic programming tables were found."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: kneis-langer-rossmanith-2008
+  statements:
+    author-copy: { statement: "Theorem 2" }
+  note: "Theorem 2: \"Partial Vertex Cover can be solved in at most $O^*(1.396^t)$ steps by Algorithm PVC\", $t$ the number of edges to cover. Branching on a vertex of maximum degree. Deterministic. Read in the authors' copy of the WG 2008 paper."
+formal: { status: informal }
+status: valid
