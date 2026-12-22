@@ -295,7 +295,7 @@ applies_to:
     universe: n
     budget: k
     setting:
-      statement: "Section 1 and Table 1 of arXiv v1 ($\\Pi$-Vertex Deletion)"
+      statement: "Section 1 and the problem definitions in the appendix of arXiv v1 ($\\Pi$-Vertex Deletion)"
       because: "Vertex deletion into split graphs, a hereditary class: $U_I = V(G)$ and $\\mathcal{F}_I$ is the family of sets $S$ of at most $k$ vertices with $G - S$ in the class. Added 22 December 2026 (pull request 61) and approved by Serge Gaspers the same day."
     extension:
       statement: "Section 1 of arXiv v1 ($\\Pi$-Vertex Deletion)"
