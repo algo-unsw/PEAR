@@ -1,0 +1,21 @@
+id: upper-irredundance--n--brankovic-et-al-2010-irredundance
+problem: upper-irredundance
+proved_for: optimisation
+bound:
+  as_stated: "O^*(1.96^{n})"
+  notation: O*
+  parameters: [n]
+properties:
+  randomized: false
+  space: { class: polynomial }
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: brankovic-et-al-2010-irredundance
+  statements:
+    arxiv-v1: { statement: "Corollary 4.8" }
+  note: "Corollary 4.8: \"$IR(G)$ can be computed in time $O^*(1.96^n)$\", by combining Theorem 4.7 with exhaustive testing of candidate sets up to size about $0.4 n$. Improves the $O^*(2^n)$ brute force. Deterministic, polynomial space. Read in arXiv version 1."
+formal: { status: informal }
+status: valid

@@ -1,0 +1,21 @@
+id: l21-labelling--n--junosza-szaniawski-rzazewski-2011
+problem: l21-labelling
+proved_for: optimisation
+bound:
+  as_stated: "O((9 + \\varepsilon)^{n})"
+  notation: O
+  parameters: [n]
+properties:
+  randomized: false
+  space: { class: polynomial }
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: junosza-szaniawski-rzazewski-2011
+  statements:
+    arxiv-v1: { statement: "Theorem 2" }
+  note: "Theorem 2: \"For a graph $G$ on $n$ vertices $\\lambda(G)$ can be found in the time $O((9 + \\epsilon)^n)$ and polynomial space, where $\\epsilon$ is an arbitrarily small positive constant.\" The first $O(c^n)$ polynomial-space algorithm; faster exponential-space algorithms exist, the best cited being $O^*(2.6488^n)$ (Junosza-Szaniawski, Kratochvíl, Liedloff, Rossmanith and Rzążewski, TAMC 2011, doi 10.1007/978-3-642-20877-5_9; not opened, not entered). Deterministic. Read in arXiv version 1."
+formal: { status: informal }
+status: valid

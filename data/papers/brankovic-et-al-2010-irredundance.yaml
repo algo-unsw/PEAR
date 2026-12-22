@@ -1,0 +1,23 @@
+id: brankovic-et-al-2010-irredundance
+title: "Breaking the 2^n-Barrier for Irredundance: A Parameterized Route to Solving Exact Puzzles"
+authors: [Ljiljana Brankovic, Henning Fernau, Joachim Kneis, Dieter Kratsch, Alexander Langer, Mathieu Liedloff, Daniel Raible, Peter Rossmanith]
+versions:
+  arxiv-v1:
+    kind: preprint
+    arxiv: "0909.4224v1"
+    year: 2009
+    open_access: true
+  ciac:
+    kind: conference
+    title: "A Parameterized Route to Exact Puzzles: Breaking the 2^n-Barrier for Irredundance"
+    venue: "Algorithms and Complexity (CIAC 2010), LNCS 6078, pp. 311–322"
+    year: 2010
+    doi: "10.1007/978-3-642-13073-1_28"
+    open_access: false
+  journal:
+    kind: journal
+    title: "Breaking the 2^n-barrier for Irredundance: Two lines of attack"
+    venue: "Journal of Discrete Algorithms 9(3), pp. 214–230"
+    year: 2011
+    doi: "10.1016/j.jda.2011.03.002"
+    open_access: false

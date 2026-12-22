@@ -1,0 +1,23 @@
+id: node-kayles--vc--kobayashi-2020-node-kayles
+problem: node-kayles
+proved_for: decision
+bound:
+  as_stated: "3^{vc} n^{O(1)}"
+  notation: O
+  parameters: [vc, n]
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: "Not stated; educated guess: exponential. The algorithm is the dynamic program of Bodlaender, Kratsch and Timmer that computes and stores the nimber of every K-set, so its table has $\\kappa(G)$ entries."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: kobayashi-2020-node-kayles
+  statements:
+    arxiv-v2: { statement: "Theorem 6 with Lemma 3" }
+  note: "Section 1: Node Kayles \"can be solved in $3^{\\tau(G)} n^{O(1)}$ time\", $\\tau(G)$ the vertex cover number. Theorem 6 bounds the number of K-sets, $\\kappa(G) \\le 3^{\\tau(G)} + |V| - \\tau(G) - 2^{\\tau(G)}$, and Lemma 3 (Bodlaender, Kratsch and Timmer) solves Node Kayles in $\\kappa(G) n^{O(1)}$ time. Deterministic. Read in arXiv version 2 (no published version found)."
+formal: { status: informal }
+status: valid

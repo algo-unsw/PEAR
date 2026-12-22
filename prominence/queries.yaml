@@ -124,3 +124,31 @@ trivially-perfect-completion:
   phrases: ["trivially perfect completion"]
   wikipedia: false
   why: "No Wikipedia article."
+branchwidth:
+  phrases: ["branchwidth", "branch-width"]
+  wikipedia: Branch-decomposition
+  why: "The Wikipedia article is titled Branch-decomposition."
+dominating-clique:
+  phrases: ["dominating clique"]
+  wikipedia: false
+  why: "No Wikipedia article."
+l21-labelling:
+  phrases: ["L(2,1)-labeling", "L(2,1)-labelling"]
+  wikipedia: false
+  why: "No Wikipedia article of its own."
+lower-irredundance:
+  phrases: ["lower irredundance", "irredundance number"]
+  wikipedia: false
+  why: "No Wikipedia article."
+node-kayles:
+  phrases: ["node kayles"]
+  wikipedia: Kayles
+  why: "Covered by the Kayles article."
+strongly-connected-steiner-subgraph:
+  phrases: ["strongly connected steiner subgraph"]
+  wikipedia: false
+  why: "No Wikipedia article."
+upper-irredundance:
+  phrases: ["upper irredundance", "irredundance number"]
+  wikipedia: false
+  why: "No Wikipedia article."

@@ -1,0 +1,23 @@
+id: branchwidth--n--kaneda-kobayashi-tamaki-2026
+problem: branchwidth
+proved_for: optimisation
+bound:
+  as_stated: "O(3.293^{n})"
+  notation: O
+  parameters: [n]
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: "Not stated; educated guess: exponential. Algorithm 1 is a dynamic program over vertex sets (families of blocks $F_k(G, j)$) stored in tables."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: kaneda-kobayashi-tamaki-2026
+  statements:
+    arxiv-v1: { statement: "Theorem 2 (Theorem 27)" }
+  note: "Theorem 2: \"The branchwidth of an $n$-vertex graph can be computed in time $O(3.293^n)$.\" Improves $O((2\\sqrt{3})^n) \\subseteq O(3.4652^n)$ of Fomin, Mazoit and Todinca (Discrete Applied Mathematics 2009; as cited in Section 1, not opened, not entered). Deterministic. Read in arXiv version 1 (an unrefereed preprint)."
+formal: { status: informal }
+status: valid

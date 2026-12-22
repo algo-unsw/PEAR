@@ -1,0 +1,37 @@
+id: dominating-clique
+name: Dominating Clique
+aliases: [Minimum Dominating Clique, Maximum Dominating Clique, Existing Dominating Clique]
+category: graphs
+complexity:
+  class: NP-complete
+  source:
+    paper: bourgeois-della-croce-escoffier-paschos-2009
+    statements:
+      report: { statement: "Section 1" }
+    note: "Section 1 (LAMSADE report): \"Determining whether there exists a dominating clique or not is known to be NP-hard\", citing Garey and Johnson (1979; not opened), \"and so are the two related problems min dominating clique and max dominating clique\". Membership in NP: a dominating clique is checked in polynomial time."
+objects:
+  n: number of vertices
+  m: number of edges
+  N: total encoding length of the input
+parameters: {}
+constraints:
+  - { constraint: "m \\le n(n - 1)/2", because: "A simple graph has at most $n(n-1)/2$ edges." }
+versions:
+  decision:
+    kind: decision
+    input: "A graph $G = (V, E)$."
+    question: "Does $G$ have a dominating clique, that is, a clique $C \\subseteq V$ such that every vertex of $V \\setminus C$ has a neighbour in $C$?"
+  optimisation:
+    kind: optimisation
+    input: "A graph $G = (V, E)$."
+    goal: "Find a dominating clique of $G$ of minimum size, or report that none exists."
+    generalises: [decision]
+  maximum:
+    kind: optimisation
+    input: "A graph $G = (V, E)$."
+    goal: "Find a dominating clique of $G$ of maximum size, or report that none exists."
+    generalises: [decision]
+default_version: optimisation
+related:
+  - { problem: dominating-set, relation: variant }
+  - { problem: clique, relation: variant }

@@ -1,0 +1,21 @@
+id: lower-irredundance--kd--brankovic-et-al-2010-irredundance
+problem: lower-irredundance
+proved_for: decision
+bound:
+  as_stated: "O^*(3.841^{kd})"
+  notation: O*
+  parameters: [kd]
+properties:
+  randomized: false
+  space: { class: polynomial }
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: brankovic-et-al-2010-irredundance
+  statements:
+    arxiv-v1: { statement: "Theorem 3.5" }
+  note: "Theorem 3.5: \"Co-MaxIR and exact Co-MinMaxIR can be solved in time $O^*(3.841^k)$\", where exact Co-MinMaxIR asks whether $ir(G) = n - k$ (Section 1). Deciding $ir(G) \\le n - kd$ runs it for each value up to $kd$, a polynomial factor. Deterministic branching, polynomial space. Read in arXiv version 1."
+formal: { status: informal }
+status: valid

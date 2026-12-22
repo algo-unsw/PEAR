@@ -1,0 +1,21 @@
+id: dominating-clique--n--bourgeois-della-croce-escoffier-paschos-2009-maximum
+problem: dominating-clique
+proved_for: maximum
+bound:
+  as_stated: "O^*(2^{2n/5})"
+  notation: O*
+  parameters: [n]
+properties:
+  randomized: false
+  space: { class: polynomial }
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: bourgeois-della-croce-escoffier-paschos-2009
+  statements:
+    report: { statement: "Proposition 3" }
+  note: "Proposition 3: \"Algorithm MDC computes a maximum-size dominating clique, if any, with running time $O^*(2^{2n/5})$. This bound is tight.\" ($2^{2/5} < 1.3196$.) Polynomial space (Section 1). Deterministic branching. Read in the LAMSADE report (September 2009); the ISAAC 2009 and Theoretical Computer Science 2012 versions not read."
+formal: { status: informal }
+status: valid

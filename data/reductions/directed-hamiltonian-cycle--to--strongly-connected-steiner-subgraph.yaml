@@ -1,0 +1,14 @@
+id: directed-hamiltonian-cycle--to--strongly-connected-steiner-subgraph
+from: { problem: directed-hamiltonian-cycle, version: decision }
+to: { problem: strongly-connected-steiner-subgraph, version: decision }
+type: polytime-deterministic
+calls: 1
+time: "O(n + m)"
+parameter_map: { n: "n", m: "m", t: "n", k: "n" }
+source:
+  paper: jabal-ameli-koana-nederlof-wang-2026
+  statements:
+    arxiv-v1: { statement: "Section 1 (Exact Exponential Time Algorithm)" }
+  note: "Section 1: \"SCSS generalizes the problem of detecting a Hamiltonian cycle in a directed graph.\" The instance is $(D, T = V, k = n)$: a strongly connected spanning set of at most $n$ arcs gives every vertex in- and out-degree at least 1, so exactly 1, and is a single cycle through all vertices; conversely a Hamiltonian cycle has $n$ arcs."
+formal: { status: informal }
+status: valid

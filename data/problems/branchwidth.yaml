@@ -1,0 +1,45 @@
+id: branchwidth
+name: Branchwidth
+aliases: [Branch-Width]
+category: graphs
+complexity:
+  class: NP-complete
+  source:
+    paper: kaneda-kobayashi-tamaki-2026
+    statements:
+      arxiv-v1: { statement: "Section 1 (Related work)" }
+    note: "Section 1 (arXiv version 1): \"computing the branchwidth of a graph is known to be NP-hard\", citing Seymour and Thomas (Call routing and the ratcatcher, Combinatorica 1994; not opened). Membership in NP: a branch decomposition of width at most $k$ is a certificate checked in polynomial time."
+objects:
+  n: number of vertices
+  m: number of edges
+  N: total encoding length of the input
+parameters:
+  k: { meaning: "the width: the integer $k$ in the input (decision, search), or the branchwidth of $G$ (optimisation)" }
+constraints:
+  - { constraint: "k \\le n", because: "The branchwidth of a graph is at most its number of vertices (every middle set is a set of vertices)." }
+  - { constraint: "m \\le n(n - 1)/2", because: "A simple graph has at most $n(n-1)/2$ edges." }
+versions:
+  decision:
+    kind: decision
+    input: "A graph $G = (V, E)$ and an integer $k$."
+    question: "Is there a branch decomposition of $G$ of width at most $k$, that is, a tree $T$ whose internal nodes have degree 3 together with a bijection from $E$ to the leaves of $T$, such that for every edge $e$ of $T$ the number of vertices incident both to an edge of $G$ on one side of $e$ and to an edge of $G$ on the other side is at most $k$?"
+  optimisation:
+    kind: optimisation
+    input: "A graph $G = (V, E)$."
+    goal: "Find the branchwidth of $G$: the minimum, over branch decompositions of $G$ (a tree $T$ whose internal nodes have degree 3 with a bijection from $E$ to its leaves), of the largest number, over edges $e$ of $T$, of vertices incident to edges of $G$ on both sides of $e$."
+  search:
+    kind: search
+    input: "A graph $G = (V, E)$ and an integer $k$."
+    goal: "Find a branch decomposition of $G$ of width at most $k$, or report that none exists."
+  hypergraph:
+    kind: optimisation
+    input: "A hypergraph $H = (V, E)$."
+    goal: "Find the branchwidth of $H$, defined as for graphs with hyperedges in place of edges: a vertex is in the middle set of a tree edge if it lies in hyperedges on both sides."
+    generalises: [optimisation]
+default_version: optimisation
+shared_bounds:
+  - versions: [decision, optimisation, search]
+    because: "Binary search on $k$; the algorithms that compute the width also construct a decomposition."
+related:
+  - { problem: treewidth, relation: variant }
+  - { problem: pathwidth, relation: variant }
