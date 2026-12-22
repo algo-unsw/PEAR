@@ -1935,7 +1935,462 @@ problems:
     wikipedia_pageviews: 0
     wikipedia_mentions: null
     stackexchange_questions: 0
+  branchwidth:
+    phrases:
+    - branchwidth
+    - branch-width
+    wikipedia_title: Branch-decomposition
+    wikipedia_section: null
+    openalex_works: 428
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: 2238
+    wikipedia_mentions: 23
+    stackexchange_questions: 6
+  closest-string:
+    phrases:
+    - closest string problem
+    - closest string
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 141
+    openlibrary_books: 46
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 3
+  cops-and-robbers:
+    phrases:
+    - cops and robbers
+    - cop number
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 433
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 9
+  dominating-clique:
+    phrases:
+    - dominating clique
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 62
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: 0
+    wikipedia_mentions: null
+    stackexchange_questions: 2
+  equal-subset-sum:
+    phrases:
+    - equal subset sum
+    - equal-subset-sum
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 15
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 4
+  geodetic-set:
+    phrases:
+    - geodetic set
+    - geodetic number
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 287
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: 0
+    wikipedia_mentions: null
+    stackexchange_questions: 1
+  hybridization-number:
+    phrases:
+    - hybridization number
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 61
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: 0
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  integer-quadratic-programming:
+    phrases:
+    - integer quadratic programming
+    - mixed-integer quadratic programming
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 1816
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: 0
+    wikipedia_mentions: null
+    stackexchange_questions: 18
+  kemeny-rank-aggregation:
+    phrases:
+    - kemeny rank aggregation
+    - kemeny ranking
+    - kemeny score
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 46
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  l21-labelling:
+    phrases:
+    - L(2,1)-labeling
+    - L(2,1)-labelling
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 217
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: 0
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  length-bounded-cut:
+    phrases:
+    - length-bounded cut
+    - length bounded cut
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 20
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: 0
+    wikipedia_mentions: null
+    stackexchange_questions: 1
+  long-directed-cycle:
+    phrases:
+    - long directed cycle
+    - longest cycle problem
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 25
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: 0
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  longest-common-subsequence:
+    phrases:
+    - longest common subsequence
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 2099
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 54
+  lower-irredundance:
+    phrases:
+    - lower irredundance
+    - irredundance number
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 92
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: 0
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  makespan-uniform-machines:
+    phrases:
+    - makespan uniform machines
+    - Q||Cmax
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 0
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: 0
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  maximum-agreement-forest:
+    phrases:
+    - maximum agreement forest
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 79
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: 0
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  minimum-common-string-partition:
+    phrases:
+    - minimum common string partition
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 52
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: 0
+    wikipedia_mentions: null
+    stackexchange_questions: 1
+  mixed-chinese-postman:
+    phrases:
+    - mixed chinese postman
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 32
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  node-kayles:
+    phrases:
+    - node kayles
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 29
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 4
+  nonnegative-rank:
+    phrases:
+    - nonnegative rank
+    - nonnegative matrix factorization
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 5453
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 4
+  partial-vertex-cover:
+    phrases:
+    - partial vertex cover
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 72
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: 0
+    wikipedia_mentions: null
+    stackexchange_questions: 2
+  permutation-pattern-matching:
+    phrases:
+    - permutation pattern matching
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 27
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 1
+  planar-f-deletion:
+    phrases:
+    - planar F-deletion
+    - F-deletion
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 69
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: 0
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  point-line-cover:
+    phrases:
+    - point line cover
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 11
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: 0
+    wikipedia_mentions: null
+    stackexchange_questions: 1
+  polynomial-systems-gf2:
+    phrases:
+    - polynomial systems over GF(2)
+    - multivariate quadratic equations
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 133
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: 0
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  sharp-2-sat:
+    phrases:
+    - '#2-SAT'
+    - '#2SAT'
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 903
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 173
+  shortest-common-superstring:
+    phrases:
+    - shortest common superstring
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 121
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 5
+  shortest-synchronizing-word:
+    phrases:
+    - shortest synchronizing word
+    - shortest reset word
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 27
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 1
+  single-machine-precedence-total-completion-time:
+    phrases:
+    - 1|prec|ΣCj
+    - precedence constraints total completion time single machine
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 32658936
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: 0
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  strongly-connected-steiner-subgraph:
+    phrases:
+    - strongly connected steiner subgraph
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 24
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: 0
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  test-cover:
+    phrases:
+    - test cover problem
+    - minimum test set
+    - minimum test collection
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 61
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: 0
+    wikipedia_mentions: null
+    stackexchange_questions: 1
+  unique-label-cover:
+    phrases:
+    - unique label cover
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 16
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 2
+  unit-job-precedence-makespan:
+    phrases:
+    - precedence constrained scheduling
+    - P|prec,pj=1|Cmax
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 14327350
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: 0
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  upper-irredundance:
+    phrases:
+    - upper irredundance
+    - irredundance number
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 92
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: 0
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  vertex-integrity:
+    phrases:
+    - vertex integrity
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 67
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: 0
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  weighted-completion-time-identical-machines:
+    phrases:
+    - P||ΣwjCj
+    - weighted completion time identical machines
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 0
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: 0
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  weighted-tardy-jobs-identical-machines:
+    phrases:
+    - P||ΣwjUj
+    - weighted number of tardy jobs
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 215
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: 0
+    wikipedia_mentions: null
+    stackexchange_questions: 0
 errors:
-- 'URLError: <urlopen error [Errno 104] Connection reset by peer> https://openlibrary.org/search/inside.json?q=%22bicluster+editing%22'
-- 429 https://www.googleapis.com/books/v1/volumes?q=%22bicluster+editing%22&maxResults=1
-- 429 https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=%22bicluster+editing%22&srwhat=text&srinfo=totalhits&srlimit=1&format=json
+- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Branch-decomposition&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
+- 'TimeoutError: The read operation timed out https://openlibrary.org/search/inside.json?q=%22branchwidth%22'
+- 'TimeoutError: The read operation timed out https://openlibrary.org/search/inside.json?q=%22branch-width%22'
+- 429 https://www.googleapis.com/books/v1/volumes?q=%22branchwidth%22&maxResults=1
+- 429 https://www.googleapis.com/books/v1/volumes?q=%22branch-width%22&maxResults=1
+- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Closest+string&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
+- 429 https://en.wikipedia.org/w/api.php?action=query&titles=closest+string&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
+- 'TimeoutError: The read operation timed out https://openlibrary.org/search/inside.json?q=%22closest+string+problem%22'
+- 429 https://www.googleapis.com/books/v1/volumes?q=%22closest+string+problem%22&maxResults=1
+- 429 https://www.googleapis.com/books/v1/volumes?q=%22closest+string%22&maxResults=1
+- 429 https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=%22closest+string+problem%22&srwhat=text&srinfo=totalhits&srlimit=1&format=json
+- 429 https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=%22closest+string%22&srwhat=text&srinfo=totalhits&srlimit=1&format=json
+- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Cop+number&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
+- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Cops+and+Robbers&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
+- skipped en.wikipedia.org after 5 failures in a row
+- 'URLError: <urlopen error [Errno 104] Connection reset by peer> https://openlibrary.org/search/inside.json?q=%22cops+and+robbers%22'
+- 'TimeoutError: The read operation timed out https://openlibrary.org/search/inside.json?q=%22cop+number%22'
+- 429 https://www.googleapis.com/books/v1/volumes?q=%22cops+and+robbers%22&maxResults=1
+- skipped www.googleapis.com after 5 failures in a row
+- 'TimeoutError: The read operation timed out https://openlibrary.org/search/inside.json?q=%22dominating+clique%22'
+- 'TimeoutError: The read operation timed out https://openlibrary.org/search/inside.json?q=%22equal+subset+sum%22'
+- 'TimeoutError: The read operation timed out https://openlibrary.org/search/inside.json?q=%22equal-subset-sum%22'
+- skipped openlibrary.org after 5 failures in a row
+- 400 https://api.openalex.org/works?filter=title_and_abstract.search:%22Q%7C%7CCmax%22&per-page=1
+- 400 https://api.openalex.org/works?filter=title_and_abstract.search:%22P%7C%7C%CE%A3wjCj%22&per-page=1
+- 400 https://api.openalex.org/works?filter=title_and_abstract.search:%22P%7C%7C%CE%A3wjUj%22&per-page=1

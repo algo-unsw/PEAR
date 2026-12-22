@@ -1,0 +1,23 @@
+id: maximum-agreement-forest--k--whidden-beiko-zeh-2013
+problem: maximum-agreement-forest
+proved_for: decision
+bound:
+  as_stated: "O(2.42^{k} n)"
+  notation: O
+  parameters: [k, n]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: "Not stated; educated guess: polynomial. Depth-bounded search trees with polynomial work per node; no memoization or dynamic programming tables were found."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: whidden-beiko-zeh-2013
+  statements:
+    arxiv-v2: { statement: "Theorem 3.1" }
+  note: "Theorem 3.1: \"For two rooted X-trees $T_1$ and $T_2$ and a parameter $k$, it takes $O((1 + \\sqrt{2})^k n) = O(2.42^k n)$ time to decide whether $e(T_1, T_2, T_2) \\le k$\", $e$ the number of components of a maximum agreement forest minus one (the rooted SPR distance). Depth-bounded search. Deterministic. Read in arXiv version 2 (2 May 2013)."
+formal: { status: informal }
+status: valid

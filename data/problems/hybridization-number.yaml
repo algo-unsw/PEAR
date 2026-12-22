@@ -21,6 +21,11 @@ versions:
     kind: decision
     input: "Two rooted phylogenetic trees $T_1, T_2$ (not necessarily binary) on the same set $X$ of $n$ taxa and an integer $k$."
     question: "Is there a rooted phylogenetic network $N$ on $X$ that displays $T_1$ and $T_2$ with reticulation number $r(N) = \\sum_{v : d^-(v) \\ge 2} (d^-(v) - 1) \\le k$?"
+    generalises: [decision-binary]
+  decision-binary:
+    kind: decision
+    input: "Two rooted binary phylogenetic trees $T_1, T_2$ on the same set $X$ of $n$ taxa and an integer $k$."
+    question: "Is there a rooted phylogenetic network $N$ on $X$ that displays $T_1$ and $T_2$ with reticulation number $r(N) = \\sum_{v : d^-(v) \\ge 2} (d^-(v) - 1) \\le k$?"
   optimisation:
     kind: optimisation
     input: "Two rooted phylogenetic trees $T_1, T_2$ (not necessarily binary) on the same set $X$ of $n$ taxa."

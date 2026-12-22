@@ -176,11 +176,11 @@ unit-job-precedence-makespan:
   wikipedia: false
   why: "Scheduling problems are named by Graham notation."
 weighted-completion-time-identical-machines:
-  phrases: ["P||ΣwjCj", "weighted completion time identical machines"]
+  phrases: ["weighted completion time identical machines", "weighted completion time parallel machines"]
   wikipedia: false
   why: "Scheduling problems are named by Graham notation."
 weighted-tardy-jobs-identical-machines:
-  phrases: ["P||ΣwjUj", "weighted number of tardy jobs"]
+  phrases: ["weighted number of tardy jobs"]
   wikipedia: false
   why: "Scheduling problems are named by Graham notation."
 closest-string:
@@ -235,7 +235,7 @@ long-directed-cycle:
   wikipedia: false
   why: "No Wikipedia article of its own."
 makespan-uniform-machines:
-  phrases: ["makespan uniform machines", "Q||Cmax"]
+  phrases: ["makespan uniform machines", "uniformly related machines makespan"]
   wikipedia: false
   why: "Scheduling problems are named by Graham notation."
 maximum-agreement-forest:

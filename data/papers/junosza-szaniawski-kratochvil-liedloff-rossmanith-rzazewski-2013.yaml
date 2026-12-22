@@ -1,0 +1,14 @@
+id: junosza-szaniawski-kratochvil-liedloff-rossmanith-rzazewski-2013
+title: "Fast exact algorithm for L(2,1)-labeling of graphs"
+authors: [Konstanty Junosza-Szaniawski, Jan Kratochvíl, Mathieu Liedloff, Peter Rossmanith, Paweł Rzążewski]
+versions:
+  preprint:
+    kind: preprint
+    url: "https://zenodo.org/record/895791/files/article.pdf"
+    year: 2013
+    open_access: true
+  journal:
+    kind: journal
+    venue: "Theoretical Computer Science 505, pp. 42–54"
+    year: 2013
+    open_access: false
