@@ -1,0 +1,39 @@
+id: unit-job-precedence-makespan
+name: Precedence Constrained Scheduling of Unit Jobs
+aliases: ["P|prec, p_j = 1|C_max", Makespan Scheduling of Unit Jobs with Precedence Constraints]
+category: scheduling
+complexity:
+  class: NP-complete
+  source:
+    paper: nederlof-swennenhuis-wegrzycki-2022
+    statements:
+      arxiv-v1: { statement: "Section 1" }
+    note: "Section 1 (arXiv version 1): \"it has been known that the problem is NP-hard when the number of machines is the part of the input\", citing Ullman (1975; not opened). For every fixed number of machines $M \\ge 3$ its complexity is open (Garey and Johnson). Membership in NP: a schedule is checked in polynomial time."
+objects:
+  n: number of jobs
+  m: number of arcs of the precedence graph
+  N: total encoding length of the input
+parameters:
+  M: { meaning: "the number of machines" }
+  k: { meaning: "the makespan: the integer $k$ in the input (decision), or the minimum makespan (optimisation)" }
+  c: { meaning: "the vertex cover number of the comparability graph of the precedence order (two jobs adjacent if one must precede the other)" }
+constraints:
+  - { constraint: "M \\le n", because: "Machines beyond $n$ are never used." }
+  - { constraint: "k \\le n", because: "Any linear extension schedules the jobs one per time step in $n$ steps." }
+  - { constraint: "c \\le n", because: "A vertex cover is a set of jobs." }
+  - { constraint: "m \\le n(n - 1)/2", because: "An acyclic directed graph without parallel arcs has at most $n(n-1)/2$ arcs." }
+versions:
+  decision:
+    kind: decision
+    input: "An acyclic directed graph $G = (J, A)$ on $n$ unit-length jobs (an arc $(u, v)$ means $u$ must finish before $v$ starts), a number of identical machines $M$, and an integer $k$."
+    question: "Is there a schedule $s : J \\to \\{1, \\dots, k\\}$ with $s(u) < s(v)$ for every arc $(u, v)$ and at most $M$ jobs in each time step?"
+  optimisation:
+    kind: optimisation
+    input: "An acyclic directed graph $G = (J, A)$ on $n$ unit-length jobs (an arc $(u, v)$ means $u$ must finish before $v$ starts) and a number of identical machines $M$."
+    goal: "Find the minimum makespan $k$ of a schedule $s : J \\to \\{1, \\dots, k\\}$ with $s(u) < s(v)$ for every arc $(u, v)$ and at most $M$ jobs in each time step."
+default_version: optimisation
+shared_bounds:
+  - versions: [decision, optimisation]
+    because: "Binary search on $k \\le n$."
+related:
+  - { problem: jump-number, relation: variant }

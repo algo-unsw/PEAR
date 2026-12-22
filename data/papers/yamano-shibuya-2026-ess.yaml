@@ -1,0 +1,9 @@
+id: yamano-shibuya-2026-ess
+title: "Faster Exact Algorithms for Equal-Subset-Sum"
+authors: [Ryosuke Yamano, Tetsuo Shibuya]
+versions:
+  arxiv-v1:
+    kind: preprint
+    arxiv: "2607.09289v1"
+    year: 2026
+    open_access: true

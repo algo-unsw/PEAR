@@ -152,3 +152,34 @@ upper-irredundance:
   phrases: ["upper irredundance", "irredundance number"]
   wikipedia: false
   why: "No Wikipedia article."
+equal-subset-sum:
+  phrases: ["equal subset sum", "equal-subset-sum"]
+  wikipedia: Equal-subset-sum problem
+kemeny-rank-aggregation:
+  phrases: ["kemeny rank aggregation", "kemeny ranking", "kemeny score"]
+  wikipedia: Kemeny–Young method
+  why: "The Wikipedia article is on the voting method."
+permutation-pattern-matching:
+  phrases: ["permutation pattern matching"]
+  wikipedia: Permutation pattern
+  why: "Covered by the Permutation pattern article."
+single-machine-precedence-total-completion-time:
+  phrases: ["1|prec|ΣCj", "precedence constraints total completion time single machine"]
+  wikipedia: false
+  why: "Scheduling problems are named by Graham notation."
+test-cover:
+  phrases: ["test cover problem", "minimum test set", "minimum test collection"]
+  wikipedia: false
+  why: "Test cover alone matches unrelated uses."
+unit-job-precedence-makespan:
+  phrases: ["precedence constrained scheduling", "P|prec,pj=1|Cmax"]
+  wikipedia: false
+  why: "Scheduling problems are named by Graham notation."
+weighted-completion-time-identical-machines:
+  phrases: ["P||ΣwjCj", "weighted completion time identical machines"]
+  wikipedia: false
+  why: "Scheduling problems are named by Graham notation."
+weighted-tardy-jobs-identical-machines:
+  phrases: ["P||ΣwjUj", "weighted number of tardy jobs"]
+  wikipedia: false
+  why: "Scheduling problems are named by Graham notation."

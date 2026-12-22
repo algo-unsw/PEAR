@@ -1,0 +1,33 @@
+id: single-machine-precedence-total-completion-time
+name: Single Machine Scheduling with Precedence Constraints and Total Completion Time
+aliases: ["1|prec|\\sum C_j", SCHED]
+category: scheduling
+complexity:
+  class: NP-complete
+  source:
+    paper: cygan-pilipczuk-pilipczuk-wojtaszczyk-2011
+    statements:
+      arxiv-v2: { statement: "Section 1" }
+    note: "Section 1 (arXiv version 2): \"Lenstra and Rinnooy Kan in 1978 proved that the question of minimizing total completion time on one machine becomes NP-complete if we are given precedence constraints on the set of jobs\" (Operations Research 1978; not opened)."
+objects:
+  n: number of jobs
+  m: number of arcs of the precedence graph
+  N: total encoding length of the input
+parameters: {}
+constraints:
+  - { constraint: "m \\le n(n - 1)/2", because: "An acyclic directed graph without parallel arcs has at most $n(n-1)/2$ arcs." }
+versions:
+  decision:
+    kind: decision
+    input: "An acyclic directed graph $G = (V, A)$ on $n$ jobs, defining a partial order on them, a processing time $t(v) \\ge 0$ for each job, and a number $k$."
+    question: "Is there an ordering $\\sigma : V \\to \\{1, \\dots, n\\}$ with $\\sigma(u) < \\sigma(v)$ whenever $u$ precedes $v$ and total completion time $\\sum_{v} \\sum_{u : \\sigma(u) \\le \\sigma(v)} t(u) \\le k$?"
+  optimisation:
+    kind: optimisation
+    input: "An acyclic directed graph $G = (V, A)$ on $n$ jobs, defining a partial order on them, and a processing time $t(v) \\ge 0$ for each job."
+    goal: "Find an ordering $\\sigma : V \\to \\{1, \\dots, n\\}$ with $\\sigma(u) < \\sigma(v)$ whenever $u$ precedes $v$ that minimises the total completion time $\\sum_{v} \\sum_{u : \\sigma(u) \\le \\sigma(v)} t(u)$."
+default_version: optimisation
+shared_bounds:
+  - versions: [decision, optimisation]
+    because: "The algorithms compute the optimum."
+related:
+  - { problem: unit-job-precedence-makespan, relation: variant }

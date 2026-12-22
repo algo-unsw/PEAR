@@ -1,0 +1,21 @@
+id: cygan-pilipczuk-pilipczuk-wojtaszczyk-2011
+title: "Scheduling partially ordered jobs faster than 2^n"
+authors: [Marek Cygan, Marcin Pilipczuk, Michał Pilipczuk, Jakub Onufry Wojtaszczyk]
+versions:
+  arxiv-v2:
+    kind: preprint
+    arxiv: "1108.0810v2"
+    year: 2012
+    open_access: true
+  esa:
+    kind: conference
+    venue: "Algorithms – ESA 2011, LNCS 6942, pp. 299–310"
+    year: 2011
+    doi: "10.1007/978-3-642-23719-5_26"
+    open_access: false
+  journal:
+    kind: journal
+    venue: "Algorithmica 68(3), pp. 692–714"
+    year: 2014
+    doi: "10.1007/s00453-012-9694-7"
+    open_access: false

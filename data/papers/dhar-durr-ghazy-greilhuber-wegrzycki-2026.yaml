@@ -1,0 +1,15 @@
+id: dhar-durr-ghazy-greilhuber-wegrzycki-2026
+title: "Faster Exponential Algorithms for Multi-Machine Scheduling Problems"
+authors: [Anubhav Dhar, Anita Dürr, Ahmed Ghazy, Jakob Greilhuber, Karol Węgrzycki]
+versions:
+  arxiv-v1:
+    kind: preprint
+    arxiv: "2608.12224v1"
+    year: 2026
+    open_access: true
+  esa:
+    kind: conference
+    venue: "33rd Annual European Symposium on Algorithms (ESA 2026), LIPIcs, paper 53"
+    year: 2026
+    doi: "10.4230/LIPIcs.ESA.2026.53"
+    open_access: true

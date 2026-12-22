@@ -1,0 +1,23 @@
+id: permutation-pattern-matching--n--gawrychowski-rzepecki-2021
+problem: permutation-pattern-matching
+proved_for: counting
+bound:
+  as_stated: "O(n 2^{n/2})"
+  notation: O
+  parameters: [n]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: "Stated: $O(n)$ space (Theorem 4.3)."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: gawrychowski-rzepecki-2021
+  statements:
+    arxiv-v1: { statement: "Theorem 4.3" }
+  note: "Theorem 4.3: \"PPM can be solved in time $O(n \\cdot 2^{\\lfloor n/2 \\rfloor}) = O(1.415^n)$ using $O(n)$ space\"; the proof counts the solutions, so it covers the counting version. Improves $O(1.6181^n)$ of Berendsohn, Kozma and Marx (IPEC 2019). Deterministic. Read in arXiv version 1; the SOSA 2022 version not read."
+formal: { status: informal }
+status: valid

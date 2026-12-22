@@ -1,0 +1,9 @@
+id: nederlof-swennenhuis-wegrzycki-2022
+title: "Makespan Scheduling of Unit Jobs with Precedence Constraints in O(1.995^n) time"
+authors: [Jesper Nederlof, Céline M. F. Swennenhuis, Karol Węgrzycki]
+versions:
+  arxiv-v1:
+    kind: preprint
+    arxiv: "2208.02664v1"
+    year: 2022
+    open_access: true

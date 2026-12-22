@@ -1,0 +1,30 @@
+id: permutation-pattern-matching
+name: Permutation Pattern Matching
+aliases: [PPM, Permutation Pattern Containment]
+category: miscellaneous
+complexity:
+  class: NP-complete
+  source:
+    paper: gawrychowski-rzepecki-2021
+    statements:
+      arxiv-v1: { statement: "Abstract" }
+    note: "Abstract (arXiv version 1): \"This natural problem was shown by Bose, Buss and Lubiw [IPL 1998] to be NP-complete\" (not opened)."
+objects:
+  n: length of the text permutation $\sigma$
+  N: total encoding length of the input
+parameters:
+  k: { meaning: "the length of the pattern permutation $\\pi$" }
+constraints:
+  - { constraint: "k \\le n", because: "A longer pattern is never contained." }
+versions:
+  decision:
+    kind: decision
+    input: "A permutation $\\sigma$ of $\\{1, \\dots, n\\}$ and a permutation $\\pi$ of $\\{1, \\dots, k\\}$."
+    question: "Does $\\sigma$ contain $\\pi$, that is, are there indices $i_1 < \\dots < i_k$ such that $\\sigma(i_a) < \\sigma(i_b)$ if and only if $\\pi(a) < \\pi(b)$?"
+  counting:
+    kind: counting
+    input: "A permutation $\\sigma$ of $\\{1, \\dots, n\\}$ and a permutation $\\pi$ of $\\{1, \\dots, k\\}$."
+    goal: "Count the index sequences $i_1 < \\dots < i_k$ such that $\\sigma(i_a) < \\sigma(i_b)$ if and only if $\\pi(a) < \\pi(b)$."
+    generalises: [decision]
+default_version: decision
+related: []
