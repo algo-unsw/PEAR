@@ -1,0 +1,24 @@
+id: integer-linear-programming--n--dadush-2012
+problem: integer-linear-programming
+proved_for: decision
+bound:
+  as_stated: 'O(n)^{n} N^{O(1)}'
+  notation: O
+  parameters: [n, N]
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Stated: "using $2^n \mathrm{poly}(\cdot)$ space" (Theorem 7.1.2).'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: dadush-2012
+  statements:
+    thesis: { statement: 'Theorem 7.1.2 (IP-Kannan)' }
+  note: 'Theorem 7.1.2: for a convex set $K \subseteq \mathbb{R}^n$ given by a strong separation oracle, $(a_0, R)$-circumscribed, and an $n$-dimensional lattice with basis $B \in \mathbb{Q}^{n \times n}$, "there exists an algorithm which either decides that $K \cap L = \emptyset$ or outputs a point $y \in K \cap L$ in time $O(n)^n \mathrm{poly}(\cdot)$ using $2^n \mathrm{poly}(\cdot)$ space." For $Ax \le b$ the inequalities give the oracle and a ball of radius $2^{\mathrm{poly}(N)}$ contains a solution if any exists (Lenstra''s box, as Luo, arXiv:2612.22721v1, Theorem 3.3, citing Lenstra, Section 5), so integer feasibility is decided; with the objective as one more inequality this is the decision version. Deterministic (the thesis''s $M$-ellipsoid construction is derandomized, Chapter 5). Luo (arXiv:2612.22721v1, Section 1) cites it as $O(n)^n\mathrm{poly}(L)$ for mixed-integer programming. Determinism is derived, not stated in the theorem: its subroutines are stated deterministic (Lattice-Enum, Shortest-Vectors, Theorem 5.3.2, IP-Preprocess), and Section 7.4 calls only an alternative approach randomized. Lower-dimensional sets are handled by the preprocessing (Section 7.2); unbounded polyhedra are handled by the bounding box above.'
+formal:
+  status: informal
+status: valid

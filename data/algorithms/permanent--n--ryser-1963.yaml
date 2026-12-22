@@ -1,0 +1,27 @@
+id: permanent--n--ryser-1963
+problem: permanent
+proved_for: counting
+bound:
+  as_stated: 'O(n 2^{n})'
+  notation: O
+  parameters: [n]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Inclusion–exclusion over the $2^n$ column subsets, one at a time ("can be evaluated in polynomial space", Yao, Wang and Liu, Section 2.1).'
+  algebraic: true
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: ryser-1963
+  attested_by:
+    - "https://arxiv.org/abs/2612.20782"
+    - "https://arxiv.org/abs/2611.03636"
+    - "https://en.wikipedia.org/wiki/Computing_the_permanent"
+    - "https://mathworld.wolfram.com/RyserFormula.html"
+  note: 'Stated as $O(n 2^n)$ ring operations (Ryser''s formula $\mathrm{per}(A) = (-1)^n \sum_{S \subseteq [n]} (-1)^{|S|} \prod_i \sum_{j \in S} a_{ij}$ in Gray-code order). The bound counts ring operations; on $\mathrm{poly}(n)$-bit integer entries each costs a polynomial factor, which the $O^*$ display absorbs. Attested by Yao, Wang and Liu (arXiv:2612.20782v1, Section 2.1: "Ryser''s inclusion–exclusion formula uses $O(n2^n)$ ring operations and can be evaluated in polynomial space"), Curticapean (arXiv:2611.03636v1, Section 1: "known algorithms based on Ryser''s and Glynn''s formulas use $O(2^n n)$ operations") and Wikipedia, Computing the permanent ("Ryser''s formula can be evaluated using $O(2^n n^2)$ arithmetic operations, or $O(2^n n)$ by processing the sets $S$ in Gray code order", citing Ryser 1963) and MathWorld, Ryser Formula ("Both methods can be evaluated in $O(n2^n)$ arithmetic operations using a Gray code"). No open copy of the book.'
+formal:
+  status: informal
+status: valid

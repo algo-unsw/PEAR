@@ -1,0 +1,17 @@
+id: van-der-zanden-2026
+title: "Computing the treewidth of planar graphs in time $2^{O(\\sqrt{n})}$"
+authors: [Tom C. van der Zanden]
+versions:
+  hexagon-v1:
+    kind: preprint
+    title: "Computing the treewidth of planar graphs in time $2^{O(\\sqrt{n \\log\\log n})}$"
+    venue: "Hexagon preprint 2612.00702v1 (7 December 2026)"
+    year: 2026
+    url: https://hexagonmath.org/2612.00702v1
+    open_access: true
+  hexagon-v2:
+    kind: preprint
+    venue: "Hexagon preprint 2612.00702v2 (7 December 2026)"
+    year: 2026
+    url: https://hexagonmath.org/2612.00702v2
+    open_access: true

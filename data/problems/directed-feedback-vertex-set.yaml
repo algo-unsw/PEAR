@@ -27,6 +27,7 @@ versions:
     kind: decision
     input: "A directed graph $D = (V, A)$ and an integer $k$."
     question: "Is there a set $S \\subseteq V$ with $|S| \\le k$ such that $D - S$ has no directed cycle?"
+    generalises: [decision-planar]
   optimisation:
     kind: optimisation
     input: "A directed graph $D = (V, A)$."
@@ -35,10 +36,24 @@ versions:
     kind: search
     input: "A directed graph $D = (V, A)$ and an integer $k$."
     goal: "Find a set $S \\subseteq V$ with $|S| \\le k$ such that $D - S$ has no directed cycle, or report that none exists."
+  decision-planar:
+    kind: decision
+    input: "A planar directed graph $D = (V, A)$ and an integer $k$."
+    question: "Is there a set $S \\subseteq V$ with $|S| \\le k$ such that $D - S$ has no directed cycle?"
+  optimisation-planar:
+    kind: optimisation
+    input: "A planar directed graph $D = (V, A)$."
+    goal: "Find the minimum size of a set $S \\subseteq V$ such that $D - S$ has no directed cycle."
+  search-planar:
+    kind: search
+    input: "A planar directed graph $D = (V, A)$ and an integer $k$."
+    goal: "Find a set $S \\subseteq V$ with $|S| \\le k$ such that $D - S$ has no directed cycle, or report that none exists."
 default_version: decision
 shared_bounds:
   - versions: [decision, optimisation, search]
     because: "Binary search on $k$ and self-reducibility."
+  - versions: [decision-planar, optimisation-planar, search-planar]
+    because: "Binary search on $k$ and self-reducibility: deleting a vertex keeps the digraph planar."
 related:
   - { problem: feedback-vertex-set, relation: undirected }
   - { problem: feedback-arc-set, relation: variant }

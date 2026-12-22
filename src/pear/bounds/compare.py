@@ -19,7 +19,7 @@ from enum import Enum
 from fractions import Fraction
 from typing import Iterable, Sequence
 
-from .expr import Bound, Div, Mul, Node, Num, Pow, Var, fixed_parameters, parse_expr, render, render_bound, variables
+from .expr import Add, Bound, Div, Mul, Node, Num, Pow, Var, fixed_parameters, parse_expr, render, render_bound, variables
 from .numeric import interval
 from .growth import (
     CONST_EXPRS,
@@ -616,10 +616,52 @@ def _le(a: Analysed, b: Analysed, ctx: Context, mode: str) -> bool:
             return True
         if any(_le_terms(r, b, ctx, mode) for r in _binomial_estimates(a.bound)):
             return True
+        if _le_log_star(a, b, ctx, mode):
+            return True
     if mode == "ostar":
         return _le_ostar_forms(a, b, ctx)
     return (a.bound.notation == b.bound.notation and a.bound.family == b.bound.family
             and _pointwise_le(a.bound.expr, b.bound.expr, ctx))
+
+
+LOG_STAR = "\u2217"  # ∗, the first character of the pseudo-variable 1 + log^* x
+
+
+def _log_star_vars(node: Node) -> set[str]:
+    from .expr import LogStar, children
+
+    if isinstance(node, LogStar) and isinstance(node.arg, Var):
+        return {node.arg.name}
+    return set().union(*(_log_star_vars(c) for c in children(node))) if children(node) else set()
+
+
+def _free_log_star(node: Node) -> Node:
+    """node with each log^* x written as y - 1 for a new variable y = 1 + log^* x >= 2."""
+    from .display import _map
+    from .expr import LogStar, num
+
+    if isinstance(node, LogStar) and isinstance(node.arg, Var):
+        return Add(((1, Var(LOG_STAR + node.arg.name)), (-1, num(1))))
+    return _map(node, _free_log_star)
+
+
+def _le_log_star(a: Analysed, b: Analysed, ctx: Context, mode: str) -> bool:
+    """A ⪯ B with each log^* x of both bounds read as an unconstrained variable y - 1, y >= 2
+    (17 December 2026): a proof for every value of y holds in particular for y = 1 + log^* x,
+    so the answer is sound (only proofs are taken from it, never witnesses). It orders bounds
+    that both use log^* x, such as 2^{k log^* k + O(k)} and 2^{O(k(1 + log^* k))}, which the
+    estimates of growth.value_growth (log log x above, 1 below) leave apart."""
+    shared = _log_star_vars(a.bound.expr) & _log_star_vars(b.bound.expr)
+    if not shared:
+        return False
+    try:
+        fa = _analyse(Bound(a.bound.notation, _free_log_star(a.bound.expr), a.bound.family))
+        fb = _analyse(Bound(b.bound.notation, _free_log_star(b.bound.expr), b.bound.family))
+    except Exception:  # noqa: BLE001 - no conclusion
+        return False
+    if fa.terms is None or fb.terms is None:
+        return False
+    return _le_terms(fa, fb, ctx, mode)
 
 
 _IN_OSTAR = [False]

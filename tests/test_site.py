@@ -432,7 +432,8 @@ def test_details_show_one_entry_per_bound():
     from pear.site import grouped_rows
 
     def row(rid, origin, papers, shown="O^*(2^{n})", det=True, poly=False):
-        props = {"deterministic": det, "polynomial_space": poly, "constructive": True, "lean_verified": False, "algebraic": False}
+        props = {"deterministic": det, "polynomial_space": poly, "constructive": True, "lean_verified": False, "algebraic": False,
+                 "galactic": False}
         return {"id": rid, "origin": origin, "papers": papers, "parameters": ["n"], "shown": shown, "properties": props}
 
     rows = [row("d", "direct", ["p"]), row("x", "derived", ["p"]), row("y", "derived", ["q"]),
@@ -508,3 +509,22 @@ def test_omega_at_its_claimed_value_in_chains_witnesses_and_certificates(real):
     assert certs and all(c["by_shown_all"] and "\\omega" not in c["by_shown_all"] for c in certs)
     wits = [w for p in pages.values() for n in p["nodes"].values() for w in n["witnesses"] if "\\omega" in w["a"]]
     assert wits and all(w["a_all"] and "\\omega" not in w["a_all"] for w in wits)
+
+
+def test_galactic_results_are_marked_in_details_with_the_best_others_kept(real):
+    # Serge, 22 December 2026: the "non-galactic" filter in Details
+    _, site, _ = real
+    rows = site["pages"]["sharp-3-sat"]["nodes"]["counting"]["rows"]
+    galactic = {r["algorithm"]: r["properties"]["galactic"] for r in rows}
+    assert galactic["sharp-3-sat--n--anthropic-2026"] and not galactic["sharp-3-sat--n--kutzkov-2026"]
+    assert all(("galactic" in r["props"]["short"]) == r["properties"]["galactic"] for r in rows)
+
+
+def test_omega_at_its_practical_value_with_non_galactic_ticked(real):
+    # Serge, 22 December 2026: with "non-galactic" ticked, ω takes the value non-galactic
+    # algorithms reach (Pan's algorithm, log_44 36133 < 2.7734), rounded up to four places
+    _, site, _ = real
+    node = site["pages"]["max-cut"]["nodes"]["decision+optimisation+search"]
+    row = {r["shown"]: r for r in node["rows"]}["O^*(2^{\\omega n/3})"]
+    assert row["shown_practical"] == "O^*(2^{0.9245 n})"
+    assert not row["properties"]["galactic"]

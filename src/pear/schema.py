@@ -444,12 +444,21 @@ class Properties(Model):
     fast_matrix_multiplication: bool
     constructive: bool
     impractical_constants: Text | None = None
+    # no better than brute force on any instance of practical size (Serge, 22 December 2026);
+    # inherited through `uses` and derivations, so only the first result of a line needs it
+    galactic: bool = False
     quantum: bool
 
     @model_validator(mode="after")
     def _fmm_is_algebraic(self) -> Properties:
         if self.fast_matrix_multiplication and not self.algebraic:
             raise ValueError("fast_matrix_multiplication is a sub-tag of algebraic")
+        return self
+
+    @model_validator(mode="after")
+    def _galactic_says_why(self) -> Properties:
+        if self.galactic and self.impractical_constants is None:
+            raise ValueError("galactic: true needs the reason in impractical_constants")
         return self
 
 
@@ -586,6 +595,14 @@ class ConstantBound(Model):
     sources: list[Source] = Field(min_length=1)
 
 
+class PracticalValue(Model):
+    """The best value of a constant reached by algorithms that are not galactic, such as an
+    explicit fast matrix multiplication scheme applied recursively."""
+
+    value: Text  # a number in the bound language, e.g. "2.7743"
+    sources: list[Source] = Field(min_length=1)
+
+
 class NamedConstant(Model):
     """A constant such as ω that bounds may use symbolically (bounds §2)."""
 
@@ -595,6 +612,9 @@ class NamedConstant(Model):
     definition: Text
     definition_source: Source | None = None
     bounds: list[ConstantBound] = Field(min_length=1)
+    # the value that non-galactic algorithms reach (Serge, 22 December 2026): used in Details
+    # when the reader ticks "non-galactic"
+    practical: PracticalValue | None = None
     review: Review = Review()
 
 

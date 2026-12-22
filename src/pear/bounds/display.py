@@ -24,6 +24,7 @@ from .expr import (
     Fact,
     Func,
     Log,
+    LogStar,
     Mul,
     Node,
     Num,
@@ -195,7 +196,7 @@ def _map(node: Node, fn) -> Node:
         return Pow(fn(node.base), fn(node.exp))
     if isinstance(node, Log):
         return Log(fn(node.arg), node.power, node.base)
-    if isinstance(node, (Sqrt, Fact, Bell, Poly)):
+    if isinstance(node, (Sqrt, LogStar, Fact, Bell, Poly)):
         return type(node)(fn(node.arg))
     if isinstance(node, Binom):
         return Binom(fn(node.top), fn(node.bot))
@@ -408,6 +409,8 @@ def substitute(node: Node, mapping: dict[str, Node]) -> Node:
         return Sqrt(substitute(node.arg, mapping))
     if isinstance(node, Log):
         return Log(substitute(node.arg, mapping), node.power, node.base)
+    if isinstance(node, LogStar):
+        return LogStar(substitute(node.arg, mapping))
     if isinstance(node, Asym):
         return Asym(node.kind, substitute(node.arg, mapping))
     if isinstance(node, Func):
@@ -669,6 +672,24 @@ def at_constants(b: Bound, values: dict[str, Fraction], rounded: bool = False) -
     if not any(isinstance(n, Const) and not n.deps and n.name in values for n in _walk(b.expr)):
         return None
     return Bound(b.notation, _arith(_at(b.expr, values), rounded), b.family)
+
+
+def round_fractions(node: Node, up: bool = True) -> Node:
+    """Numbers that are not short decimals, such as 27743/30000 from ω = 2.7743 in ω/3, rounded
+    to DECIMALS places: up where a larger number gives a larger bound (a term added, or a factor
+    or exponent of such a term), down where it is subtracted or in a denominator, so the result
+    is still an upper bound for bases of at least 1 (22 December 2026)."""
+    if isinstance(node, Num):
+        if node.text.startswith("\\frac"):
+            scaled = node.value * 10**DECIMALS
+            r = math.ceil(scaled) if up else math.floor(scaled)
+            return num(Fraction(r, 10**DECIMALS))
+        return node
+    if isinstance(node, Add):
+        return Add(tuple((s, round_fractions(t, up if s > 0 else not up)) for s, t in node.terms))
+    if isinstance(node, Div):
+        return Div(round_fractions(node.num, up), round_fractions(node.den, not up))
+    return _map(node, lambda c: round_fractions(c, up))
 
 
 def _at(node: Node, values: dict[str, Fraction]) -> Node:

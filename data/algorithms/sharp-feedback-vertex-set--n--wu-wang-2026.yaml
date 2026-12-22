@@ -15,6 +15,8 @@ properties:
   algebraic: true
   fast_matrix_multiplication: false
   constructive: true
+  impractical_constants: 'Relies on Theorem D.1 of `openai-2026-eth`, whose algorithms are no better than brute force on their first $2^{370}$ operations (Serge Gaspers, 22 December 2026).'
+  galactic: true
   quantum: false
 source:
   paper: wu-wang-2026

@@ -139,6 +139,7 @@ CASES = [
     ("call_sizes with one call", RED, _set("call_sizes", "all of size n"), "call_sizes only applies"),
     ("formal proof without link", RED, _set("formal", {"status": "proved"}), "needs a prover and a link"),
     ("fmm without algebraic", ALG, _set("properties.fast_matrix_multiplication", True), "sub-tag of algebraic"),
+    ("galactic without a reason", ALG, _set("properties.galactic", True), "impractical_constants"),
     ("missing property", ALG, _set("properties.algebraic", _DELETE), "algebraic: Field required"),
     ("unknown notation", ALG, _set("bound.notation", "Theta"), "bound.notation"),
     ("unknown randomized error", ALG, _set("properties.randomized", {"error": "sometimes"}), "randomized"),

@@ -1,0 +1,24 @@
+id: directed-feedback-vertex-set--k--lokshtanov-saurabh-xue-2026-planar
+problem: directed-feedback-vertex-set
+proved_for: search-planar
+bound:
+  as_stated: '8.03^{k} n^{O(1)}'
+  notation: O
+  parameters: [k, n]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Stated: "with running time $8.03^k n^{O(1)}$ and polynomial space" (deterministic theorem, Section 5).'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: lokshtanov-saurabh-xue-2026
+  statements:
+    arxiv-v2: { statement: 'Main theorem (Section 1, label thm:main-intro), proved as the deterministic theorem of Section 5 (label thm:deterministic-8030)' }
+  note: 'Main theorem: "Planar Directed Feedback Vertex Set admits a randomized algorithm with running time $(2+\sqrt5)^k n^{O(1)} \le 4.2361^k n^{O(1)}$, and a deterministic algorithm with running time $8.03^k n^{O(1)}$. Both algorithms use polynomial space." Preprint.'
+formal:
+  status: informal
+status: valid

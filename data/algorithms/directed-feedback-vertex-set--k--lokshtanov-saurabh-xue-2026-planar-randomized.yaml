@@ -1,0 +1,25 @@
+id: directed-feedback-vertex-set--k--lokshtanov-saurabh-xue-2026-planar-randomized
+problem: directed-feedback-vertex-set
+proved_for: search-planar
+bound:
+  as_stated: '(2 + \sqrt{5})^{k} n^{O(1)}'
+  notation: O
+  parameters: [k, n]
+properties:
+  randomized:
+    error: one-sided
+  space:
+    class: polynomial
+    note: 'Stated: "with running time $(2+\sqrt5)^k n^{O(1)}$ and polynomial space" (Section 4, label thm:main).'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: lokshtanov-saurabh-xue-2026
+  statements:
+    arxiv-v2: { statement: 'Main theorem (Section 1, label thm:main-intro), proved as the theorem of Section 4 (label thm:main)' }
+  note: 'Section 4: "There is a randomized algorithm for Planar Directed Feedback Vertex Set with running time $(2+\sqrt5)^k n^{O(1)}$ and polynomial space. It always returns either a DFVS of size at most $k$ or FAIL, and returns a solution with probability at least $1/2$ whenever one exists" (one-sided error). The main theorem adds $(2+\sqrt5)^k \le 4.2361^k$. Preprint.'
+formal:
+  status: informal
+status: valid

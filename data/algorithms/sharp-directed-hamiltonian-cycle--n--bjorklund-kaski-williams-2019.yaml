@@ -1,0 +1,24 @@
+id: sharp-directed-hamiltonian-cycle--n--bjorklund-kaski-williams-2019
+problem: sharp-directed-hamiltonian-cycle
+proved_for: counting
+bound:
+  as_stated: '2^{n - \Omega(\sqrt{n/\log\log n})}'
+  notation: O
+  parameters: [n]
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Not stated as a bound; exponential: Björklund''s self-reduction to small instances, whose fermionant polynomial is tabulated over a generalized Kakeya set (Theorem 2, Section 4.2), as for Björklund''s earlier algorithm.'
+  algebraic: true
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: bjorklund-kaski-williams-2019
+  statements:
+    journal: { statement: 'Corollary 1 and Section 1.2' }
+  note: 'Corollary 1: "Let $t$ be an integer with $|t|$ in $O(m)$ and let $M$ be a constant. The fermionant $\mathrm{fer}_t A$ can be computed in time $2^{m-\Omega(\sqrt{m/\log\log m})}$, for all $m \times m$ matrices $A$ with integer values in $[-M, M]$." The number of directed Hamiltonian cycles is $(-1)^{m-1}$ times the coefficient of $t$ in $\mathrm{fer}_t A$ for the adjacency matrix (Section 1.2), so $m + 1$ evaluations at $t = 0, \ldots, m$ and interpolation give it; the paper states that its result gives the fastest algorithm for "counting the number of Hamiltonian cycles in a directed graph" (Section 1.2). Read in the open-access journal version. The permanent bound of the same corollary needs entries bounded by a constant, so it does not apply to PEAR''s Permanent ($\mathrm{poly}(n)$-bit entries).'
+formal:
+  status: informal
+status: valid

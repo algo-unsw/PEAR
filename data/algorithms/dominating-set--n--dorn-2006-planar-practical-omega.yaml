@@ -1,0 +1,21 @@
+id: dominating-set--n--dorn-2006-planar-practical-omega
+problem: dominating-set
+proved_for: decision-planar
+bound:
+  as_stated: "O(2^{4.6624 \\sqrt{n}})"
+  notation: O
+  parameters: [n]
+properties:
+  randomized: false
+  space: { class: exponential, note: "Not stated; educated guess: exponential. Dynamic programming over a branch decomposition, with tables exponential in the branchwidth; the paper states no space bound." }
+  algebraic: true
+  fast_matrix_multiplication: true
+  constructive: true
+  quantum: false
+source:
+  paper: dorn-2006
+  statements:
+    esa: { statement: "Theorem 4, the Planar Dominating Set paragraph after it, and Proposition 1, with $\\omega = 2.7734$", page: 289 }
+  note: 'Computed by the site at Serge Gaspers'' request (22 December 2026: "follow the computation in the papers to figure out the running time with practical matrix multiplication exponent"), with the practical value $\omega \le 2.7734$ (Pan; `data/constants/omega.yaml`). Theorem 4 with $c_1 = c_2 = 3$ gives $\tilde O(M \cdot \max\{3^{(\omega - 1) bw/2} 3^{bw/2}, 3^{bw}\}) = \tilde O(M \cdot 3^{\omega\, bw/2})$ for Planar Dominating Set ($3^{1.188 bw}$ in the paper, for $\omega < 2.376$), and Proposition 1 gives $bw \le \sqrt{4.5 n}$. So the time is $2^{(\log_2 3) (\omega/2) \sqrt{4.5}\, \sqrt{n}}$ up to polynomial factors; at $\omega = 2.7734$ the exponent''s coefficient is $4.66238\ldots$, stored rounded up as $4.6624$. It increases with $\omega$, so the bound holds for every $\omega \le 2.7734$. The paper''s own $O(2^{3.99\sqrt n})$ is the same computation with $\omega < 2.376$.'
+formal: { status: informal }
+status: valid

@@ -1,0 +1,10 @@
+id: dadush-2012
+title: "Integer Programming, Lattice Algorithms, and Deterministic Volume Estimation"
+authors: [Daniel Dadush]
+versions:
+  thesis:
+    kind: thesis
+    venue: "PhD thesis, Georgia Institute of Technology"
+    year: 2012
+    url: https://homepages.cwi.nl/~dadush/papers/dadush-thesis.pdf
+    open_access: true

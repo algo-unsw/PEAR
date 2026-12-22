@@ -1,0 +1,23 @@
+id: lokshtanov-ramanujan-saurabh-2018
+title: "When recursion is better than iteration: A linear-time algorithm for directed acyclicity with few error vertices"
+authors: [Daniel Lokshtanov, M. S. Ramanujan, Saket Saurabh]
+versions:
+  arxiv-v1:
+    kind: preprint
+    title: "A Linear Time Parameterized Algorithm for Directed Feedback Vertex Set"
+    year: 2016
+    arxiv: "1609.04347v1"
+    open_access: true
+  soda:
+    kind: conference
+    title: "When Recursion is Better than Iteration: A Linear-Time Algorithm for Acyclicity with Few Error Vertices"
+    venue: "29th Annual ACM-SIAM Symposium on Discrete Algorithms (SODA 2018), pp. 1916–1933"
+    year: 2018
+    doi: "10.1137/1.9781611975031.125"
+    open_access: false
+  journal:
+    kind: journal
+    venue: "Journal of Combinatorial Theory, Series B 177, pp. 143–185"
+    year: 2026
+    doi: "10.1016/j.jctb.2025.11.002"
+    open_access: false

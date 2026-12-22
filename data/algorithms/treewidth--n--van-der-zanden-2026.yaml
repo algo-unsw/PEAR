@@ -1,0 +1,24 @@
+id: treewidth--n--van-der-zanden-2026
+problem: treewidth
+proved_for: optimisation-planar
+bound:
+  as_stated: '2^{O(\sqrt{n})}'
+  notation: O
+  parameters: [n]
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Not stated as a bound; exponential: the dynamic programme of Bouchitté and Todinca over the enumerated candidate potential maximal cliques (Lemma 2.1, Section 2) keeps a table over them. Confirmed by Serge, 17 December 2026.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: van-der-zanden-2026
+  statements:
+    hexagon-v2: { statement: 'Theorem 1.1' }
+  note: 'Theorem 1.1 (v2, title): the treewidth of an $n$-vertex planar graph can be computed in time $2^{O(\sqrt n)}$; the proof tests each threshold $k \le \lfloor \zeta\sqrt n \rfloor$ by enumerating candidate potential maximal cliques after a reduction (Section 2). Version 1 (same day) proved $2^{O(\sqrt{n \log\log n})}$ (its Theorem 1.1), superseded. Constructive in that the Bouchitté–Todinca dynamic programme yields a decomposition (TODO(verify)). The AI-use statement says the improved algorithm was found by GPT-6.3 Astra and that the submitter has not yet studied it. Preprint (Hexagon, 7 December 2026).'
+formal:
+  status: informal
+status: valid

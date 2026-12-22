@@ -266,3 +266,7 @@ vertex-integrity:
   phrases: ["vertex integrity"]
   wikipedia: false
   why: "No Wikipedia article."
+euclidean-k-steiner-tree:
+  phrases: ["Euclidean Steiner tree", "Euclidean k-Steiner tree"]
+  wikipedia: false
+  why: "The name with k is rare; the Euclidean problem is a section of Wikipedia's Steiner tree problem article."
