@@ -1,0 +1,40 @@
+id: vertex-integrity
+name: Vertex Integrity
+aliases: [Integrity]
+category: graphs
+complexity:
+  class: NP-complete
+  source:
+    paper: drange-dregi-van-t-hof-2014
+    statements:
+      arxiv-v2: { statement: "Theorem 1" }
+    note: "Theorem 1 (arXiv version 2): \"Vertex Integrity is NP-complete on co-bipartite graphs.\" Section 1 credits NP-completeness in general to Clark, Entringer and Fellows (1987; not opened)."
+objects:
+  n: number of vertices
+  m: number of edges
+  N: total encoding length of the input
+parameters:
+  p: { meaning: "the integrity bound: the integer $p$ in the input (decision), or the (weighted) vertex integrity of $G$ (optimisation)" }
+constraints:
+  - { constraint: "p \\le n", because: "Taking $X = \\emptyset$ gives $|X| + n(G - X) \\le n$, so every instance with $p \\ge n$ is a yes-instance (unweighted)." }
+  - { constraint: "m \\le n(n - 1)/2", because: "A simple graph has at most $n(n-1)/2$ edges." }
+versions:
+  decision:
+    kind: decision
+    input: "A graph $G = (V, E)$ and an integer $p$."
+    question: "Is there a set $X \\subseteq V$ such that $|X|$ plus the number of vertices of a largest component of $G - X$ is at most $p$?"
+  optimisation:
+    kind: optimisation
+    input: "A graph $G = (V, E)$."
+    goal: "Find the vertex integrity $\\iota(G) = \\min_{X \\subseteq V} (|X| + n(G - X))$, where $n(G - X)$ is the number of vertices of a largest component of $G - X$."
+  weighted:
+    kind: decision
+    generalises: [decision]
+    input: "A graph $G = (V, E)$, a weight function $w \\colon V \\to \\mathbb{Z}_{\\ge 1}$, and an integer $p$."
+    question: "Is there a set $X \\subseteq V$ such that $w(X)$ plus the weight of a heaviest component of $G - X$ is at most $p$?"
+default_version: decision
+shared_bounds:
+  - versions: [decision, optimisation]
+    because: "Binary search on $p \\le n$."
+related:
+  - { problem: vertex-cover, relation: variant }

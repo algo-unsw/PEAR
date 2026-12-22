@@ -1,0 +1,12 @@
+id: directed-hamiltonian-cycle--to--long-directed-cycle
+from: { problem: directed-hamiltonian-cycle, version: decision }
+to: { problem: long-directed-cycle, version: decision }
+type: polytime-deterministic
+calls: 1
+time: "O(1)"
+parameter_map: { n: "n", m: "m", k: "n" }
+source:
+  folklore: true
+  note: "The same digraph with $k = n$: a simple cycle on at least $n$ vertices is a Hamiltonian cycle."
+formal: { status: informal }
+status: valid

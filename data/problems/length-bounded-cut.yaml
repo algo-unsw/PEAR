@@ -1,0 +1,38 @@
+id: length-bounded-cut
+name: Length-Bounded Cut
+aliases: [Minimum Length Bounded Cut, MLBC, L-Bounded Cut, Hop-Constrained Cut]
+category: networks
+complexity:
+  class: NP-complete
+  source:
+    paper: dvorak-knop-2015
+    statements:
+      arxiv-v1: { statement: "Section 1" }
+    note: "Section 1 (arXiv version 1): finding a minimum length bounded cut is \"NP-hard on general graphs for $L \\ge 4$ as was shown by Itai et al.\" (not opened); polynomial for $L \\le 3$. Membership in NP for the decision version: shortest paths are computed in polynomial time."
+objects:
+  n: number of vertices
+  m: number of edges
+  N: total encoding length of the input
+parameters:
+  L: { meaning: "the length bound: after the cut, every $s$–$t$ path has more than $L$ edges" }
+  k: { meaning: "the cut size: the integer $k$ in the input (decision), or the minimum size of an $L$-bounded cut (optimisation)" }
+  tw: { shared: treewidth }
+constraints:
+  - { constraint: "L \\le n", because: "A path has fewer than $n$ edges, so every instance with $L \\ge n - 1$ is an ordinary minimum $s$–$t$ cut, solved in polynomial time." }
+  - { constraint: "k \\le m", because: "The cut is a set of edges." }
+  - { constraint: "m \\le n(n - 1)/2", because: "A simple graph has at most $n(n-1)/2$ edges." }
+  - { constraint: "tw \\le n", because: "A single bag containing all vertices is a tree decomposition of width $n - 1$." }
+versions:
+  decision:
+    kind: decision
+    input: "A graph $G = (V, E)$, distinct vertices $s, t$, and integers $L$ and $k$."
+    question: "Is there a set $F \\subseteq E$ with $|F| \\le k$ such that every $s$–$t$ path in $(V, E \\setminus F)$ has at least $L + 1$ edges?"
+  optimisation:
+    kind: optimisation
+    input: "A graph $G = (V, E)$, distinct vertices $s, t$, and an integer $L$."
+    goal: "Find a minimum set $F \\subseteq E$ such that every $s$–$t$ path in $(V, E \\setminus F)$ has at least $L + 1$ edges."
+default_version: optimisation
+shared_bounds:
+  - versions: [decision, optimisation]
+    because: "The algorithm computes a minimum cut."
+related: []

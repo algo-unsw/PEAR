@@ -1,0 +1,40 @@
+id: partial-vertex-cover
+name: Partial Vertex Cover
+aliases: [Max k-Vertex Cover, PVC, Maximum Coverage on graphs]
+category: graphs
+complexity:
+  class: NP-complete
+  source:
+    folklore: true
+    note: "Vertex Cover is the case $t = m$ (reduction from Vertex Cover). Membership in NP: the number of covered edges is counted in polynomial time."
+objects:
+  n: number of vertices
+  m: number of edges
+  N: total encoding length of the input
+parameters:
+  k: { meaning: "the number of chosen vertices" }
+  t: { meaning: "the number of edges to cover: the integer $t$ in the input (decision), or the maximum number of edges covered by $k$ vertices (optimisation)" }
+  d: { meaning: "the degeneracy of $G$: the smallest $d$ such that every subgraph has a vertex of degree at most $d$" }
+constraints:
+  - { constraint: "k \\le n", because: "The chosen vertices are vertices of $G$." }
+  - { constraint: "t \\le m", because: "At most $m$ edges can be covered." }
+  - { constraint: "d \\le n", because: "Every vertex has degree less than $n$." }
+  - { constraint: "m \\le n(n - 1)/2", because: "A simple graph has at most $n(n-1)/2$ edges." }
+versions:
+  decision:
+    kind: decision
+    input: "A graph $G = (V, E)$ and integers $k$ and $t$."
+    question: "Is there a set $S \\subseteq V$ with $|S| = k$ such that at least $t$ edges have an endpoint in $S$?"
+  optimisation:
+    kind: optimisation
+    generalises: [decision]
+    input: "A graph $G = (V, E)$ and an integer $k$."
+    goal: "Find a set $S \\subseteq V$ with $|S| = k$ that maximises the number of edges with an endpoint in $S$."
+  weighted:
+    kind: optimisation
+    generalises: [optimisation]
+    input: "A graph $G = (V, E)$, a weight function $w \\colon E \\to \\mathbb{R}_{> 0}$, and an integer $k$."
+    goal: "Find a set $S \\subseteq V$ with $|S| = k$ that maximises the total weight of the edges with an endpoint in $S$."
+default_version: decision
+related:
+  - { problem: vertex-cover, relation: variant }

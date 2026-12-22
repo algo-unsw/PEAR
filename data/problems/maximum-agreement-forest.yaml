@@ -1,0 +1,32 @@
+id: maximum-agreement-forest
+name: Maximum Agreement Forest
+aliases: [MAF, rSPR Distance, Rooted Subtree Prune and Regraft Distance]
+category: miscellaneous
+complexity:
+  class: NP-complete
+  source:
+    paper: shi-et-al-2026-maf
+    statements:
+      arxiv-v1: { statement: "Section 1" }
+    note: "Section 1 (arXiv version 1): \"The MAF problem is NP-hard for two rooted binary phylogenetic trees\", citing Bordewich and Semple (Annals of Combinatorics 2005; not opened). Membership in NP: an agreement forest is checked in polynomial time."
+objects:
+  n: number of leaf labels
+  N: total encoding length of the input
+parameters:
+  k: { meaning: "the number of components of a maximum agreement forest minus one, $m(T_1, T_2) - 1$ (the integer $k$ in the decision version); for rooted trees with an added root label it equals the rSPR distance" }
+constraints:
+  - { constraint: "k \\le n", because: "Splitting into single leaves gives an agreement forest with $n$ components." }
+versions:
+  decision:
+    kind: decision
+    input: "Two rooted binary phylogenetic trees $T_1, T_2$ on the same set of $n$ leaf labels and an integer $k$."
+    question: "Is there an agreement forest of $T_1$ and $T_2$ with at most $k + 1$ components, that is, a common forest obtained from each $T_i$ by deleting edges (and suppressing degree-2 vertices) whose components carry the same label sets and the same topologies?"
+  optimisation:
+    kind: optimisation
+    input: "Two rooted binary phylogenetic trees $T_1, T_2$ on the same set of $n$ leaf labels."
+    goal: "Find an agreement forest of $T_1$ and $T_2$ with the minimum number of components."
+default_version: optimisation
+shared_bounds:
+  - versions: [decision, optimisation]
+    because: "Binary search on $k \\le n$; the algorithms output a maximum agreement forest."
+related: []

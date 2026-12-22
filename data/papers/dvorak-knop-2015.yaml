@@ -1,0 +1,16 @@
+id: dvorak-knop-2015
+title: "Parameterized complexity of length-bounded cuts and multi-cuts"
+authors: [Pavel Dvořák, Dušan Knop]
+versions:
+  arxiv-v1:
+    kind: preprint
+    arxiv: "1511.02801v1"
+    year: 2015
+    open_access: true
+  journal:
+    kind: journal
+    title: "Parameterized Complexity of Length-bounded Cuts and Multicuts"
+    venue: "Algorithmica 80(12), pp. 3597–3617"
+    year: 2018
+    doi: "10.1007/s00453-018-0408-7"
+    open_access: false

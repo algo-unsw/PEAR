@@ -1,0 +1,15 @@
+id: kellerhals-koana-2020
+title: "Parameterized Complexity of Geodetic Set"
+authors: [Leon Kellerhals, Tomohiro Koana]
+versions:
+  arxiv-v4:
+    kind: preprint
+    arxiv: "2001.03098v4"
+    year: 2020
+    open_access: true
+  journal:
+    kind: journal
+    venue: "Journal of Graph Algorithms and Applications 26(4), pp. 401–419"
+    year: 2022
+    doi: "10.7155/jgaa.00601"
+    open_access: true

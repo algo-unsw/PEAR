@@ -1,0 +1,34 @@
+id: cops-and-robbers
+name: Cops and Robbers
+aliases: [Cop Number, k-Copwin]
+category: games
+complexity:
+  class: EXPTIME-complete
+  source:
+    paper: petr-portier-versteegen-2021
+    statements:
+      arxiv-v2: { statement: "Section 1" }
+    note: "Section 1 (arXiv version 2): \"The problem of determining the cop number of a given graph is EXPTIME-complete, as shown by Kinnersley\" (not opened)."
+objects:
+  n: number of vertices
+  m: number of edges
+  N: total encoding length of the input
+parameters:
+  k: { meaning: "the number of cops: the integer $k$ in the input (decision), or the cop number $c(G)$ (optimisation)" }
+constraints:
+  - { constraint: "k \\le n", because: "A cop on every vertex wins, so $c(G) \\le n$ (Section 1)." }
+  - { constraint: "m \\le n(n - 1)/2", because: "A simple graph has at most $n(n-1)/2$ edges." }
+versions:
+  decision:
+    kind: decision
+    input: "A graph $G = (V, E)$ and an integer $k$. The $k$ cops choose start vertices, then the robber; then cops and robber alternate, starting with the cops, each moving to a vertex at distance at most 1. The cops win if some cop is on the robber's vertex."
+    question: "Is $G$ $k$-copwin, that is, do $k$ cops have a winning strategy?"
+  optimisation:
+    kind: optimisation
+    input: "A graph $G = (V, E)$."
+    goal: "Find the cop number $c(G)$: the minimum $k$ such that $G$ is $k$-copwin."
+default_version: decision
+shared_bounds:
+  - versions: [decision, optimisation]
+    because: "Try $k = 1, 2, \\dots$; the bound increases with $k$, so the total is within a factor $k$."
+related: []

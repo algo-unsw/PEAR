@@ -1,0 +1,21 @@
+id: gutin-jones-sheng-2014
+title: "Parameterized Complexity of the k-Arc Chinese Postman Problem"
+authors: [Gregory Gutin, Mark Jones, Bin Sheng]
+versions:
+  arxiv-v4:
+    kind: preprint
+    arxiv: "1403.1512v4"
+    year: 2016
+    open_access: true
+  esa:
+    kind: conference
+    venue: "Algorithms – ESA 2014, LNCS 8737, pp. 530–541"
+    year: 2014
+    doi: "10.1007/978-3-662-44777-2_44"
+    open_access: false
+  journal:
+    kind: journal
+    venue: "Journal of Computer and System Sciences 84, pp. 107–119"
+    year: 2017
+    doi: "10.1016/j.jcss.2016.07.006"
+    open_access: false

@@ -1,0 +1,23 @@
+id: makespan-uniform-machines--p-d--rohwedder-2025
+problem: makespan-uniform-machines
+proved_for: optimisation
+bound:
+  as_stated: "p^{O(d)} n^{O(1)}"
+  notation: O
+  parameters: [p, d, n]
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: "Not stated; educated guess: exponential. The approach follows Eisenbrand and Weismantel (Steinitz Lemma to restrict the search space), whose integer programming algorithm is a dynamic program over a graph of reachable partial sums; the paper does not discuss space."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: rohwedder-2025
+  statements:
+    arxiv-v1: { statement: "Theorem 1" }
+  note: "Theorem 1: \"Makespan Minimization on Uniform Machines can be solved in time $p_{max}^{O(d)} n^{O(1)}$\", $d$ the number of distinct processing times; this settles the question of Koutecký and Zink (improving $p_{max}^{O(d^2)} n^{O(1)}$ from n-fold integer programming). Section 1 cites an ETH-based lower bound for identical machines (Chen, Jansen and Zhang; ETH is claimed refuted, see CLAUDE.md rule 7). Deterministic. Read in arXiv version 1 (no published version found in this session)."
+formal: { status: informal }
+status: valid

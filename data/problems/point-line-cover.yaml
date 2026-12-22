@@ -1,0 +1,45 @@
+id: point-line-cover
+name: Point Line Cover
+aliases: [PLC, Covering Points by Lines, Line Cover]
+category: miscellaneous
+complexity:
+  class: NP-complete
+  source:
+    paper: kratsch-philip-ray-2013
+    statements:
+      arxiv-v1: { statement: "Section 1" }
+    note: "Section 1 (arXiv version 1): \"Megiddo and Tamir showed that the problem is NP-hard\" (Operations Research Letters 1982; not opened). Membership in NP for rational points: the candidate lines are those through two input points, and incidences are checked exactly."
+objects:
+  n: number of points
+  N: total encoding length of the input
+parameters:
+  k: { meaning: "the number of lines: the integer $k$ in the input (decision), or the minimum number of lines covering the points (optimisation)" }
+constraints:
+  - { constraint: "k \\le n", because: "One line through each point covers all points." }
+versions:
+  decision:
+    kind: decision
+    generalises: [decision-rational]
+    input: "A set $P$ of $n$ distinct points in $\\mathbb{R}^d$ ($d \\ge 2$ part of the input) and an integer $k$."
+    question: "Can $P$ be covered by at most $k$ lines?"
+  optimisation:
+    kind: optimisation
+    generalises: [optimisation-rational]
+    input: "A set $P$ of $n$ distinct points in $\\mathbb{R}^d$ ($d \\ge 2$ part of the input)."
+    goal: "Find the minimum number of lines that together contain every point of $P$."
+  decision-rational:
+    kind: decision
+    input: "A set $P$ of $n$ distinct points in $\\mathbb{Q}^d$ ($d \\ge 2$ part of the input) and an integer $k$."
+    question: "Can $P$ be covered by at most $k$ lines?"
+  optimisation-rational:
+    kind: optimisation
+    input: "A set $P$ of $n$ distinct points in $\\mathbb{Q}^d$ ($d \\ge 2$ part of the input)."
+    goal: "Find the minimum number of lines that together contain every point of $P$."
+default_version: decision
+shared_bounds:
+  - versions: [decision, optimisation]
+    because: "Binary search on $k \\le n$."
+  - versions: [decision-rational, optimisation-rational]
+    because: "Binary search on $k \\le n$."
+related:
+  - { problem: set-cover, relation: variant }

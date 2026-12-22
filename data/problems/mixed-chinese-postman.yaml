@@ -1,0 +1,38 @@
+id: mixed-chinese-postman
+name: Mixed Chinese Postman
+aliases: [MCPP, Mixed Chinese Postman Problem]
+category: networks
+complexity:
+  class: NP-complete
+  source:
+    paper: gutin-jones-sheng-2014
+    statements:
+      arxiv-v4: { statement: "Section 1" }
+    note: "Section 1 (arXiv version 4): \"MCPP is NP-complete, even when $G$ is planar with each vertex having total degree 3 and all edges and arcs having weight 1\", citing Papadimitriou (Journal of the ACM 1976; not opened)."
+objects:
+  n: number of vertices
+  m: number of edges and arcs
+  N: total encoding length of the input
+parameters:
+  k: { meaning: "the number of (undirected) edges" }
+  a: { meaning: "the number of arcs" }
+constraints:
+  - { constraint: "k \\le m", because: "The edges are among the $m$ edges and arcs." }
+  - { constraint: "a \\le m", because: "The arcs are among the $m$ edges and arcs." }
+versions:
+  decision:
+    kind: decision
+    input: "A strongly connected mixed graph $G = (V, E \\cup A)$ with edge set $E$ and arc set $A$, a weight function $w \\colon E \\cup A \\to \\mathbb{Z}_{\\ge 0}$, and an integer $W$."
+    question: "Is there a closed walk of $G$ that traverses each edge and each arc at least once (arcs in their direction) and has weight at most $W$?"
+    weights: nonnegative-integers
+  optimisation:
+    kind: optimisation
+    input: "A strongly connected mixed graph $G = (V, E \\cup A)$ with edge set $E$ and arc set $A$ and a weight function $w \\colon E \\cup A \\to \\mathbb{Z}_{\\ge 0}$."
+    goal: "Find a closed walk of $G$ of minimum weight that traverses each edge and each arc at least once (arcs in their direction)."
+    weights: nonnegative-integers
+default_version: optimisation
+shared_bounds:
+  - versions: [decision, optimisation]
+    because: "The algorithms compute an optimal walk."
+related:
+  - { problem: rural-postman, relation: variant }

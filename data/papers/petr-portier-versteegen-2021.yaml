@@ -1,0 +1,15 @@
+id: petr-portier-versteegen-2021
+title: "A faster algorithm for Cops and Robbers"
+authors: [Jan Petr, Julien Portier, Leo Versteegen]
+versions:
+  arxiv-v2:
+    kind: preprint
+    arxiv: "2112.07449v2"
+    year: 2021
+    open_access: true
+  journal:
+    kind: journal
+    venue: "Discrete Applied Mathematics 320, pp. 11–14"
+    year: 2022
+    doi: "10.1016/j.dam.2022.05.019"
+    open_access: false

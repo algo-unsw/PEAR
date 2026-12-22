@@ -1,0 +1,15 @@
+id: golovnev-kulikov-mihajlin-2014
+title: "Solving SCS for bounded length strings in fewer than 2^n steps"
+authors: [Alexander Golovnev, Alexander S. Kulikov, Ivan Mihajlin]
+versions:
+  author-copy:
+    kind: preprint
+    url: "https://golovnev.org/papers/scs_exact.pdf"
+    year: 2014
+    open_access: true
+  journal:
+    kind: journal
+    venue: "Information Processing Letters 114(8), pp. 421–425"
+    year: 2014
+    doi: "10.1016/j.ipl.2014.03.004"
+    open_access: false

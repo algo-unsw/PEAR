@@ -1,0 +1,21 @@
+id: mixed-chinese-postman--k--gutin-jones-sheng-2014
+problem: mixed-chinese-postman
+proved_for: optimisation
+bound:
+  as_stated: "O(2^{k} n^{3})"
+  notation: O
+  parameters: [k, n]
+properties:
+  randomized: false
+  space: { class: polynomial }
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: gutin-jones-sheng-2014
+  statements:
+    arxiv-v4: { statement: "Section 1" }
+  note: "Section 1 (arXiv version 4): replace every edge $uv$ by the arcs $uv$ and $vu$, build a flow network, and for each of the $2^k$ ways to assign lower bounds to the pairs of arcs solve a minimum-cost flow problem, \"we obtain a running time of $O(2^k n^3)$\", improving the $O(3^k n^3)$ algorithm of van Bevern et al. Deterministic, polynomial space. The paper's main result (fixed-parameter tractability by the number of arcs) has no explicit bound. The ESA 2014 and JCSS 2017 versions not read."
+formal: { status: informal }
+status: valid

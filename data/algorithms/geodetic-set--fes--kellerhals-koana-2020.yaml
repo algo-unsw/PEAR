@@ -1,0 +1,23 @@
+id: geodetic-set--fes--kellerhals-koana-2020
+problem: geodetic-set
+proved_for: decision
+bound:
+  as_stated: "O^*(2^{O(fes^{2})})"
+  notation: O*
+  parameters: [fes]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: "Not stated; educated guess: polynomial. Branching and exhaustive enumeration of assignments, then Lenstra-type integer programming in fixed dimension; no dynamic programming tables were found."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: kellerhals-koana-2020
+  statements:
+    arxiv-v4: { statement: "Theorem 16" }
+  note: "Theorem 16: \"Geodetic Set can be solved in $O^*(2^{O(fen(G)^2)})$ time\" (the square was read from the PDF layout; the proof confirms it). The proof builds $2^{O(fen)}$ ILP instances, each with $O(fen^2)$ binary variables (tried exhaustively, $2^{O(fen^2)}$ assignments) and $O(fen)$ further variables solved by Lenstra's algorithm in $O^*(fen^{O(fen)})$. Covers Extended Geodetic Set too. Deterministic. Read in arXiv version 4; the JGAA 2022 version not read."
+formal: { status: informal }
+status: valid

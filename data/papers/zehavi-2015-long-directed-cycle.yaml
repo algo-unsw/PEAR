@@ -1,0 +1,9 @@
+id: zehavi-2015-long-directed-cycle
+title: "A Randomized Algorithm for Long Directed Cycle"
+authors: [Meirav Zehavi]
+versions:
+  arxiv-v1:
+    kind: preprint
+    arxiv: "1510.08892v1"
+    year: 2015
+    open_access: true

@@ -1,0 +1,23 @@
+id: cops-and-robbers--k--petr-portier-versteegen-2021-edges
+problem: cops-and-robbers
+proved_for: decision
+bound:
+  as_stated: "O(k n^{k} (m + k n))"
+  notation: O
+  parameters: [k, n, m]
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: "Not stated; educated guess: exponential in $k$. The algorithm stores a counter and a flag for each of the $O(k n^{k+1})$ game states (backward induction over the state graph)."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: petr-portier-versteegen-2021
+  statements:
+    arxiv-v2: { statement: "Theorem 2.3" }
+  note: "Theorem 2.3: Algorithm 1 \"has time complexity $O(kn^{k+1}(\\bar{d}(G) + k))$\", $\\bar{d}(G) = 2m/n$ the average degree; entered as $O(k n^k (m + kn))$. Deterministic. Read in arXiv version 2."
+formal: { status: informal }
+status: valid

@@ -1,0 +1,20 @@
+id: shortest-common-superstring--n--folklore
+problem: shortest-common-superstring
+proved_for: optimisation
+bound:
+  as_stated: "O^*(2^{n})"
+  notation: O*
+  parameters: [n]
+properties:
+  randomized: false
+  space: { class: polynomial }
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  folklore: true
+  note: "Reduction to the asymmetric travelling salesman problem on $n + 1$ cities (overlap lengths as weights), solved in $O^*(2^n)$ time and polynomial space. Golovnev, Kulikov and Mihajlin (Section 1): \"an easy reduction of SCS to the traveling salesman problem (TSP) gives an algorithm solving SCS in $O^*(2^n)$ time and polynomial space\"."
+  reference: { paper: golovnev-kulikov-mihajlin-2014, version: author-copy, statement: "Section 1" }
+formal: { status: informal }
+status: valid
