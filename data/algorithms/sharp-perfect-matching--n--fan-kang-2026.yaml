@@ -14,6 +14,8 @@ properties:
   fast_matrix_multiplication: false
   constructive: true
   quantum: false
+  impractical_constants: 'The saving in the exponent is $\varepsilon n$ with $\varepsilon = 1/(10(2^{337}+37))$ (Hamiltonian cycles) or $1/(10(2^{94}+10))$ (perfect matchings), so the bound beats $2^n$ only for astronomically large $n$.'
+  galactic: true
 source:
   paper: fan-kang-2026
   statements:

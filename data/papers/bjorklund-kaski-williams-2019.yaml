@@ -1,0 +1,10 @@
+id: bjorklund-kaski-williams-2019
+title: "Generalized Kakeya Sets for Polynomial Evaluation and Faster Computation of Fermionants"
+authors: [Andreas Björklund, Petteri Kaski, Ryan Williams]
+versions:
+  journal:
+    kind: journal
+    venue: "Algorithmica 81(10), pp. 4010–4028"
+    year: 2019
+    doi: "10.1007/s00453-018-0513-7"
+    open_access: true

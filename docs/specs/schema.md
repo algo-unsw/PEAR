@@ -208,6 +208,7 @@ properties:
   fast_matrix_multiplication: false
   constructive: true
   impractical_constants: null         # optional note
+  galactic: false                     # optional; true needs the reason in impractical_constants
   quantum: false
 conditional_on: []                    # hypothesis IDs; the weakest known to suffice
 uses: []                              # algorithm IDs this result relies on as black boxes (13 November 2026)
@@ -221,6 +222,7 @@ status_note: "…"                     # why the status is not valid (Phase 1)
 
 - `unverified: true` on a result (18 November 2026): its statement is in no peer-reviewed version of the paper, for example dropped from the journal version (Kociumaka–Pilipczuk's $O^*(3.592^k)$, arXiv v1 only). Such a result is treated like one from an unverified paper: tagged in Details, out of the Overview unless included.
 
+- `galactic: true` (Serge, 22 December 2026): the algorithm is no better than brute force on any instance of practical size, such as the subexponential #3-SAT algorithms of 2026 (no better on their first $2^{370}$ operations). `impractical_constants` says why. A result that `uses` a galactic result, and every bound derived from one, is galactic automatically, so only results that do not list a galactic result in `uses` carry the tag. It never affects the Overview; Details has a "non-galactic" filter.
 - The site never states a bound that is not in `as_stated`. The O* form and comparisons are computed.
 - `conditions` (1 December 2026, rulebook A4): instances the result is restricted to, each `{ condition: "d \\ge 4", note: ... }`, a relation (`\\le`, `\\ge`, `<`, `>`, `=`) between expressions in the problem's variables. A relation the constraint parser reads is used by the comparator; any other (such as `d = (\\log n)^{o(1)}`) is shown only. The validator checks that both sides parse.
 - `given: [tree-decomposition]` records that the input comes with a tree decomposition of width at most $\mathrm{tw}$, as is usual for results parameterized by treewidth. The result is stored as stated, and the site shows the note (decided 8 November 2026). Since 21 November 2026 `given` may also list `path-decomposition`, `clique-width-expression`, `linear-arrangement`, `interval-ordering` and `deletion-set` (the modulator a deletion parameter measures); a bound projected to $n$, $m$ or $N$ drops these flags, since the trivial structure (one bag, one label per vertex, any order, all vertices) is computable.
@@ -339,6 +341,8 @@ bounds:
     value: "2"
     sources: [ { folklore: true, note: "…" } ]
 ```
+
+`practical` (22 December 2026): the best value reached by algorithms that are not galactic, `{ value, sources }`, for $\omega$ Pan's algorithm with a $44 \times 44$ base case, $\log_{44} 36133 < 2.7734$ (chosen by Serge). With "non-galactic" ticked in Details, bounds with the constant show it at this value, with numbers that are not short decimals rounded to four places so the bound stays an upper bound. Results are kept unless they are beaten at every value from the best claimed one to the practical one. A result whose stated bound uses a smaller value of $\omega$ as a number is galactic.
 
 The validator checks that every constant used in a bound has an entry, that values are numbers, that at least one upper bound is not refuted, and that the bounds do not cross.
 

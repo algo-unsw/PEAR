@@ -14,7 +14,8 @@ properties:
   fast_matrix_multiplication: false
   constructive: true
   quantum: false
-  impractical_constants: "With $\\gamma = 0.30275$ and $\\beta = 40000$ the hidden polynomial factor has order $n^5 \\cdot n^{40000}$ (Table 2)."
+  impractical_constants: "With $\\gamma = 0.30275$ and $\\beta = 40000$ the hidden polynomial factor has order $n^5 \\cdot n^{40000}$ (Table 2). Galactic (Serge Gaspers, 22 December 2026)."
+  galactic: true
 source:
   paper: liedloff-todinca-villanger-2010
   statements:

@@ -392,6 +392,8 @@ def check_references(data: Dataset) -> list[Issue]:
         for i, cb in enumerate(const.bounds):
             for j, s in enumerate(cb.sources):
                 source(f"{where}: bounds.{i}.sources.{j}", s)
+        for j, s in enumerate(const.practical.sources if const.practical else []):
+            source(f"{where}: practical.sources.{j}", s)
 
     # A reference to an entry that failed its own checks is already reported there.
     kinds = {"problems": "problem", "papers": "paper", "hypotheses": "hypothesis", "parameters": "shared parameter"}
@@ -446,6 +448,13 @@ def check_expressions(data: Dataset) -> list[Issue]:
         for i, cb in enumerate(const.bounds):
             if constant_value(cb.value) is None:
                 issues.append(Issue(f"{where}: bounds.{i}.value", f"'{cb.value}' is not a number"))
+        if const.practical is not None:
+            pv = constant_value(const.practical.value)
+            best = constant_best(const, claimed=False)
+            if pv is None:
+                issues.append(Issue(f"{where}: practical.value", f"'{const.practical.value}' is not a number"))
+            elif best is not None and pv < best:
+                issues.append(Issue(f"{where}: practical.value", "is below the best published upper bound"))
         lo, hi = constant_range(const)
         if hi is None:
             issues.append(Issue(f"{where}: bounds", "needs at least one upper bound that is not refuted"))
@@ -531,6 +540,11 @@ def constant_best(const: NamedConstant, claimed: bool) -> float | None:
     return min(highs) if highs else None
 
 
+def constant_practical(const: NamedConstant) -> float | None:
+    """The value non-galactic algorithms reach (22 December 2026), if recorded."""
+    return constant_value(const.practical.value) if const.practical is not None else None
+
+
 # How comparisons treat a named constant such as ω (decided 18 November 2026): at its best
 # published value (the default Overview), at its best claimed value (the Overview with
 # preprints and unverified results included), or anywhere between the two (keeping results,
@@ -560,7 +574,11 @@ def problem_context(data: Dataset, problem: Problem, constants: str = "between",
         elif constants == "claimed" and claimed is not None:
             consts[cid] = (claimed, claimed)
         elif constants == "between" and claimed is not None:
-            consts[cid] = (claimed, published if published is not None else claimed)
+            # up to the practical value: a result is dropped only if it is beaten at every value
+            # a reader can see, the non-galactic one in Details included (22 December 2026)
+            practical = constant_practical(const)  # type: ignore[arg-type]
+            hi = max(v for v in (published, practical, claimed) if v is not None)
+            consts[cid] = (claimed, hi)
     # parameter-map expressions of reductions from this problem are nonnegative: each bounds
     # a parameter of the produced instance (18 November 2026)
     nonneg = []

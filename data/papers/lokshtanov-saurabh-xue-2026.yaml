@@ -1,0 +1,9 @@
+id: lokshtanov-saurabh-xue-2026
+title: "Single-Exponential Algorithms for Directed Feedback Vertex Set on Planar Digraphs"
+authors: [Daniel Lokshtanov, Saket Saurabh, Jie Xue]
+versions:
+  arxiv-v2:
+    kind: preprint
+    year: 2026
+    arxiv: "2609.32728v2"
+    open_access: true

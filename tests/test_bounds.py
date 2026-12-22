@@ -856,3 +856,14 @@ def test_asymptotic_notation_ostar_form():
 )
 def test_infinitesimal_powers_in_exponents(a, b, expected):
     assert rel(a, b) == expected
+
+
+def test_fractions_are_rounded_towards_a_larger_bound():
+    from fractions import Fraction
+
+    from pear.bounds.display import round_fractions
+    from pear.bounds.expr import Add, Div, Var, num, render
+
+    up = round_fractions(Add(((1, Var("k")), (1, num(Fraction(2257, 15000))), (-1, num(Fraction(1, 3))))))
+    assert render(up) == "k + 0.1505 - 0.3333"
+    assert render(round_fractions(Div(Var("k"), num(Fraction(1, 3))))) == "k/0.3333"

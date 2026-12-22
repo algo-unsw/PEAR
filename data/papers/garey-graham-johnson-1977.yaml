@@ -1,0 +1,11 @@
+id: garey-graham-johnson-1977
+title: "The Complexity of Computing Steiner Minimal Trees"
+authors: [Michael R. Garey, Ronald L. Graham, David S. Johnson]
+versions:
+  journal:
+    kind: journal
+    venue: "SIAM Journal on Applied Mathematics 32(4), pp. 835–859"
+    year: 1977
+    doi: "10.1137/0132072"
+    url: https://mathweb.ucsd.edu/~ronspubs/77_02_steiner_minimal.pdf
+    open_access: true

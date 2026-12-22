@@ -1,0 +1,9 @@
+id: ryser-1963
+title: "Combinatorial Mathematics"
+authors: [Herbert J. Ryser]
+versions:
+  book:
+    kind: book
+    venue: "Carus Mathematical Monographs 14, Mathematical Association of America"
+    year: 1963
+    open_access: false

@@ -92,3 +92,7 @@ sharp-directed-hamiltonian-cycle:
   phrases: ["counting Hamiltonian cycles", "number of Hamiltonian cycles"]
   wikipedia: false
   why: "Search engines drop the #; Wikipedia has no article of its own."
+euclidean-k-steiner-tree:
+  phrases: ["Euclidean Steiner tree", "Euclidean k-Steiner tree"]
+  wikipedia: false
+  why: "The name with k is rare; the Euclidean problem is a section of Wikipedia's Steiner tree problem article."
