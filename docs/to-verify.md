@@ -20,7 +20,7 @@ Read the paper; record the theorem; check the bound, the problem version, random
 
 None.
 
-## 3. Marked unverified (23)
+## 3. Marked unverified (27)
 
 Shown in Details only, never in the Overview.
 
@@ -34,15 +34,19 @@ Shown in Details only, never in the Overview.
 - algorithm `sharp-independent-set--n--anthropic-2026-theorem-1`
 - algorithm `vertex-cover--n--anthropic-2026-theorem-1`
 - paper `anthropic-2026-eth`: A $2^{o(n)}$ Time Algorithm for 3-SAT
+- paper `gao-hu-2026-cvp`: Breaking the $2^n$ Barrier for the Closest Vector Problem
 - paper `gaspers-2026-pathwidth`: Path Decompositions of Sparse Graphs via Gaussian Sweeps and Faster Exponential Algorithms
 - paper `gaspers-2026`: Monotone Local Search with Sample-Dependent Running Times
 - paper `kloks-2012`: A Note on Triangle Partitions
+- paper `koana-kumabe-2026-chordal`: A Single-Exponential Algorithm for Chordal Vertex Deletion
+- paper `koana-kumabe-2026-multicut`: A single-exponential algorithm for Edge Multicut
 - paper `kundu-panolan-saurabh-xue-zehavi-2026`: Reverse Reductions: From Faster SAT to Subexponential Algorithms
 - paper `meijer-2023`: 3-coloring in Time $O^*(1.3217^n)$
 - paper `openai-2026-eth`: The Exponential Time Hypothesis is False
 - paper `pratt-2026`: Breaking the 2^n barrier for graph k-coloring
 - paper `robson-2001`: Finding a maximum independent set in time $O(2^{n/4})$
 - paper `scheffler-1994`: A Practical Linear Time Algorithm for Disjoint Paths in Graphs with Bounded Tree-width
+- paper `song-zhang-2026-ilp`: Faster Integer Linear Programming
 - paper `sukruth-2026`: Subexponential parameterized algorithms from the claimed refutation of ETH
 - paper `wu-wang-2026`: Counting Feedback Vertex Sets of All Sizes in Subexponential Time, Conditionally
 - paper `yamano-shibuya-2026`: Faster Exact Algorithms for 3- and 4-Coloring: Deterministic Improvements and Further Randomized Speedups

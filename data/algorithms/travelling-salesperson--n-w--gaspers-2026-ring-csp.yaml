@@ -1,0 +1,26 @@
+id: travelling-salesperson--n-w--gaspers-2026-ring-csp
+problem: travelling-salesperson
+proved_for: optimisation
+bound:
+  as_stated: '2^{O(n (\log\log n)^{2} / \sqrt{\log n})} W^{O(1)}'
+  notation: O
+  parameters: [n, W]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Stated: space $\mathrm{poly}(n, \log W)$ (Theorem 65).'
+  algebraic: true
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: gaspers-2026-ring-csp
+  statements:
+    zenodo-v1: { statement: 'Theorem 65 (travelling salesperson): for a digraph on $n$ vertices with arc weights in $\{0, \dots, W\}$, "The least weight of a Hamiltonian cycle of $G$, or $\infty$ if there is none, can be computed deterministically in time $2^{O(n(\log\log n)^2/\sqrt{\log n})} \mathrm{poly}(W)$ and space $\mathrm{poly}(n, \log W)$."' }
+  note: 'Any density; $\mathrm{poly}(W)$ written here as $W^{O(1)}$, with factors polynomial in the input size absorbed in the exponent. With $O(n \log^2 n)$ arcs it also counts the Hamiltonian cycles of each weight. Uses the container sparsification of Koana, Kumabe and Nederlof (arXiv:2612.05927). The Lean development maps thm:tsp (time) to RingCSP.Cont.TM.thm_tsp and its space to RingCSP.ContSp.thm_tsp_space (anc/README.md). Formal statement not yet checked against the canonical definition. Unrefereed preprint, read in release v1.0 (paper/main.tex and main.pdf).'
+formal:
+  status: proved
+  prover: lean
+  link: https://github.com/serggasp/ring-csp/blob/56346e4b20824dc51edbec2dba249a2a950bb73d/anc/RingCSP/Cont.lean
+status: valid

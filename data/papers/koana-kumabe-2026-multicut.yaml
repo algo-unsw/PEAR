@@ -1,0 +1,11 @@
+id: koana-kumabe-2026-multicut
+title: "A single-exponential algorithm for Edge Multicut"
+authors: [Tomohiro Koana, Soh Kumabe]
+versions:
+  hexagon-v1:
+    kind: preprint
+    venue: Hexagon preprint 2612.03338v1 (17 December 2026)
+    year: 2026
+    url: https://hexagonmath.org/2612.03338v1
+    open_access: true
+unverified: true

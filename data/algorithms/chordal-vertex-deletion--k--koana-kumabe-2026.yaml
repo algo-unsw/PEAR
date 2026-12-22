@@ -1,0 +1,24 @@
+id: chordal-vertex-deletion--k--koana-kumabe-2026
+problem: chordal-vertex-deletion
+proved_for: search
+bound:
+  as_stated: '80^{k} n^{O(1)}'
+  notation: O
+  parameters: [k, n]
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Not stated; educated guess: exponential in $k$. Section 5 combines precomputed lists by dynamic programming over a rooted tree, with tables per node (Section 5.1); no table exponential in $n$ found.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: koana-kumabe-2026-chordal
+  statements:
+    hexagon-v1: { statement: 'Theorem 1: "Given an $n$-vertex graph, a set of protected vertices and a nonnegative integer $k$, one can find a minimum deletion set of size at most $k$ or report that none exists in time $80^k n^{O(1)}$. One can also count the minimum deletion sets of size at most $k$ in time $2^{O(k)} n^{O(1)}$. Both algorithms are deterministic."', page: 1 }
+  note: 'With no protected vertices this is Chordal Vertex Deletion. Improves $2^{O(k \log k)} n^{O(1)}$ of Cao and Marx, answering Guillemot''s question (arXiv:2611.28948) on a single-exponential algorithm. The Hexagon page labels the text "primarily AI-generated" with human understanding of "no parts"; its provenance statement says GPT-6.2 generated the proof of Theorem 1. Unrefereed preprint, read in Hexagon v1.'
+formal:
+  status: informal
+status: valid

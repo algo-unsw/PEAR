@@ -1,0 +1,11 @@
+id: gao-hu-2026-cvp
+title: "Breaking the $2^n$ Barrier for the Closest Vector Problem"
+authors: [Yiming Gao, Honggang Hu]
+versions:
+  hexagon-v1:
+    kind: preprint
+    venue: Hexagon preprint 2612.03232v1 (17 December 2026)
+    year: 2026
+    url: https://hexagonmath.org/2612.03232v1
+    open_access: true
+unverified: true

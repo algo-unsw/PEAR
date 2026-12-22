@@ -1,0 +1,24 @@
+id: vertex-cover--k--gaspers-2026-ring-csp-weighted
+problem: vertex-cover
+proved_for: weighted
+bound:
+  as_stated: '2^{O(k_w \log\log k_w / \sqrt{\log k_w})} N^{O(1)}'
+  notation: O
+  parameters: [k_w, N]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated for this row; educated guess: polynomial. The paper says its algorithms use space polynomial in the input size, with the exceptions named in its space proposition; the row uses the kernel of Nemhauser and Trotter and the row (K) of Table 3, with no table or memoization found.'
+  algebraic: true
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: gaspers-2026-ring-csp
+  statements:
+    zenodo-v1: { statement: 'Table 4 (further consequences), row "Vertex Cover with positive integer vertex weights, decision; weight $h$ of the cover": time $2^{O(h \log\log h/\sqrt{\log h})}$, up to a factor polynomial in the input size (text after Table 4).' }
+  note: 'The half-integral LP optimum leaves at most $2h$ vertices (Nemhauser and Trotter), with weights capped at $h + 1$; then row (K) of Table 3. Decision for each weight $h$; the least weight $k_w$ is found by trying $h = 1, 2, \dots$, within the same bound. Sukruth (unweighted) proves the same bound. Unrefereed preprint, read in release v1.0.'
+formal:
+  status: informal
+status: valid

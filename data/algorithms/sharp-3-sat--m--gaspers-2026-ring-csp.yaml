@@ -1,0 +1,26 @@
+id: sharp-3-sat--m--gaspers-2026-ring-csp
+problem: sharp-3-sat
+proved_for: counting
+bound:
+  as_stated: '2^{O(m / \sqrt{\log(2 + m)})}'
+  notation: O
+  parameters: [m]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated in Corollary 29; the paper says its algorithms use space polynomial in the input size and the bit length of a ring element, with the exceptions named in its space proposition, and the Lean development has a space statement for cor:rates (RingCSP.Space2.corRatesUniformSpace, anc/README.md).'
+  algebraic: true
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: gaspers-2026-ring-csp
+  statements:
+    zenodo-v1: { statement: 'Corollary 29 (#$k$-SAT in the number of clauses), with $k = 3$: "The number of satisfying assignments of a $k$-CNF formula on $n$ variables with $m$ clauses can be computed in time $2^{O(km/\sqrt{\log(2+m)})}$."' }
+  note: 'From Theorem 27 (Ring CSP in $2^{O(L/\sqrt{\log(2+L/B)})}$ operations) over $\mathbb{Z}/2^{n+1}\mathbb{Z}$. Same bound as the Anthropic ETH preprint. The Lean development maps cor:rates to RingCSPSpecRatesA.CorRatesA (anc/README.md). Formal statement not yet checked against the canonical definition. Unrefereed preprint, read in release v1.0 (paper/main.tex and main.pdf).'
+formal:
+  status: proved
+  prover: lean
+  link: https://github.com/serggasp/ring-csp/blob/56346e4b20824dc51edbec2dba249a2a950bb73d/anc/RingCSP/SpecRatesA.lean
+status: valid

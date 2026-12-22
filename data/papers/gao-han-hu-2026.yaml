@@ -1,0 +1,10 @@
+id: gao-han-hu-2026
+title: "Gaussian Difference Dynamics: Breaking the $2^{n/2}$ Barrier for the Shortest Vector Problem and Discrete Gaussian Sampling"
+authors: [Yiming Gao, Xuyuan Han, Honggang Hu]
+identifiers: { dblp: null }
+versions:
+  arxiv-v1:
+    kind: preprint
+    arxiv: "2611.04336v1"
+    year: 2026
+    open_access: true

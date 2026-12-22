@@ -1,0 +1,26 @@
+id: chromatic-number--m--gaspers-2026-ring-csp
+problem: chromatic-number
+proved_for: optimisation
+bound:
+  as_stated: '2^{O(m \log\log m / \sqrt{\log m})}'
+  notation: O
+  parameters: [m]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Stated: "deterministically in polynomial space" (Corollary 61).'
+  algebraic: true
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: gaspers-2026-ring-csp
+  statements:
+    zenodo-v1: { statement: 'Corollary 61 (chromatic number): "The chromatic number of a graph with $m$ edges can be computed deterministically in polynomial space and time $2^{O(m \log\log m/\sqrt{\log m})}$."' }
+  note: 'Isolated vertices are removed, so $n \le 2m$; for each $q$ in turn, $q$-colourability is decided through a Ring CSP (proof of Corollary 61). The Lean development maps cor:chromatic (time) to RingCSP.Chrom.cor_chromatic and its space to RingCSP.ContSp.cor_chromatic_space (anc/README.md). Formal statement not yet checked against the canonical definition. Unrefereed preprint, read in release v1.0 (paper/main.tex and main.pdf).'
+formal:
+  status: proved
+  prover: lean
+  link: https://github.com/serggasp/ring-csp/blob/56346e4b20824dc51edbec2dba249a2a950bb73d/anc/RingCSP/Chrom.lean
+status: valid

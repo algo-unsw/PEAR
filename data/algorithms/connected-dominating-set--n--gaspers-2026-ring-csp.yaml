@@ -1,0 +1,24 @@
+id: connected-dominating-set--n--gaspers-2026-ring-csp
+problem: connected-dominating-set
+proved_for: decision
+bound:
+  as_stated: '2^{O(n \log\log n / \sqrt{\log n})}'
+  notation: O
+  parameters: [n]
+properties:
+  randomized: { error: one-sided }
+  space:
+    class: polynomial
+    note: 'Not stated for this row; educated guess: polynomial. The paper says its algorithms use space polynomial in the input size, with the exceptions named in its space proposition; the row uses the parity algorithm with isolation (Corollary 50), with no table or memoization found.'
+  algebraic: true
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: gaspers-2026-ring-csp
+  statements:
+    zenodo-v1: { statement: 'Table 4 (further consequences), row "Connected Dominating Set, Connected Vertex Cover, Node-Weighted Steiner Tree with vertex weights, randomised with one-sided error, nonempty solutions; vertices $n$": time $2^{O(n \log\log n/\sqrt{\log n})}$, and $2^{O(n/\sqrt{\log n})}$ for $O(n)$ edges.' }
+  note: 'Via the formula of Kundu, Panolan, Saurabh, Xue and Zehavi without counters, with a clause for a fixed vertex $v_0$, and the parity algorithm with isolation (Corollary 50 with $k = 4$); stated for vertex weights, of which the unweighted problem is the case of unit weights. Bounds up to a factor polynomial in the input size (text after Table 4). Improves the $2^{O(n (\log\log n)^3/\sqrt{\log n})}$ of Kundu et al. by a factor $(\log\log n)^2$ in the exponent (Section 9). Unrefereed preprint, read in release v1.0.'
+formal:
+  status: informal
+status: valid

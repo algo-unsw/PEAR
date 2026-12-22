@@ -1,0 +1,26 @@
+id: shortest-vector-problem--n--gao-han-hu-2026
+problem: shortest-vector-problem
+proved_for: decision-l2
+bound:
+  as_stated: 'O^*(2^{0.4130n + o(n)})'
+  notation: O*
+  parameters: [n]
+properties:
+  randomized:
+    error: one-sided
+  space:
+    class: exponential
+    bound: 2^{0.3138n + o(n)}
+    note: 'Stated: $S = 2^{0.3138n+o(n)}$ space (Theorem 1.3).'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: gao-han-hu-2026
+  statements:
+    arxiv-v1: { statement: 'Theorem 1.3 (SVP): "Given a full rank rational lattice $L = BZ^n$, there is a classical randomized algorithm that returns a shortest nonzero vector with probability at least $1 - 2^{-\Omega(n \log n)}$, in $T = 2^{0.4130n+o(n)}$ time, $S = 2^{0.3138n+o(n)}$ space. Every output is a nonzero vector of $L$."', page: 7 }
+  note: 'Euclidean norm, randomized word RAM; the time and bit-space bounds hold on every execution (Section 1). One-sided for the decision version: every output is a nonzero lattice vector, so a short output certifies a yes. Improves Hhan''s $2^{n/2+o(n)}$ (arXiv:2609.02764). Unrefereed preprint, read in arXiv v1.'
+formal:
+  status: informal
+status: valid
