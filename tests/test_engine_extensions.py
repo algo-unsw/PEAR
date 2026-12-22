@@ -201,3 +201,11 @@ def test_constant_base_names_are_stable():
     log_growth(node, True)
     names = [k for k, v in CONST_EXPRS.items() if repr(v) in repr(node)]
     assert names and all(k == "expr#" + hashlib.sha256(repr(CONST_EXPRS[k]).encode()).hexdigest()[:16] for k in names)
+
+
+def test_a_factor_in_the_unit_interval_is_dropped():
+    # 22 December 2026: Golovnev, Kulikov and Mihajlin's 2^{(1 - 1/(2r^2+1)) n} is at most 2^n
+    syms = {"n", "r"}
+    ctx = build_context(syms, [r"1 \le r"])
+    a, b = parse_bound(r"O^*(2^{(1 - 1/(2 r^{2} + 1)) n})", syms), parse_bound(r"O^*(2^{n})", syms)
+    assert compare(a, b, ctx).value == "<"

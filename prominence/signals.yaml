@@ -1936,20 +1936,6 @@ problems:
     wikipedia_mentions: null
     stackexchange_questions: 0
 errors:
-- 'TimeoutError: The read operation timed out https://openlibrary.org/search/inside.json?q=%22cograph+deletion%22'
-- 429 https://www.googleapis.com/books/v1/volumes?q=%22cograph+deletion%22&maxResults=1
-- 429 https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=%22cograph+deletion%22&srwhat=text&srinfo=totalhits&srlimit=1&format=json
-- 'TimeoutError: The read operation timed out https://openlibrary.org/search/inside.json?q=%22cograph+editing%22'
-- 429 https://www.googleapis.com/books/v1/volumes?q=%22cograph+editing%22&maxResults=1
-- 429 https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=%22cograph+editing%22&srwhat=text&srinfo=totalhits&srlimit=1&format=json
-- 'TimeoutError: The read operation timed out https://openlibrary.org/search/inside.json?q=%22interval+vertex+deletion%22'
-- 429 https://www.googleapis.com/books/v1/volumes?q=%22interval+vertex+deletion%22&maxResults=1
-- 429 https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=%22interval+vertex+deletion%22&srwhat=text&srinfo=totalhits&srlimit=1&format=json
-- 'TimeoutError: The read operation timed out https://openlibrary.org/search/inside.json?q=%22proper+interval+completion%22'
-- 429 https://www.googleapis.com/books/v1/volumes?q=%22proper+interval+completion%22&maxResults=1
-- 429 https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=%22proper+interval+completion%22&srwhat=text&srinfo=totalhits&srlimit=1&format=json
-- 'TimeoutError: The read operation timed out https://openlibrary.org/search/inside.json?q=%22proper+interval+vertex+deletion%22'
-- skipped openlibrary.org after 5 failures in a row
-- 429 https://www.googleapis.com/books/v1/volumes?q=%22proper+interval+vertex+deletion%22&maxResults=1
-- skipped www.googleapis.com after 5 failures in a row
-- 429 https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=%22trivially+perfect+completion%22&srwhat=text&srinfo=totalhits&srlimit=1&format=json
+- 'URLError: <urlopen error [Errno 104] Connection reset by peer> https://openlibrary.org/search/inside.json?q=%22bicluster+editing%22'
+- 429 https://www.googleapis.com/books/v1/volumes?q=%22bicluster+editing%22&maxResults=1
+- 429 https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=%22bicluster+editing%22&srwhat=text&srinfo=totalhits&srlimit=1&format=json

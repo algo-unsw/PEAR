@@ -687,6 +687,15 @@ def _pointwise_le(x: Node, y: Node, ctx: Context) -> bool:
                 isinstance(y, Add) and any(s < 0 for s, _ in y.terms)):
             return False
         return _matched(xs, ys, ctx)
+    if isinstance(x, Mul) and len(x.factors) > 1:
+        # a factor in [0, 1] may be dropped when the rest is nonnegative: (1 - 1/(2r^2+1)) n ≤ n
+        # (22 December 2026)
+        for i, f in enumerate(x.factors):
+            rest = x.factors[:i] + x.factors[i + 1:]
+            if _unit_interval(f) and all(_nonneg_exponent(g) for g in rest):
+                z = rest[0] if len(rest) == 1 else Mul(tuple(rest))
+                if _pointwise_le(z, y, ctx):
+                    return True
     if isinstance(x, Mul) or isinstance(y, Mul):
         xs = list(x.factors) if isinstance(x, Mul) else [x]
         ys = list(y.factors) if isinstance(y, Mul) else [y]
@@ -696,6 +705,23 @@ def _pointwise_le(x: Node, y: Node, ctx: Context) -> bool:
             return _nonneg_exponent(x.exp)
         if x.base == y.base and _at_least_one(x.base) and _pointwise_le(x.exp, y.exp, ctx):
             return True
+    return False
+
+
+def _unit_interval(node: Node) -> bool:
+    """Values in [0, 1] read from the structure: numbers in [0, 1], a number in [0, 1] over a
+    base at least 1, and 1 minus such a value."""
+    from .expr import Add
+
+    if isinstance(node, Num):
+        return 0 <= node.value <= 1
+    if isinstance(node, Div):
+        return isinstance(node.num, Num) and 0 <= node.num.value <= 1 and _at_least_one(node.den)
+    if isinstance(node, Add) and len(node.terms) == 2:
+        (s1, t1), (s2, t2) = node.terms
+        if s1 < 0:
+            (s1, t1), (s2, t2) = (s2, t2), (s1, t1)
+        return s1 > 0 > s2 and isinstance(t1, Num) and t1.value == 1 and _unit_interval(t2)
     return False
 
 

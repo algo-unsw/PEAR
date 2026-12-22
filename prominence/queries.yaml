@@ -211,3 +211,58 @@ unique-label-cover:
   phrases: ["unique label cover"]
   wikipedia: Unique games conjecture
   why: "Covered by the Unique games conjecture article."
+cops-and-robbers:
+  phrases: ["cops and robbers", "cop number"]
+  wikipedia: Cop number
+geodetic-set:
+  phrases: ["geodetic set", "geodetic number"]
+  wikipedia: false
+  why: "No Wikipedia article."
+hybridization-number:
+  phrases: ["hybridization number"]
+  wikipedia: false
+  why: "Hybridization alone matches chemistry and biology."
+integer-quadratic-programming:
+  phrases: ["integer quadratic programming", "mixed-integer quadratic programming"]
+  wikipedia: false
+  why: "No Wikipedia article of its own."
+length-bounded-cut:
+  phrases: ["length-bounded cut", "length bounded cut"]
+  wikipedia: false
+  why: "No Wikipedia article."
+long-directed-cycle:
+  phrases: ["long directed cycle", "longest cycle problem"]
+  wikipedia: false
+  why: "No Wikipedia article of its own."
+makespan-uniform-machines:
+  phrases: ["makespan uniform machines", "Q||Cmax"]
+  wikipedia: false
+  why: "Scheduling problems are named by Graham notation."
+maximum-agreement-forest:
+  phrases: ["maximum agreement forest"]
+  wikipedia: false
+  why: "No Wikipedia article."
+mixed-chinese-postman:
+  phrases: ["mixed chinese postman"]
+  wikipedia: Chinese postman problem
+  why: "Covered by the Chinese postman problem article."
+partial-vertex-cover:
+  phrases: ["partial vertex cover"]
+  wikipedia: false
+  why: "No Wikipedia article."
+planar-f-deletion:
+  phrases: ["planar F-deletion", "F-deletion"]
+  wikipedia: false
+  why: "No Wikipedia article."
+point-line-cover:
+  phrases: ["point line cover"]
+  wikipedia: false
+  why: "No Wikipedia article."
+shortest-common-superstring:
+  phrases: ["shortest common superstring"]
+  wikipedia: Shortest common supersequence
+  why: "Wikipedia covers superstrings in the Shortest common supersequence article."
+vertex-integrity:
+  phrases: ["vertex integrity"]
+  wikipedia: false
+  why: "No Wikipedia article."

@@ -5,7 +5,7 @@ Generated from `data/` by `python -m pear verify-list`; do not edit by hand (a t
 Papers we tried and failed to read, and that have no record yet, are listed in the research notes (`unreachable/` ledger), not here.
 
 
-## 1. Entered from an abstract or title only (4)
+## 1. Entered from an abstract or title only (5)
 
 Read the paper; record the theorem; check the bound, the problem version, randomness and space; drop the `TODO(verify)` markers.
 
@@ -15,6 +15,7 @@ Read the paper; record the theorem; check the bound, the problem version, random
 | `shortest-vector-problem--n--gao-feng-hu-2026-bdgl` | abstract | Discrete Gaussian Sampling Meets BDGL Decoding: Solving the Shortest Vector Problem in 2^{0.5596n+o(n)} Time ([Cryptology ePrint Archive, Paper 2026/1844](https://eprint.iacr.org/2026/1844)) | not yet approved |
 | `shortest-vector-problem--n--gao-feng-hu-2026-superlattices` | abstract | Solving the Shortest Vector Problem in 2^{0.7314n+o(n)} Time via Discrete Gaussian Sampling on Superlattices ([Cryptology ePrint Archive, Paper 2026/1587](https://eprint.iacr.org/2026/1587)) | not yet approved |
 | `convex-recoloring` (complexity.source) | abstract | Quadratic Kernelization for Convex Recoloring of Trees ([13th Annual International Computing and Combinatorics Conference (COCOON 2007), LNCS, pp. 86–96](https://doi.org/10.1007/978-3-540-73545-8_11); [Algorithmica 61(2), pp. 362–388](https://doi.org/10.1007/s00453-010-9404-2)) | not yet approved |
+| `permutation-pattern-matching` (complexity.source) | abstract | Faster Exponential Algorithm for Permutation Pattern Matching ([arXiv:2108.11475v1](https://arxiv.org/abs/2108.11475v1); [Symposium on Simplicity in Algorithms (SOSA 2022), pp. 279–284](https://doi.org/10.1137/1.9781611977066.21)) | not yet approved |
 
 ## 2. Entered on Serge's confirmation, paper not read (0)
 
@@ -48,7 +49,7 @@ Shown in Details only, never in the Overview.
 - paper `yamano-shibuya-2026`: Faster Exact Algorithms for 3- and 4-Coloring: Deterministic Improvements and Further Randomized Speedups
 - paper `zamir-2026`: k-Coloring is Faster than Computing the Chromatic Number
 
-## 4. `TODO(verify)` markers (120)
+## 4. `TODO(verify)` markers (121)
 
 | Record | Field | Text |
 | --- | --- | --- |
@@ -108,6 +109,7 @@ Shown in Details only, never in the Overview.
 | `paired-domination--n--andreev-bliznets-kundu-saurabh-tripathi-verma-2024` | `properties.space.note` | …ing algorithm of Fomin, Grandoni, Pyatkin and Stepanov and runs a maximum-matching subroutine on each; no tables found. TODO(verify): that the enumeration it calls uses polynomial space. |
 | `planar-vertex-deletion--k--jansen-lokshtanov-saurabh-2014` | `source.note` | …ctober 2013 (via a PDF-to-text extraction); the theorem number in the SODA 2014 version was not checked (no open copy). TODO(verify): Serge to confirm the theorem number and that the result is deterministic. |
 | `planar-vertex-deletion--tw--jansen-lokshtanov-saurabh-2014` | `source.note` | …for treedepth; not entered (lower bound). Read in the author copy dated 31 October 2013 (via a PDF-to-text extraction). TODO(verify): Serge to confirm the theorem number and that the algorithm returns a solution (it is used as a subroutine … |
+| `point-line-cover--n--fomin-peng-saurabh-2026-rational` | `source.note` | …\omega \le 9/4$, gives the abstract's $2^{6n/7+o(n)}$. Deterministic. Read in arXiv version 1 (an unrefereed preprint). TODO(verify): the rectangular bound is cited, not read. |
 | `power-dominating-set--k--folklore` | `source.note` | …tract) prove the problem W[P]-complete parameterized by $k$ (W[2]-hard before), so an XP baseline is the natural bound. TODO(verify): Serge to approve this XP baseline. |
 | `proportional-approval-voting--k--folklore` | `source.note` | …s two candidates, so that "a factor $m^k$ in the running time seems unavoidable" ($m$ = number of candidates, as here). TODO(verify): Serge to approve this XP baseline. |
 | `red-blue-dominating-set--n--van-rooij-2011-exp` | `source.note` | …e thesis says it improves the polynomial-space $O(1.2279^n)$ of Corollary 5.5 "at the cost of using exponential space". TODO(verify): proved_for, as for red-blue-dominating-set--n--van-rooij-2011. |
@@ -173,7 +175,7 @@ Shown in Details only, never in the Overview.
 | `treedepth` | `complexity.source.note` | …13]") cite the same report. Wikipedia and Kobayashi and Tamaki give the report number as CS-88-13, Trimble as CS 88-16 (TODO(verify)). No open copy was found. |
 | `trivially-perfect-completion` | `complexity.source.note` | Section 2 (arXiv version 2): "The decision version of the problem was shown to be NP-complete by Yannakakis." TODO(verify): Yannakakis's paper not read. |
 
-## 5. Classic results accepted from attestations (94)
+## 5. Classic results accepted from attestations (95)
 
 Rule 2 accepts these without reading the paper (at least three independent sources each). Listed for completeness.
 
@@ -257,6 +259,7 @@ Rule 2 accepts these without reading the paper (at least three independent sourc
 - `set-cover` (complexity.source): 3 attestations; Reducibility among Combinatorial Problems ([Complexity of Computer Computations (R. E. Miller, J. W. Thatcher, J. D. Bohlinger, eds.), Plenum Press, pp. 85–103](https://doi.org/10.1007/978-1-4684-2001-2_9))
 - `set-packing` (complexity.source): 3 attestations; Reducibility among Combinatorial Problems ([Complexity of Computer Computations (R. E. Miller, J. W. Thatcher, J. D. Bohlinger, eds.), Plenum Press, pp. 85–103](https://doi.org/10.1007/978-1-4684-2001-2_9))
 - `set-splitting` (complexity.source): 4 attestations; Computers and Intractability: A Guide to the Theory of NP-Completeness (W. H. Freeman and Company, New York)
+- `sharp-2-sat` (complexity.source): 5 attestations; The Complexity of Enumeration and Reliability Problems ([SIAM Journal on Computing 8(3), pp. 410–421](https://doi.org/10.1137/0208032))
 - `sharp-3-coloring` (complexity.source): 3 attestations; On the Computational Complexity of the Jones and Tutte Polynomials ([Mathematical Proceedings of the Cambridge Philosophical Society 108(1), pp. 35–53](https://doi.org/10.1017/S0305004100068936))
 - `sharp-3-sat` (complexity.source): 3 attestations; The Complexity of Enumeration and Reliability Problems ([SIAM Journal on Computing 8(3), pp. 410–421](https://doi.org/10.1137/0208032))
 - `sharp-4-coloring` (complexity.source): 3 attestations; On the Computational Complexity of the Jones and Tutte Polynomials ([Mathematical Proceedings of the Cambridge Philosophical Society 108(1), pp. 35–53](https://doi.org/10.1017/S0305004100068936))

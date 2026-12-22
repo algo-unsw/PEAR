@@ -16,6 +16,7 @@ parameters:
   r: { meaning: "the largest length of an input string" }
   l: { meaning: "the superstring length: the integer $\\ell$ in the input (decision), or the length of a shortest common superstring (optimisation)", poly_bounded: true }
 constraints:
+  - { constraint: "1 \\le r", because: "Input strings are nonempty (an empty string is a substring of every string and can be dropped)." }
   - { constraint: "l \\le r n", because: "The concatenation of the input strings is a superstring of length at most $rn$." }
 versions:
   decision:
