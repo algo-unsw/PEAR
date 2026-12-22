@@ -1,0 +1,26 @@
+id: odd-cycle-transversal--n--raman-saurabh-sikdar-2007
+problem: odd-cycle-transversal
+proved_for: optimisation
+bound:
+  as_stated: O^*(1.62^{n})
+  notation: O*
+  parameters:
+  - n
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated; polynomial: enumerates maximal independent sets one at a time and solves a vertex cover/matching problem on each; no tables.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: raman-saurabh-sikdar-2007
+  statements:
+    journal:
+      statement: 'Theorem 7: "Let G = (V, E) be an undirected graph with n vertices. A minimum odd cycle transversal of G can be found in $O^*(1.62^n)$ time."'
+      page: 568
+formal:
+  status: informal
+status: valid

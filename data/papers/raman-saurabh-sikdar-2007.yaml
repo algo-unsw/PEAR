@@ -1,0 +1,13 @@
+id: raman-saurabh-sikdar-2007
+title: Efficient Exact Algorithms through Enumerating Maximal Independent Sets and Other Techniques
+authors:
+- Venkatesh Raman
+- Saket Saurabh
+- Somnath Sikdar
+versions:
+  journal:
+    kind: journal
+    venue: Theory of Computing Systems 41(3), pp. 563–587
+    year: 2007
+    doi: 10.1007/s00224-007-1334-2
+    open_access: false

@@ -1,0 +1,25 @@
+id: cao-chen-liu-2010
+title: 'On Feedback Vertex Set: New Measure and New Structures'
+authors:
+- Yixin Cao
+- Jianer Chen
+- Yang Liu
+versions:
+  swat:
+    kind: conference
+    venue: 12th Scandinavian Symposium and Workshops on Algorithm Theory (SWAT 2010), LNCS, pp. 93–104
+    year: 2010
+    doi: 10.1007/978-3-642-13731-0_10
+    open_access: false
+  arxiv-v2:
+    kind: preprint
+    venue: arXiv
+    year: 2014
+    arxiv: 1004.1672v2
+    open_access: true
+  journal:
+    kind: journal
+    venue: Algorithmica 73(1), pp. 63–86
+    year: 2015
+    doi: 10.1007/s00453-014-9904-6
+    open_access: false

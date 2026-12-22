@@ -1,0 +1,28 @@
+id: feedback-vertex-set--k--raman-saurabh-subramanian-2002
+problem: feedback-vertex-set
+proved_for: decision
+bound:
+  as_stated: O((12^{k} + (4 \log k)^{k}) n^{\omega})
+  notation: O
+  parameters:
+  - k
+  - n
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated; polynomial: branching on short cycles, with no memoization.'
+  algebraic: true
+  fast_matrix_multiplication: true
+  constructive: true
+  quantum: false
+source:
+  paper: raman-saurabh-subramanian-2002
+  statements:
+    conference:
+      statement: 'Theorem 3: "Given an undirected graph G on n vertices, and an integer parameter k, we can determine whether or not G has a feedback vertex set of size at most k in time $O(\max\{12^k, (4 \lg k)^k\} n^\omega)$ time."'
+      page: 245
+  note: Stated as $O(\max\{12^k, (4 \lg k)^k\} n^\omega)$; stored with the sum in place of the maximum, which differs by at most a factor of 2. $\lg$ is the base-2 logarithm; $\omega$ is the matrix multiplication exponent.
+formal:
+  status: informal
+status: valid
