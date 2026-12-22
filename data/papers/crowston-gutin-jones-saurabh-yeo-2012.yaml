@@ -1,0 +1,9 @@
+id: crowston-gutin-jones-saurabh-yeo-2012
+title: "Parameterized Study of the Test Cover Problem"
+authors: [Robert Crowston, Gregory Gutin, Mark Jones, Saket Saurabh, Anders Yeo]
+versions:
+  arxiv-v1:
+    kind: preprint
+    arxiv: "1212.0117"
+    year: 2012
+    open_access: true
