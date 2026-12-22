@@ -15,7 +15,13 @@ objects:
   N: total encoding length of the input
 parameters:
   p: { meaning: "the integrity bound: the integer $p$ in the input (decision), or the (weighted) vertex integrity of $G$ (optimisation)" }
+  vc: { shared: vertex-cover-number }
+  mw: { shared: modular-width }
+  ml: { meaning: "the max-leaf number: the largest number of leaves of a spanning tree of $G$ (of a component, for disconnected graphs)" }
 constraints:
+  - { constraint: "vc \\le n", because: "$V$ itself is a vertex cover." }
+  - { constraint: "mw \\le n", because: "The modular-width is at most the number of vertices." }
+  - { constraint: "ml \\le n", because: "A spanning tree has at most $n$ leaves." }
   - { constraint: "p \\le n", because: "Taking $X = \\emptyset$ gives $|X| + n(G - X) \\le n$, so every instance with $p \\ge n$ is a yes-instance (unweighted)." }
   - { constraint: "m \\le n(n - 1)/2", because: "A simple graph has at most $n(n-1)/2$ edges." }
 versions:
