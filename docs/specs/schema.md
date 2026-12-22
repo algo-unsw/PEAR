@@ -342,7 +342,7 @@ bounds:
     sources: [ { folklore: true, note: "…" } ]
 ```
 
-`practical` (22 December 2026; the value is awaiting Serge's choice): the best value reached by algorithms that are not galactic, `{ value, sources }`, for $\omega$ Smirnov's recursive scheme, $3 \log_{54} 40 < 2.7743$. With "non-galactic" ticked in Details, bounds with the constant show it at this value, with numbers that are not short decimals rounded to four places so the bound stays an upper bound. Results are kept unless they are beaten at every value from the best claimed one to the practical one. A result whose stated bound uses a smaller value of $\omega$ as a number is galactic.
+`practical` (22 December 2026): the best value reached by algorithms that are not galactic, `{ value, sources }`, for $\omega$ Pan's algorithm with a $44 \times 44$ base case, $\log_{44} 36133 < 2.7734$ (chosen by Serge). With "non-galactic" ticked in Details, bounds with the constant show it at this value, with numbers that are not short decimals rounded to four places so the bound stays an upper bound. Results are kept unless they are beaten at every value from the best claimed one to the practical one. A result whose stated bound uses a smaller value of $\omega$ as a number is galactic.
 
 The validator checks that every constant used in a bound has an entry, that values are numbers, that at least one upper bound is not refuted, and that the bounds do not cross.
 
