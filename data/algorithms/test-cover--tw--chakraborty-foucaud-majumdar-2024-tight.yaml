@@ -1,0 +1,23 @@
+id: test-cover--tw--chakraborty-foucaud-majumdar-2024-tight
+problem: test-cover
+proved_for: decision
+bound:
+  as_stated: "2^{2^{O(tw)}} (n + m)^{O(1)}"
+  notation: O
+  parameters: [tw, n, m]
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: "Not stated; educated guess: exponential. Dynamic programming over a tree decomposition keeps tables of size $2^{2^{O(tw)}}$."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: chakraborty-foucaud-majumdar-2024-tight
+  statements:
+    arxiv-v5: { statement: "Theorem 28" }
+  note: "Theorem 28: \"Test Cover admits an algorithm running in time $2^{2^{O(tw)}} \\cdot n^{O(1)}$, where $tw$ is the treewidth and $n$ is the order of the incidence graph of the input\" (order $n + m$ here). Dynamic programming over a nice tree decomposition. Section 1 notes the matching ETH-based lower bound for the solution size (ETH is claimed refuted; see CLAUDE.md rule 7). Deterministic. Read in arXiv version 5; the ISAAC 2024 version not read."
+formal: { status: informal }
+status: valid

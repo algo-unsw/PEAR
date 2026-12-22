@@ -1,0 +1,23 @@
+id: shortest-common-superstring--n-r--golovnev-kulikov-mihajlin-2014
+problem: shortest-common-superstring
+proved_for: decision
+bound:
+  as_stated: "O^*(2^{(1 - 1/(2 r^{2} + 1)) n})"
+  notation: O*
+  parameters: [n, r]
+properties:
+  randomized: { error: one-sided }
+  space:
+    class: polynomial
+    note: "Not stated; educated guess: polynomial. The hierarchical graph is polynomial and the rural postman algorithm is algebraic (sieving over walks); no dynamic programming tables or memoization were found in this note."
+  algebraic: true
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: golovnev-kulikov-mihajlin-2014
+  statements:
+    author-copy: { statement: "Theorem 3" }
+  note: "Theorem 3: \"There exists a randomized algorithm solving r-SCS on $n$ strings in time $O^*(2^{(1 - \\frac{1}{2r^2+1})n})$\", stated for every constant $r$ (strings of length at most $r$). Reduces to the directed rural postman problem with at most $(1 - c(r))n$ weakly connected components of required arcs (Theorem 2) and applies the randomized $O^*(2^k)$ algorithm of Gutin, Wahlström and Yeo, which has false negatives (Theorem 1), so the error is one-sided. The polynomial factor may depend on $r$. Read in the authors' copy; the IPL 2014 version not read."
+formal: { status: informal }
+status: valid

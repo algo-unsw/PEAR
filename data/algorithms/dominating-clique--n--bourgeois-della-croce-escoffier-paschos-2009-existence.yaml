@@ -1,0 +1,21 @@
+id: dominating-clique--n--bourgeois-della-croce-escoffier-paschos-2009-existence
+problem: dominating-clique
+proved_for: decision
+bound:
+  as_stated: "O^*(1.2740^{n})"
+  notation: O*
+  parameters: [n]
+properties:
+  randomized: false
+  space: { class: polynomial }
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: bourgeois-della-croce-escoffier-paschos-2009
+  statements:
+    report: { statement: "Proposition 2" }
+  note: "Proposition 2: \"Algorithm EDC' decides whether there exists a dominating clique, or not, with running time $O^*(2^{0.35n}) = O^*(1.2740^n)$\"; polynomial space (Section 1). Deterministic branching. Read in the LAMSADE report (September 2009); the ISAAC 2009 and Theoretical Computer Science 2012 versions not read."
+formal: { status: informal }
+status: valid

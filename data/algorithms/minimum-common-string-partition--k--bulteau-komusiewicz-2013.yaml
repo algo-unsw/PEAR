@@ -1,0 +1,23 @@
+id: minimum-common-string-partition--k--bulteau-komusiewicz-2013
+problem: minimum-common-string-partition
+proved_for: decision
+bound:
+  as_stated: "k^{21 k} n^{O(1)}"
+  notation: O
+  parameters: [k, n]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: "Not stated; educated guess: polynomial. The algorithm branches on guessed structures (bounded search) and no dynamic programming table is used."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: bulteau-komusiewicz-2013
+  statements:
+    arxiv-v2: { statement: "Theorem 1" }
+  note: "Theorem 1: \"Minimum Common String Partition can be solved in $k^{21k}$ poly($n$) time; it is thus fixed-parameter tractable with respect to the partition size $k$.\" Deterministic. Read in arXiv version 2; the SODA 2014 version not read."
+formal: { status: informal }
+status: valid

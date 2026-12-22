@@ -1,0 +1,21 @@
+id: interval-vertex-deletion--k--cao-2014
+problem: interval-vertex-deletion
+proved_for: decision
+bound:
+  as_stated: "O(8^{k} (n + m))"
+  notation: O
+  parameters: [k, n, m]
+properties:
+  randomized: false
+  space: { class: polynomial }
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: cao-2014
+  statements:
+    arxiv-v2: { statement: "Theorem 1.2 (Theorem 7.3)" }
+  note: "Theorem 1.2: Interval Vertex Deletion, Interval Edge Deletion and Interval Completion \"can be solved in time $O(8^k \\cdot (n + m))$, $k^{O(k)} \\cdot (n + m)$, and $O(6^k \\cdot (n + m))$, respectively\"; Theorem 7.3 states the vertex deletion algorithm. Deterministic branching (at most 8 ways on a small forbidden structure) with linear work per node, so polynomial space. Read in arXiv version 2; the SODA 2016 version not read."
+formal: { status: informal }
+status: valid

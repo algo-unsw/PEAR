@@ -1,0 +1,23 @@
+id: long-directed-cycle--k--zehavi-2015-long-directed-cycle
+problem: long-directed-cycle
+proved_for: decision
+bound:
+  as_stated: "O^*(4^{k})"
+  notation: O*
+  parameters: [k]
+properties:
+  randomized: { error: one-sided }
+  space:
+    class: polynomial
+    note: "Stated: polynomial space (Section 1)."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: zehavi-2015-long-directed-cycle
+  statements:
+    arxiv-v1: { statement: "Theorem 1 and Section 1" }
+  note: "Section 1: with the randomized $O^*(2^k)$ polynomial-space k-Path algorithm (Williams), \"we immediately obtain that LDC can be solved in randomized time $O^*(4^k)$ and polynomial-space\", by Theorem 1 (randomized time $O^*(\\max\\{t(G, 2k), 4^k\\})$ and space $O^*(s(G, k))$). Accepts only when correct, so one-sided error. Read in arXiv version 1 (no published version found in this session)."
+formal: { status: informal }
+status: valid

@@ -1,0 +1,34 @@
+id: weighted-completion-time-identical-machines
+name: Weighted Completion Time on Identical Machines
+aliases: ["P||\\sum w_j C_j"]
+category: scheduling
+complexity:
+  class: NP-complete
+  source:
+    paper: dhar-durr-ghazy-greilhuber-wegrzycki-2026
+    statements:
+      arxiv-v1: { statement: "Abstract and Section 1" }
+    note: "Abstract (arXiv version 1): \"Minimizing the weighted completion times ($P||\\sum w_j C_j$) and weighted number of tardy jobs ($P||\\sum w_j U_j$) on multiple identical machines are two classical NP-hard scheduling problems.\" Membership in NP: a schedule is checked in polynomial time."
+objects:
+  n: number of jobs
+  N: total encoding length of the input
+parameters:
+  M: { meaning: "the number of machines" }
+constraints:
+  - { constraint: "M \\le n", because: "Machines beyond $n$ are never used." }
+versions:
+  decision:
+    kind: decision
+    input: "$n$ jobs with processing times $p_j$ and weights $w_j$ (nonnegative integers), and a number $M$ of identical machines, and a number $k$."
+    question: "Is there an assignment of the jobs to the machines and an order on each machine (no preemption) with the total weighted completion time $\\sum_j w_j C_j$ at most $k$?"
+  optimisation:
+    kind: optimisation
+    input: "$n$ jobs with processing times $p_j$ and weights $w_j$ (nonnegative integers), and a number $M$ of identical machines."
+    goal: "Find an assignment of the jobs to the machines and an order on each machine (no preemption) that minimises the total weighted completion time $\\sum_j w_j C_j$."
+default_version: optimisation
+shared_bounds:
+  - versions: [decision, optimisation]
+    because: "The algorithms compute the optimum."
+related:
+  - { problem: weighted-tardy-jobs-identical-machines, relation: variant }
+  - { problem: bin-packing, relation: variant }

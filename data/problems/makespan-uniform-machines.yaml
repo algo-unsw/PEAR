@@ -1,0 +1,36 @@
+id: makespan-uniform-machines
+name: Makespan Minimization on Uniform Machines
+aliases: ["Q||C_max", Makespan Scheduling on Related Machines]
+category: scheduling
+complexity:
+  class: NP-complete
+  source:
+    paper: rohwedder-2025
+    statements:
+      arxiv-v1: { statement: "Section 1" }
+    note: "Section 1 (arXiv version 1): Makespan Minimization on Uniform Machines and its special case on identical machines: \"Either variant is strongly NP-hard\" (no citation). Membership in NP for the decision version: an assignment is checked in polynomial time."
+objects:
+  n: number of jobs
+  N: total encoding length of the input
+parameters:
+  M: { meaning: "the number of machines" }
+  p: { meaning: "the largest processing time $p_{max} = \\max_j p_j$", poly_bounded: false }
+  d: { meaning: "the number of distinct processing times $|\\{p_1, \\dots, p_n\\}|$" }
+constraints:
+  - { constraint: "M \\le n", because: "The problem assumes $n \\ge m$ machines (Section 1); extra machines are never used." }
+  - { constraint: "d \\le n", because: "There are $n$ processing times." }
+  - { constraint: "d \\le p", because: "Section 1: \"Note that $d \\le p_{max}$\" (positive integer processing times)." }
+versions:
+  optimisation:
+    kind: optimisation
+    generalises: [optimisation-identical]
+    input: "Processing times $p_1, \\dots, p_n \\in \\mathbb{N}$ and machine speeds $s_1, \\dots, s_M \\in \\mathbb{N}$, with $n \\ge M$."
+    goal: "Find an assignment $\\sigma : \\{1, \\dots, n\\} \\to \\{1, \\dots, M\\}$ that minimises the makespan $\\max_i \\sum_{j : \\sigma(j) = i} p_j / s_i$."
+  optimisation-identical:
+    kind: optimisation
+    input: "Processing times $p_1, \\dots, p_n \\in \\mathbb{N}$ and a number $M \\le n$ of identical machines."
+    goal: "Find an assignment $\\sigma : \\{1, \\dots, n\\} \\to \\{1, \\dots, M\\}$ that minimises the makespan $\\max_i \\sum_{j : \\sigma(j) = i} p_j$."
+default_version: optimisation
+related:
+  - { problem: bin-packing, relation: variant }
+  - { problem: weighted-completion-time-identical-machines, relation: variant }

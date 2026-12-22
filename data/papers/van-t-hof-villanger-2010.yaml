@@ -1,0 +1,17 @@
+id: van-t-hof-villanger-2010
+title: "Proper Interval Vertex Deletion"
+authors: [Pim van 't Hof, Yngve Villanger]
+versions:
+  ipec:
+    kind: conference
+    venue: "Parameterized and Exact Computation (IPEC 2010), LNCS 6478, pp. 228–238"
+    year: 2010
+    doi: "10.1007/978-3-642-17493-3_22"
+    url: "https://pimvanthof.github.io/pivd.pdf"
+    open_access: true
+  journal:
+    kind: journal
+    venue: "Algorithmica 65(4), pp. 845–867"
+    year: 2013
+    doi: "10.1007/s00453-012-9661-3"
+    open_access: false

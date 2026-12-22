@@ -1,0 +1,23 @@
+id: long-directed-cycle--k--zehavi-2015-long-directed-cycle-deterministic
+problem: long-directed-cycle
+proved_for: decision
+bound:
+  as_stated: "O^*(6.73953^{k})"
+  notation: O*
+  parameters: [k]
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: "Stated: exponential space (Section 1), from the representative-set based k-Path algorithm."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: zehavi-2015-long-directed-cycle
+  statements:
+    arxiv-v1: { statement: "Theorem 1 and Section 1" }
+  note: "Section 1: with the deterministic $O^*(2.59606^k)$ exponential-space k-Path algorithm, LDC can be solved \"in deterministic time $O^*(6.73953^k)$ and exponential-space\" (Theorem 1: $O^*(\\max\\{t(G, 2k), 4^{k+o(k)}\\})$ time). Deterministic. Read in arXiv version 1."
+formal: { status: informal }
+status: valid

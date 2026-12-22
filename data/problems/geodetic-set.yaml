@@ -1,0 +1,37 @@
+id: geodetic-set
+name: Geodetic Set
+aliases: [Geodetic Number, Minimum Geodetic Set]
+category: graphs
+complexity:
+  class: NP-complete
+  source:
+    paper: kellerhals-koana-2020
+    statements:
+      arxiv-v4: { statement: "Section 1" }
+    note: "Section 1 (arXiv version 4): \"Atici showed that Geodetic Set is NP-complete on general graphs\" (not opened)."
+objects:
+  n: number of vertices
+  m: number of edges
+  N: total encoding length of the input
+parameters:
+  k: { meaning: "the solution size: the integer $k$ in the input (decision), or the geodetic number of $G$ (optimisation)" }
+  fes: { shared: feedback-edge-set-number }
+constraints:
+  - { constraint: "k \\le n", because: "$V$ itself is a geodetic set." }
+  - { constraint: "fes \\le m", because: "A feedback edge set is a set of edges." }
+  - { constraint: "m \\le n(n - 1)/2", because: "A simple graph has at most $n(n-1)/2$ edges." }
+versions:
+  decision:
+    kind: decision
+    input: "A graph $G = (V, E)$ and an integer $k$."
+    question: "Is there a set $S \\subseteq V$ with $|S| \\le k$ such that every vertex of $G$ lies on a shortest path between two vertices of $S$?"
+  optimisation:
+    kind: optimisation
+    input: "A graph $G = (V, E)$."
+    goal: "Find the minimum size of a set $S \\subseteq V$ such that every vertex of $G$ lies on a shortest path between two vertices of $S$."
+default_version: decision
+shared_bounds:
+  - versions: [decision, optimisation]
+    because: "Binary search on $k \\le n$."
+related:
+  - { problem: dominating-set, relation: variant }

@@ -1,0 +1,15 @@
+id: gawrychowski-rzepecki-2021
+title: "Faster Exponential Algorithm for Permutation Pattern Matching"
+authors: [Paweł Gawrychowski, Mateusz Rzepecki]
+versions:
+  arxiv-v1:
+    kind: preprint
+    arxiv: "2108.11475v1"
+    year: 2021
+    open_access: true
+  sosa:
+    kind: conference
+    venue: "Symposium on Simplicity in Algorithms (SOSA 2022), pp. 279–284"
+    year: 2022
+    doi: "10.1137/1.9781611977066.21"
+    open_access: false

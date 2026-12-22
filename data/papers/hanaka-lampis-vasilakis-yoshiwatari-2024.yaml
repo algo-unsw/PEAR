@@ -1,0 +1,15 @@
+id: hanaka-lampis-vasilakis-yoshiwatari-2024
+title: "Parameterized Vertex Integrity Revisited"
+authors: [Tesshu Hanaka, Michael Lampis, Manolis Vasilakis, Kanae Yoshiwatari]
+versions:
+  arxiv-v2:
+    kind: preprint
+    arxiv: "2402.09971v2"
+    year: 2024
+    open_access: true
+  conference:
+    kind: conference
+    venue: "MFCS 2024, LIPIcs 306, paper 58"
+    year: 2024
+    doi: "10.4230/LIPIcs.MFCS.2024.58"
+    open_access: true

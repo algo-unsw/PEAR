@@ -1,0 +1,16 @@
+id: tsur-2019-bicluster
+title: "Faster parameterized algorithm for Bicluster Editing"
+authors: [Dekel Tsur]
+versions:
+  arxiv-v1:
+    kind: preprint
+    title: "Faster parameterized algorithm for Bicluter Editing"
+    arxiv: "1910.07944v1"
+    year: 2019
+    open_access: true
+  journal:
+    kind: journal
+    venue: "Information Processing Letters 168, article 106095"
+    year: 2021
+    doi: "10.1016/j.ipl.2021.106095"
+    open_access: false

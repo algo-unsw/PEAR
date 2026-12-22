@@ -1,0 +1,21 @@
+id: interval-completion--k--cao-2014
+problem: interval-completion
+proved_for: decision
+bound:
+  as_stated: "O(6^{k} (n + m))"
+  notation: O
+  parameters: [k, n, m]
+properties:
+  randomized: false
+  space: { class: polynomial }
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: cao-2014
+  statements:
+    arxiv-v2: { statement: "Theorem 1.2 (Theorem 7.11)" }
+  note: "Theorem 1.2 gives Interval Completion in $O(6^k \\cdot (n + m))$ time (Theorem 7.11: \"Algorithm interval-completion solves Interval Completion in $O(6^k \\cdot \\|G\\|)$ time\"). Deterministic branching with linear work per node, so polynomial space. Read in arXiv version 2; the SODA 2016 version not read."
+formal: { status: informal }
+status: valid

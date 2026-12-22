@@ -1,0 +1,21 @@
+id: unique-label-cover--k--iwata-wahlstrom-yoshida-2013
+problem: unique-label-cover
+proved_for: decision
+bound:
+  as_stated: "O^*(s^{2k})"
+  notation: O*
+  parameters: [s, k]
+properties:
+  randomized: false
+  space: { class: polynomial }
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: iwata-wahlstrom-yoshida-2013
+  statements:
+    arxiv-v2: { statement: "Corollary 4" }
+  note: "Corollary 4: \"Unique Label Cover is FPT, both in edge- and vertex-deletion variants, with a running time of $O^*(|\\Sigma|^{2p})$, where $\\Sigma$ is the label set of the instance and $p$ is its cost.\" Improves $O^*(|\\Sigma|^{O(p \\log p)})$ of Chitnis et al. Deterministic LP-branching on a half-integral relaxation; polynomial space. Read in arXiv version 2; the SODA 2014 and SIAM J. Comput. 2016 versions not read."
+formal: { status: informal }
+status: valid

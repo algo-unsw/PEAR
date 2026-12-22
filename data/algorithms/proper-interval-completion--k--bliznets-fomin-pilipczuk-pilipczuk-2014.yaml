@@ -1,0 +1,23 @@
+id: proper-interval-completion--k--bliznets-fomin-pilipczuk-pilipczuk-2014
+problem: proper-interval-completion
+proved_for: decision
+bound:
+  as_stated: "k^{O(k^{2/3})} + O(n m (k n + m))"
+  notation: O
+  parameters: [k, n, m]
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: "Not stated; educated guess: exponential. The algorithm is a dynamic program whose states are the $k^{O(k^{2/3})}$ enumerated sections (Section 4)."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: bliznets-fomin-pilipczuk-pilipczuk-2014
+  statements:
+    arxiv-v1: { statement: "Theorem 1.1" }
+  note: "Theorem 1.1: \"Proper Interval Completion can be solved in $k^{O(k^{2/3})} + O(nm(kn + m))$ time.\" Deterministic: a kernel with $O(k^3)$ vertices, then a dynamic program over a subexponential family of enumerated sections. Read in arXiv version 1; the ESA 2014 and SIAM J. Discrete Math. 2015 versions not read."
+formal: { status: informal }
+status: valid

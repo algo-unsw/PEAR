@@ -1,0 +1,12 @@
+id: sharp-independent-set--to--sharp-2-sat
+from: { problem: sharp-independent-set, version: counting }
+to: { problem: sharp-2-sat, version: counting }
+type: polytime-counting
+calls: 1
+time: "O(n + m)"
+parameter_map: { n: "n", m: "m" }
+source:
+  folklore: true
+  note: "One variable per vertex ($x_v$ true when $v \\in S$) and the clause $(\\neg x_u \\vee \\neg x_v)$ for every edge $uv$: the satisfying assignments are exactly the independent sets, so the counts are equal (a counting reduction, rulebook §2a), with $n$ variables and $m$ clauses."
+formal: { status: informal }
+status: valid

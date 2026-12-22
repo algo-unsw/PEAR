@@ -1,0 +1,10 @@
+id: lafond-sarrazin-2026
+title: "An O^*((2+ε)^k) Time Algorithm for Cograph Deletion Using Unavoidable Subgraphs in Large Prime Graphs"
+authors: [Manuel Lafond, Francis Sarrazin]
+versions:
+  conference:
+    kind: conference
+    venue: "IPEC 2026, LIPIcs 398, 11:1–11:16"
+    year: 2026
+    doi: "10.4230/LIPIcs.IPEC.2026.11"
+    open_access: true

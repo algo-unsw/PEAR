@@ -1,0 +1,37 @@
+id: node-kayles
+name: Node Kayles
+aliases: [Kayles on graphs]
+category: games
+complexity:
+  class: PSPACE-complete
+  source:
+    paper: kobayashi-2020-node-kayles
+    statements:
+      arxiv-v2: { statement: "Section 1" }
+    note: "Section 1 (arXiv version 2): Schaefer \"showed that this problem (hereinafter referred to simply as Node Kayles) is PSPACE-complete\" (Schaefer, Journal of Computer and System Sciences 1978; not opened)."
+objects:
+  n: number of vertices
+  m: number of edges
+  N: total encoding length of the input
+parameters:
+  vc: { shared: vertex-cover-number }
+  mw: { shared: modular-width }
+  nd: { shared: neighborhood-diversity }
+constraints:
+  - { constraint: "m \\le n(n - 1)/2", because: "A simple graph has at most $n(n-1)/2$ edges." }
+  - { constraint: "vc \\le n", because: "$V$ itself is a vertex cover." }
+  - { constraint: "mw \\le n", because: "The modular-width is at most the number of vertices." }
+  - { constraint: "nd \\le n", because: "Each vertex alone is a type." }
+versions:
+  decision:
+    kind: decision
+    input: "A graph $G = (V, E)$. Two players alternately choose a vertex; the chosen vertex and its neighbours are removed. A player who cannot move loses."
+    question: "Does the first player have a winning strategy?"
+    generalises: [decision-forests]
+  decision-forests:
+    kind: decision
+    input: "A forest $G = (V, E)$. Two players alternately choose a vertex; the chosen vertex and its neighbours are removed. A player who cannot move loses."
+    question: "Does the first player have a winning strategy?"
+default_version: decision
+related:
+  - { problem: independent-set, relation: variant }

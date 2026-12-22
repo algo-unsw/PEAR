@@ -1,0 +1,9 @@
+id: van-iersel-kelk-lekic-stougie-2013
+title: "A short note on exponential-time algorithms for hybridization number"
+authors: [Leo van Iersel, Steven Kelk, Nela Lekić, Leen Stougie]
+versions:
+  arxiv-v1:
+    kind: preprint
+    arxiv: "1312.1255v1"
+    year: 2013
+    open_access: true

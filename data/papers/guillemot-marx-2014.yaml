@@ -1,0 +1,15 @@
+id: guillemot-marx-2014
+title: "Finding small patterns in permutations in linear time"
+authors: [Sylvain Guillemot, Dániel Marx]
+versions:
+  arxiv-v2:
+    kind: preprint
+    arxiv: "1307.3073v2"
+    year: 2013
+    open_access: true
+  conference:
+    kind: conference
+    venue: "SODA 2014"
+    year: 2014
+    doi: "10.1137/1.9781611973402.7"
+    open_access: false

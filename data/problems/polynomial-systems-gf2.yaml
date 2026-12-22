@@ -1,0 +1,47 @@
+id: polynomial-systems-gf2
+name: Polynomial Systems over GF(2)
+aliases: [MQ, Multivariate Quadratic Equations over GF(2), Boolean Polynomial System Solving]
+category: algebra
+complexity:
+  class: NP-complete
+  source:
+    paper: dinur-2020
+    statements:
+      arxiv-v2: { statement: "Section 1" }
+    note: "Section 1 (arXiv version 2): \"the problem is known to be NP-hard already for quadratic systems (namely, $d = 2$)\" (no citation given). Membership in NP: an assignment is checked by evaluating the polynomials."
+objects:
+  n: number of variables
+  m: number of equations
+  N: total encoding length of the input
+parameters:
+  d: { meaning: "the degree: the largest algebraic degree of a polynomial of the system" }
+constraints:
+  - { constraint: "d \\le n", because: "Over GF(2), $x^2 = x$, so a multilinear polynomial in $n$ variables has degree at most $n$." }
+versions:
+  decision:
+    kind: decision
+    generalises: [decision-quadratic]
+    input: "Polynomials $P_1, \\dots, P_m$ over GF(2) in variables $x_1, \\dots, x_n$, of degree at most $d$, given by their monomials."
+    question: "Is there $\\hat{x} \\in \\{0, 1\\}^n$ with $P_j(\\hat{x}) = 0$ for every $j$?"
+  search:
+    kind: search
+    generalises: [search-quadratic]
+    input: "Polynomials $P_1, \\dots, P_m$ over GF(2) in variables $x_1, \\dots, x_n$, of degree at most $d$, given by their monomials."
+    goal: "Find $\\hat{x} \\in \\{0, 1\\}^n$ with $P_j(\\hat{x}) = 0$ for every $j$, or report that none exists."
+  decision-quadratic:
+    kind: decision
+    input: "Polynomials $P_1, \\dots, P_m$ over GF(2) in variables $x_1, \\dots, x_n$, of degree at most 2, given by their monomials."
+    question: "Is there $\\hat{x} \\in \\{0, 1\\}^n$ with $P_j(\\hat{x}) = 0$ for every $j$?"
+  search-quadratic:
+    kind: search
+    generalises: [decision-quadratic]
+    input: "Polynomials $P_1, \\dots, P_m$ over GF(2) in variables $x_1, \\dots, x_n$, of degree at most 2, given by their monomials."
+    goal: "Find $\\hat{x} \\in \\{0, 1\\}^n$ with $P_j(\\hat{x}) = 0$ for every $j$, or report that none exists."
+default_version: decision
+shared_bounds:
+  - versions: [decision, search]
+    because: "Self-reducibility: fix the variables one at a time."
+  - versions: [decision-quadratic, search-quadratic]
+    because: "Self-reducibility: fix the variables one at a time (substitution keeps degree at most 2)."
+related:
+  - { problem: sat, relation: variant }

@@ -1,0 +1,9 @@
+id: ye-2026-equal-subset-sum
+title: "An O((5/3)^n poly(n)) One-Sided Monte Carlo Algorithm for Equal Subset Sum"
+authors: [Lixi Ye]
+versions:
+  arxiv-v2:
+    kind: preprint
+    arxiv: "2608.08260v2"
+    year: 2026
+    open_access: true

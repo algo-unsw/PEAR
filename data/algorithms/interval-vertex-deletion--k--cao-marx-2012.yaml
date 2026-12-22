@@ -1,0 +1,21 @@
+id: interval-vertex-deletion--k--cao-marx-2012
+problem: interval-vertex-deletion
+proved_for: decision
+bound:
+  as_stated: "10^{k} n^{O(1)}"
+  notation: O
+  parameters: [k, n]
+properties:
+  randomized: false
+  space: { class: polynomial }
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: cao-marx-2012
+  statements:
+    arxiv-v3: { statement: "Theorem 1.1" }
+  note: "Theorem 1.1: \"There is a $10^k \\cdot n^{O(1)}$ time algorithm for deciding whether or not there is a set of at most $k$ vertices whose deletion makes an $n$-vertex graph $G$ an interval graph.\" Deterministic branching algorithm (at most 10 recursive calls per step), so polynomial space. Read in arXiv version 3; the SODA 2014 and TALG 2015 versions not read."
+formal: { status: informal }
+status: valid

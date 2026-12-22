@@ -1,0 +1,23 @@
+id: trivially-perfect-completion--k--drange-fomin-pilipczuk-villanger-2013
+problem: trivially-perfect-completion
+proved_for: decision
+bound:
+  as_stated: "2^{O(\\sqrt{k} \\log k)} + O(k n^{4})"
+  notation: O
+  parameters: [k, n]
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: "Not stated; educated guess: exponential. Step C is a dynamic program over the $2^{O(\\sqrt{k}\\log k)}$ enumerated vital potential maximal cliques."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: drange-fomin-pilipczuk-villanger-2013
+  statements:
+    arxiv-v2: { statement: "Theorem 2.1" }
+  note: "Theorem 2.1: \"For an input $(G, k)$, Trivially Perfect Completion is solvable in time $2^{O(\\sqrt{k} \\log k)} + O(kn^4)$.\" Deterministic: an $O(k^3)$-vertex kernel (Guo), enumeration of $2^{O(\\sqrt{k}\\log k)}$ vital potential maximal cliques, then dynamic programming over them. Read in arXiv version 2; the STACS 2014 and TOCT 2015 versions not read."
+formal: { status: informal }
+status: valid

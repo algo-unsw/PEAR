@@ -1,0 +1,15 @@
+id: lafond-2024
+title: "Improved Kernelization and Fixed-parameter Algorithms for Bicluster Editing"
+authors: [Manuel Lafond]
+versions:
+  arxiv-v2:
+    kind: preprint
+    arxiv: "2410.13123v2"
+    year: 2024
+    open_access: true
+  journal:
+    kind: journal
+    venue: "Journal of Combinatorial Optimization 47(5), article 90"
+    year: 2024
+    doi: "10.1007/s10878-024-01186-y"
+    open_access: false

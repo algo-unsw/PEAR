@@ -1,0 +1,39 @@
+id: l21-labelling
+name: L(2,1)-Labelling
+aliases: [L(2,1)-Labeling, L(2,1)-Span, Radio Labelling with distance two]
+category: graphs
+complexity:
+  class: NP-complete
+  source:
+    paper: junosza-szaniawski-rzazewski-2011
+    statements:
+      arxiv-v1: { statement: "Section 1" }
+    note: "Section 1 (arXiv version 1): \"For $k \\ge 4$, the $k$-L(2,1)-labeling problem was proven to be NP-complete by Fiala et al.\" (Fiala, Kloks and Kratochvíl, Discrete Applied Mathematics 2001; not opened); for $k \\le 3$ it is polynomial."
+objects:
+  n: number of vertices
+  m: number of edges
+  N: total encoding length of the input
+parameters:
+  k: { meaning: "the largest allowed label: the integer $k$ in the input (decision, search), or the L(2,1)-span $\\lambda(G)$ (optimisation)" }
+constraints:
+  - { constraint: "k \\le 2n", because: "Labels $0, 2, 4, \\dots, 2n - 2$, distinct and pairwise at least 2 apart, always form an L(2,1)-labelling." }
+  - { constraint: "m \\le n(n - 1)/2", because: "A simple graph has at most $n(n-1)/2$ edges." }
+versions:
+  decision:
+    kind: decision
+    input: "A graph $G = (V, E)$ and an integer $k$."
+    question: "Is there a function $f : V \\to \\{0, \\dots, k\\}$ such that $|f(u) - f(v)| \\ge 2$ for adjacent $u, v$ and $f(u) \\ne f(v)$ for $u, v$ at distance 2?"
+  optimisation:
+    kind: optimisation
+    input: "A graph $G = (V, E)$."
+    goal: "Find the L(2,1)-span $\\lambda(G)$: the smallest $k$ such that $G$ has an L(2,1)-labelling $f : V \\to \\{0, \\dots, k\\}$ (labels of adjacent vertices differ by at least 2, labels of vertices at distance 2 differ)."
+  search:
+    kind: search
+    input: "A graph $G = (V, E)$ and an integer $k$."
+    goal: "Find an L(2,1)-labelling $f : V \\to \\{0, \\dots, k\\}$ of $G$, or report that none exists."
+default_version: optimisation
+shared_bounds:
+  - versions: [decision, optimisation, search]
+    because: "Binary search on $k$ and self-reducibility."
+related:
+  - { problem: chromatic-number, relation: variant }

@@ -1,0 +1,15 @@
+id: bulteau-fertin-komusiewicz-rusu-2013
+title: "A Fixed-Parameter Algorithm for Minimum Common String Partition with Few Duplications"
+authors: [Laurent Bulteau, Guillaume Fertin, Christian Komusiewicz, Irena Rusu]
+versions:
+  arxiv-v1:
+    kind: preprint
+    arxiv: "1307.7842v1"
+    year: 2013
+    open_access: true
+  wabi:
+    kind: conference
+    venue: "Algorithms in Bioinformatics (WABI 2013), LNCS 8126, pp. 244–258"
+    year: 2013
+    doi: "10.1007/978-3-642-40453-5_19"
+    open_access: false

@@ -1,0 +1,21 @@
+id: vertex-integrity--p--drange-dregi-van-t-hof-2014
+problem: vertex-integrity
+proved_for: weighted
+bound:
+  as_stated: "O(p^{p+1} n)"
+  notation: O
+  parameters: [p, n]
+properties:
+  randomized: false
+  space: { class: polynomial }
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: drange-dregi-van-t-hof-2014
+  statements:
+    arxiv-v2: { statement: "Theorem 5" }
+  note: "Theorem 5: \"Weighted Vertex Integrity can be solved in $O(p^{p+1} n)$ time\", strengthening the $O(p^{3p} n)$ argument of Fellows and Stueckle (1989). Deterministic bounded search tree, polynomial space. Read in arXiv version 2; the ISAAC 2014 and Algorithmica 2016 versions not read."
+formal: { status: informal }
+status: valid

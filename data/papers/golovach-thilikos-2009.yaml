@@ -1,0 +1,16 @@
+id: golovach-thilikos-2009
+title: "Paths of Bounded Length and Their Cuts: Parameterized Complexity and Algorithms"
+authors: [Petr A. Golovach, Dimitrios M. Thilikos]
+versions:
+  workshop:
+    kind: workshop
+    venue: "IWPEC 2009, LNCS 5917, pp. 210–221"
+    year: 2009
+    url: "https://people.engr.tamu.edu/j-chen3/iwpec2009/images/9.pdf"
+    open_access: true
+  journal:
+    kind: journal
+    venue: "Discrete Optimization 8(1), pp. 72–86"
+    year: 2011
+    doi: "10.1016/j.disopt.2010.09.009"
+    open_access: false

@@ -1,0 +1,27 @@
+id: nonnegative-rank
+name: Nonnegative Rank
+aliases: [Exact Nonnegative Matrix Factorization, Exact NMF]
+category: algebra
+complexity:
+  class: NP-hard
+  source:
+    paper: moitra-2012
+    statements:
+      arxiv-v1: { statement: "Section 1.1" }
+    note: "Section 1.1 (arXiv version 1): \"Vavasis proved that nonnegative rank is NP-hard to compute\" (SIAM Journal on Optimization 2009; not opened). Membership in NP is not claimed: the factors may need irrational entries."
+objects:
+  n: number of columns of $M$
+  m: number of rows of $M$
+  N: total encoding length of the input
+parameters:
+  r: { meaning: "the target rank: the integer $r$ in the input (decision), or the nonnegative rank of $M$" }
+constraints:
+  - { constraint: "r \\le n", because: "The columns of $M$ themselves give a nonnegative factorization of inner dimension $n$." }
+  - { constraint: "r \\le m", because: "The rows of $M$ give a nonnegative factorization of inner dimension $m$." }
+versions:
+  decision:
+    kind: decision
+    input: "A nonnegative rational $m \\times n$ matrix $M$ and an integer $r$."
+    question: "Is the nonnegative rank of $M$ at most $r$, that is, is $M = AW$ for nonnegative real matrices $A$ of dimension $m \\times r$ and $W$ of dimension $r \\times n$?"
+default_version: decision
+related: []

@@ -1,0 +1,24 @@
+id: equal-subset-sum--n--ye-2026-equal-subset-sum
+problem: equal-subset-sum
+proved_for: search-small-entries
+bound:
+  as_stated: "O((5/3)^{n} n^{O(1)})"
+  notation: O
+  parameters: [n]
+properties:
+  randomized: { error: one-sided }
+  space:
+    class: exponential
+    bound: "O((5/3)^{n} n^{O(1)})"
+    note: "Stated: space $O((5/3)^n \\mathrm{poly}(n) + nm)$ (Theorem 2.13)."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: ye-2026-equal-subset-sum
+  statements:
+    arxiv-v2: { statement: "Theorem 2.13" }
+  note: "Theorem 2.13: for $x \\in \\mathbb{Z}^n$ with entries of at most $m \\le 2n$ bits, the algorithm \"never outputs a non-solution, outputs a solution with probability $1 - 2^{-\\Omega(n)}$ whenever one exists, and runs in time $O((5/3)^n \\mathrm{poly}(n) + n^2 m)$ and space $O((5/3)^n \\mathrm{poly}(n) + nm)$\"; with $m \\le 2n$ the second term is polynomial. One-sided Monte Carlo. Read in arXiv version 2, a single-author unrefereed preprint of September 2026; its claim improves every earlier bound and has not been checked independently."
+formal: { status: informal }
+status: valid

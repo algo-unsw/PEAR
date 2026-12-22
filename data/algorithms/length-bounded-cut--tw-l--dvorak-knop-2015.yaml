@@ -1,0 +1,23 @@
+id: length-bounded-cut--tw-l--dvorak-knop-2015
+problem: length-bounded-cut
+proved_for: optimisation
+bound:
+  as_stated: "O((L^{tw^{2}})^{2} 2^{tw^{2}} n)"
+  notation: O
+  parameters: [L, tw, n]
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: "Not stated; educated guess: exponential. Dynamic programming over a tree decomposition with tables indexed by distance vectors of the bag vertices."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: dvorak-knop-2015
+  statements:
+    arxiv-v1: { statement: "Theorem 1" }
+  note: "Theorem 1: \"Let $G$ be a graph of tree-width $k$. Let $s$ and $t$ be two distinct vertices of $G$. Then for any $L \\in \\mathbb{N}$ an minimum $L$-cut between $s$ and $t$ can be found in time $O((L^{k^2})^2 \\cdot 2^{k^2} \\cdot n)$\" (the double exponents were read from the PDF layout). Dynamic programming over a tree decomposition. Theorem 2: W[1]-hard by pathwidth alone. Deterministic. Read in arXiv version 1; the Algorithmica 2018 version not read."
+formal: { status: informal }
+status: valid

@@ -1,0 +1,15 @@
+id: dinur-2020
+title: "Improved Algorithms for Solving Polynomial Systems over GF(2) by Multiple Parity-Counting"
+authors: [Itai Dinur]
+versions:
+  arxiv-v2:
+    kind: preprint
+    arxiv: "2005.04800v2"
+    year: 2020
+    open_access: true
+  soda:
+    kind: conference
+    venue: "Proceedings of the 2021 ACM-SIAM Symposium on Discrete Algorithms (SODA 2021), pp. 2550–2564"
+    year: 2021
+    doi: "10.1137/1.9781611976465.151"
+    open_access: false

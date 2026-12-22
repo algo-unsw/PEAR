@@ -1,0 +1,23 @@
+id: permutation-pattern-matching--k--guillemot-marx-2014
+problem: permutation-pattern-matching
+proved_for: decision
+bound:
+  as_stated: "2^{O(k^{2} \\log k)} n"
+  notation: O
+  parameters: [k, n]
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: "Not stated; educated guess: $2^{O(k^2 \\log k)} n$ space. Dynamic programming over a decomposition of bounded width, with tables indexed by partial embeddings of the pattern."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: guillemot-marx-2014
+  statements:
+    arxiv-v2: { statement: "Theorem 1.1" }
+  note: "Theorem 1.1: \"Permutation Pattern can be solved in time $2^{O(\\ell^2 \\log \\ell)} \\cdot n$, where $\\ell = |\\sigma|$ is the length of the pattern and $n = |\\pi|$\" ($k$ here). Either finds the pattern or a bounded-width decomposition of the text, then dynamic programming over it. Deterministic. Read in arXiv version 2; the SODA 2014 version not read."
+formal: { status: informal }
+status: valid

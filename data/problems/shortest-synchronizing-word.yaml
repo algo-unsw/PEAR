@@ -1,0 +1,33 @@
+id: shortest-synchronizing-word
+name: Shortest Synchronizing Word
+aliases: [SYN, Shortest Reset Word, Synchronizing Word]
+category: automata
+complexity:
+  class: NP-complete
+  source:
+    paper: vorel-roman-2014
+    statements:
+      arxiv-v3: { statement: "Theorem 5" }
+    note: "Theorem 5 (arXiv version 3), credited to Eppstein (SIAM Journal on Computing 1990; not opened): \"Syn is NP-complete, even if restricted to automata with two-letter alphabets.\""
+objects:
+  n: number of states
+  N: total encoding length of the input
+parameters:
+  k: { meaning: "the word length: the integer $k$ in the input (decision), or the length of a shortest synchronizing word (optimisation)" }
+  a: { meaning: "the alphabet size $|I|$" }
+constraints:
+  - { constraint: "k \\le n^{3}", because: "Corollary 4 of Vorel and Roman (arXiv version 3): instances with $k \\ge (n^3 - n)/6$ are solved in polynomial time, by testing synchronizability (their Theorem 3)." }
+versions:
+  decision:
+    kind: decision
+    input: "A deterministic finite automaton $A = (Q, I, \\delta)$ with $n$ states and an integer $k$."
+    question: "Is there a word $w \\in I^*$ of length at most $k$ with $|\\delta(Q, w)| = 1$?"
+  optimisation:
+    kind: optimisation
+    input: "A deterministic finite automaton $A = (Q, I, \\delta)$ with $n$ states."
+    goal: "Find the length of a shortest word $w \\in I^*$ with $|\\delta(Q, w)| = 1$, or report that $A$ is not synchronizing."
+default_version: decision
+shared_bounds:
+  - versions: [decision, optimisation]
+    because: "Binary search on $k$."
+related: []

@@ -1,0 +1,15 @@
+id: fomin-lokshtanov-misra-saurabh-2012-planar-f
+title: "Planar F-Deletion: Approximation, Kernelization and Optimal FPT Algorithms"
+authors: [Fedor V. Fomin, Daniel Lokshtanov, Neeldhara Misra, Saket Saurabh]
+versions:
+  arxiv-v2:
+    kind: preprint
+    arxiv: "1204.4230v2"
+    year: 2020
+    open_access: true
+  focs:
+    kind: conference
+    venue: "2012 IEEE 53rd Annual Symposium on Foundations of Computer Science (FOCS 2012), pp. 470–479"
+    year: 2012
+    doi: "10.1109/FOCS.2012.62"
+    open_access: false

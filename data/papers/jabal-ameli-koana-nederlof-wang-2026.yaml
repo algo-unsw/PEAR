@@ -1,0 +1,9 @@
+id: jabal-ameli-koana-nederlof-wang-2026
+title: "New Parameterized and Exact Exponential Time Algorithms for Strongly Connected Steiner Subgraph"
+authors: [Afrouz Jabal Ameli, Tomohiro Koana, Jesper Nederlof, Shengzhe Wang]
+versions:
+  arxiv-v1:
+    kind: preprint
+    arxiv: "2604.25585v1"
+    year: 2026
+    open_access: true

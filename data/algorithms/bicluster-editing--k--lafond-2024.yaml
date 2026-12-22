@@ -1,0 +1,21 @@
+id: bicluster-editing--k--lafond-2024
+problem: bicluster-editing
+proved_for: bipartite
+bound:
+  as_stated: "O^*(2.581^{k})"
+  notation: O*
+  parameters: [k]
+properties:
+  randomized: false
+  space: { class: polynomial }
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: lafond-2024
+  statements:
+    arxiv-v2: { statement: "Theorem 4" }
+  note: "Theorem 4: \"The Bicluster Editing problem can be solved in time $O^*(2.581^k)$\", for bipartite input in which edges may only be added between the two sides (Section 1). Deterministic branching, polynomial space. Section 1 notes that Tsur's $O^*(2.22^k)$ algorithm (Theoretical Computer Science 2023, not read) is faster. Read in arXiv version 2; the Journal of Combinatorial Optimization version not read."
+formal: { status: informal }
+status: valid

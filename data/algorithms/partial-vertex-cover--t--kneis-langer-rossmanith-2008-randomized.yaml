@@ -1,0 +1,23 @@
+id: partial-vertex-cover--t--kneis-langer-rossmanith-2008-randomized
+problem: partial-vertex-cover
+proved_for: decision
+bound:
+  as_stated: "O^*(1.2993^{t})"
+  notation: O*
+  parameters: [t]
+properties:
+  randomized: { error: one-sided }
+  space:
+    class: polynomial
+    note: "Not stated; educated guess: polynomial. Independent repetitions of a polynomial-time randomized procedure."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: kneis-langer-rossmanith-2008
+  statements:
+    author-copy: { statement: "Abstract; Lemma 7" }
+  note: "Abstract: \"We present deterministic and randomized algorithms with run times of $O^*(1.396^t)$ and $O^*(1.2993^t)$, respectively.\" Lemma 7: RPVC runs in polynomial time, never answers yes on a no-instance, and answers yes on a yes-instance with probability at least $\\alpha^t$, where $\\alpha > 1/1.2993$ (Section 5); repeating it $O(1.2993^t)$ times gives the bound with one-sided error. Read in the authors' copy of the WG 2008 paper."
+formal: { status: informal }
+status: valid

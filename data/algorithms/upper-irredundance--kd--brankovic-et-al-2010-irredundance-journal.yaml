@@ -1,0 +1,23 @@
+id: upper-irredundance--kd--brankovic-et-al-2010-irredundance-journal
+problem: upper-irredundance
+proved_for: decision
+bound:
+  as_stated: "O(2.8752^{kd} n^{O(1)})"
+  notation: O
+  parameters: [kd, n]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: "Stated in Theorem 7: polynomial space."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: brankovic-et-al-2010-irredundance
+  statements:
+    journal: { statement: "Theorem 7" }
+  note: "Theorem 7 of the journal version: \"The Co-MaxIR problem can be solved in time bounded by $O(2.8752^k \\mathrm{poly}(n))$\", Co-MaxIR asking for an irredundant set of size at least $n - k$ ($kd$ here), via Bipartite Induced Matching in $O(1.69563^k \\mathrm{poly}(n))$; polynomial space. Deterministic. Read in the journal version (JDA 2011)."
+formal: { status: informal }
+status: valid

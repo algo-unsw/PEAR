@@ -1,0 +1,42 @@
+id: upper-irredundance
+name: Upper Irredundance
+aliases: [Maximum Irredundant Set, Irredundance Number IR]
+category: graphs
+complexity:
+  class: NP-complete
+  source:
+    paper: brankovic-et-al-2010-irredundance
+    statements:
+      arxiv-v1: { statement: "Section 1" }
+    note: "Section 1 (arXiv version 1): \"Determining the irredundance numbers is NP-hard even for bipartite graphs\", citing the survey of Hedetniemi, Laskar and Pfaff (Congressus Numerantium 48, 1985; not opened). Membership in NP: irredundance and maximality of a set are checked in polynomial time."
+objects:
+  n: number of vertices
+  m: number of edges
+  N: total encoding length of the input
+parameters:
+  k: { meaning: "the solution size: the integer $k$ in the input (decision, search), or $IR(G)$ (optimisation)" }
+  kd: { meaning: "the dual parameter $n - k$ (Co-MaxIR); in the optimisation version, $n - IR(G)$" }
+constraints:
+  - { constraint: "k \\le n", because: "An irredundant set is a set of vertices." }
+  - { constraint: "kd \\le n", because: "$kd = n - k$ with $k \\ge 0$." }
+  - { constraint: "m \\le n(n - 1)/2", because: "A simple graph has at most $n(n-1)/2$ edges." }
+versions:
+  decision:
+    kind: decision
+    input: "A graph $G = (V, E)$ and an integer $k$. A set $I \\subseteq V$ is irredundant if every $v \\in I$ is isolated in $G[I]$ or has a private neighbour $u \\in V \\setminus I$ with $N(u) \\cap I = \\{v\\}$."
+    question: "Does $G$ have an irredundant set of size at least $k$?"
+  optimisation:
+    kind: optimisation
+    input: "A graph $G = (V, E)$."
+    goal: "Find the upper irredundance number $IR(G)$, the maximum size of an irredundant set of $G$ (every maximum irredundant set is maximal)."
+  search:
+    kind: search
+    input: "A graph $G = (V, E)$ and an integer $k$."
+    goal: "Find an irredundant set of size at least $k$, or report that none exists."
+default_version: decision
+shared_bounds:
+  - versions: [decision, optimisation, search]
+    because: "Binary search on $k$ and self-reducibility."
+related:
+  - { problem: dominating-set, relation: variant }
+  - { problem: lower-irredundance, relation: variant }

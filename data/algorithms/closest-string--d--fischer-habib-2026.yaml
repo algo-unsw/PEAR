@@ -1,0 +1,21 @@
+id: closest-string--d--fischer-habib-2026
+problem: closest-string
+proved_for: binary
+bound:
+  as_stated: "O^*(4^{d})"
+  notation: O*
+  parameters: [d]
+properties:
+  randomized: { error: one-sided }
+  space: { class: polynomial }
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: fischer-habib-2026
+  statements:
+    arxiv-v1: { statement: "Theorem 1" }
+  note: "Theorem 1: \"Binary Closest String can be solved in randomized time $O^*(4^d)$\", by a single local search of length $O^*(4^d)$ analysed as a Markov chain; after $4^d n^3$ iterations it reports that no centre exists, with error probability $\\exp(-\\Omega(n))$ (proof of Theorem 1), so the error is one-sided. Improves $O^*(5^d)$ of Chen, Ma and Wang (Algorithmica 2016; not opened). Section 1 notes the SETH-based matching lower bound of Abboud et al. (SETH is claimed refuted; see CLAUDE.md rule 7). Read in arXiv version 1 (an unrefereed preprint)."
+formal: { status: informal }
+status: valid

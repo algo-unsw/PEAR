@@ -1,0 +1,23 @@
+id: moitra-2012
+title: "A Singly-Exponential Time Algorithm for Computing Nonnegative Rank"
+authors: [Ankur Moitra]
+versions:
+  arxiv-v1:
+    kind: preprint
+    arxiv: "1205.0044v1"
+    year: 2012
+    open_access: true
+  soda:
+    kind: conference
+    title: "An Almost Optimal Algorithm for Computing Nonnegative Rank"
+    venue: "Proceedings of the Twenty-Fourth Annual ACM-SIAM Symposium on Discrete Algorithms (SODA 2013), pp. 1454–1464"
+    year: 2013
+    doi: "10.1137/1.9781611973105.104"
+    open_access: false
+  journal:
+    kind: journal
+    title: "An Almost Optimal Algorithm for Computing Nonnegative Rank"
+    venue: "SIAM Journal on Computing 45(1), pp. 156–173"
+    year: 2016
+    doi: "10.1137/140990139"
+    open_access: false

@@ -1,0 +1,34 @@
+id: kemeny-rank-aggregation
+name: Kemeny Rank Aggregation
+aliases: [Kemeny Score, Kemeny Consensus, KRA]
+category: miscellaneous
+complexity:
+  class: NP-complete
+  source:
+    paper: karpinski-schudy-2010
+    statements:
+      arxiv-v1: { statement: "Section 1" }
+    note: "Section 1 (arXiv version 1): \"This problem is NP-hard [Bartholdi et al., 1989], even with only four voters [Dwork et al., 2001]\" (neither opened). Membership in NP: the Kendall tau distances of a ranking are computed in polynomial time."
+objects:
+  n: number of candidates
+  m: number of votes (input rankings)
+  N: total encoding length of the input
+parameters:
+  k: { meaning: "the average Kendall tau distance from an optimal ranking to the votes ($OPT$ in Karpinski and Schudy); in the decision version, the bound $k$ in the input divided by $m$" , poly_bounded: true }
+constraints:
+  - { constraint: "k \\le n^{2}", because: "Two rankings of $n$ candidates differ on at most $n(n-1)/2$ pairs." }
+versions:
+  decision:
+    kind: decision
+    input: "Rankings (total orders) $\\pi_1, \\dots, \\pi_m$ of a set $C$ of $n$ candidates and a number $k$."
+    question: "Is there a ranking $\\pi$ of $C$ with $\\frac{1}{m}\\sum_{i=1}^m d(\\pi, \\pi_i) \\le k$, where $d$ is the Kendall tau distance (the number of pairs of candidates ordered differently)?"
+  optimisation:
+    kind: optimisation
+    input: "Rankings (total orders) $\\pi_1, \\dots, \\pi_m$ of a set $C$ of $n$ candidates."
+    goal: "Find a ranking $\\pi$ of $C$ that minimises $\\sum_{i=1}^m d(\\pi, \\pi_i)$, where $d$ is the Kendall tau distance (the number of pairs of candidates ordered differently)."
+default_version: optimisation
+shared_bounds:
+  - versions: [decision, optimisation]
+    because: "The algorithms compute an optimal ranking."
+related:
+  - { problem: feedback-arc-set-in-tournaments, relation: variant }

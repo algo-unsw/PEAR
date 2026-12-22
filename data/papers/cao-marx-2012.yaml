@@ -1,0 +1,21 @@
+id: cao-marx-2012
+title: "Interval Deletion is Fixed-Parameter Tractable"
+authors: [Yixin Cao, Dániel Marx]
+versions:
+  arxiv-v3:
+    kind: preprint
+    arxiv: "1211.5933v3"
+    year: 2012
+    open_access: true
+  soda:
+    kind: conference
+    venue: "Proceedings of the Twenty-Fifth Annual ACM-SIAM Symposium on Discrete Algorithms (SODA 2014), pp. 122–141"
+    year: 2014
+    doi: "10.1137/1.9781611973402.9"
+    open_access: false
+  journal:
+    kind: journal
+    venue: "ACM Transactions on Algorithms 11(3), article 21"
+    year: 2015
+    doi: "10.1145/2629595"
+    open_access: false

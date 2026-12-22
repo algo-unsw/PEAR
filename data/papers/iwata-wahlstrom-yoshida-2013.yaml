@@ -1,0 +1,22 @@
+id: iwata-wahlstrom-yoshida-2013
+title: "Half-integrality, LP-branching and FPT Algorithms"
+authors: [Yoichi Iwata, Magnus Wahlström, Yuichi Yoshida]
+versions:
+  arxiv-v2:
+    kind: preprint
+    arxiv: "1310.2841v2"
+    year: 2014
+    open_access: true
+  soda:
+    kind: conference
+    venue: "Proceedings of the Twenty-Fifth Annual ACM-SIAM Symposium on Discrete Algorithms (SODA 2014), pp. 1762–1781"
+    year: 2014
+    doi: "10.1137/1.9781611973402.128"
+    open_access: false
+  journal:
+    kind: journal
+    title: "Half-integrality, LP-branching, and FPT Algorithms"
+    venue: "SIAM Journal on Computing 45(4), pp. 1377–1411"
+    year: 2016
+    doi: "10.1137/140962838"
+    open_access: false

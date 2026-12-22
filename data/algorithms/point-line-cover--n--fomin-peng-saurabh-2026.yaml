@@ -1,0 +1,23 @@
+id: point-line-cover--n--fomin-peng-saurabh-2026
+problem: point-line-cover
+proved_for: optimisation
+bound:
+  as_stated: "2^{(3 + \\omega) n/6 + o(n)} N^{O(1)}"
+  notation: O
+  parameters: [n, N]
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: "Stated: exponential space (abstract: \"Our algorithms use exponential space\")."
+  algebraic: true
+  fast_matrix_multiplication: true
+  constructive: true
+  quantum: false
+source:
+  paper: fomin-peng-saurabh-2026
+  statements:
+    arxiv-v1: { statement: "Theorem 1.3" }
+  note: "Theorem 1.3: for $n$ distinct points in $\\mathbb{R}^d$ and a supplied family of lines (here the lines through two input points), the cover polynomial \"can be computed in time $2^{(3+\\omega)n/6+o(n)}$ poly$(|I|)$\"; with the claimed $\\omega \\le 9/4$ this is the abstract's $2^{7n/8+o(n)}$. Inclusion–exclusion evaluated as a trace of a product of three matrices. Deterministic; counts covers of every size. Improves $O^*(2^n)$ of Afshani et al. (SoCG 2016). Read in arXiv version 1 (an unrefereed preprint)."
+formal: { status: informal }
+status: valid

@@ -1,0 +1,33 @@
+id: longest-common-subsequence
+name: Longest Common Subsequence
+aliases: [LCS, k-LCS, Longest Common Subsequence of k strings]
+category: miscellaneous
+complexity:
+  class: NP-complete
+  source:
+    paper: abboud-backurs-vassilevska-williams-2015
+    statements:
+      arxiv-v2: { statement: "Section 1" }
+    note: "Section 1 (arXiv version 2): for $k > 2$ strings, \"the problem is known to be NP-hard in general, even when the strings are binary\", citing Maier (Journal of the ACM 1978; not opened). Membership in NP: a common subsequence is checked in polynomial time."
+objects:
+  n: length of each input string (the largest length)
+  N: total encoding length of the input
+parameters:
+  k: { meaning: "the number of input strings" }
+  l: { meaning: "the subsequence length: the integer $\\ell$ in the input (decision), or the length of a longest common subsequence (optimisation)" }
+constraints:
+  - { constraint: "l \\le n", because: "A common subsequence is a subsequence of each input string." }
+versions:
+  decision:
+    kind: decision
+    input: "Strings $s_1, \\dots, s_k$ of length at most $n$ over an alphabet $\\Sigma$ and an integer $\\ell$."
+    question: "Is there a string of length at least $\\ell$ that is a subsequence of every $s_i$?"
+  optimisation:
+    kind: optimisation
+    input: "Strings $s_1, \\dots, s_k$ of length at most $n$ over an alphabet $\\Sigma$."
+    goal: "Find a longest string that is a subsequence of every $s_i$."
+default_version: optimisation
+shared_bounds:
+  - versions: [decision, optimisation]
+    because: "The dynamic program computes the optimum; binary search on $\\ell$ for the converse."
+related: []

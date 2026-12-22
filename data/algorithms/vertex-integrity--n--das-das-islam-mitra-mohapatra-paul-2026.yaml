@@ -1,0 +1,24 @@
+id: vertex-integrity--n--das-das-islam-mitra-mohapatra-paul-2026
+problem: vertex-integrity
+proved_for: optimisation
+bound:
+  as_stated: "O(1.9602^{n})"
+  notation: O
+  parameters: [n]
+properties:
+  randomized: false
+  space:
+    class: exponential
+    bound: "O(1.9602^{n})"
+    note: "Stated in Theorem 2: $O(1.9602^n)$ space."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: das-das-islam-mitra-mohapatra-paul-2026
+  statements:
+    arxiv-v2: { statement: "Theorem 2" }
+  note: "Theorem 2: \"Vertex integrity of an $n$-vertex graph $G$ can be computed in $O^*\\big((5/(2^{2/5} 3^{3/5}))^n\\big) = O(1.9602^n)$ time and $O(1.9602^n)$ space. An optimal integrity separator can be found within the same bounds.\" Deterministic (abstract). Read in arXiv version 2; an unrefereed preprint. Found by the literature search thread."
+formal: { status: informal }
+status: valid

@@ -1,0 +1,9 @@
+id: whidden-beiko-zeh-2013
+title: "Fixed-Parameter Algorithms for Maximum Agreement Forests"
+authors: [Chris Whidden, Robert G. Beiko, Norbert Zeh]
+versions:
+  arxiv-v2:
+    kind: preprint
+    arxiv: "1108.2664v2"
+    year: 2013
+    open_access: true
