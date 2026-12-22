@@ -194,8 +194,8 @@ def test_beaten_direct_result_only_in_history(real):
     node = site["pages"]["vertex-cover"]["nodes"]["decision+optimisation+search"]
     assert not any("chen-kanj-xia" in r["id"] for r in node["rows"])
     # preprints count in the history only with the switch on (decided 18 November 2026)
-    assert [s["year"] for s in node["history"]["k"]["steps"]] == [2006, 2023]
-    assert [s["year"] for s in node["history_all"]["k"]["steps"]] == [2006, 2023, 2025]
+    assert [s["year"] for s in node["history"]["k"]["steps"]] == [1999, 2005, 2006, 2023]
+    assert [s["year"] for s in node["history_all"]["k"]["steps"]] == [1999, 2005, 2006, 2023, 2025]
 
 
 def test_unverified_results_can_be_switched_into_the_overview(real):
@@ -331,8 +331,8 @@ def test_preprints_are_optional_in_the_overview_and_on_the_front_page(real):
     # Details keeps every result; the history counts preprints only with the switch on
     assert any(r["id"] == "vertex-cover--k--clinch-gaspers-he-2025" for r in node["rows"])
     # preprints count in the history only with the switch on (decided 18 November 2026)
-    assert [s["year"] for s in node["history"]["k"]["steps"]] == [2006, 2023]
-    assert [s["year"] for s in node["history_all"]["k"]["steps"]] == [2006, 2023, 2025]
+    assert [s["year"] for s in node["history"]["k"]["steps"]] == [1999, 2005, 2006, 2023]
+    assert [s["year"] for s in node["history_all"]["k"]["steps"]] == [1999, 2005, 2006, 2023, 2025]
     front = {e["id"]: e for e in site["index"] if e["id"]}
     vc = front["vertex-cover"]["bounds"]
     assert any(b["optional"] and b["id"] == "vertex-cover--k--clinch-gaspers-he-2025" for b in vc)

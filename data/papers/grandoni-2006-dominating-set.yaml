@@ -1,0 +1,10 @@
+id: grandoni-2006-dominating-set
+title: A note on the complexity of minimum dominating set
+authors: [Fabrizio Grandoni]
+versions:
+  journal:
+    kind: journal
+    venue: "Journal of Discrete Algorithms 4(2), pp. 209–214"
+    year: 2006
+    doi: 10.1016/j.jda.2005.03.002
+    open_access: false

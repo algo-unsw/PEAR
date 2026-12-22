@@ -1,0 +1,17 @@
+id: fomin-grandoni-kratsch-2005-domination
+title: "Measure and Conquer: Domination – A Case Study"
+authors: [Fedor V. Fomin, Fabrizio Grandoni, Dieter Kratsch]
+versions:
+  icalp:
+    kind: conference
+    venue: "32nd International Colloquium on Automata, Languages and Programming (ICALP 2005), LNCS, pp. 191–203"
+    year: 2005
+    doi: 10.1007/11523468_16
+    open_access: false
+  journal:
+    kind: journal
+    title: "A Measure & Conquer Approach for the Analysis of Exact Algorithms"
+    venue: "Journal of the ACM 56(5), Article 25, 32 pages"
+    year: 2009
+    doi: 10.1145/1552285.1552286
+    open_access: false

@@ -7,3 +7,10 @@ versions:
     venue: "17th Annual ACM-SIAM Symposium on Discrete Algorithms (SODA 2006), starting at p. 18"
     year: 2006
     open_access: false
+  journal:
+    kind: journal
+    title: "A Measure & Conquer Approach for the Analysis of Exact Algorithms"
+    venue: "Journal of the ACM 56(5), Article 25, 32 pages (merged with the ICALP 2005 paper on Dominating Set)"
+    year: 2009
+    doi: 10.1145/1552285.1552286
+    open_access: false

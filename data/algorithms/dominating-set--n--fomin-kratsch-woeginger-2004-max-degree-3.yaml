@@ -1,0 +1,26 @@
+id: dominating-set--n--fomin-kratsch-woeginger-2004-max-degree-3
+problem: dominating-set
+proved_for: optimisation-max-degree-3
+bound:
+  as_stated: O^*(1.51433^{n})
+  notation: O*
+  parameters:
+  - n
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated; polynomial: a search tree that branches until the maximum degree is two, then solves paths and cycles in linear time; no memoization.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: fomin-kratsch-woeginger-2004
+  statements:
+    conference:
+      statement: 'Theorem 4: "There is a $O^*(1.51433^n)$ time algorithm to compute a minimum dominating set on graphs of maximum degree three."'
+      page: 253
+formal:
+  status: informal
+status: valid

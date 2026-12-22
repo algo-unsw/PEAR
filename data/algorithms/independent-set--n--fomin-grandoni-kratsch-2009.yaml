@@ -1,0 +1,27 @@
+id: independent-set--n--fomin-grandoni-kratsch-2009
+problem: independent-set
+proved_for: optimisation
+bound:
+  as_stated: O^*(2^{0.287 n})
+  notation: O*
+  parameters:
+  - n
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: Stated (Theorem 4.5).
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: fomin-grandoni-kratsch-2006-mis
+  statements:
+    journal:
+      statement: 'Theorem 4.5: "Algorithm mis solves the maximum independent set problem in $O^*(2^{0.287 n})$ time and polynomial space."'
+      page: '25:24'
+  note: Refined analysis of the SODA 2006 algorithm mis; the proof is in the appendix of the journal version.
+formal:
+  status: informal
+status: valid

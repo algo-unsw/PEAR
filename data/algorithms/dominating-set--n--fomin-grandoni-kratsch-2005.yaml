@@ -1,0 +1,30 @@
+id: dominating-set--n--fomin-grandoni-kratsch-2005
+problem: dominating-set
+proved_for: optimisation
+bound:
+  as_stated: O^*(2^{0.598 n})
+  notation: O*
+  parameters:
+  - n
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Stated (journal version, Corollary 3.7): memoization as in Robsons algorithm.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: fomin-grandoni-kratsch-2005-domination
+  statements:
+    icalp:
+      statement: 'Corollary 2: "There is an algorithm which solves MDS in time $O^*(2^{0.299(2n)}) = O^*(2^{0.598n})$."'
+      page: 199
+    journal:
+      statement: 'Corollary 3.7: "There is an algorithm that solves MDS in $O^*(2^{0.299(2n)}) = O^*(2^{0.598n})$ time and exponential space."'
+      page: '25:16'
+  note: Measure and Conquer. Algorithm mds reduces to Minimum Set Cover with $|S| = |U| = n$.
+formal:
+  status: informal
+status: valid

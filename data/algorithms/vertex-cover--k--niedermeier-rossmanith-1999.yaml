@@ -1,0 +1,24 @@
+id: vertex-cover--k--niedermeier-rossmanith-1999
+problem: vertex-cover
+proved_for: decision
+bound:
+  as_stated: 'O(k n + 1.29175^{k} k^{2})'
+  notation: O
+  parameters: [k, n]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated; polynomial: a bounded search tree with no memoization (Chandran and Grandoni later add memorization to this algorithm at the cost of exponential space).'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: niedermeier-rossmanith-1999
+  statements:
+    conference: { statement: 'Abstract and Section 1: "we present the new upper bound $O(kn + 1.29175^k k^2)$"; Conclusion: "running in time $O(kn + 1.29175^k k^2)$".', page: 561 }
+  note: 'The largest branching number is about 1.291742754, for the branching vector (3, 5, 8, 8) (Section 5, Case 5.2.1). Improves $O(kn + 1.324718^k k^2)$ of Balasubramanian, Fellows and Raman (1998) and $O(kn + 1.31951^k k^2)$ of Downey, Fellows and Stege. Details in technical report KAM-DIMATIA 98-411 (not read).'
+formal:
+  status: informal
+status: valid

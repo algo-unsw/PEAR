@@ -1,0 +1,10 @@
+id: fomin-kratsch-woeginger-2004
+title: Exact (Exponential) Algorithms for the Dominating Set Problem
+authors: [Fedor V. Fomin, Dieter Kratsch, Gerhard J. Woeginger]
+versions:
+  conference:
+    kind: conference
+    venue: "30th International Workshop on Graph-Theoretic Concepts in Computer Science (WG 2004), LNCS, pp. 245–256"
+    year: 2004
+    doi: 10.1007/978-3-540-30559-0_21
+    open_access: false

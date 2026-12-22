@@ -18,7 +18,7 @@ source:
   paper: fomin-grandoni-kratsch-2006-mis
   statements:
     conference: { statement: 'Theorem 4.2: "Algorithm mis solves the maximum independent set problem in time $O^*(2^{0.288n})$."' }
-  note: 'Measure and Conquer. The journal version (J. ACM 56(5), 2009) states $O^*(1.2201^n)$ according to Kneis, Langer and Rossmanith and Bourgeois et al.; not read.'
+  note: 'Measure and Conquer. The journal version refines the analysis to $O^*(2^{0.287 n})$ (Theorem 4.5; separate record).'
 formal:
   status: informal
 status: valid
