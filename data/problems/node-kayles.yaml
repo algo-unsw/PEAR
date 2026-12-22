@@ -27,6 +27,11 @@ versions:
     kind: decision
     input: "A graph $G = (V, E)$. Two players alternately choose a vertex; the chosen vertex and its neighbours are removed. A player who cannot move loses."
     question: "Does the first player have a winning strategy?"
+    generalises: [decision-forests]
+  decision-forests:
+    kind: decision
+    input: "A forest $G = (V, E)$. Two players alternately choose a vertex; the chosen vertex and its neighbours are removed. A player who cannot move loses."
+    question: "Does the first player have a winning strategy?"
 default_version: decision
 related:
   - { problem: independent-set, relation: variant }
