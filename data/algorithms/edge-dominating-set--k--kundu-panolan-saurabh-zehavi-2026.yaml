@@ -1,0 +1,26 @@
+id: edge-dominating-set--k--kundu-panolan-saurabh-zehavi-2026
+problem: edge-dominating-set
+proved_for: search
+bound:
+  as_stated: '2^{O(k (\log\log k)^{4} / \sqrt{\log k})} n^{O(1)}'
+  notation: O
+  parameters: [k, n]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated; educated guess: polynomial. The sparse subinstances (Theorem 1.1) are enumerated and solved one at a time with the SAT algorithm of the Quantitative d-SAT Assumption, which follows from Anthropic''s #k-SAT algorithm (polynomial space, as recorded there). No memoization or dynamic programming tables found.'
+  algebraic: true
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+uses:
+- sharp-3-sat--n--anthropic-2026
+source:
+  paper: kundu-panolan-saurabh-zehavi-2026
+  statements:
+    arxiv-v1: { statement: 'Theorem 1.4: "Under the Quantitative $d$-SAT Assumption, a deterministic $2^{O(T(k))}|G|^{O(1)}$-time algorithm finds a maximal matching of at most $k$ edges in a simple undirected graph $G$, or reports that no edge dominating set of that size exists. Both Minimum Maximal Matching and Edge Dominating Set admit exact optimization in $2^{O(T(n))} n^{O(1)}$ time for $n := |V(G)|$", where $T(k) = k\eta(k)^4/\sqrt{\lambda(k)}$.', page: 5 }
+  note: 'Finds a maximal matching of at most $k$ edges, which is an edge dominating set; a minimum edge dominating set can be turned into a maximal matching of the same size. The Quantitative $d$-SAT Assumption (Kundu et al., Assumption 4.2) "follows from the exact-counting algorithm of Claude [Anthropic, Theorem 1] by testing whether the count is positive" (Section 1), hence `uses`. Stated with $\lambda$ and $\eta$; written here with plain logarithms. Unrefereed preprint, read in arXiv v1.'
+formal:
+  status: informal
+status: valid
