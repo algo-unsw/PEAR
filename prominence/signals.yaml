@@ -2164,7 +2164,7 @@ problems:
     wikipedia_title: null
     wikipedia_section: null
     openalex_works: 5453
-    openlibrary_books: null
+    openlibrary_books: 121
     google_books: null
     wikipedia_pageviews: null
     wikipedia_mentions: null
@@ -2186,7 +2186,7 @@ problems:
     wikipedia_title: null
     wikipedia_section: null
     openalex_works: 27
-    openlibrary_books: null
+    openlibrary_books: 1
     google_books: null
     wikipedia_pageviews: null
     wikipedia_mentions: null
@@ -2198,7 +2198,7 @@ problems:
     wikipedia_title: null
     wikipedia_section: null
     openalex_works: 69
-    openlibrary_books: null
+    openlibrary_books: 505
     google_books: null
     wikipedia_pageviews: 0
     wikipedia_mentions: null
