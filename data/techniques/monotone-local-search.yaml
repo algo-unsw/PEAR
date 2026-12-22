@@ -276,7 +276,7 @@ applies_to:
     budget: k
     setting:
       statement: "Section 1 and Table 1 of arXiv v1 ($\\Pi$-Vertex Deletion)"
-      because: "Vertex deletion into interval graphs, a hereditary class: $U_I = V(G)$ and $\\mathcal{F}_I$ is the family of sets $S$ of at most $k$ vertices with $G - S$ in the class. Added 22 December 2026 (pull request 61), awaiting Serge Gaspers's approval."
+      because: "Vertex deletion into interval graphs, a hereditary class: $U_I = V(G)$ and $\\mathcal{F}_I$ is the family of sets $S$ of at most $k$ vertices with $G - S$ in the class. Added 22 December 2026 (pull request 61) and approved by Serge Gaspers the same day."
     extension:
       statement: "Section 1 of arXiv v1 ($\\Pi$-Vertex Deletion)"
       because: "An algorithm for $\\Pi$-Vertex Deletion gives the same running time for its extension version, since the vertices in $X$ can simply be deleted."
@@ -286,7 +286,7 @@ applies_to:
     budget: k
     setting:
       statement: "Section 1 and Table 1 of arXiv v1 ($\\Pi$-Vertex Deletion)"
-      because: "Vertex deletion into proper interval graphs, a hereditary class: $U_I = V(G)$ and $\\mathcal{F}_I$ is the family of sets $S$ of at most $k$ vertices with $G - S$ in the class. Added 22 December 2026 (pull request 61), awaiting Serge Gaspers's approval."
+      because: "Vertex deletion into proper interval graphs, a hereditary class: $U_I = V(G)$ and $\\mathcal{F}_I$ is the family of sets $S$ of at most $k$ vertices with $G - S$ in the class. Added 22 December 2026 (pull request 61) and approved by Serge Gaspers the same day."
     extension:
       statement: "Section 1 of arXiv v1 ($\\Pi$-Vertex Deletion)"
       because: "An algorithm for $\\Pi$-Vertex Deletion gives the same running time for its extension version, since the vertices in $X$ can simply be deleted."
@@ -296,11 +296,11 @@ applies_to:
     budget: k
     setting:
       statement: "Section 1 and Table 1 of arXiv v1 ($\\Pi$-Vertex Deletion)"
-      because: "Vertex deletion into split graphs, a hereditary class: $U_I = V(G)$ and $\\mathcal{F}_I$ is the family of sets $S$ of at most $k$ vertices with $G - S$ in the class. Added 22 December 2026 (pull request 61), awaiting Serge Gaspers's approval."
+      because: "Vertex deletion into split graphs, a hereditary class: $U_I = V(G)$ and $\\mathcal{F}_I$ is the family of sets $S$ of at most $k$ vertices with $G - S$ in the class. Added 22 December 2026 (pull request 61) and approved by Serge Gaspers the same day."
     extension:
       statement: "Section 1 of arXiv v1 ($\\Pi$-Vertex Deletion)"
       because: "An algorithm for $\\Pi$-Vertex Deletion gives the same running time for its extension version, since the vertices in $X$ can simply be deleted."
 status: valid
 review:
   approved_by: Serge Gaspers
-  date: 2026-11-27  # entries for Bounded-Degree Vertex Deletion, d-Path Vertex Cover and FVS in Tournaments (27 November 2026); earlier ones 22 November 2026
+  date: 2026-12-22  # entries for Interval, Proper Interval and Split Vertex Deletion (22 December 2026, pull request 61); Bounded-Degree Vertex Deletion, d-Path Vertex Cover and FVS in Tournaments (27 November 2026); earlier ones 22 November 2026
