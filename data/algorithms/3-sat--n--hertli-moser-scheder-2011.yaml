@@ -1,0 +1,28 @@
+id: 3-sat--n--hertli-moser-scheder-2011
+problem: 3-sat
+proved_for: search
+bound:
+  as_stated: O(1.32065^{n})
+  notation: O
+  parameters:
+  - n
+properties:
+  randomized:
+    error: one-sided
+  space:
+    class: polynomial
+    note: 'Not stated; educated guess: polynomial. A case distinction on the fraction of critical variables between PPSZ and Schöning-type random walks (the combination of Iwama et al.); neither keeps a table.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: hertli-moser-scheder-2011
+  statements:
+    arxiv-v3:
+      statement: 'Theorem 3: "There exists an algorithm that for every satisfiable 3-CNF formula finds a satisfying assignment with expected running time $O(1.32065^n)$."'
+      page: 3
+  note: Improves Rolf's $O(1.32216^n)$ and Iwama, Seto, Takai and Tamaki's $O(1.32113^n)$ (abstract); proved in the appendix (the main text proves $O(1.321^n)$, Theorem 4). Superseded by Hertli's $O(1.30704^n)$ (`3-sat--n--hertli-2011`). Stopping after a constant times the expected time gives one-sided error. Read in arXiv v3 (19 May 2011).
+formal:
+  status: informal
+status: valid
