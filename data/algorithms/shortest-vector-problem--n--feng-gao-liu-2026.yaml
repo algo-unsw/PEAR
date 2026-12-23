@@ -1,0 +1,29 @@
+id: shortest-vector-problem--n--feng-gao-liu-2026
+problem: shortest-vector-problem
+proved_for: decision-l2
+bound:
+  as_stated: n^{n/(4 \mathrm{e}) + o(n)} N^{O(1)}
+  notation: O
+  parameters:
+  - n
+  - N
+properties:
+  randomized:
+    error: one-sided
+  space:
+    class: polynomial
+    note: 'Stated: polynomial space (Theorem 5).'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: feng-gao-liu-2026-svp
+  statements:
+    arxiv-v1:
+      statement: 'Theorem 5: "There is a classical algorithm that, given any full-rank integer basis $B \in \mathbb{Z}^{n \times n}$, returns a shortest nonzero vector of $L(B)$ with probability at least 2/3. On every execution, it uses polynomial space and performs at most $\mathrm{poly}(|B|)\, n^{n/(4e)+o(n)}$ bit operations, where $|B|$ is the input bit length."'
+      page: 21
+  note: 'Kannans recursion with the final enumeration replaced by the low-space collision search of Lyu and Zhu (SODA 2023) on two implicitly sampled arrays of lattice points. The first improvement on Hanrot and Stehlés $n^{n/(2e)+o(n)}$ in polynomial space. One-sided for the decision version: the output is a lattice vector. Unrefereed preprint, read in arXiv v1 (18 September 2026).'
+formal:
+  status: informal
+status: valid

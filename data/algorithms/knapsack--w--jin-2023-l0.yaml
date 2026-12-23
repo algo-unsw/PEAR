@@ -1,0 +1,28 @@
+id: knapsack--w--jin-2023-l0
+problem: knapsack
+proved_for: optimisation
+bound:
+  as_stated: O(n + W^{2.5} (\log W)^{O(1)})
+  notation: O
+  parameters:
+  - n
+  - W
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Not stated. Educated guess: pseudo-polynomial, exponential in the input size: dynamic programming with tables indexed by weights (or profits) up to a polynomial in $w_{\max}$ ($p_{\max}$), as for `knapsack--w--jin-2023`.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: jin-2023-l0
+  statements:
+    arxiv-v2:
+      statement: 'Theorem 1.1: "The 0-1 Knapsack problem can be solved by a deterministic algorithm with time complexity $O(n + w_{\max}^{2.5} \mathrm{poly}\log w_{\max})$. Alternatively, it can also be solved by a deterministic algorithm with time complexity $O(n w_{\max}^{1.5} \mathrm{poly}\log w_{\max})$."'
+      page: 3
+  note: First of the two bounds of Theorem 1.1; improves the $O(n + w_{\max}^3)$ of Polak, Rohwedder and Węgrzycki. Word RAM. Read in arXiv v2 (9 August 2023).
+formal:
+  status: informal
+status: valid

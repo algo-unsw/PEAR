@@ -1,0 +1,12 @@
+id: polak-rohwedder-wegrzycki-2021
+title: Knapsack and Subset Sum with Small Items
+authors:
+- Adam Polak
+- Lars Rohwedder
+- Karol Węgrzycki
+versions:
+  arxiv-v1:
+    kind: preprint
+    arxiv: 2105.04035v1
+    year: 2021
+    open_access: true
