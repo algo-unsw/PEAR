@@ -1,0 +1,10 @@
+id: lokshtanov-saurabh-2009-set-splitting
+title: Even Faster Algorithm for Set Splitting!
+authors: [Daniel Lokshtanov, Saket Saurabh]
+versions:
+  iwpec:
+    kind: workshop
+    venue: "4th International Workshop on Parameterized and Exact Computation (IWPEC 2009), LNCS 5917, pp. 288–299"
+    year: 2009
+    doi: "10.1007/978-3-642-11269-0_24"
+    open_access: false

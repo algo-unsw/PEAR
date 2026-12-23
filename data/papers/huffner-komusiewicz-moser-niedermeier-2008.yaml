@@ -1,0 +1,10 @@
+id: huffner-komusiewicz-moser-niedermeier-2008
+title: Fixed-Parameter Algorithms for Cluster Vertex Deletion
+authors: [Falk Hüffner, Christian Komusiewicz, Hannes Moser, Rolf Niedermeier]
+versions:
+  latin:
+    kind: conference
+    venue: "8th Latin American Symposium on Theoretical Informatics (LATIN 2008), LNCS 4957, pp. 711–722"
+    year: 2008
+    doi: "10.1007/978-3-540-78773-0_61"
+    open_access: false

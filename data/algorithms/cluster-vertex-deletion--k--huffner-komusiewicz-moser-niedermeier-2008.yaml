@@ -1,0 +1,25 @@
+id: cluster-vertex-deletion--k--huffner-komusiewicz-moser-niedermeier-2008
+problem: cluster-vertex-deletion
+proved_for: optimisation
+bound:
+  as_stated: O(2^{k} k^{6} \log k + n^{3})
+  notation: O
+  parameters: [k, n]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated; educated guess: polynomial. Iterative compression: the $2^{|X|}$ subsets of the old solution are tried one at a time, each followed by a polynomial-time matching-based step, after an $O(k^3)$-vertex kernel; nothing is tabulated.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: huffner-komusiewicz-moser-niedermeier-2008
+  statements:
+    latin:
+      statement: 'Theorem 2: "Unweighted Cluster Vertex Deletion can be solved in $O(2^k \cdot k^6 \log k + n^3)$ time."'
+      page: 717
+  note: 'The first systematic fixed-parameter study of Cluster Vertex Deletion; Theorem 1 gives $O(2^k \cdot km\sqrt{n} \log n)$ without the kernel. Journal version: Theory of Computing Systems 47(1), 2010 (not opened).'
+formal: { status: informal }
+status: valid

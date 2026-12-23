@@ -1,0 +1,25 @@
+id: connected-vertex-cover--k--molle-richter-rossmanith-2008
+problem: connected-vertex-cover
+proved_for: decision
+bound:
+  as_stated: O^*(2.7606^{k})
+  notation: O*
+  parameters: [k]
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Not stated; educated guess: exponential. The expansion step solves a restricted Steiner tree problem by dynamic programming with a table indexed by the subsets $Y$ of the cover and the vertices (Theorem 3, Table 2: $O(2^k k^2 n^3)$ steps).'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: molle-richter-rossmanith-2008
+  statements:
+    journal:
+      statement: 'Theorem 6: "The running time of the algorithm from Table 3 is $O^*((2\zeta_3)^k)$", which the proof evaluates as $O^*((2\zeta_3)^k) = O^*(2.7606^k)$; the abstract: "In the case of CONNECTED VERTEX COVER, we take the upper bound from $O^*(6^k)$ to $O^*(2.7606^k)$".'
+      page: 249
+  note: 'The conference version (CSR 2006) gave $O^*(3.2361^k)$; this journal version refines it.'
+formal: { status: informal }
+status: valid
