@@ -1,0 +1,25 @@
+id: 3-sat--n--dantsin-et-al-2002
+problem: 3-sat
+proved_for: search
+bound:
+  as_stated: O^*((3/2)^{n})
+  notation: O*
+  parameters: [n]
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Exponential: the covering code is built greedily and stored; Theorem 2 of the paper is the modification that uses polynomial space, at the cost of $+\delta$ in the base.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: dantsin-et-al-2002
+  statements:
+    journal:
+      statement: 'Theorem 1 with $k = 3$: "Main Algorithm solves k-SAT in time $\mathrm{poly}(n) \cdot (2 - 2/(k + 1))^n$, where n is the number of variables in the input formula."'
+      page: 76
+  note: 'Deterministic local search from the words of a covering code. Conference version: ICALP 2000 (not opened).'
+formal: { status: informal }
+status: valid

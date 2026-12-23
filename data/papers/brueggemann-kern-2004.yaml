@@ -1,0 +1,10 @@
+id: brueggemann-kern-2004
+title: An Improved Deterministic Local Search Algorithm for 3-SAT
+authors: [Tobias Brueggemann, Walter Kern]
+versions:
+  journal:
+    kind: journal
+    venue: "Theoretical Computer Science 329(1–3), pp. 303–313"
+    year: 2004
+    doi: "10.1016/j.tcs.2004.08.002"
+    open_access: false

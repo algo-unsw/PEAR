@@ -1,0 +1,25 @@
+id: odd-cycle-transversal--n--angelsmark-thapper-2005
+problem: odd-cycle-transversal
+proved_for: optimisation
+bound:
+  as_stated: O(1.2025^{2n})
+  notation: O
+  parameters: [n]
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Not stated; educated guess: exponential. The only subroutine is Robson''s 2001 maximum independent set algorithm, whose analysis relies on memorising the results for induced subgraphs already analysed; the microstructure graph itself is polynomial.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: angelsmark-thapper-2005
+  statements:
+    flairs:
+      statement: 'Corollary 1 with $d = 2$: "There exists an algorithm for solving Max Ind $(d, 2)$-CSP in $O(1.2025^{dn})$ time." Proof (page 159): the microstructure graph has $dn$ vertices, and Robson''s (2001) $O(1.2025^{|V(G)|})$ maximum independent set algorithm is run on it.'
+      page: 157
+  note: 'Max Ind 2-COL (a largest set of vertices inducing a bipartite subgraph) is Max Ind $(2, 2)$-CSP with disequality constraints; its complement is a minimum odd cycle transversal. $1.2025^2 \le 1.4460$: Angelsmark and Thapper, "Partitioning Based Algorithms for Some Colouring Problems" (CSCLP 2005, LNCS 3978, p. 52, [doi:10.1007/11754602_4](https://doi.org/10.1007/11754602_4)), state that Max Ind 2-COL can be solved in $O(1.2025^{2n}) = O(1.4460^n)$ time, citing this paper.'
+formal: { status: informal }
+status: valid

@@ -1,0 +1,25 @@
+id: bandwidth--n--feige-2000
+problem: bandwidth
+proved_for: decision
+bound:
+  as_stated: O^*(10^{n})
+  notation: O*
+  parameters: [n]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Educated guess: polynomial. Both phases are exhaustive searches over placements (segments, then positions within segments), tried one at a time; no memoization or dynamic programming found.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: feige-2000-bandwidth
+  statements:
+    swat:
+      statement: 'Section 2 sketches the algorithm (at most roughly $5^n$ assignments of vertices to segments, then roughly $2^n$ possibilities within segments): "Hence the running time of the algorithm is at most $5^n 2^n = 10^n$ (up to polynomial factors)."'
+      page: 14
+  note: 'An invited survey. The algorithm is attributed to [15], U. Feige and J. Kilian, "Exponential time algorithms for computing the bandwidth of a graph", a manuscript in preparation that does not seem to have appeared; the survey gives only a sketch, for a target bandwidth $b$.'
+formal: { status: informal }
+status: valid

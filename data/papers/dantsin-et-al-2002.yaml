@@ -1,0 +1,10 @@
+id: dantsin-et-al-2002
+title: "A Deterministic $(2 - 2/(k+1))^n$ Algorithm for k-SAT Based on Local Search"
+authors: [Evgeny Dantsin, Andreas Goerdt, Edward A. Hirsch, Ravi Kannan, Jon Kleinberg, Christos Papadimitriou, Prabhakar Raghavan, Uwe Schöning]
+versions:
+  journal:
+    kind: journal
+    venue: "Theoretical Computer Science 289(1), pp. 69–83"
+    year: 2002
+    doi: "10.1016/S0304-3975(01)00174-8"
+    open_access: false

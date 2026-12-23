@@ -1,0 +1,25 @@
+id: 3-hitting-set--n--wahlstrom-2004-exponential-space
+problem: 3-hitting-set
+proved_for: optimisation
+bound:
+  as_stated: O(1.6316^{n})
+  notation: O
+  parameters: [n]
+properties:
+  randomized: false
+  space:
+    class: exponential
+    bound: 'O(1.6316^{n})'
+    note: 'Stated (Theorem 3): time and space $O(1.6316^n)$. Robson''s memoization of the results for small sub-hypergraphs.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: wahlstrom-2004
+  statements:
+    journal:
+      statement: 'Theorem 3: "Min Tr′(H) uses both time and space $O(1.6316^n)$ for a hypergraph H with vertices V, $|V| = n$."'
+      page: 119
+formal: { status: informal }
+status: valid

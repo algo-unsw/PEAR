@@ -1,0 +1,10 @@
+id: feige-2000-bandwidth
+title: Coping with the NP-Hardness of the Graph Bandwidth Problem
+authors: [Uriel Feige]
+versions:
+  swat:
+    kind: conference
+    venue: "7th Scandinavian Workshop on Algorithm Theory (SWAT 2000), LNCS 1851, pp. 10–19"
+    year: 2000
+    doi: "10.1007/3-540-44985-X_2"
+    open_access: false
