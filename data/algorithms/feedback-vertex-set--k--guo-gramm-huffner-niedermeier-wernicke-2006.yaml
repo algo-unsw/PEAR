@@ -1,0 +1,25 @@
+id: feedback-vertex-set--k--guo-gramm-huffner-niedermeier-wernicke-2006
+problem: feedback-vertex-set
+proved_for: optimisation
+bound:
+  as_stated: O(37.7^{k} m n)
+  notation: O
+  parameters: [k, m, n]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated; educated guess: polynomial. Iterative compression: for each of the $2^{|X|}$ partitions of the old solution, reduction rules and branching on a polynomial-size kernel; partitions are tried one at a time and nothing is tabulated.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: guo-gramm-huffner-niedermeier-wernicke-2006
+  statements:
+    journal:
+      statement: 'Theorem 4: "FEEDBACK VERTEX SET can be solved in $O(c^k \cdot mn)$ time for a constant c", with $c \approx 37.7$ from the proof of Lemma 3 (a running time of $O((1 + 36.7)^k \cdot m)$ for the compression step).'
+      page: 1390
+  note: 'The first iterative-compression algorithm for Feedback Vertex Set. Theorem 5 gives $O(c^k \cdot m)$ for a larger, unspecified constant $c$ (recorded separately).'
+formal: { status: informal }
+status: valid

@@ -1,0 +1,25 @@
+id: max-2-csp--m--scott-sorkin-2007-max-degree-3
+problem: max-2-csp
+proved_for: optimisation-max-degree-3
+bound:
+  as_stated: O(n r^{3 + m/6})
+  notation: O
+  parameters: [n, r, m]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Stated: linear space, $O(L)$ (Theorem 11).'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: scott-sorkin-2007
+  statements:
+    arxiv:
+      statement: 'Theorem 11: "Algorithm B solves a Max 2-CSP instance (G, S), where G has n vertices and m edges, in time $O(nr^{5+19m/100})$ and in linear space, $O(L)$. If G has maximum degree 4 the time bound may be replaced by $O(nr^{4+3m/16})$, and if G has maximum degree 3, by $O(nr^{3+m/6})$."'
+      page: 22
+  note: 'Read in arXiv v3 (26 March 2008); the Discrete Optimization version was not opened.'
+formal: { status: informal }
+status: valid
