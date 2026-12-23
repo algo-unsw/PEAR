@@ -1,0 +1,23 @@
+id: integer-quadratic-programming--n--ari-hildebrand-2026
+problem: integer-quadratic-programming
+proved_for: optimisation
+bound:
+  as_stated: "2^{O(n \\log(n + 1))} (1 + N)^{O(n)}"
+  notation: O
+  parameters: [n, N]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: "Not stated; educated guess: polynomial for fixed dimension. Enumeration of a grid of candidate cells with integer programming in fixed dimension (Lenstra-type) as subroutine; no dynamic programming tables were found in Section 1."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: ari-hildebrand-2026
+  statements:
+    arxiv-v2: { statement: "Theorem 1.1" }
+  note: "Theorem 1.1: the rational mixed-integer quadratic program over an arbitrary rational polyhedron, with $N = n_I + n_C$ variables ($n$ here), \"can be solved exactly\"; \"without any boundedness assumption, the running time is at most $2^{O(N\\log(N+1))} (1 + \\phi)^{O(N)}$\", $\\phi$ the full input length ($N$ here). Detects infeasibility and unboundedness and returns an exact minimizer. The finer bound $2^{O(N \\log(N+1))} (m+1)^{O(N)} \\phi_{max}^{O(N)} (1 + \\phi)^{O(1)}$ separates the rows. Polynomial for fixed dimension. Deterministic. Read in arXiv version 2 (an unrefereed preprint; it supersedes arXiv 2609.17889 and subsumes the main results of arXiv 2604.04851)."
+formal: { status: informal }
+status: valid

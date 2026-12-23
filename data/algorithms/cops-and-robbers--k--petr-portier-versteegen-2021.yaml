@@ -1,0 +1,23 @@
+id: cops-and-robbers--k--petr-portier-versteegen-2021
+problem: cops-and-robbers
+proved_for: decision
+bound:
+  as_stated: "O(k n^{k+2})"
+  notation: O
+  parameters: [k, n]
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: "Not stated; educated guess: exponential in $k$. The algorithm stores a counter and a flag for each of the $O(k n^{k+1})$ game states (backward induction over the state graph)."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: petr-portier-versteegen-2021
+  statements:
+    arxiv-v2: { statement: "Corollary 2.4" }
+  note: "Corollary 2.4: \"Algorithm 1 has time complexity $O(kn^{k+2})$\", deciding whether a graph is $k$-copwin. Improves $O(n^{2k+2})$ of Clarke and MacGillivray. Section 1 notes the SETH-based $\\Omega(n^{k-o(1)})$ lower bound of Brandt, Pettie and Uitto (SETH is claimed refuted; see CLAUDE.md rule 7). Deterministic. Read in arXiv version 2; the Discrete Applied Mathematics 2022 version not read."
+formal: { status: informal }
+status: valid

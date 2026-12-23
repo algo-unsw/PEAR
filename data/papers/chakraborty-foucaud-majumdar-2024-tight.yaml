@@ -8,6 +8,11 @@ versions:
     arxiv: "2402.08346v4"
     year: 2025
     open_access: true
+  arxiv-v5:
+    kind: preprint
+    arxiv: "2402.08346v5"
+    year: 2026
+    open_access: true
   isaac:
     kind: conference
     venue: "35th International Symposium on Algorithms and Computation (ISAAC 2024), LIPIcs 322, pp. 19:1–19:18"

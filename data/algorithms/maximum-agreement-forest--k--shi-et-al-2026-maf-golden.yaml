@@ -1,0 +1,23 @@
+id: maximum-agreement-forest--k--shi-et-al-2026-maf-golden
+problem: maximum-agreement-forest
+proved_for: optimisation
+bound:
+  as_stated: "O^*(((1 + \\sqrt{5})/2 + \\varepsilon)^{k})"
+  notation: O*
+  parameters: [k]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: "Not stated; educated guess: polynomial (as for the $1.7743^k$ algorithm)."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: shi-et-al-2026-maf
+  statements:
+    arxiv-v1: { statement: "Theorem 1" }
+  note: "Theorem 1: \"for every fixed $\\varepsilon > 0$, there is a fixed integer $x = x(\\varepsilon)$ such that applying the balanced-center framework $x$ times gives an algorithm with running time $O^*((\\varphi + \\varepsilon)^{k^*})$, where $\\varphi = (1 + \\sqrt{5})/2$. The polynomial degree and hidden constant may depend on $\\varepsilon$.\" Deterministic. Read in arXiv version 1 (an unrefereed preprint)."
+formal: { status: informal }
+status: valid

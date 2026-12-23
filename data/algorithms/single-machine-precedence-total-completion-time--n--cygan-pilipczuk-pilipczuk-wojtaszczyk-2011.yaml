@@ -1,0 +1,23 @@
+id: single-machine-precedence-total-completion-time--n--cygan-pilipczuk-pilipczuk-wojtaszczyk-2011
+problem: single-machine-precedence-total-completion-time
+proved_for: optimisation
+bound:
+  as_stated: "O((2 - 10^{-10})^{n})"
+  notation: O
+  parameters: [n]
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: "Not stated; educated guess: exponential. The algorithm is the standard dynamic program over downward-closed sets of jobs, restricted to fewer feasible sets."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: cygan-pilipczuk-pilipczuk-wojtaszczyk-2011
+  statements:
+    arxiv-v2: { statement: "Section 2 (end), with Table 1" }
+  note: "End of Section 2: with the constants $\\varepsilon_1, \\dots, \\varepsilon_4$ chosen there, \"the running time of our algorithm is bounded by $O((2 - 10^{-10})^n)$\"; the abstract and Section 3 state $O((2 - \\varepsilon)^n)$. Answers Woeginger's question for $1|prec|\\sum C_j$. Deterministic. Read in arXiv version 2; the ESA 2011 and Algorithmica 2014 versions not read."
+formal: { status: informal }
+status: valid

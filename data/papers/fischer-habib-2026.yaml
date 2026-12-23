@@ -1,0 +1,9 @@
+id: fischer-habib-2026
+title: "An Optimal Algorithm for Binary Closest String"
+authors: [Nick Fischer, Mursalin Habib]
+versions:
+  arxiv-v1:
+    kind: preprint
+    arxiv: "2605.31417v1"
+    year: 2026
+    open_access: true

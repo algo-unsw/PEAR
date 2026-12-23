@@ -1,0 +1,12 @@
+id: integer-linear-programming--to--integer-quadratic-programming
+from: { problem: integer-linear-programming, version: optimisation }
+to: { problem: integer-quadratic-programming, version: optimisation }
+type: polytime-deterministic
+calls: 1
+time: "O(N + n^{2})"
+parameter_map: { n: "n", m: "m", N: "N + n^{2}" }
+source:
+  folklore: true
+  note: "Take $Q = 0$, objective $-c$ (maximising $c^{\\mathsf{T}} x$ is minimising $-c^{\\mathsf{T}} x$), and all variables integer; the zero matrix adds $n^2$ entries to the encoding."
+formal: { status: informal }
+status: valid

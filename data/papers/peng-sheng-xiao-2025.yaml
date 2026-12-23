@@ -5,6 +5,11 @@ authors:
 - Zimo Sheng
 - Mingyu Xiao
 versions:
+  arxiv-v1:
+    kind: preprint
+    arxiv: "2507.14504v1"
+    year: 2025
+    open_access: true
   ijcai:
     kind: conference
     venue: IJCAI 2025, pp. 2666–2674

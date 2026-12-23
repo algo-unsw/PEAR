@@ -1,0 +1,23 @@
+id: shortest-synchronizing-word--n--folklore
+problem: shortest-synchronizing-word
+proved_for: optimisation
+bound:
+  as_stated: "O^*(2^{n})"
+  notation: O*
+  parameters: [n]
+properties:
+  randomized: false
+  space:
+    class: exponential
+    bound: "O^*(2^{n})"
+    note: "Breadth-first search over the $2^n$ subsets of states stores the visited subsets."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  folklore: true
+  note: "Breadth-first search in the power automaton (states: subsets of $Q$, from $Q$ to any singleton) finds a shortest synchronizing word. Vorel and Roman, Lemma 6 (credited to Fernau, Heggernes and Villanger, and to Sandberg): \"There exists an algorithm for deciding about SYN in time $r(t, |I|) \\cdot 2^t$ for an appropriate polynomial $r$\", $t = n$ the number of states, \"easy to prove using the construction of a power automaton\"."
+  reference: { paper: vorel-roman-2014, version: arxiv-v3, statement: "Lemma 6" }
+formal: { status: informal }
+status: valid

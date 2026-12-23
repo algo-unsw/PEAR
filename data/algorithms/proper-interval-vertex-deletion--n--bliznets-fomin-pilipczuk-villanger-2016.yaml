@@ -1,0 +1,23 @@
+id: proper-interval-vertex-deletion--n--bliznets-fomin-pilipczuk-villanger-2016
+problem: proper-interval-vertex-deletion
+proved_for: search
+bound:
+  as_stated: "O^*(2^{(1 - \\varepsilon) n})"
+  notation: O*
+  parameters: [n]
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: "Not stated; educated guess: exponential (built on Theorem 5, which uses the two-table step of Schroeppel and Shamir)."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: bliznets-fomin-pilipczuk-villanger-2016
+  statements:
+    arxiv: { statement: "Theorem 8" }
+  note: "Theorem 8: for a finite set of graphs $F$ and a class $\\Pi$ satisfying Properties (1)–(4), a maximum induced $F$-free $\\Pi$-graph can be found in time $O^*(2^{\\lambda n})$ for some $\\lambda < 1$. The paper names proper interval graphs (claw-free interval graphs) as an example, with $\\Pi$ the interval graphs (Section 3). The complement of a maximum induced proper interval subgraph is a minimum deletion set, hence the search version; $\\lambda < 1$ is written $1 - \\varepsilon$. Deterministic. Read in arXiv version 1."
+formal: { status: informal }
+status: valid

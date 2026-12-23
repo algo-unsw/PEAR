@@ -1,0 +1,21 @@
+id: lower-irredundance--n--brankovic-et-al-2010-irredundance
+problem: lower-irredundance
+proved_for: optimisation
+bound:
+  as_stated: "O^*(1.99914^{n})"
+  notation: O*
+  parameters: [n]
+properties:
+  randomized: false
+  space: { class: polynomial }
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: brankovic-et-al-2010-irredundance
+  statements:
+    arxiv-v1: { statement: "Corollary 3.6" }
+  note: "Corollary 3.6: \"The irredundance numbers of a graph $G$ with $n$ vertices can be computed in time $O^*(1.99914^n)$\", from Theorem 3.5 and exhaustive search. Improves the $O^*(2^n)$ brute force. Deterministic, polynomial space. Read in arXiv version 1."
+formal: { status: informal }
+status: valid

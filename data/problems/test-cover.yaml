@@ -1,0 +1,42 @@
+id: test-cover
+name: Test Cover
+aliases: [Minimum Test Set, Minimum Test Collection, Test Set]
+category: sets
+complexity:
+  class: NP-complete
+  source:
+    paper: chakraborty-foucaud-majumdar-2024-structural
+    statements:
+      arxiv-v1: { statement: "Section 1" }
+    note: "Section 1 (arXiv version 1): \"Locating-Dominating Set and Test Cover [26, SP6] are both NP-complete\", citing Garey and Johnson, problem SP6 (not opened). Membership in NP: whether a collection of tests separates every pair of items is checked in polynomial time."
+objects:
+  n: number of items $|U|$
+  m: number of tests $|F|$
+  N: total encoding length of the input
+parameters:
+  k: { meaning: "the solution size: the integer $k$ in the input (decision, search), or the minimum number of tests (optimisation)" }
+  tw: { meaning: "the treewidth of the incidence graph: the bipartite graph on the tests and the items in which a test is adjacent to the items it contains" }
+constraints:
+  - { constraint: "k \\le n", because: "By Bondy's theorem every feasible instance has a solution of at most $n - 1$ tests (cited in the proof of Theorem 1 of the structural paper)." }
+  - { constraint: "k \\le m", because: "A solution is a set of tests." }
+  - { constraint: "tw \\le n + m", because: "A single bag containing all vertices of the incidence graph is a tree decomposition." }
+versions:
+  decision:
+    kind: decision
+    input: "A finite set $U$ of items, a collection $F$ of subsets of $U$ (tests), and an integer $k$."
+    question: "Is there a collection $F' \\subseteq F$ with $|F'| \\le k$ such that for every pair of distinct items $x, y \\in U$ some test in $F'$ contains exactly one of $x$ and $y$?"
+  optimisation:
+    kind: optimisation
+    input: "A finite set $U$ of items and a collection $F$ of subsets of $U$ (tests)."
+    goal: "Find the minimum size of a collection $F' \\subseteq F$ such that for every pair of distinct items $x, y \\in U$ some test in $F'$ contains exactly one of $x$ and $y$, or report that none exists."
+  search:
+    kind: search
+    input: "A finite set $U$ of items, a collection $F$ of subsets of $U$ (tests), and an integer $k$."
+    goal: "Find a collection $F' \\subseteq F$ with $|F'| \\le k$ such that for every pair of distinct items $x, y \\in U$ some test in $F'$ contains exactly one of $x$ and $y$, or report that none exists."
+default_version: decision
+shared_bounds:
+  - versions: [decision, optimisation, search]
+    because: "Binary search on $k$ and self-reducibility."
+related:
+  - { problem: locating-dominating-set, relation: variant }
+  - { problem: set-cover, relation: variant }

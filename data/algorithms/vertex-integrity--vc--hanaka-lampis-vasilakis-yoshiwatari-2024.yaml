@@ -1,0 +1,23 @@
+id: vertex-integrity--vc--hanaka-lampis-vasilakis-yoshiwatari-2024
+problem: vertex-integrity
+proved_for: decision
+bound:
+  as_stated: "5^{vc} n^{O(1)}"
+  notation: O
+  parameters: [vc, n]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: "Not stated; educated guess: polynomial. Branching over the structure of a vertex cover (or modular decomposition) with polynomial-time subroutines; no dynamic programming tables over subsets were found in the main text."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: hanaka-lampis-vasilakis-yoshiwatari-2024
+  statements:
+    arxiv-v2: { statement: "Theorem 14" }
+  note: "Theorem 14: \"Unweighted Vertex Integrity can be solved in time $5^{vc} n^{O(1)}$.\" Section 7 assumes a minimum vertex cover is given, which can be computed in $O(1.2738^{vc} + vc \\cdot n)$ time (as noted there). Deterministic. Read in arXiv version 2; the MFCS 2024 version not read."
+formal: { status: informal }
+status: valid

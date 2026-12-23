@@ -1,0 +1,9 @@
+id: rohwedder-2025
+title: "ETH-Tight FPT Algorithm for Makespan Minimization on Uniform Machines"
+authors: [Lars Rohwedder]
+versions:
+  arxiv-v1:
+    kind: preprint
+    arxiv: "2501.04859v1"
+    year: 2025
+    open_access: true

@@ -1,0 +1,38 @@
+id: hybridization-number
+name: Hybridization Number
+aliases: [Minimum Hybridization, Reticulation Number of two trees]
+category: miscellaneous
+complexity:
+  class: NP-complete
+  source:
+    paper: van-iersel-kelk-lekic-whidden-zeh-2014
+    statements:
+      arxiv-v3: { statement: "Section 1" }
+    note: "Section 1 (arXiv version 3): for two binary input trees, \"even this version of the problem is NP-hard and APX-hard\", citing Bordewich and Semple (not opened). Membership in NP: a network with at most $k$ reticulations displaying both trees is a polynomial-size certificate."
+objects:
+  n: number of taxa (leaf labels)
+  N: total encoding length of the input
+parameters:
+  k: { meaning: "the hybridization number: the integer $k$ in the input (decision), or the minimum reticulation number $h(T_1, T_2)$ (optimisation)" }
+constraints:
+  - { constraint: "k \\le n", because: "The hybridization number of two trees on $n$ taxa is at most $n$ (van Iersel et al., arXiv 1312.1255, Section 1: \"$n$ is a trivial upper bound\")." }
+versions:
+  decision:
+    kind: decision
+    input: "Two rooted phylogenetic trees $T_1, T_2$ (not necessarily binary) on the same set $X$ of $n$ taxa and an integer $k$."
+    question: "Is there a rooted phylogenetic network $N$ on $X$ that displays $T_1$ and $T_2$ with reticulation number $r(N) = \\sum_{v : d^-(v) \\ge 2} (d^-(v) - 1) \\le k$?"
+    generalises: [decision-binary]
+  decision-binary:
+    kind: decision
+    input: "Two rooted binary phylogenetic trees $T_1, T_2$ on the same set $X$ of $n$ taxa and an integer $k$."
+    question: "Is there a rooted phylogenetic network $N$ on $X$ that displays $T_1$ and $T_2$ with reticulation number $r(N) = \\sum_{v : d^-(v) \\ge 2} (d^-(v) - 1) \\le k$?"
+  optimisation:
+    kind: optimisation
+    input: "Two rooted phylogenetic trees $T_1, T_2$ (not necessarily binary) on the same set $X$ of $n$ taxa."
+    goal: "Find the hybridization number $h(T_1, T_2)$: the minimum reticulation number $r(N) = \\sum_{v : d^-(v) \\ge 2} (d^-(v) - 1)$ of a rooted phylogenetic network $N$ on $X$ that displays $T_1$ and $T_2$."
+default_version: optimisation
+shared_bounds:
+  - versions: [decision, optimisation]
+    because: "Binary search on $k \\le n$."
+related:
+  - { problem: maximum-agreement-forest, relation: variant }

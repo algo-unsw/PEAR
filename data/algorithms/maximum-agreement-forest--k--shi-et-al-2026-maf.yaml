@@ -1,0 +1,23 @@
+id: maximum-agreement-forest--k--shi-et-al-2026-maf
+problem: maximum-agreement-forest
+proved_for: optimisation
+bound:
+  as_stated: "O^*(1.7743^{k})"
+  notation: O*
+  parameters: [k]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: "Not stated; educated guess: polynomial. Branching with divide and conquer; Section 6 notes records of $O(t)$ space, and no dynamic programming tables were found."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: shi-et-al-2026-maf
+  statements:
+    arxiv-v1: { statement: "Theorem 1" }
+  note: "Theorem 1: for two rooted binary phylogenetic trees with $k^* = m(T_1, T_2) - 1$, \"An MAF for $(T_1, T_2)$ can be computed in $O^*(1.7743^{k^*})$ time\" (with kernelization, $O(1.7743^{k^*} (k^*+1)^{O(1)} + n^3)$). Two applications of the balanced divide-and-conquer framework to an $O^*(2.3391^k)$ tree–forest solver. Deterministic. Read in arXiv version 1 (an unrefereed preprint)."
+formal: { status: informal }
+status: valid

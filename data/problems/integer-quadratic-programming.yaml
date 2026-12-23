@@ -1,0 +1,23 @@
+id: integer-quadratic-programming
+name: Integer Quadratic Programming
+aliases: [IQP, Mixed-Integer Quadratic Programming, MIQP]
+category: mathematical-programming
+complexity:
+  class: NP-hard
+  source:
+    folklore: true
+    note: "Integer Linear Programming is the case $Q = 0$ (reduction from Integer Linear Programming)."
+objects:
+  n: number of variables
+  m: number of constraints
+  N: total encoding length of the input
+parameters: {}
+constraints: []
+versions:
+  optimisation:
+    kind: optimisation
+    input: "A rational matrix $A \\in \\mathbb{Q}^{m \\times n}$, a vector $b \\in \\mathbb{Q}^m$, a rational symmetric matrix $Q \\in \\mathbb{Q}^{n \\times n}$, a vector $c \\in \\mathbb{Q}^n$, and a split of the variables into $n_I$ integer and $n_C = n - n_I$ continuous ones."
+    goal: "Find the minimum of $x^{\\mathsf{T}} Q x + c^{\\mathsf{T}} x$ over all $x$ with $Ax \\le b$ and $x_1, \\dots, x_{n_I} \\in \\mathbb{Z}$ (the other coordinates real), or report that there is no such $x$ or that the minimum is unbounded."
+default_version: optimisation
+related:
+  - { problem: integer-linear-programming, relation: variant }

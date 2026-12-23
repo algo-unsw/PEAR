@@ -1,0 +1,15 @@
+id: vorel-roman-2014
+title: "Parameterized Complexity of Synchronization and Road Coloring"
+authors: [Vojtěch Vorel, Adam Roman]
+versions:
+  arxiv-v3:
+    kind: preprint
+    arxiv: "1403.4749v3"
+    year: 2015
+    open_access: true
+  journal:
+    kind: journal
+    venue: "Discrete Mathematics & Theoretical Computer Science 17(1)"
+    year: 2015
+    doi: "10.46298/dmtcs.2103"
+    open_access: true

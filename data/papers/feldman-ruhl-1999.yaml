@@ -1,0 +1,10 @@
+id: feldman-ruhl-1999
+title: "The Directed Steiner Network problem is tractable for a constant number of terminals"
+authors: [Jon Feldman, Matthias Ruhl]
+versions:
+  conference:
+    kind: conference
+    venue: "FOCS 1999"
+    year: 1999
+    url: "https://people.csail.mit.edu/ruhl/papers/1999-focs.pdf"
+    open_access: true

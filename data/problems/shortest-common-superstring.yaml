@@ -1,0 +1,35 @@
+id: shortest-common-superstring
+name: Shortest Common Superstring
+aliases: [SCS, Shortest Superstring]
+category: miscellaneous
+complexity:
+  class: NP-complete
+  source:
+    paper: golovnev-kulikov-mihajlin-2014
+    statements:
+      author-copy: { statement: "Section 1" }
+    note: "Section 1 (authors' copy): \"Both SCS over the binary alphabet and r-SCS (for $r \\ge 3$) are known to be NP-hard optimization problems\", citing Gallant, Maier and Storer (Journal of Computer and System Sciences 1980; not opened). Membership in NP for the decision version: containment of each string is checked in polynomial time."
+objects:
+  n: number of input strings
+  N: total encoding length of the input
+parameters:
+  r: { meaning: "the largest length of an input string" }
+  l: { meaning: "the superstring length: the integer $\\ell$ in the input (decision), or the length of a shortest common superstring (optimisation)", poly_bounded: true }
+constraints:
+  - { constraint: "1 \\le r", because: "Input strings are nonempty (an empty string is a substring of every string and can be dropped)." }
+  - { constraint: "l \\le r n", because: "The concatenation of the input strings is a superstring of length at most $rn$." }
+versions:
+  decision:
+    kind: decision
+    input: "Strings $s_1, \\dots, s_n$ over an alphabet $\\Sigma$ and an integer $\\ell$."
+    question: "Is there a string of length at most $\\ell$ that contains every $s_i$ as a substring?"
+  optimisation:
+    kind: optimisation
+    input: "Strings $s_1, \\dots, s_n$ over an alphabet $\\Sigma$."
+    goal: "Find a shortest string that contains every $s_i$ as a substring."
+default_version: optimisation
+shared_bounds:
+  - versions: [decision, optimisation]
+    because: "Binary search on $\\ell \\le rn$."
+related:
+  - { problem: longest-common-subsequence, relation: variant }

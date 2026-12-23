@@ -1,0 +1,9 @@
+id: shi-et-al-2026-maf
+title: "Balanced Divide and Conquer for Rooted Maximum Agreement Forests"
+authors: [Feng Shi, Yexin Peng, Xin Zeng, Jingyi Liu, Qilong Feng, Jianxin Wang]
+versions:
+  arxiv-v1:
+    kind: preprint
+    arxiv: "2611.27160v1"
+    year: 2026
+    open_access: true

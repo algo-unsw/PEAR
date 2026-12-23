@@ -1,0 +1,21 @@
+id: drange-dregi-van-t-hof-2014
+title: "On the Computational Complexity of Vertex Integrity and Component Order Connectivity"
+authors: [Pål Grønås Drange, Markus Sortland Dregi, Pim van 't Hof]
+versions:
+  arxiv-v2:
+    kind: preprint
+    arxiv: "1403.6331v2"
+    year: 2014
+    open_access: true
+  isaac:
+    kind: conference
+    venue: "Algorithms and Computation (ISAAC 2014), LNCS 8889, pp. 285–297"
+    year: 2014
+    doi: "10.1007/978-3-319-13075-0_23"
+    open_access: false
+  journal:
+    kind: journal
+    venue: "Algorithmica 76(4), pp. 1181–1202"
+    year: 2016
+    doi: "10.1007/s00453-016-0127-x"
+    open_access: false

@@ -1,0 +1,23 @@
+id: interval-vertex-deletion--n--bliznets-fomin-pilipczuk-villanger-2016
+problem: interval-vertex-deletion
+proved_for: search
+bound:
+  as_stated: "O^*(2^{(1 - \\varepsilon) n})"
+  notation: O*
+  parameters: [n]
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: "Not stated; educated guess: exponential. The algorithm uses the two-table step of Schroeppel and Shamir (Proposition 5), as for Chordal Vertex Deletion."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: bliznets-fomin-pilipczuk-villanger-2016
+  statements:
+    arxiv: { statement: "Theorem 5 with Section 3" }
+  note: "Theorem 5: if $\\Pi$ satisfies Properties (1)–(4), a maximum induced subgraph of $G$ in $\\Pi$ can be found in time $O^*(2^{\\lambda n})$ for some $\\lambda < 1$; Section 3 shows that interval graphs satisfy them, and the introduction states the result for Maximum Induced Interval Subgraph. The complement of a maximum induced interval subgraph is a minimum interval deletion set, hence the search version; $\\lambda < 1$ is written $1 - \\varepsilon$ (unspecified constant). Deterministic. Read in arXiv version 1."
+formal: { status: informal }
+status: valid

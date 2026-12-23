@@ -1,0 +1,21 @@
+id: upper-irredundance--kd--brankovic-et-al-2010-irredundance
+problem: upper-irredundance
+proved_for: decision
+bound:
+  as_stated: "O^*(3.069^{kd})"
+  notation: O*
+  parameters: [kd]
+properties:
+  randomized: false
+  space: { class: polynomial }
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: brankovic-et-al-2010-irredundance
+  statements:
+    arxiv-v1: { statement: "Theorem 4.7" }
+  note: "Theorem 4.7: \"Co-MaxIR can be solved in time $O^*(3.069^k)$\", where Co-MaxIR asks whether $IR(G) \\ge n - k$ (Section 1), so its $k$ is $kd$ here. Deterministic branching analysed by Measure and Conquer; polynomial space. Read in arXiv version 1 (extended abstract); the CIAC 2010 and Journal of Discrete Algorithms 2011 versions not read."
+formal: { status: informal }
+status: valid

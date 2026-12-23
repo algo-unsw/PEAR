@@ -1,0 +1,15 @@
+id: bodlaender-kratsch-timmer-2015
+title: "Exact algorithms for Kayles"
+authors: [Hans L. Bodlaender, Dieter Kratsch, Sjoerd T. Timmer]
+versions:
+  technical-report:
+    kind: technical-report
+    venue: "Utrecht University, Technical Report UU-CS-2012-001"
+    year: 2012
+    url: "https://ics-archive.science.uu.nl/research/techreps/repo/CS-2012/2012-001.pdf"
+    open_access: true
+  journal:
+    kind: journal
+    venue: "Theoretical Computer Science 562, pp. 165–176"
+    year: 2015
+    open_access: false

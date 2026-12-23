@@ -1,0 +1,38 @@
+id: closest-string
+name: Closest String
+aliases: [Center String, Consensus String]
+category: miscellaneous
+complexity:
+  class: NP-complete
+  source:
+    paper: fischer-habib-2026
+    statements:
+      arxiv-v1: { statement: "Section 1" }
+    note: "Section 1 (arXiv version 1): Closest String \"is known to be NP-hard [8, 12] (even for binary strings)\", citing Frances and Litman (1997) and Lanctot, Li, Ma, Wang and Zhang (2003), neither opened. Membership in NP: the Hamming distances of a candidate centre are checked in polynomial time."
+objects:
+  n: length of the strings
+  m: number of input strings
+  N: total encoding length of the input
+parameters:
+  d: { meaning: "the distance: the integer $d$ in the input (decision), or the minimum over centres $y$ of the maximum Hamming distance from $y$ to the input strings (optimisation)" }
+constraints:
+  - { constraint: "d \\le n", because: "Two strings of length $n$ differ in at most $n$ positions." }
+versions:
+  decision:
+    kind: decision
+    generalises: [binary]
+    input: "Strings $x_1, \\dots, x_m \\in \\Sigma^n$ over an alphabet $\\Sigma$ and an integer $d$."
+    question: "Is there a string $y \\in \\Sigma^n$ with Hamming distance at most $d$ to every $x_i$?"
+  optimisation:
+    kind: optimisation
+    input: "Strings $x_1, \\dots, x_m \\in \\Sigma^n$ over an alphabet $\\Sigma$."
+    goal: "Find a string $y \\in \\Sigma^n$ that minimises the maximum Hamming distance to $x_1, \\dots, x_m$."
+  binary:
+    kind: decision
+    input: "Strings $x_1, \\dots, x_m \\in \\{0, 1\\}^n$ and an integer $d$."
+    question: "Is there a string $y \\in \\{0, 1\\}^n$ with Hamming distance at most $d$ to every $x_i$?"
+default_version: decision
+shared_bounds:
+  - versions: [decision, optimisation]
+    because: "Binary search on $d \\le n$."
+related: []

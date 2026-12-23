@@ -1,0 +1,23 @@
+id: vertex-integrity--mw--hanaka-lampis-vasilakis-yoshiwatari-2024
+problem: vertex-integrity
+proved_for: weighted
+bound:
+  as_stated: "2^{O(mw)} n^{O(1)}"
+  notation: O
+  parameters: [mw, n]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: "Not stated; educated guess: polynomial. Branching over the structure of a vertex cover (or modular decomposition) with polynomial-time subroutines; no dynamic programming tables over subsets were found in the main text."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: hanaka-lampis-vasilakis-yoshiwatari-2024
+  statements:
+    arxiv-v2: { statement: "Theorem 13" }
+  note: "Theorem 13: \"There exists an algorithm that solves Weighted Vertex Integrity in time $2^{O(mw)} n^{O(1)}$, where mw is the modular width of the input graph, $n$ is the size of the input, and weights are allowed to be written in binary.\" Deterministic. Read in arXiv version 2."
+formal: { status: informal }
+status: valid

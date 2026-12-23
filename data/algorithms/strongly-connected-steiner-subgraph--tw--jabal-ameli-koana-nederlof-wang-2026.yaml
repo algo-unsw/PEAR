@@ -1,0 +1,24 @@
+id: strongly-connected-steiner-subgraph--tw--jabal-ameli-koana-nederlof-wang-2026
+problem: strongly-connected-steiner-subgraph
+proved_for: decision
+bound:
+  as_stated: "O^*(17^{tw})"
+  notation: O*
+  parameters: [tw]
+given: [tree-decomposition]
+properties:
+  randomized: { error: one-sided }
+  space:
+    class: exponential
+    note: "Not stated; educated guess: exponential. Dynamic programming over the given tree decomposition keeps tables exponential in the width."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: jabal-ameli-koana-nederlof-wang-2026
+  statements:
+    arxiv-v1: { statement: "Theorem 1" }
+  note: "Theorem 1: \"There is a Monte Carlo algorithm that solves SCSS in $O^*(17^{tw})$ time, where $tw$ is the treewidth of the underlying undirected graph of $D$\"; the abstract says a tree decomposition of that width is provided. Isolation lemma with cut-and-count style counting of pairs of Steiner in- and out-branchings. Read in arXiv version 1 (an unrefereed preprint)."
+formal: { status: informal }
+status: valid

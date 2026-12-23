@@ -1,0 +1,23 @@
+id: planar-f-deletion--k--fomin-lokshtanov-misra-saurabh-2012-planar-f-deterministic
+problem: planar-f-deletion
+proved_for: decision-connected
+bound:
+  as_stated: "2^{O(k)} n \\log^{2} n"
+  notation: O
+  parameters: [k, n]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: "Not stated; educated guess: polynomial. Branching on degree sequences with protrusion replacement; no exponential-size tables were found."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: fomin-lokshtanov-misra-saurabh-2012-planar-f
+  statements:
+    arxiv-v2: { statement: "Theorem 5" }
+  note: "Theorem 5: \"For every connected set $F \\in \\mathcal{F}$ containing a planar graph, p-F-Deletion is solvable in time $O(c^k n \\log^2 n)$ for some constant $c > 1$\", by branching on degree sequences (entered as $2^{O(k)} n \\log^2 n$; $c$ depends on $F$). Deterministic. Read in arXiv version 2."
+formal: { status: informal }
+status: valid

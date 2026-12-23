@@ -1,0 +1,14 @@
+id: vertex-cover--to--split-vertex-deletion
+from: { problem: vertex-cover, version: decision }
+to: { problem: split-vertex-deletion, version: decision }
+type: polytime-deterministic
+calls: 1
+time: "O(n + m + k^{2})"
+parameter_map: { n: "n + k + 2", m: "m + (k + 2)(k + 1)/2", k: "k" }
+source:
+  paper: cygan-pilipczuk-2012
+  statements:
+    arxiv-v1: { statement: "Section 1, after Corollary 1.2" }
+  note: "Section 1: \"given a Vertex Cover instance $(G, k)$, it is easy to see that an equivalent Split VD instance $(G', k)$ can be created by defining the graph $G'$ to be a disjoint union of the graph $G$ and a clique on $k + 2$ vertices.\" (At least two clique vertices survive any $k$ deletions, so the clique side of the split graph lies in the added clique and the rest of $G$ must become independent.) Instances with $k \\ge n$ are answered directly, so $k + 2 \\le n + 2$."
+formal: { status: informal }
+status: valid

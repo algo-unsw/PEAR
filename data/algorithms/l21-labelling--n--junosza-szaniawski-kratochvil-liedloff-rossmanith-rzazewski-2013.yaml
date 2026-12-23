@@ -1,0 +1,24 @@
+id: l21-labelling--n--junosza-szaniawski-kratochvil-liedloff-rossmanith-rzazewski-2013
+problem: l21-labelling
+proved_for: optimisation
+bound:
+  as_stated: "O^*(2.6488^{n})"
+  notation: O*
+  parameters: [n]
+properties:
+  randomized: false
+  space:
+    class: exponential
+    bound: "O^*(2.6488^{n})"
+    note: "Not stated for the main algorithm; educated guess: exponential, $O^*(2.6488^n)$. Dynamic programming whose table is indexed by pairs of disjoint vertex sets; the paper states exponential space for its edge-labelling corollary (Corollary 8)."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: junosza-szaniawski-kratochvil-liedloff-rossmanith-rzazewski-2013
+  statements:
+    preprint: { statement: "Theorem 1" }
+  note: "Theorem 1 (restated as Theorem 6): \"The L(2,1)-span of a connected graph can be determined in time $O^*(2.6488^n)$.\" For a disconnected graph the span is the largest span of a component, so the bound holds for all graphs. Dynamic programming over partial labellings, with the number of relevant pairs of sets bounded by $O(2.6488^n)$ (Theorem 2). Deterministic. Read in the preprint submitted to Theoretical Computer Science (30 September 2013, Zenodo); the TCS version not read."
+formal: { status: informal }
+status: valid

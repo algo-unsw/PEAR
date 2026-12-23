@@ -1,0 +1,12 @@
+id: test-cover--to--set-cover
+from: { problem: test-cover, version: decision }
+to: { problem: set-cover, version: decision }
+type: polytime-deterministic
+calls: 1
+time: "O(n^{2} m)"
+parameter_map: { n: "n^{2}", m: "m", k: "k" }
+source:
+  folklore: true
+  note: "Universe: the $n(n-1)/2$ unordered pairs of distinct items; for every test $T$, the set of pairs that $T$ separates (contains exactly one item of). A collection of tests is a test cover if and only if the corresponding sets cover all pairs, with the same number of sets. Crowston, Gutin, Jones, Saurabh and Yeo (Section 1) mention that the approximation results for Test Cover are obtained by reductions to Set Cover."
+  reference: { paper: crowston-gutin-jones-saurabh-yeo-2012, version: arxiv-v1, statement: "Section 1" }
+status: valid

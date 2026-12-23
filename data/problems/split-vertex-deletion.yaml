@@ -1,0 +1,39 @@
+id: split-vertex-deletion
+name: Split Vertex Deletion
+aliases: [Split Deletion, Split VD, Maximum Induced Split Subgraph]
+category: graphs
+complexity:
+  class: NP-complete
+  source:
+    paper: cygan-pilipczuk-2012
+    statements:
+      arxiv-v1: { statement: "Section 1" }
+    note: "Section 1 (arXiv version 1): \"As the class of split graphs is hereditary, by the result of Lewis and Yannakakis, Split VD is NP-hard.\" Vertex Cover also reduces to it (reduction from Vertex Cover). Membership in NP: split graphs are recognised in linear time."
+objects:
+  n: number of vertices
+  m: number of edges
+  N: total encoding length of the input
+parameters:
+  k: { meaning: "the solution size: the integer $k$ in the input (decision, search), or the minimum number of vertices whose deletion leaves a split graph (optimisation)" }
+constraints:
+  - { constraint: "k \\le n", because: "Every instance with $k \\ge n$ is a yes-instance ($S = V$), answered in polynomial time." }
+  - { constraint: "m \\le n(n - 1)/2", because: "A simple graph has at most $n(n-1)/2$ edges." }
+versions:
+  decision:
+    kind: decision
+    input: "A graph $G = (V, E)$ and an integer $k$."
+    question: "Is there a set $S \\subseteq V$ with $|S| \\le k$ such that $G - S$ is a split graph, that is, its vertex set can be partitioned into a clique and an independent set?"
+  optimisation:
+    kind: optimisation
+    input: "A graph $G = (V, E)$."
+    goal: "Find the minimum size of a set $S \\subseteq V$ such that $G - S$ is a split graph."
+  search:
+    kind: search
+    input: "A graph $G = (V, E)$ and an integer $k$."
+    goal: "Find a set $S \\subseteq V$ with $|S| \\le k$ such that $G - S$ is a split graph, or report that none exists."
+default_version: decision
+shared_bounds:
+  - versions: [decision, optimisation, search]
+    because: "Binary search on $k$ and self-reducibility."
+related:
+  - { problem: vertex-cover, relation: variant }

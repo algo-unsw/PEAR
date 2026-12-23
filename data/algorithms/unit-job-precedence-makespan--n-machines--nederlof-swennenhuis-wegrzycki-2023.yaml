@@ -1,0 +1,23 @@
+id: unit-job-precedence-makespan--n-machines--nederlof-swennenhuis-wegrzycki-2023
+problem: unit-job-precedence-makespan
+proved_for: optimisation
+bound:
+  as_stated: "(1 + n/M)^{O(\\sqrt{n M})}"
+  notation: O
+  parameters: [n, M]
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: "Not stated; educated guess: exponential. Dynamic programming over subsets of jobs; Section 6 contrasts it with a polynomial-space approach, which suggests the algorithm uses memoization."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: nederlof-swennenhuis-wegrzycki-2023
+  statements:
+    arxiv-v1: { statement: "Theorem 1.1" }
+  note: "Theorem 1.1: \"$Pm|prec, p_j = 1|C_{max}$ admits an $(1 + \\frac{n}{m})^{O(\\sqrt{nm})}$ time algorithm\", $m$ the number of machines ($M$ here); subexponential when $M = o(n)$, e.g. $2^{O(\\sqrt{n}\\log n)}$ for $M = 3$. Deterministic. Read in arXiv version 1; the SODA 2025 and ACM TALG 2026 versions not read."
+formal: { status: informal }
+status: valid

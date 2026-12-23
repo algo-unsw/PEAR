@@ -1,0 +1,21 @@
+id: minimum-common-string-partition--d-k--bulteau-fertin-komusiewicz-rusu-2013
+problem: minimum-common-string-partition
+proved_for: decision
+bound:
+  as_stated: "O(d^{2k} k n)"
+  notation: O
+  parameters: [d, k, n]
+properties:
+  randomized: false
+  space: { class: polynomial }
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: bulteau-fertin-komusiewicz-rusu-2013
+  statements:
+    arxiv-v1: { statement: "Theorem 1" }
+  note: "Theorem 1: \"MCSP can be solved in $O(d^{2k} \\cdot kn)$ time\", for the extension to unbalanced strings, of which the problem defined here (balanced strings) is the special case; $d$ is the maximum number of occurrences of a letter. Deterministic search over samples; polynomial space. Read in arXiv version 1; the WABI 2013 version not read."
+formal: { status: informal }
+status: valid

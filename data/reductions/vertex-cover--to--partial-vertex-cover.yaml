@@ -1,0 +1,12 @@
+id: vertex-cover--to--partial-vertex-cover
+from: { problem: vertex-cover, version: decision }
+to: { problem: partial-vertex-cover, version: decision }
+type: polytime-deterministic
+calls: 1
+time: "O(n + m)"
+parameter_map: { n: "n", m: "m", k: "k", t: "m" }
+source:
+  folklore: true
+  note: "The same graph and $k$ with $t = m$: $k$ vertices cover all $m$ edges exactly when they form a vertex cover (a smaller cover is padded to exactly $k$ vertices when $k \\le n$)."
+formal: { status: informal }
+status: valid

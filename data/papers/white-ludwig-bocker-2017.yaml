@@ -1,0 +1,9 @@
+id: white-ludwig-bocker-2017
+title: "Exact and heuristic algorithms for Cograph Editing"
+authors: [W. Timothy J. White, Marcus Ludwig, Sebastian Böcker]
+versions:
+  arxiv-v3:
+    kind: preprint
+    arxiv: "1711.05839v3"
+    year: 2017
+    open_access: true

@@ -1,0 +1,23 @@
+id: planar-f-deletion--k--fomin-lokshtanov-misra-saurabh-2012-planar-f
+problem: planar-f-deletion
+proved_for: decision-connected
+bound:
+  as_stated: "2^{O(k)} n"
+  notation: O
+  parameters: [k, n]
+properties:
+  randomized: { error: one-sided }
+  space:
+    class: polynomial
+    note: "Not stated; educated guess: polynomial. Random selection of vertices with protrusion replacement; no dynamic programming over the whole graph was found."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: fomin-lokshtanov-misra-saurabh-2012-planar-f
+  statements:
+    arxiv-v2: { statement: "Theorem 4" }
+  note: "Theorem 4: \"For every connected set $F \\in \\mathcal{F}$ containing a planar graph, there is a randomized algorithm solving p-F-Deletion in time $O(c^k n)$ for some constant $c > 1$\" (entered as $2^{O(k)} n$; $c$ depends on $F$). One-sided: a solution it finds is checked (Section 3). Read in arXiv version 2; the FOCS 2012 version not read."
+formal: { status: informal }
+status: valid

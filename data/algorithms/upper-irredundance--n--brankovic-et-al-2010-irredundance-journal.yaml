@@ -1,0 +1,23 @@
+id: upper-irredundance--n--brankovic-et-al-2010-irredundance-journal
+problem: upper-irredundance
+proved_for: optimisation
+bound:
+  as_stated: "O^*(1.9369^{n})"
+  notation: O*
+  parameters: [n]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: "Stated in Theorem 7: polynomial space."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: brankovic-et-al-2010-irredundance
+  statements:
+    journal: { statement: "Theorem 7" }
+  note: "Theorem 7 of the journal version: \"Using the win–win approach, the upper irredundance number of a graph can be computed by an $O^*(1.9369^n)$ time algorithm. All aforementioned three algorithms use polynomial space.\" Via Co-MaxIR in $O(2.8752^k \\mathrm{poly}(n))$ and a reduction to Bipartite Induced Matching. Deterministic. Read in the journal version (JDA 2011, which adds Binkele-Raible, Cygan, Pilipczuk and Wojtaszczyk as authors)."
+formal: { status: informal }
+status: valid

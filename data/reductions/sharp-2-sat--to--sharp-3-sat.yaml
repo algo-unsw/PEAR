@@ -1,0 +1,12 @@
+id: sharp-2-sat--to--sharp-3-sat
+from: { problem: sharp-2-sat, version: counting }
+to: { problem: sharp-3-sat, version: counting }
+type: polytime-counting
+calls: 1
+time: "O(1)"
+parameter_map: { n: "n", m: "m" }
+source:
+  folklore: true
+  note: "A 2-CNF formula is a 3-CNF formula (at most three literals per clause), with the same variables, clauses and satisfying assignments, so the counts are equal (a counting reduction, rulebook §2a)."
+formal: { status: informal }
+status: valid

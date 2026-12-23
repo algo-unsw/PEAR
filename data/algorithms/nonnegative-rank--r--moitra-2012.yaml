@@ -1,0 +1,23 @@
+id: nonnegative-rank--r--moitra-2012
+problem: nonnegative-rank
+proved_for: decision
+bound:
+  as_stated: "N^{O(1)} (r^{4r+1} m n)^{O(r^{2})}"
+  notation: O
+  parameters: [N, r, m, n]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: "Not stated; educated guess: polynomial. The algorithm enumerates choices (no dynamic programming, memoization or tables found) and calls Renegar's decision procedure for each system of polynomial inequalities with $2r^2$ variables; whether that procedure is run in polynomial space is not discussed."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: moitra-2012
+  statements:
+    arxiv-v1: { statement: "Theorem in Section 1.3" }
+  note: "Theorem (Section 1.3): \"There is a poly$(n, m, L)(r^{4r+1} mn)^{cr^2}$ time algorithm for deciding if the nonnegative rank of $M$ is at most $r$\", $L$ the largest bit length of an entry (so poly$(n, m, L) \\le N^{O(1)}$); the abstract states $(nm)^{O(r^2)}$. Built on Renegar's decision procedure for systems of polynomial inequalities with $2r^2$ variables. Deterministic. Read in arXiv version 1; the SODA 2013 and SIAM J. Comput. 2016 versions not read."
+formal: { status: informal }
+status: valid

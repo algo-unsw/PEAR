@@ -1,0 +1,21 @@
+id: bliznets-fomin-pilipczuk-pilipczuk-2014
+title: "A subexponential parameterized algorithm for Proper Interval Completion"
+authors: [Ivan Bliznets, Fedor V. Fomin, Marcin Pilipczuk, Michał Pilipczuk]
+versions:
+  arxiv-v1:
+    kind: preprint
+    arxiv: "1402.3472v1"
+    year: 2014
+    open_access: true
+  esa:
+    kind: conference
+    venue: "Algorithms – ESA 2014, LNCS 8737, pp. 173–184"
+    year: 2014
+    doi: "10.1007/978-3-662-44777-2_15"
+    open_access: false
+  journal:
+    kind: journal
+    venue: "SIAM Journal on Discrete Mathematics 29(4), pp. 1961–1987"
+    year: 2015
+    doi: "10.1137/140988565"
+    open_access: false

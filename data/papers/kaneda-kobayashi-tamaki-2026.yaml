@@ -1,0 +1,9 @@
+id: kaneda-kobayashi-tamaki-2026
+title: "Fast and Practical Single-Exponential Algorithms for Branchwidth"
+authors: [Taiki Kaneda, Yasuaki Kobayashi, Hisao Tamaki]
+versions:
+  arxiv-v1:
+    kind: preprint
+    arxiv: "2605.17396v1"
+    year: 2026
+    open_access: true

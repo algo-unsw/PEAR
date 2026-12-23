@@ -1,0 +1,23 @@
+id: cograph-deletion--k--lafond-sarrazin-2026
+problem: cograph-deletion
+proved_for: decision
+bound:
+  as_stated: 'O^*((2 + \delta)^{k}) \text{ for every } \delta > 0'
+  notation: O*
+  parameters: [k]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: "Not stated; educated guess: polynomial. A branching algorithm; no memoization or dynamic programming tables were found in the conference version."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: lafond-sarrazin-2026
+  statements:
+    conference: { statement: "Theorem 9" }
+  note: "Theorem 9 (p. 11:13): \"For any fixed real number $\\epsilon > 0$, the Cograph Deletion problem can be solved in time $O^*((2+\\epsilon)^k)$\", $k$ the number of deleted edges. Branching on unavoidable subgraphs of large prime graphs. Deterministic (no randomization found). Read in the IPEC 2026 version (most proofs omitted there, deferred to a full version). Found by the literature search thread."
+formal: { status: informal }
+status: valid

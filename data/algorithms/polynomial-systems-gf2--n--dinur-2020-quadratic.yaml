@@ -1,0 +1,23 @@
+id: polynomial-systems-gf2--n--dinur-2020-quadratic
+problem: polynomial-systems-gf2
+proved_for: search-quadratic
+bound:
+  as_stated: "O(2^{0.6943 n})"
+  notation: O
+  parameters: [n]
+properties:
+  randomized: true
+  space:
+    class: exponential
+    note: "Not stated; educated guess: exponential. The algorithm evaluates polynomials on sets of assignments by the Möbius transform and stores the results in tables (Algorithms in Sections 3 and 4)."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: dinur-2020
+  statements:
+    arxiv-v2: { statement: "Theorem 1.1" }
+  note: "Theorem 1.1: a randomized algorithm that, given a system of polynomial equations over $\\mathbb{F}_2$ with degree at most $d$ in $n$ variables, \"finds a solution to $E$ or correctly decides that a solution does not exist with high probability. The runtime of the algorithm is bounded by $O(2^{0.6943n})$ for $d = 2$\". Monte Carlo (Section 2); the error type is not stated. Read in arXiv version 2; the SODA 2021 version not read."
+formal: { status: informal }
+status: valid

@@ -1,0 +1,23 @@
+id: upper-irredundance--n--brankovic-et-al-2010-irredundance-journal-expspace
+problem: upper-irredundance
+proved_for: optimisation
+bound:
+  as_stated: "O^*(1.8475^{n})"
+  notation: O*
+  parameters: [n]
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: "Stated in Theorem 8: exponential space (memoization); the amount is not stated."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: brankovic-et-al-2010-irredundance
+  statements:
+    journal: { statement: "Theorem 8" }
+  note: "Theorem 8 of the journal version: \"The upper irredundance number of a graph can be computed in $O^*(1.8475^n)$ time, using exponential space.\" Memoization on top of the branching algorithm (Section 6 contrasts it with the polynomial-space algorithm). Deterministic. Read in the journal version (JDA 2011)."
+formal: { status: informal }
+status: valid
