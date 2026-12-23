@@ -1,0 +1,27 @@
+id: 3-sat--n--moser-scheder-2011
+problem: 3-sat
+proved_for: search
+bound:
+  as_stated: O^*((4/3 + \delta)^{n}) \text{ for every } \delta > 0
+  notation: O*
+  parameters:
+  - n
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Educated guess: polynomial. Deterministic local search from the words of a covering code, with the random walks replaced by backtracking search; the covering code is a concatenation of small codes of constant length, so its words can be enumerated one at a time. No memoization or dynamic programming found.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: moser-scheder-2011
+  statements:
+    arxiv-v1:
+      statement: 'Theorem 5 with  = 3$: "For every $\epsilon > 0$, there is a deterministic algorithm solving k-SAT in time ^*\left(\left(\frac{2(k-1)}{k} + \epsilon\right)^n\right)$."'
+      page: 4
+  note: 'Derandomizes Schöning''s random walk algorithm. Read in arXiv v1 (24 August 2010).'
+formal:
+  status: informal
+status: valid

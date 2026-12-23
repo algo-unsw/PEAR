@@ -1,0 +1,27 @@
+id: 3-sat--n--makino-tamaki-yamamoto-2011
+problem: 3-sat
+proved_for: search
+bound:
+  as_stated: O^*(1.3303^{n})
+  notation: O*
+  parameters:
+  - n
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Educated guess: polynomial. Deterministic local search from the words of a covering code, with the random walks replaced by backtracking search; the covering code is a concatenation of small codes of constant length, so its words can be enumerated one at a time. No memoization or dynamic programming found.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: makino-tamaki-yamamoto-2011
+  statements:
+    arxiv-v1:
+      statement: 'Theorem 1: "Problem 3-SAT is deterministically solvable in time $\tilde O(1.3303^n)$."'
+      page: 2
+  note: 'Derandomizes the algorithm of Hofmeister, Schöning, Schuler and Watanabe (STACS 2002). $\tilde O$ hides polynomial factors, stored as ^*$. Read in arXiv v1 (18 February 2011).'
+formal:
+  status: informal
+status: valid

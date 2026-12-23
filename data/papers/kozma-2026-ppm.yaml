@@ -1,0 +1,10 @@
+id: kozma-2026-ppm
+title: 'Faster #PPM from faster #3SAT'
+authors:
+- László Kozma
+versions:
+  arxiv-v1:
+    kind: preprint
+    arxiv: 2610.41048v1
+    year: 2026
+    open_access: true

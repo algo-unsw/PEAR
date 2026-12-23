@@ -1,0 +1,12 @@
+id: makino-tamaki-yamamoto-2011
+title: Derandomizing HSSW Algorithm for 3-SAT
+authors:
+- Kazuhisa Makino
+- Suguru Tamaki
+- Masaki Yamamoto
+versions:
+  arxiv-v1:
+    kind: preprint
+    arxiv: 1102.3766v1
+    year: 2011
+    open_access: true

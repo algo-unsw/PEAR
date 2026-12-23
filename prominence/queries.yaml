@@ -274,3 +274,7 @@ euclidean-k-steiner-tree:
   phrases: ["3-SAT", "3-satisfiability", "3-CNF satisfiability"]
   wikipedia: Boolean satisfiability problem
   why: "3-SAT is the usual name; 3-CNF-SAT and 3-satisfiability are common variants."
+max-3-sat:
+  phrases: ["Max-3-SAT", "MAX 3-SAT", "Max 3-SAT"]
+  wikipedia: Maximum satisfiability problem
+  why: "Max 3-SAT has no Wikipedia article of its own."

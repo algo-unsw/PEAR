@@ -43,3 +43,4 @@ related:
   - { problem: max-2-csp, relation: generalisation }
   - { problem: sat, relation: variant }
   - { problem: max-sat, relation: generalisation }
+  - { problem: max-3-sat, relation: generalisation }

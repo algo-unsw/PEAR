@@ -2392,16 +2392,29 @@ problems:
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 500
+  max-3-sat:
+    phrases:
+    - Max-3-SAT
+    - MAX 3-SAT
+    - Max 3-SAT
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 89
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 13
 errors:
-- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Boolean+satisfiability+problem&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
-- 429 https://en.wikipedia.org/w/api.php?action=query&titles=3-SAT&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
-- 'TimeoutError: The read operation timed out https://openlibrary.org/search/inside.json?q=%223-SAT%22'
-- 'URLError: <urlopen error [Errno 104] Connection reset by peer> https://openlibrary.org/search/inside.json?q=%223-satisfiability%22'
-- 'URLError: <urlopen error [Errno 104] Connection reset by peer> https://openlibrary.org/search/inside.json?q=%223-CNF+satisfiability%22'
-- 429 https://www.googleapis.com/books/v1/volumes?q=%223-SAT%22&maxResults=1
-- 429 https://www.googleapis.com/books/v1/volumes?q=%223-satisfiability%22&maxResults=1
-- 429 https://www.googleapis.com/books/v1/volumes?q=%223-CNF+satisfiability%22&maxResults=1
-- 429 https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/3-satisfiability/monthly/2025120100/2026113000
-- 429 https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=%223-SAT%22&srwhat=text&srinfo=totalhits&srlimit=1&format=json
-- 429 https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=%223-satisfiability%22&srwhat=text&srinfo=totalhits&srlimit=1&format=json
-- 429 https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=%223-CNF+satisfiability%22&srwhat=text&srinfo=totalhits&srlimit=1&format=json
+- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Maximum+satisfiability+problem&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
+- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Max+3-SAT&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
+- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Max+3-sat&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
+- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Max+3-SAT+problem&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
+- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Max+3-sat+problem&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
+- skipped en.wikipedia.org after 5 failures in a row
+- 'TimeoutError: The read operation timed out https://openlibrary.org/search/inside.json?q=%22Max-3-SAT%22'
+- 'URLError: <urlopen error [Errno 104] Connection reset by peer> https://openlibrary.org/search/inside.json?q=%22MAX+3-SAT%22'
+- 'TimeoutError: The read operation timed out https://openlibrary.org/search/inside.json?q=%22Max+3-SAT%22'
+- 429 https://www.googleapis.com/books/v1/volumes?q=%22Max-3-SAT%22&maxResults=1
+- 429 https://www.googleapis.com/books/v1/volumes?q=%22MAX+3-SAT%22&maxResults=1
+- 429 https://www.googleapis.com/books/v1/volumes?q=%22Max+3-SAT%22&maxResults=1

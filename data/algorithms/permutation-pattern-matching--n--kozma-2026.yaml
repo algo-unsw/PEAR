@@ -1,0 +1,29 @@
+id: permutation-pattern-matching--n--kozma-2026
+problem: permutation-pattern-matching
+proved_for: counting
+bound:
+  as_stated: 2^{O(n \log\log n / (\log n)^{1/4})}
+  notation: O
+  parameters:
+  - n
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Educated guess: polynomial. The algorithm enumerates the block-count guesses one at a time and calls the #3-SAT algorithm on a 3-CNF formula of size $O(nb)$ for each; no memoization or dynamic programming found, and the #3-SAT algorithm used runs in polynomial space.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: false
+  quantum: false
+uses:
+- sharp-3-sat--n--openai-2026
+source:
+  paper: kozma-2026-ppm
+  statements:
+    arxiv-v1:
+      statement: 'Theorem 1.1: "An algorithm for #3SAT with running time $2^{O(n/f(n))}$ implies an algorithm for #PPM with running time $2^{O(n\sqrt{\log f(n)/f(n)})}$", applied, as stated right after the theorem, with the #3SAT algorithm of [Ope26], giving $f(n) \in \Omega(\sqrt{\log n}/\log\log n)$ and "an algorithm for #PPM with runtime $2^{O(n \log\log n/(\log n)^{1/4})}$".'
+      page: 2
+  note: 'The reduction splits indices and values into blocks of size $b \approx f(n)$, enumerates the block counts of an occurrence, and counts the occurrences for each guess with one #3-SAT call on a formula of size $O(nb)$ (Section 2). [Ope26] is OpenAIs #3-SAT algorithm. Technical report, not intended for publication; read in arXiv v1 (29 October 2026).'
+formal:
+  status: informal
+status: valid

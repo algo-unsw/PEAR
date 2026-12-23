@@ -1,0 +1,14 @@
+id: alman-li-pant-pratt-williams-2026
+title: Finding Hypercliques Faster Than Brute Force
+authors:
+- Josh Alman
+- Baitian Li
+- Neha Pant
+- Kevin Pratt
+- Ryan Williams
+versions:
+  arxiv-v1:
+    kind: preprint
+    arxiv: 2611.05082v1
+    year: 2026
+    open_access: true
