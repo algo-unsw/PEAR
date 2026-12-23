@@ -1,0 +1,23 @@
+id: unique-label-cover--k--lokshtanov-ramanujan-saurabh-2017
+problem: unique-label-cover
+proved_for: decision
+bound:
+  as_stated: "2^{O(k s \\log s)} (m + n)"
+  notation: O
+  parameters: [k, s, m, n]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: "Not stated; educated guess: polynomial. Recursive understanding with branching; no exponential-size tables found in the overview."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: lokshtanov-ramanujan-saurabh-2017-node-ulc
+  statements:
+    arxiv-v1: { statement: "Theorem 1.1", page: 2 }
+  note: "Theorem 1.1: \"There is a $2^{O(k \\cdot |\\Sigma| \\log |\\Sigma|)}(m + n)$ algorithm solving Node Unique Label Cover, where $m$ and $n$ are the number of edges and vertices respectively in the input graph.\" The paper states the problem in a slightly more general form (p. 2). Linear in the input size, incomparable with $O^*(s^{2k})$. Read in arXiv version 1; the ESA 2017 version not read."
+formal: { status: informal }
+status: valid

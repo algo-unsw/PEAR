@@ -1,0 +1,23 @@
+id: sharp-2-sat--n--wahlstrom-2008
+problem: sharp-2-sat
+proved_for: counting
+bound:
+  as_stated: "O^*(1.2377^{n})"
+  notation: O*
+  parameters: [n]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: "Not stated; educated guess: polynomial. A branching algorithm with reduction rules (including multiplier reduction on cut vertices); no memoization, dynamic programming or decompositions found."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: wahlstrom-2008
+  statements:
+    iwpec: { statement: "Theorem 1", page: 211 }
+  note: "Theorem 1: \"The algorithm C counts the number of max-weight models for a formula F in time $O^*(1.2377^n)$\". With all weights equal, every model has maximum weight, so this counts all models; the introduction (p. 202) states the bound $O^*(1.2377^n)$ for #2SAT. Improves $O^*(1.2461^n)$ of Fürer and Kasiviswanathan and $O^*(1.2561^n)$ of Dahllöf, Jonsson and Wahlström (p. 203). Deterministic."
+formal: { status: informal }
+status: valid

@@ -1,0 +1,23 @@
+id: hybridization-number--k--piovesan-kelk-2013
+problem: hybridization-number
+proved_for: decision
+bound:
+  as_stated: "6^{k} k! \\cdot k \\cdot \\mathrm{poly}(n)"
+  notation: O
+  parameters: [k, n]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: "Not stated; educated guess: polynomial. A bounded search tree (branching on at most $6k$ taxa per level); no memoization or dynamic programming found."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: piovesan-kelk-2013
+  statements:
+    arxiv-v1: { statement: "Section 4, running-time analysis after Theorem 1", page: 11 }
+  note: "\"the running time is at most $(6^r r!) \\cdot r \\cdot \\mathrm{poly}(n)$ where $n = |X|$\" ($r$ is the hybridization number, $k$ here); abstract: \"in time $(6^r r!) \\cdot \\mathrm{poly}(n)$\". For two rooted, not necessarily binary trees. Read in arXiv version 1; the TCBB 2013 version not read."
+formal: { status: informal }
+status: valid

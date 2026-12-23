@@ -1,0 +1,25 @@
+id: crossing-number--k--grohe-2004
+problem: crossing-number
+proved_for: search
+bound:
+  as_stated: "O(f(k) \\cdot n^{2})"
+  notation: O
+  parameters: [k, n]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: "Not stated; educated guess: polynomial for fixed $k$ but with tables of size depending on $k$. The second phase evaluates an MSO formula over a tree decomposition of bounded width (Courcelle-style dynamic programming)."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+  galactic: true
+  impractical_constants: "Grohe: the running time in $k$ \"is enormous, which makes the algorithm useless for practical purposes\"; $f$ can be chosen as $2^{2^{p(k)}}$ for a polynomial $p$."
+source:
+  paper: grohe-2004-crossing-number
+  statements:
+    arxiv-v2: { statement: "Section 3, paragraph \"Uniformity\"", page: 7 }
+  note: "Abstract: \"for every fixed $k \\ge 0$ there is a quadratic time algorithm that decides whether a given graph has crossing number at most $k$ and, if this is the case, computes a drawing of the graph in the plane with at most $k$ crossings\". Uniformity paragraph: one algorithm decides it \"in time $O(f(k) \\cdot n^2)$ for a suitable function $f$\", with $f(k) = 2^{2^{p(k)}}$ for a polynomial $p$. The drawing is computed within the same time bound (Section 3, \"Computing a Good Drawing\"). Read in arXiv version 2; the STOC 2001 and JCSS 2004 versions not read."
+formal: { status: informal }
+status: valid
