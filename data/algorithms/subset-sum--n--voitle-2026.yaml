@@ -1,0 +1,28 @@
+id: subset-sum--n--voitle-2026
+problem: subset-sum
+proved_for: decision
+bound:
+  as_stated: O(2^{(0.4875754036 + \delta) n}) \text{ for every } \delta > 0
+  notation: O
+  parameters:
+  - n
+properties:
+  randomized:
+    error: two-sided
+  space:
+    class: exponential
+    note: 'Not stated separately; exponential: the OpenAI framework with stored lists and checksum tables of exponential size.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: voitle-2026-subset-sum
+  statements:
+    hexagon-v1:
+      statement: 'Theorem 1 (main result): with $T = 0.4875754036$, a single randomized program decides Subset Sum with probability at least $2/3$, and "for every fixed positive integer $c$ and every fixed real $T > T$" every input with $b \le n^c$ is processed in at most $C 2^{Tn}$ word operations; "In particular the running time is $O(2^{0.4875755 n})$."'
+      page: 4
+  note: OpenAIs algorithm with Kapilas alias step and one asymmetric checksum filter; this paper writes out the non-numerical lemmas so that the bound no longer depends on two earlier preprints. The author reports that AI models did part of the work and checks. Unrefereed preprint.
+formal:
+  status: informal
+status: valid

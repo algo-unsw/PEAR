@@ -1,0 +1,29 @@
+id: closest-vector-problem--n--jiang-liu-2026
+problem: closest-vector-problem
+proved_for: decision-l2
+bound:
+  as_stated: 2^{0.776 n + o(n)} N^{O(1)}
+  notation: O
+  parameters:
+  - n
+  - N
+properties:
+  randomized:
+    error: one-sided
+  space:
+    class: exponential
+    note: 'Stated: time and bit space $2^{0.776n+o(n)} \mathrm{poly}(\ell)$ (Theorem 1.1).'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: jiang-liu-2026-cvp
+  statements:
+    hexagon-v2:
+      statement: 'Theorem 1.1 (Exact Euclidean CVP): for $B \in \mathbb{Q}^{p \times n}$ of full column rank and $t \in \mathbb{Q}^p$ of total bit length $\ell$, a uniform classical randomized algorithm returns a closest lattice vector with probability at least 0.9; "Its worst-case time and bit space, including preprocessing, are bounded by $2^{0.776n+o(n)} \mathrm{poly}(\ell)$."'
+      page: 1
+  note: 'One-sided for the decision version: the output is a lattice point. Written with OpenAI ChatGPT (Hexagon metadata). Unrefereed preprint.'
+formal:
+  status: informal
+status: valid

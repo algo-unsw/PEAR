@@ -1,0 +1,28 @@
+id: subset-sum--n--kapila-2026
+problem: subset-sum
+proved_for: decision
+bound:
+  as_stated: O(2^{0.4877 n})
+  notation: O
+  parameters:
+  - n
+properties:
+  randomized:
+    error: two-sided
+  space:
+    class: exponential
+    note: 'Not stated separately; exponential: it keeps the stored lists and tables of the OpenAI algorithm (capped sorted lists and checksum tables of size about $2^{0.49n}$).'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: kapila-2026-subset-sum
+  statements:
+    hexagon-v1:
+      statement: 'Theorem 1: a uniform randomized algorithm for Subset Sum on the word RAM that answers correctly with probability at least $2/3$; for every fixed $c$, every input with $n \ge N_c$ and $b \le n^c$ "is processed in at most $C_c 2^{0.4877n}$ word operations, on every outcome of the random choices."'
+      page: 1
+  note: Builds on OpenAIs $O(2^{0.49n})$ algorithm and relies on that papers proofs (restated in Appendix B); replaces its alias step and checksum filter. Unrefereed preprint.
+formal:
+  status: informal
+status: valid

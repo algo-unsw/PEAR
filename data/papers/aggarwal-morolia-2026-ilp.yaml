@@ -1,0 +1,12 @@
+id: aggarwal-morolia-2026-ilp
+title: Integer Programming in Deterministic $2^{O(n)}$ Time
+authors:
+- Divesh Aggarwal
+- Aditya Morolia
+versions:
+  hexagon-v1:
+    kind: preprint
+    venue: Hexagon preprint 2612.01866v1 (14 December 2026)
+    year: 2026
+    url: https://hexagonmath.org/2612.01866v1
+    open_access: true
