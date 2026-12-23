@@ -1,0 +1,9 @@
+id: stoian-2024-tsp
+title: "TSP Escapes the $O(2^n n^2)$ Curse"
+authors: [Mihail Stoian]
+versions:
+  arxiv-v2:
+    kind: preprint
+    arxiv: "2405.03018v2"
+    year: 2024
+    open_access: true

@@ -1,0 +1,28 @@
+id: clique--k--vassilevska-williams-zamir-2026
+problem: clique
+proved_for: decision
+bound:
+  as_stated: O(n^{(\omega - \varepsilon) k / 3})
+  notation: O
+  parameters:
+  - n
+  - k
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated; educated guess: $n^{O(k)}$, polynomial for each fixed $k$, as for Nešetřil and Poljak: the algorithm multiplies matrices indexed by tuples of vertices; not checked in detail.'
+  algebraic: true
+  fast_matrix_multiplication: true
+  constructive: false
+  quantum: false
+source:
+  paper: vassilevska-williams-zamir-2026-k-clique
+  statements:
+    arxiv-v1:
+      statement: 'Theorem 1.1: "There exists constants $K_0$ and $\delta > 0$, independent of the matrix multiplication exponent $\omega \ge 2$, such that for every $k \ge K_0$, $k$-Clique can be solved in $O(n^{(\omega-\delta)k/3})$ time. In fact, the algorithm can return the number of $k$-cliques in the given graph."'
+      page: 2
+  note: Holds for every $k \ge K_0$, for absolute constants $K_0$ and $\delta > 0$ (here $\varepsilon$) that the paper does not compute; for smaller $k$ the bound of Nešetřil and Poljak applies. Refutes the $k$-Clique Hypothesis for every value of $\omega$, even $\omega = 2$. The text never mentions randomization, so recorded as deterministic; recorded as non-constructive because the algorithm counts (weighted) $k$-cliques. Unrefereed preprint, read in arXiv v1.
+formal:
+  status: informal
+status: valid
