@@ -1,0 +1,11 @@
+id: villanger-2006
+title: Improved Exponential-Time Algorithms for Treewidth and Minimum Fill-In
+authors:
+- Yngve Villanger
+versions:
+  conference:
+    kind: conference
+    venue: 7th Latin American Symposium on Theoretical Informatics (LATIN 2006), LNCS, pp. 800–811
+    year: 2006
+    doi: 10.1007/11682462_73
+    open_access: false

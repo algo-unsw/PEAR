@@ -1,0 +1,11 @@
+id: fernau-2010-3hs
+title: 'A Top-Down Approach to Search-Trees: Improved Algorithmics for 3-Hitting Set'
+authors:
+- Henning Fernau
+versions:
+  journal:
+    kind: journal
+    venue: Algorithmica 57(1), pp. 97–118
+    year: 2010
+    doi: 10.1007/s00453-008-9199-6
+    open_access: false

@@ -1,0 +1,25 @@
+id: minimum-fill-in--n--villanger-2006
+problem: minimum-fill-in
+proved_for: optimisation
+bound:
+  as_stated: O^*(1.8899^{n})
+  notation: O*
+  parameters:
+  - n
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Not stated; educated guess: exponential. Lists minimal separators and potential maximal cliques and runs dynamic programming over them (stored tables).'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: villanger-2006
+  statements:
+    conference:
+      statement: 'Theorem 10: "For a graph G on n vertices, the treewidth and the minimum fill-in of G can be computed in $O^*(1.8899^n)$ time."'
+formal:
+  status: informal
+status: valid

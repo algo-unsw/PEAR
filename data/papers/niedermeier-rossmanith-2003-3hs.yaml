@@ -1,0 +1,12 @@
+id: niedermeier-rossmanith-2003-3hs
+title: An efficient fixed-parameter algorithm for 3-Hitting Set
+authors:
+- Rolf Niedermeier
+- Peter Rossmanith
+versions:
+  journal:
+    kind: journal
+    venue: Journal of Discrete Algorithms 1(1), pp. 89–102
+    year: 2003
+    doi: 10.1016/S1570-8667(03)00009-1
+    open_access: false
