@@ -1,0 +1,10 @@
+id: dreyfus-wagner-1971
+title: The Steiner problem in graphs
+authors: [Stuart E. Dreyfus, Robert A. Wagner]
+versions:
+  journal:
+    kind: journal
+    venue: "Networks 1(3), pp. 195–207"
+    year: 1971
+    doi: 10.1002/net.3230010302
+    open_access: false
