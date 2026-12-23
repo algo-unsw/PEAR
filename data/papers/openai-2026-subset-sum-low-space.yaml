@@ -1,0 +1,11 @@
+id: openai-2026-subset-sum-low-space
+title: A Low-Space Algorithm for Worst-Case Subset Sum
+authors:
+- OpenAI
+versions:
+  preprint:
+    kind: preprint
+    venue: OpenAI Math Release preprint, 26 September 2026
+    year: 2026
+    url: https://github.com/openai/math/blob/main/preprints/A-Low-Space-Algorithm-for-Worst-Case-Subset-Sum-September-26-2026/paper.pdf
+    open_access: true

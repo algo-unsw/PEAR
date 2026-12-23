@@ -1,0 +1,9 @@
+id: wu-reichman-itty-2026
+title: "A Randomized Subexponential Algorithm for TSP with Arbitrary Real Weights"
+authors: [Tony Y. Wu, Daniel Reichman, Nathaniel Itty]
+versions:
+  arxiv-v1:
+    kind: preprint
+    arxiv: "2612.29550v1"
+    year: 2026
+    open_access: true

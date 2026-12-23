@@ -1,0 +1,9 @@
+id: mai-2026-cvrp
+title: "Exact Capacitated Vehicle Routing in Base-Two Exponential Time"
+authors: [Tien Mai]
+versions:
+  arxiv-v1:
+    kind: preprint
+    arxiv: "2611.40742v1"
+    year: 2026
+    open_access: true
