@@ -1,0 +1,24 @@
+id: max-sat--l--niedermeier-rossmanith-2000
+problem: max-sat
+proved_for: optimisation
+bound:
+  as_stated: O(1.1279^{L})
+  notation: O
+  parameters: [L]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated; educated guess: polynomial. A branching algorithm with transformation and splitting rules (search tree of depth at most the formula length); no memoization or dynamic programming found.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: niedermeier-rossmanith-2000
+  statements:
+    journal:
+      statement: 'Theorem 12: "We can solve MAXSAT in time $O(1.1279^{|F|})$, where $|F|$ is the length of the formula."'
+      page: 84
+formal: { status: informal }
+status: valid

@@ -1,0 +1,10 @@
+id: bodlaender-kratsch-2006
+title: An Exact Algorithm for Graph Coloring with Polynomial Memory
+authors: [Hans L. Bodlaender, Dieter Kratsch]
+versions:
+  techreport:
+    kind: preprint
+    venue: "Technical Report UU-CS-2006-015, Department of Information and Computing Sciences, Utrecht University"
+    year: 2006
+    url: "https://ics-archive.science.uu.nl/research/techreps/repo/CS-2006/2006-015.pdf"
+    open_access: true

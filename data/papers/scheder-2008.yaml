@@ -1,0 +1,10 @@
+id: scheder-2008
+title: Guided Search and a Faster Deterministic Algorithm for 3-SAT
+authors: [Dominik Scheder]
+versions:
+  latin:
+    kind: conference
+    venue: "8th Latin American Symposium on Theoretical Informatics (LATIN 2008), LNCS 4957, pp. 60–71"
+    year: 2008
+    doi: "10.1007/978-3-540-78773-0_6"
+    open_access: false

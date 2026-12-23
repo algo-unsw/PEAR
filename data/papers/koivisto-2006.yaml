@@ -1,0 +1,10 @@
+id: koivisto-2006
+title: "An $O^*(2^n)$ Algorithm for Graph Coloring and Other Partitioning Problems via Inclusion–Exclusion"
+authors: [Mikko Koivisto]
+versions:
+  focs:
+    kind: conference
+    venue: "47th Annual IEEE Symposium on Foundations of Computer Science (FOCS 2006), pp. 583–590"
+    year: 2006
+    doi: "10.1109/FOCS.2006.11"
+    open_access: false

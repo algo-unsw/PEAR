@@ -1,0 +1,10 @@
+id: kullmann-1999
+title: New Methods for 3-SAT Decision and Worst-Case Analysis
+authors: [Oliver Kullmann]
+versions:
+  journal:
+    kind: journal
+    venue: "Theoretical Computer Science 223(1–2), pp. 1–72"
+    year: 1999
+    doi: "10.1016/S0304-3975(98)00017-6"
+    open_access: false
