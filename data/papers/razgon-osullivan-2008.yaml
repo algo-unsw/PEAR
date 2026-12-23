@@ -1,0 +1,11 @@
+id: razgon-osullivan-2008
+title: Almost 2-SAT is Fixed-Parameter Tractable
+authors:
+- Igor Razgon
+- Barry O'Sullivan
+versions:
+  arxiv-v4:
+    kind: preprint
+    arxiv: 0801.1300v4
+    year: 2008
+    open_access: true

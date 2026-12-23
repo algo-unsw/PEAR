@@ -1,0 +1,28 @@
+id: max-2-sat--p--razgon-osullivan-2008
+problem: max-2-sat
+proved_for: decision
+bound:
+  as_stated: O(15^{p} p m^{3})
+  notation: O
+  parameters:
+  - p
+  - m
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated; educated guess: polynomial. Iterative compression with a bounded search tree (FindCS) on the implication graph; no memoization or tables found.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: razgon-osullivan-2008
+  statements:
+    arxiv-v4:
+      statement: 'Theorem 7: "The 2-asat problem with input $(F, k)$ where $F$ is a 2-cnf formula with possible repeated occurrences of clauses, can be solved in $O(15^k * k * m^3)$, where $m$ is the number of clauses of $F$."'
+      page: 24
+  note: The first FPT algorithm for Almost 2-SAT, resolving the question of Mahajan and Raman (1997). Almost 2-SAT with $k$ deleted clauses is Max 2-SAT with $p = k$ unsatisfied clauses; the paper allows repeated clauses, which covers PEAR's version without them. Read in arXiv v4 (18 April 2008).
+formal:
+  status: informal
+status: valid

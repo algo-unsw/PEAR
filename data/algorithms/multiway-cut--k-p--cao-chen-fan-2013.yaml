@@ -1,0 +1,21 @@
+id: multiway-cut--k-p--cao-chen-fan-2013
+problem: multiway-cut
+proved_for: weighted-decision
+bound:
+  as_stated: '1.84^{(p - 2) k_w / (p - 1)} n^{O(1)}'
+  notation: O
+  parameters: [k_w, p, n]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated; educated guess: polynomial. Bounded search tree with measure-based analysis, using maximum-volume minimum cuts and isolating cuts computed by flows; no memoization or dynamic programming found.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: cao-chen-fan-2013
+  statements:
+    arxiv: { statement: 'Theorem 1.2: "The 3-TERMINAL CUT problem can be solved in $1.36^k \cdot n^{O(1)}$ time. In general, $p$-TERMINAL CUT can be solved in $1.84^{(p-2)k/(p-1)} \cdot n^{O(1)}$ time."', page: 2 }
+  note: 'Weighted as in Theorem 1.1 (`multiway-cut--k--cao-chen-fan-2013`): $k$ bounds the total weight of the crossing edges (PEAR''s $k_w$). For $p = 3$ the general bound gives $1.84^{k/2} < 1.357^k$; the paper states $1.36^k$. arXiv v1 read 20 November 2026.'
