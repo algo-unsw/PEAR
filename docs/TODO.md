@@ -160,12 +160,12 @@ Each item was read in the version named; it waits for a decision by Serge (a new
   - Max 2-CSP by $m$ with exponential space: Kneis–Mölle–Richter–Rossmanith, "A bound on the pathwidth of sparse graphs with applications to exact algorithms" (SIDMA 2009, [doi:10.1137/080715482](https://doi.org/10.1137/080715482)). Max 2-CSP by $n$ for constant domain size: Koivisto (IPL 2006, [doi:10.1016/j.ipl.2005.11.013](https://doi.org/10.1016/j.ipl.2005.11.013)), read; its Theorem 5 holds only for constant $d$, so it is not entered with $r$ as a parameter.
   - Feedback Vertex Set by $k$, history: Kanj–Pelsmajer–Schaefer (IWPEC 2004), Raman–Saurabh–Subramanian (ENDM 2005), Chen–Fomin–Liu–Lu–Villanger (JCSS 2008, $5^k$).
   - Steiner Tree: Mölle–Richter–Rossmanith (STACS 2006, $(2+\varepsilon)^k$), Fomin–Grandoni–Kratsch (ESA 2008, polynomial space).
-  - Multiway Cut (node, by $k$): Chen–Liu–Lu (Algorithmica 2009, $4^k$); Multicut: Lokshtanov–Saurabh–Suchý, "Solving Multicut faster than $2^n$" (ESA 2014).
-  - Closest String: Gramm–Niedermeier–Rossmanith (Algorithmica 2003, $O(nL + nd \cdot d^d)$).
-  - $L(2,1)$-labelling: Havet–Klazar–Kratochvíl–Kratsch–Liedloff (Algorithmica 2011).
+  - Multiway Cut (node, by $k$): Chen–Liu–Lu (Algorithmica, [doi:10.1007/s00453-007-9130-6](https://doi.org/10.1007/s00453-007-9130-6), $4^k$); Multicut: Lokshtanov–Saurabh–Suchý, "Solving Multicut faster than $2^n$" (ESA 2014).
+  - Closest String: Gramm–Niedermeier–Rossmanith (ISAAC 2001 and Algorithmica, $O(nL + nd \cdot d^d)$).
+  - $L(2,1)$-labelling: Havet–Klazar–Kratochvíl–Kratsch–Liedloff (Algorithmica, [doi:10.1007/s00453-009-9302-7](https://doi.org/10.1007/s00453-009-9302-7)).
   - Independent Dominating Set: Liu–Song (2006).
   - Set Packing: Jia–Zhang–Chen, $m$-Set Packing (J. Algorithms 2004).
-  - Needs a new problem version or parameter: TSP in graphs of bounded degree (Björklund–Husfeldt–Kaski–Koivisto, STACS 2008 and TALG 2012; in Zotero), 3-Domatic Number (Riege–Rothe 2005, Riege–Rothe–Spakowski–Yamamoto 2007), Cluster Editing with $p$ clusters (Fomin–Kratsch–Pilipczuk–Pilipczuk–Villanger, [arXiv:1112.4419](https://arxiv.org/abs/1112.4419)).
+  - Needs a new problem version or parameter: TSP in graphs of bounded degree (Björklund–Husfeldt–Kaski–Koivisto, STACS 2008 and TALG 2012; in Zotero), 3-Domatic Number (Riege–Rothe 2005, Riege–Rothe–Spakowski–Yamamoto, IPL), Cluster Editing with $p$ clusters (Fomin–Kratsch–Pilipczuk–Pilipczuk–Villanger, [arXiv:1112.4419](https://arxiv.org/abs/1112.4419)).
 - **Found in the third search (23 December 2026), not entered.**
   - Max $k$-SAT for every $k \ge 4$ in $2^{(1-\delta_k)n}\mathrm{poly}(n,m)$ (Alman, Li, Pant, Pratt and Williams, [arXiv:2611.05082v1](https://arxiv.org/abs/2611.05082v1), Theorem 4): only $k = 3$ entered (Max 3-SAT); PEAR has no Max $k$-SAT for $k \ge 4$.
   - $k$-hyperclique detection in $h$-uniform hypergraphs in $O(n^{(1-\varepsilon_h)k})$ (Fischer, [arXiv:2611.03880v1](https://arxiv.org/abs/2611.03880v1), abstract): PEAR has no hyperclique problem.
