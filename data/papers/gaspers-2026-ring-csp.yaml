@@ -9,3 +9,8 @@ versions:
     doi: "10.5281/zenodo.25488230"
     url: https://github.com/serggasp/ring-csp
     open_access: true
+  arxiv-v1:
+    kind: preprint
+    arxiv: 2612.34699v1
+    year: 2026
+    open_access: true
