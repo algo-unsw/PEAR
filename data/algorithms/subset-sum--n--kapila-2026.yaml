@@ -22,7 +22,7 @@ source:
     hexagon-v1:
       statement: 'Theorem 1: a uniform randomized algorithm for Subset Sum on the word RAM that answers correctly with probability at least $2/3$; for every fixed $c$, every input with $n \ge N_c$ and $b \le n^c$ "is processed in at most $C_c 2^{0.4877n}$ word operations, on every outcome of the random choices."'
       page: 1
-  note: Builds on OpenAIs $O(2^{0.49n})$ algorithm and relies on that papers proofs (restated in Appendix B); replaces its alias step and checksum filter. Unrefereed preprint.
+  note: Builds on OpenAI's $O(2^{0.49n})$ algorithm and relies on that papers proofs (restated in Appendix B); replaces its alias step and checksum filter. Unrefereed preprint.
 formal:
   status: informal
 status: valid

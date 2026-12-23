@@ -23,7 +23,7 @@ source:
     arxiv-v1:
       statement: 'Theorem 5: "There is a classical algorithm that, given any full-rank integer basis $B \in \mathbb{Z}^{n \times n}$, returns a shortest nonzero vector of $L(B)$ with probability at least 2/3. On every execution, it uses polynomial space and performs at most $\mathrm{poly}(|B|)\, n^{n/(4e)+o(n)}$ bit operations, where $|B|$ is the input bit length."'
       page: 21
-  note: 'Kannans recursion with the final enumeration replaced by the low-space collision search of Lyu and Zhu (SODA 2023) on two implicitly sampled arrays of lattice points. The first improvement on Hanrot and Stehlés $n^{n/(2e)+o(n)}$ in polynomial space. One-sided for the decision version: the output is a lattice vector. Unrefereed preprint, read in arXiv v1 (18 September 2026).'
+  note: 'Kannan''s recursion with the final enumeration replaced by the low-space collision search of Lyu and Zhu (SODA 2023) on two implicitly sampled arrays of lattice points. The first improvement on Hanrot and Stehlé''s $n^{n/(2e)+o(n)}$ in polynomial space. One-sided for the decision version: the output is a lattice vector. Unrefereed preprint, read in arXiv v1 (18 September 2026).'
 formal:
   status: informal
 status: valid

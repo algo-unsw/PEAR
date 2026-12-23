@@ -23,7 +23,7 @@ source:
     hexagon-v1:
       statement: 'Theorem 1.1: deterministic polynomial-space algorithms for List Edge Coloring and List Total Coloring with running times $O^*(2^{O(m \log\log m/(\log m)^{1/4})})$ and $O^*(2^{O(m \log\log m/(\log m)^{1/6})})$; "In particular, both the chromatic index and the total chromatic number of a graph can be computed in $O^*(2^{o(m)})$ time and polynomial space."'
       page: 1
-  note: Reduction to bounded-width Set Cover, solved with Theorem 1.1 of Koana, Kumabe and Nederlof (2026), which rests on OpenAIs refutation of ETH; hence tagged galactic. Answers whether Edge Coloring is solvable in $2^{o(m)}$ time. The Hexagon page labels the text "Primarily AI-generated text". Unrefereed preprint.
+  note: Reduction to bounded-width Set Cover, solved with Theorem 1.1 of Koana, Kumabe and Nederlof (2026), which rests on OpenAI's refutation of ETH; hence tagged galactic. Answers whether Edge Coloring is solvable in $2^{o(m)}$ time. The Hexagon page labels the text "Primarily AI-generated text". Unrefereed preprint.
 formal:
   status: informal
 status: valid

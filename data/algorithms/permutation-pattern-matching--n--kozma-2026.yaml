@@ -23,7 +23,7 @@ source:
     arxiv-v1:
       statement: 'Theorem 1.1: "An algorithm for #3SAT with running time $2^{O(n/f(n))}$ implies an algorithm for #PPM with running time $2^{O(n\sqrt{\log f(n)/f(n)})}$", applied, as stated right after the theorem, with the #3SAT algorithm of [Ope26], giving $f(n) \in \Omega(\sqrt{\log n}/\log\log n)$ and "an algorithm for #PPM with runtime $2^{O(n \log\log n/(\log n)^{1/4})}$".'
       page: 2
-  note: 'The reduction splits indices and values into blocks of size $b \approx f(n)$, enumerates the block counts of an occurrence, and counts the occurrences for each guess with one #3-SAT call on a formula of size $O(nb)$ (Section 2). [Ope26] is OpenAIs #3-SAT algorithm. Technical report, not intended for publication; read in arXiv v1 (29 October 2026).'
+  note: 'The reduction splits indices and values into blocks of size $b \approx f(n)$, enumerates the block counts of an occurrence, and counts the occurrences for each guess with one #3-SAT call on a formula of size $O(nb)$ (Section 2). [Ope26] is OpenAI''s #3-SAT algorithm. Technical report, not intended for publication; read in arXiv v1 (29 October 2026).'
 formal:
   status: informal
 status: valid
