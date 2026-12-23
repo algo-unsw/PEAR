@@ -270,3 +270,7 @@ euclidean-k-steiner-tree:
   phrases: ["Euclidean Steiner tree", "Euclidean k-Steiner tree"]
   wikipedia: false
   why: "The name with k is rare; the Euclidean problem is a section of Wikipedia's Steiner tree problem article."
+3-sat:
+  phrases: ["3-SAT", "3-satisfiability", "3-CNF satisfiability"]
+  wikipedia: Boolean satisfiability problem
+  why: "3-SAT is the usual name; 3-CNF-SAT and 3-satisfiability are common variants."

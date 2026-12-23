@@ -1,0 +1,10 @@
+id: hertli-2011-ppsz
+title: 3-SAT Faster and Simpler - Unique-SAT Bounds for PPSZ Hold in General
+authors:
+- Timon Hertli
+versions:
+  arxiv-v2:
+    kind: preprint
+    arxiv: 1103.2165v2
+    year: 2011
+    open_access: true

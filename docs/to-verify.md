@@ -181,7 +181,7 @@ Shown in Details only, never in the Overview.
 | `treedepth` | `complexity.source.note` | …13]") cite the same report. Wikipedia and Kobayashi and Tamaki give the report number as CS-88-13, Trimble as CS 88-16 (TODO(verify)). No open copy was found. |
 | `trivially-perfect-completion` | `complexity.source.note` | Section 2 (arXiv version 2): "The decision version of the problem was shown to be NP-complete by Yannakakis." TODO(verify): Yannakakis's paper not read. |
 
-## 5. Classic results accepted from attestations (99)
+## 5. Classic results accepted from attestations (100)
 
 Rule 2 accepts these without reading the paper (at least three independent sources each). Listed for completeness.
 
@@ -201,6 +201,7 @@ Rule 2 accepts these without reading the paper (at least three independent sourc
 - `vertex-disjoint-paths--tw--scheffler-1994`: 3 attestations; A Practical Linear Time Algorithm for Disjoint Paths in Graphs with Bounded Tree-width ([Technical Report 396/1994, Fachbereich 3 Mathematik, Technische Universität Berlin](https://page.math.tu-berlin.de/~combi/coga-old/publications/techreports/1994/Report-396-1994.html))
 - `3-coloring` (complexity.source): 3 attestations; Some Simplified NP-Complete Problems ([Proceedings of the Sixth Annual ACM Symposium on Theory of Computing (STOC 1974), pp. 47–63](https://doi.org/10.1145/800119.803884); [Theoretical Computer Science 1(3), pp. 237–267](https://doi.org/10.1016/0304-3975(76)90059-1))
 - `3-dimensional-matching` (complexity.source): 3 attestations; Reducibility among Combinatorial Problems ([Complexity of Computer Computations (R. E. Miller, J. W. Thatcher, J. D. Bohlinger, eds.), Plenum Press, pp. 85–103](https://doi.org/10.1007/978-1-4684-2001-2_9))
+- `3-sat` (complexity.source): 3 attestations; Reducibility among Combinatorial Problems ([Complexity of Computer Computations (R. E. Miller, J. W. Thatcher, J. D. Bohlinger, eds.), Plenum Press, pp. 85–103](https://doi.org/10.1007/978-1-4684-2001-2_9))
 - `4-coloring` (complexity.source): 3 attestations; Some Simplified NP-Complete Problems ([Proceedings of the Sixth Annual ACM Symposium on Theory of Computing (STOC 1974), pp. 47–63](https://doi.org/10.1145/800119.803884); [Theoretical Computer Science 1(3), pp. 237–267](https://doi.org/10.1016/0304-3975(76)90059-1))
 - `achromatic-number` (complexity.source): 3 attestations; Edge Dominating Sets in Graphs ([SIAM Journal on Applied Mathematics 38(3), pp. 364–372](https://doi.org/10.1137/0138030))
 - `balanced-biclique` (complexity.source): 3 attestations; Computers and Intractability: A Guide to the Theory of NP-Completeness (W. H. Freeman and Company, New York)

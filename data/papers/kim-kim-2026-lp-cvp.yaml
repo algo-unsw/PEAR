@@ -1,0 +1,11 @@
+id: kim-kim-2026-lp-cvp
+title: Exact $\ell_p$-CVP via Euclidean SVP in Polynomial Space
+authors:
+- Jiseung Kim
+- Minkyu Kim
+versions:
+  arxiv-v1:
+    kind: preprint
+    arxiv: 2611.07313v1
+    year: 2026
+    open_access: true

@@ -1,0 +1,12 @@
+id: 3-sat--to--sharp-3-sat
+from: { problem: 3-sat, version: decision }
+to: { problem: sharp-3-sat, version: counting }
+type: polytime-deterministic
+calls: 1
+time: "O(1)"
+parameter_map: { n: "n", m: "m" }
+source:
+  folklore: true
+  note: "A counting algorithm answers the decision version (rulebook §2b, approved by Serge on 27 November 2026): the formula is satisfiable exactly when its number of satisfying assignments is nonzero."
+formal: { status: informal }
+status: valid

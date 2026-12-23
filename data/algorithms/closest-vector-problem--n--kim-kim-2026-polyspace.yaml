@@ -1,0 +1,29 @@
+id: closest-vector-problem--n--kim-kim-2026-polyspace
+problem: closest-vector-problem
+proved_for: decision-l2
+bound:
+  as_stated: n^{n/(4 \mathrm{e}) + o(n)} N^{O(1)}
+  notation: O
+  parameters:
+  - n
+  - N
+properties:
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+  randomized:
+    error: one-sided
+  space:
+    class: polynomial
+    note: 'Stated: polynomial space (Corollary 1.2).'
+source:
+  paper: kim-kim-2026-lp-cvp
+  statements:
+    arxiv-v1:
+      statement: 'Corollary 1.2: "Exact Euclidean CVP on the rank-$N$ inputs described in Theorem 1.1 can be solved with probability at least $1 - \varepsilon$ by randomized polynomial-space algorithms with running times $N^{N/(2e)+o(N)} \mathrm{poly}(\ell)$ and $N^{N/(4e)+o(N)} \mathrm{poly}(\ell)$, obtained respectively from Kannans SVP algorithm [HS07, Theorem 2] and the algorithm of Feng, Gao and Liu [FGL26, Theorem 4.1]."'
+      page: 3
+  note: 'The papers $N$ is the rank ($n$ here) and $\ell$ the input bit length ($N$ here). The faster bound relies on Theorem 4.1 of Feng, Gao and Liu (2026, not in PEAR, not read); recorded in this note only. One-sided for the decision version: the output is a lattice point. Corollary 1.3 gives, for every fixed integer $p \ge 3$, randomized $\ell_p$-CVP in $2^{O(N)}\mathrm{poly}(\ell)$ time and space or $N^{N/(4e)+o(N)}\mathrm{poly}(\ell)$ time and polynomial space; not entered, since the $\ell_p$ versions range over real $p$. Unrefereed preprint, read in arXiv v1.'
+formal:
+  status: informal
+status: valid

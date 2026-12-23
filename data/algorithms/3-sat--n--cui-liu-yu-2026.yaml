@@ -1,0 +1,26 @@
+id: 3-sat--n--cui-liu-yu-2026
+problem: 3-sat
+proved_for: search
+bound:
+  as_stated: O(1.32736^{n})
+  notation: O
+  parameters:
+  - n
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated; educated guess: polynomial. Branching plus deterministic local search over covering codes for blocks of bounded size (chains); no exponential table was found.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: cui-liu-yu-2026
+  statements:
+    arxiv-v1:
+      statement: 'Theorem 4.1: "3-SAT on $n$ variables can be solved deterministically in time $O(1.32736^n)$."'
+  note: 'Extends Lius branching-and-chain framework with block expansion; Theorem 6.6 gives deterministic $k$-SAT bounds for every fixed $k \ge 4$ (Table 1: $1.498235^n$ for $k = 4$). Unrefereed preprint, read in arXiv v1 (12 November 2026).'
+formal:
+  status: informal
+status: valid

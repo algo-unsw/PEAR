@@ -1,0 +1,28 @@
+id: 3-sat--n--jiang-cai-2026
+problem: 3-sat
+proved_for: search
+bound:
+  as_stated: O^*(1.307031578^{n})
+  notation: O*
+  parameters:
+  - n
+properties:
+  randomized:
+    error: one-sided
+  space:
+    class: polynomial
+    note: 'Not stated; PPSZ processes the variables one at a time with bounded-width resolution or $s$-implication on the formula and keeps no table: polynomial space.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: jiang-cai-2026-ppsz
+  statements:
+    arxiv-v2:
+      statement: 'Corollary 1.2 (General 3-SAT via Scheder–Steinberger): for every satisfiable 3-CNF formula $F$ on $n \ge n_1$ variables and implication strength $w \ge w_1$, $P[\mathrm{PPSZ}_w(F) \text{ succeeds}] \ge 2^{-p_0 n + \eta n}$ with $\eta = 0.000000364$; "Consequently, general 3-SAT can be solved by repeated runs of the original PPSZ algorithm in randomized time $O^*(1.307031578^n)$."'
+      page: 4
+  note: 'A sharper analysis of the unmodified PPSZ algorithm (Unique-3-SAT: $O^*(1.306969598^n)$, Theorem 1.1), lifted to general 3-SAT with the theorem of Scheder and Steinberger (2024, not in PEAR, not read); recorded in this note only. The papers table gives $O^*(1.307031594^n)$ for the same lifting applied to Scheders analysis ([TheoretiCS 2024](https://doi.org/10.46298/theoretics.24.5)). Unrefereed preprint, read in arXiv v2 (27 October 2026).'
+formal:
+  status: informal
+status: valid
