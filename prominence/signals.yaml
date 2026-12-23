@@ -1,6 +1,6 @@
 # Prominence signals, fetched by `python -m pear prominence fetch` (src/pear/prominence.py).
 # Generated: edit prominence/queries.yaml instead, then refetch.
-as_of: '2026-12-22'
+as_of: '2026-12-23'
 problems:
   3-coloring:
     phrases:
@@ -2379,34 +2379,29 @@ problems:
     wikipedia_pageviews: 0
     wikipedia_mentions: null
     stackexchange_questions: 9
+  3-sat:
+    phrases:
+    - 3-SAT
+    - 3-satisfiability
+    - 3-CNF satisfiability
+    wikipedia_title: 3-satisfiability
+    wikipedia_section: Boolean satisfiability problem#3-satisfiability
+    openalex_works: 1763
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 500
 errors:
-- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Branch-decomposition&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
-- 'TimeoutError: The read operation timed out https://openlibrary.org/search/inside.json?q=%22branchwidth%22'
-- 'TimeoutError: The read operation timed out https://openlibrary.org/search/inside.json?q=%22branch-width%22'
-- 429 https://www.googleapis.com/books/v1/volumes?q=%22branchwidth%22&maxResults=1
-- 429 https://www.googleapis.com/books/v1/volumes?q=%22branch-width%22&maxResults=1
-- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Closest+string&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
-- 429 https://en.wikipedia.org/w/api.php?action=query&titles=closest+string&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
-- 'TimeoutError: The read operation timed out https://openlibrary.org/search/inside.json?q=%22closest+string+problem%22'
-- 429 https://www.googleapis.com/books/v1/volumes?q=%22closest+string+problem%22&maxResults=1
-- 429 https://www.googleapis.com/books/v1/volumes?q=%22closest+string%22&maxResults=1
-- 429 https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=%22closest+string+problem%22&srwhat=text&srinfo=totalhits&srlimit=1&format=json
-- 429 https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=%22closest+string%22&srwhat=text&srinfo=totalhits&srlimit=1&format=json
-- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Cop+number&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
-- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Cops+and+Robbers&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
-- skipped en.wikipedia.org after 5 failures in a row
-- 'URLError: <urlopen error [Errno 104] Connection reset by peer> https://openlibrary.org/search/inside.json?q=%22cops+and+robbers%22'
-- 'TimeoutError: The read operation timed out https://openlibrary.org/search/inside.json?q=%22cop+number%22'
-- 429 https://www.googleapis.com/books/v1/volumes?q=%22cops+and+robbers%22&maxResults=1
-- skipped www.googleapis.com after 5 failures in a row
-- 'TimeoutError: The read operation timed out https://openlibrary.org/search/inside.json?q=%22dominating+clique%22'
-- 'TimeoutError: The read operation timed out https://openlibrary.org/search/inside.json?q=%22equal+subset+sum%22'
-- 'TimeoutError: The read operation timed out https://openlibrary.org/search/inside.json?q=%22equal-subset-sum%22'
-- skipped openlibrary.org after 5 failures in a row
-- 400 https://api.openalex.org/works?filter=title_and_abstract.search:%22Q%7C%7CCmax%22&per-page=1
-- 400 https://api.openalex.org/works?filter=title_and_abstract.search:%22P%7C%7C%CE%A3wjCj%22&per-page=1
-- 400 https://api.openalex.org/works?filter=title_and_abstract.search:%22P%7C%7C%CE%A3wjUj%22&per-page=1
-- 429 https://www.googleapis.com/books/v1/volumes?q=%22Euclidean+Steiner+tree%22&maxResults=1
-- 429 https://www.googleapis.com/books/v1/volumes?q=%22Euclidean+k-Steiner+tree%22&maxResults=1
-- 429 https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=%22Euclidean+Steiner+tree%22&srwhat=text&srinfo=totalhits&srlimit=1&format=json
-- 429 https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=%22Euclidean+k-Steiner+tree%22&srwhat=text&srinfo=totalhits&srlimit=1&format=json
+- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Boolean+satisfiability+problem&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
+- 429 https://en.wikipedia.org/w/api.php?action=query&titles=3-SAT&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
+- 'TimeoutError: The read operation timed out https://openlibrary.org/search/inside.json?q=%223-SAT%22'
+- 'URLError: <urlopen error [Errno 104] Connection reset by peer> https://openlibrary.org/search/inside.json?q=%223-satisfiability%22'
+- 'URLError: <urlopen error [Errno 104] Connection reset by peer> https://openlibrary.org/search/inside.json?q=%223-CNF+satisfiability%22'
+- 429 https://www.googleapis.com/books/v1/volumes?q=%223-SAT%22&maxResults=1
+- 429 https://www.googleapis.com/books/v1/volumes?q=%223-satisfiability%22&maxResults=1
+- 429 https://www.googleapis.com/books/v1/volumes?q=%223-CNF+satisfiability%22&maxResults=1
+- 429 https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/3-satisfiability/monthly/2025120100/2026113000
+- 429 https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=%223-SAT%22&srwhat=text&srinfo=totalhits&srlimit=1&format=json
+- 429 https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=%223-satisfiability%22&srwhat=text&srinfo=totalhits&srlimit=1&format=json
+- 429 https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=%223-CNF+satisfiability%22&srwhat=text&srinfo=totalhits&srlimit=1&format=json
