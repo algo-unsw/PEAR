@@ -1,0 +1,39 @@
+id: upward-planarity
+name: Upward Planarity Testing
+aliases:
+- Upward Planarity
+- Upward Planarity Testing
+category: graphs
+complexity:
+  class: NP-complete
+  source:
+    paper: chaplick-et-al-2022-upward
+    statements:
+      arxiv-v1:
+        statement: Section 1
+    note: 'Section 1 (arXiv version 1): "The problem has been shown to be NP-complete more than 25 years ago", citing Garg and Tamassia, "On the computational complexity of upward and rectilinear planarity testing" (not opened).'
+objects:
+  n: number of vertices
+  m: number of arcs
+  N: total encoding length of the input
+parameters:
+  s:
+    meaning: the number of sources of $G$
+  tw:
+    shared: treewidth
+constraints:
+- constraint: s \le n
+  because: Sources are vertices.
+- constraint: tw \le n
+  because: A single bag containing all vertices is a tree decomposition of width $n - 1$.
+- constraint: m \le n(n - 1)
+  because: A simple directed graph has at most $n(n-1)$ arcs.
+versions:
+  decision:
+    kind: decision
+    input: A directed acyclic graph $G = (V, A)$.
+    question: Does $G$ have a planar drawing in which every arc is a curve monotonically increasing in the $y$-direction?
+default_version: decision
+related:
+- problem: maximum-planar-subgraph
+  relation: variant

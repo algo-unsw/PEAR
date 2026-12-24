@@ -1,0 +1,26 @@
+id: co-path-set--k--sullivan-van-der-poel-2016
+problem: co-path-set
+proved_for: decision
+bound:
+  as_stated: O^*(1.588^{k})
+  notation: O*
+  parameters:
+  - k
+properties:
+  randomized: true
+  space:
+    class: exponential
+    note: 'Not stated; educated guess: exponential. Cut&Count dynamic programming over tree decompositions of reduced instances (Section 3).'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: sullivan-van-der-poel-2016
+  statements:
+    arxiv-v3:
+      statement: 'Theorem 1: "k-Co-Path Set is decidable in $O^*(1.588^k)$ linear-fpt time with probability at least 2/3."'
+  note: The paper's k-Co-Path Set asks for exactly $k$ deleted edges; this is the same as at most $k$ for $k \le m$, since deleting more edges from a union of paths leaves a union of paths. Unrefereed preprint.
+formal:
+  status: informal
+status: valid

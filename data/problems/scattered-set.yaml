@@ -34,4 +34,4 @@ versions:
 default_version: decision
 related:
 - problem: independent-set
-  relation: generalisation
+  relation: special-case

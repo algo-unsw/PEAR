@@ -1,0 +1,55 @@
+id: d-cut
+name: d-Cut
+aliases:
+- Bounded-Degree Cut
+- (k, d)-Cut
+category: graphs
+complexity:
+  class: NP-complete
+  source:
+    paper: gomes-sau-2021-d-cut
+    statements:
+      arxiv:
+        statement: Theorem 3
+    note: 'Theorem 3: "For every integer $d \ge 1$, d-cut is NP-hard even when restricted to $(2d + 2)$-regular graphs." Membership in NP is immediate.'
+objects:
+  n: number of vertices
+  m: number of edges
+  N: total encoding length of the input
+parameters:
+  d:
+    meaning: 'the degree bound: the integer $d$ in the input'
+  k:
+    meaning: 'the bound on the number of cut edges: the integer $k$ in version bounded'
+  tw:
+    shared: treewidth
+constraints:
+- constraint: d \le n
+  because: For $d \ge n - 1$ every partition into two non-empty sets is a d-cut.
+- constraint: k \le m
+  because: A cut has at most $m$ edges.
+- constraint: tw \le n
+  because: A single bag containing all vertices is a tree decomposition of width $n - 1$.
+- constraint: m \le n(n - 1)/2
+  because: A simple graph has at most $n(n-1)/2$ edges.
+versions:
+  decision:
+    kind: decision
+    input: A graph $G = (V, E)$ and an integer $d \ge 1$.
+    question: Is there a partition $V = A \cup B$ into non-empty sets such that every vertex has at most $d$ neighbours on the other side?
+  decision-d-2:
+    kind: decision
+    input: A graph $G = (V, E)$.
+    question: Is there a partition $V = A \cup B$ into non-empty sets such that every vertex has at most $2$ neighbours on the other side?
+  decision-d-3:
+    kind: decision
+    input: A graph $G = (V, E)$.
+    question: Is there a partition $V = A \cup B$ into non-empty sets such that every vertex has at most $3$ neighbours on the other side?
+  bounded:
+    kind: decision
+    input: A graph $G = (V, E)$ and integers $d \ge 1$ and $k$.
+    question: Is there a partition $V = A \cup B$ into non-empty sets such that every vertex has at most $d$ neighbours on the other side and at most $k$ edges join $A$ and $B$?
+default_version: decision
+related:
+- problem: matching-cut
+  relation: special-case

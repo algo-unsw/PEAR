@@ -32,5 +32,5 @@ versions:
     generalises: [decision]
 default_version: decision
 related:
-  - { problem: edge-coloring, relation: generalisation }
+  - { problem: edge-coloring, relation: special-case }
   - { problem: list-coloring, relation: variant }

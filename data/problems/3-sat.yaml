@@ -31,5 +31,5 @@ shared_bounds:
   - versions: [decision, search]
     because: "Self-reducibility: fix variables one at a time; fixing a variable keeps at most three literals per clause."
 related:
-  - { problem: sat, relation: special-case }
+  - { problem: sat, relation: generalisation }
   - { problem: sharp-3-sat, relation: counting }

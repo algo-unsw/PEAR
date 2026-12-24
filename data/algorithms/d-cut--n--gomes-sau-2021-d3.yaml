@@ -1,0 +1,26 @@
+id: d-cut--n--gomes-sau-2021-d3
+problem: d-cut
+proved_for: decision-d-3
+bound:
+  as_stated: O^*(1.9583^{n})
+  notation: O*
+  parameters:
+  - n
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated; educated guess: polynomial. A branching algorithm on a tripartition $(A, B, D)$; no tables found.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: gomes-sau-2021-d-cut
+  statements:
+    arxiv:
+      statement: 'Theorem 6: "For every fixed integer $d \ge 1$ and $n$-vertex graph $G$, there is an algorithm that solves d-Cut in time $O^*(c_d^n)$, for some constant $1 < c_d < 2$." Table 1 (branching factors): for $d = 3$, rule B1 gives 1.9583 and rule B2 a smaller factor.'
+  note: The running time is the larger of the two branching factors in Table 1, which is the B1 value.
+formal:
+  status: informal
+status: valid

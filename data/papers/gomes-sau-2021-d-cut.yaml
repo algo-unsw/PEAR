@@ -1,0 +1,17 @@
+id: gomes-sau-2021-d-cut
+title: 'Finding Cuts of Bounded Degree: Complexity, FPT and Exact Algorithms, and Kernelization'
+authors:
+- Guilherme C. M. Gomes
+- Ignasi Sau
+versions:
+  arxiv:
+    kind: preprint
+    arxiv: '1905.03134'
+    year: 2019
+    open_access: true
+  journal:
+    kind: journal
+    venue: Algorithmica 83(6), pp. 1677–1706
+    year: 2021
+    doi: 10.1007/s00453-021-00798-8
+    open_access: false

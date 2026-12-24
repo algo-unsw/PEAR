@@ -43,6 +43,6 @@ shared_bounds:
   because: 'Binary search on $s$: the minimum span is at most $(n - 1)\ell + 1$ (Section 2).'
 related:
 - problem: l21-labelling
-  relation: generalisation
+  relation: special-case
 - problem: chromatic-number
-  relation: generalisation
+  relation: special-case

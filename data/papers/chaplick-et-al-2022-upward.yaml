@@ -1,0 +1,21 @@
+id: chaplick-et-al-2022-upward
+title: Parameterized Algorithms for Upward Planarity
+authors:
+- Steven Chaplick
+- Emilio Di Giacomo
+- Fabrizio Frati
+- Robert Ganian
+- Chrysanthi N. Raftopoulou
+- Kirill Simonov
+versions:
+  arxiv-v1:
+    kind: preprint
+    arxiv: 2203.05364v1
+    year: 2022
+    open_access: true
+  socg:
+    kind: conference
+    venue: 38th International Symposium on Computational Geometry (SoCG 2022), LIPIcs 224, 26:1–26:16
+    year: 2022
+    doi: 10.4230/LIPIcs.SoCG.2022.26
+    open_access: true

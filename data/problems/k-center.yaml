@@ -35,4 +35,4 @@ versions:
 default_version: decision
 related:
 - problem: dominating-set
-  relation: generalisation
+  relation: special-case

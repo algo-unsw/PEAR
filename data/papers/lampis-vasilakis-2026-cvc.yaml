@@ -1,0 +1,11 @@
+id: lampis-vasilakis-2026-cvc
+title: Parameterized Capacitated Vertex Cover Revisited
+authors:
+- Michael Lampis
+- Manolis Vasilakis
+versions:
+  arxiv-v2:
+    kind: preprint
+    arxiv: 2604.18746v2
+    year: 2026
+    open_access: true

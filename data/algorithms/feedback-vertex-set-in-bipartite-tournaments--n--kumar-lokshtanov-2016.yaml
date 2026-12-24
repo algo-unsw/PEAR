@@ -1,0 +1,26 @@
+id: feedback-vertex-set-in-bipartite-tournaments--n--kumar-lokshtanov-2016
+problem: feedback-vertex-set-in-bipartite-tournaments
+proved_for: decision
+bound:
+  as_stated: O(1.3820^{n})
+  notation: O
+  parameters:
+  - n
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated; educated guess: polynomial. Monotone local search over the parameterized algorithm.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: kumar-lokshtanov-2016-bipartite
+  statements:
+    arxiv-v1:
+      statement: 'Theorem 47: "There exists an algorithm for BTFVS running in $1.3820^n$ time." Obtained from Theorem 46 with Proposition 1 (Fomin et al.: a $c^k n^{O(1)}$ algorithm for deletion into a hereditary class gives $(2 - 1/c)^{n + o(n)} n^{O(1)}$).'
+  note: The derivation engine also obtains this through monotone local search.
+formal:
+  status: informal
+status: valid

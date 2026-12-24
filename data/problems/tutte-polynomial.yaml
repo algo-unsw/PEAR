@@ -26,4 +26,4 @@ versions:
 default_version: coefficients
 related:
 - problem: chromatic-number
-  relation: generalisation
+  relation: special-case

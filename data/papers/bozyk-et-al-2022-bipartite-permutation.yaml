@@ -1,0 +1,20 @@
+id: bozyk-et-al-2022-bipartite-permutation
+title: Vertex Deletion into Bipartite Permutation Graphs
+authors:
+- Łukasz Bożyk
+- Jan Derbisz
+- Tomasz Krawczyk
+- Jana Novotná
+- Karolina Okrasa
+versions:
+  arxiv-v2:
+    kind: preprint
+    arxiv: 2010.11440v2
+    year: 2020
+    open_access: true
+  journal:
+    kind: journal
+    venue: Algorithmica 84(8), pp. 2271–2291
+    year: 2022
+    doi: 10.1007/s00453-021-00923-7
+    open_access: false

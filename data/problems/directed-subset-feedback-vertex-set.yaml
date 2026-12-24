@@ -29,6 +29,6 @@ versions:
 default_version: decision
 related:
 - problem: directed-feedback-vertex-set
-  relation: generalisation
+  relation: special-case
 - problem: subset-feedback-vertex-set
   relation: directed

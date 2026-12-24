@@ -30,4 +30,4 @@ versions:
 default_version: plane
 related:
 - problem: travelling-salesperson
-  relation: special-case
+  relation: generalisation

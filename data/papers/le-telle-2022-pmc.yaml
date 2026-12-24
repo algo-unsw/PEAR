@@ -1,0 +1,23 @@
+id: le-telle-2022-pmc
+title: The Perfect Matching Cut Problem Revisited
+authors:
+- Van Bang Le
+- Jan Arne Telle
+versions:
+  arxiv-v1:
+    kind: preprint
+    arxiv: 2107.06399v1
+    year: 2021
+    open_access: true
+  wg:
+    kind: conference
+    venue: Graph-Theoretic Concepts in Computer Science (WG 2021), LNCS, pp. 182–194
+    year: 2021
+    doi: 10.1007/978-3-030-86838-3_14
+    open_access: false
+  journal:
+    kind: journal
+    venue: Theoretical Computer Science 931, pp. 117–130
+    year: 2022
+    doi: 10.1016/j.tcs.2022.07.035
+    open_access: false
