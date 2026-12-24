@@ -12,6 +12,7 @@ properties:
   fast_matrix_multiplication: false
   constructive: true
   quantum: false
+given: [clique-width-expression]
 source:
   paper: bojikian-firbas-ganian-2025
   statements:

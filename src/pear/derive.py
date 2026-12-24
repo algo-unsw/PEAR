@@ -1476,10 +1476,9 @@ def practical_values(data: Dataset) -> dict[str, Fraction]:
 
 
 def shown_at(r: Result, ctx: Context, values: dict[str, Fraction], key: str = "all") -> dict:
-    """With key "practical", numbers that are not short decimals are rounded (upwards in the
-    bound) to four places: ω = 2.7743 makes ω/3 = 27743/30000."""
     """The bound as shown with named constants at the given values, and its hover; empty if
-    the bound has none of them."""
+    the bound has none of them. With key "practical", numbers that are not short decimals are
+    rounded upwards in the bound to four decimal places (for example ω/3 at ω = 2.7743)."""
     from .bounds.display import at_constants
 
     from .bounds.display import round_fractions

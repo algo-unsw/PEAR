@@ -14,6 +14,7 @@ properties:
   fast_matrix_multiplication: false
   constructive: false
   quantum: false
+given: [clique-width-expression]
 source:
   paper: bojikian-kratsch-2025
   statements:
