@@ -1,0 +1,37 @@
+id: scattered-set
+name: d-Scattered Set
+aliases:
+- Scattered Set
+- Distance-d Independent Set
+- p-Dispersion
+category: graphs
+complexity:
+  class: NP-complete
+  source:
+    folklore: true
+    note: 'With unit edge weights and $d = 2$, a $d$-scattered set is an independent set; Independent Set is NP-complete, also on planar graphs (Garey and Johnson). Membership in NP: distances are computed in polynomial time.'
+objects:
+  n: number of vertices
+  m: number of edges
+  N: total encoding length of the input
+parameters:
+  k:
+    meaning: 'the number of vertices to select: the integer $k$ in the input'
+constraints:
+- constraint: k \le n
+  because: At most $n$ vertices can be selected.
+- constraint: m \le n(n - 1)/2
+  because: A simple graph has at most $n(n-1)/2$ edges.
+versions:
+  decision:
+    kind: decision
+    input: A graph $G = (V, E)$ with edge weights $w \colon E \to \mathbb{Z}_{\ge 1}$ and integers $k$ and $d$.
+    question: Is there a set $S \subseteq V$ of $k$ vertices that are pairwise at distance at least $d$?
+  planar:
+    kind: decision
+    input: A planar graph $G = (V, E)$ with edge weights $w \colon E \to \mathbb{Z}_{\ge 1}$ and integers $k$ and $d$.
+    question: Is there a set $S \subseteq V$ of $k$ vertices that are pairwise at distance at least $d$?
+default_version: decision
+related:
+- problem: independent-set
+  relation: generalisation

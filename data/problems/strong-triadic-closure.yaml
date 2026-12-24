@@ -1,0 +1,46 @@
+id: strong-triadic-closure
+name: Strong Triadic Closure
+aliases:
+- STC
+- Minimum Weak Edges STC Labeling
+category: graphs
+complexity:
+  class: NP-complete
+  source:
+    paper: gruttemeier-komusiewicz-2020
+    statements:
+      arxiv-v3:
+        statement: Section 1
+    note: 'Section 1 (arXiv version 3): "STC is NP-hard [28], even when restricted to graphs with maximum degree four [16] or to split graphs [17]" (Sintos and Tsaparas; not opened). Membership in NP is immediate.'
+objects:
+  n: number of vertices
+  m: number of edges
+  N: total encoding length of the input
+parameters:
+  k:
+    meaning: 'the number of weak edges: the integer $k$ in the input (decision), or the minimum (optimisation)'
+constraints:
+- constraint: k \le m
+  because: Labelling every edge weak is an STC-labelling.
+- constraint: m \le n(n - 1)/2
+  because: A simple graph has at most $n(n-1)/2$ edges.
+versions:
+  decision:
+    kind: decision
+    input: A graph $G = (V, E)$ and an integer $k$.
+    question: Is there a partition $(S, W)$ of $E$ with $|W| \le k$ such that every induced path on three vertices has at most one edge in $S$?
+  optimisation:
+    kind: optimisation
+    input: A graph $G = (V, E)$.
+    goal: Find the minimum size of $W$ over partitions $(S, W)$ of $E$ such that every induced path on three vertices has at most one edge in $S$.
+default_version: decision
+shared_bounds:
+- versions:
+  - decision
+  - optimisation
+  because: Binary search on $k$, since the optimum is an integer between $0$ and $m$.
+related:
+- problem: cluster-deletion
+  relation: variant
+- problem: vertex-cover
+  relation: variant

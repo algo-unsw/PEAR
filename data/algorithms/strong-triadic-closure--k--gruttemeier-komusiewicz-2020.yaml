@@ -1,0 +1,28 @@
+id: strong-triadic-closure--k--gruttemeier-komusiewicz-2020
+problem: strong-triadic-closure
+proved_for: decision
+bound:
+  as_stated: O(1.28^{k} + n m)
+  notation: O
+  parameters:
+  - k
+  - n
+  - m
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated; educated guess: polynomial. The Gallai graph is built in polynomial time and Vertex Cover is solved by a branching algorithm.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: gruttemeier-komusiewicz-2020
+  statements:
+    arxiv-v3:
+      statement: 'Section 1 (Known Results): "STC can be solved in $O(1.28^k + nm)$ time and admits a polynomial kernel when parameterized by $k$. These two results follow from a parameter-preserving reduction to Vertex Cover" via the Gallai graph (Sintos and Tsaparas).'
+  note: Stated as a known result in this paper; Section 7 asks whether STC can be solved faster. Theorem 1 gives a kernel with $4k$ vertices.
+formal:
+  status: informal
+status: valid

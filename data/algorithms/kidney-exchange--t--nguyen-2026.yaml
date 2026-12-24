@@ -1,0 +1,27 @@
+id: kidney-exchange--t--nguyen-2026
+problem: kidney-exchange
+proved_for: decision
+bound:
+  as_stated: 2^{2t + O(\sqrt{t} \log^{2} t)} n^{O(1)}
+  notation: O
+  parameters:
+  - t
+  - n
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Not stated; educated guess: exponential. The dynamic programming of Tian and Xiao, with a dynamic representative set maintained for every state (Proposition 9).'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: nguyen-2026-kidney
+  statements:
+    arxiv-v1:
+      statement: 'Theorem 12 (Deterministic Kidney Exchange): "Kidney Exchange, parameterized by the target number $t$ of covered recipients, can be solved deterministically in $2^{2t+O(\sqrt{t}\log^2 t)} n^{O(1)}$ time. Consequently, Kidney Exchange $\in O^*(4^{t+o(t)})$."'
+  note: Uses dynamic representative sets (Theorem 1, cited). Theorem 13 gives the same bound for Exact-$t$ Weighted Kidney Exchange (proof sketched). Unrefereed preprint.
+formal:
+  status: informal
+status: valid

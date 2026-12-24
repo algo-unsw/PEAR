@@ -1,0 +1,35 @@
+id: kidney-exchange
+name: Kidney Exchange
+aliases:
+- KEP
+- Kidney Exchange Problem
+category: networks
+complexity:
+  class: NP-complete
+  source:
+    paper: tian-xiao-2026-kidney
+    statements:
+      arxiv-v2:
+        statement: Section 1
+    note: 'Section 1 (arXiv version 2): "Theoretical studies have shown that KEP is NP-hard, even for some very restricted versions", citing Krivelevich et al. (2007), Abraham et al. (2007) and Biró et al. (2009) (not opened).'
+objects:
+  n: number of vertices (donor–recipient pairs and altruists)
+  m: number of arcs
+  N: total encoding length of the input
+parameters:
+  t:
+    meaning: 'the target number of recipients: the integer $t$ in the input'
+constraints:
+- constraint: t \le n
+  because: Every recipient receives at most one transplant, so an instance with $t > |V \setminus B|$ is a no-instance (Section 3 of Nguyen).
+- constraint: m \le n(n - 1)
+  because: A simple directed graph has at most $n(n-1)$ arcs.
+versions:
+  decision:
+    kind: decision
+    input: A directed graph $G = (V, A)$, a set $B \subseteq V$ of altruists that are sources, and integers $\ell_p$, $\ell_c$ and $t$.
+    question: Is there a collection of pairwise vertex-disjoint directed paths that start in $B$ and have at most $\ell_p$ arcs, and directed cycles that avoid $B$ and have at most $\ell_c$ arcs, with at least $t$ arcs in total?
+default_version: decision
+related:
+- problem: cycle-packing
+  relation: variant

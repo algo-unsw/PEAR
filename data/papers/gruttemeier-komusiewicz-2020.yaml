@@ -1,0 +1,23 @@
+id: gruttemeier-komusiewicz-2020
+title: On the Relation of Strong Triadic Closure and Cluster Deletion
+authors:
+- Niels Grüttemeier
+- Christian Komusiewicz
+versions:
+  arxiv-v3:
+    kind: preprint
+    arxiv: 1803.00807v3
+    year: 2019
+    open_access: true
+  wg:
+    kind: conference
+    venue: Graph-Theoretic Concepts in Computer Science (WG 2018), LNCS, pp. 239–251
+    year: 2018
+    doi: 10.1007/978-3-030-00256-5_20
+    open_access: false
+  journal:
+    kind: journal
+    venue: Algorithmica 82(4), pp. 853–880
+    year: 2020
+    doi: 10.1007/s00453-019-00617-1
+    open_access: false

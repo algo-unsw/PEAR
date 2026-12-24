@@ -1,0 +1,38 @@
+id: max-regular-induced-subgraph
+name: Maximum r-Regular Induced Subgraph
+aliases:
+- M-r-RIS
+- Maximum Regular Induced Subgraph
+- Maximum 2-Regular Induced Subgraph
+category: graphs
+complexity:
+  class: NP-complete
+  source:
+    paper: gupta-raman-saurabh-2006
+    statements:
+      fsttcs:
+        statement: Section 1
+    note: 'Section 1 (FSTTCS version, authors'' copy): "only recently, has it been shown [5] that the problem of finding a maximum sized $r$-regular induced subgraph is NP-complete for any value of $r$" (Cardoso, Kamiński and Lozin; not opened). The cases $r = 0$ and $r = 1$ are Independent Set and Induced Matching.'
+objects:
+  n: number of vertices
+  m: number of edges
+  N: total encoding length of the input
+parameters: {}
+constraints:
+- constraint: m \le n(n - 1)/2
+  because: A simple graph has at most $n(n-1)/2$ edges.
+versions:
+  optimisation-2-regular:
+    kind: optimisation
+    input: A graph $G = (V, E)$.
+    goal: Find the maximum size of a set $R \subseteq V$ such that $G[R]$ is 2-regular (a disjoint union of cycles).
+  optimisation-3-regular:
+    kind: optimisation
+    input: A graph $G = (V, E)$.
+    goal: Find the maximum size of a set $R \subseteq V$ such that $G[R]$ is 3-regular.
+default_version: optimisation-2-regular
+related:
+- problem: induced-matching
+  relation: variant
+- problem: independent-set
+  relation: variant

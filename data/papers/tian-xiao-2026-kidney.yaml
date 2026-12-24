@@ -1,0 +1,17 @@
+id: tian-xiao-2026-kidney
+title: A Faster Deterministic Algorithm for Kidney Exchange via Representative Set
+authors:
+- Kangyi Tian
+- Mingyu Xiao
+versions:
+  arxiv-v2:
+    kind: preprint
+    arxiv: 2603.18471v2
+    year: 2026
+    open_access: true
+  ijcai:
+    kind: conference
+    venue: Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence (IJCAI 2026), pp. 2355–2363
+    year: 2026
+    doi: 10.24963/ijcai.2026/262
+    open_access: false
