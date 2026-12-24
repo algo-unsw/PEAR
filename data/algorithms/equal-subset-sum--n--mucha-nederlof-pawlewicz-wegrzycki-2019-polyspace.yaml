@@ -1,0 +1,23 @@
+id: equal-subset-sum--n--mucha-nederlof-pawlewicz-wegrzycki-2019-polyspace
+problem: equal-subset-sum
+proved_for: decision
+bound:
+  as_stated: "O^*(2.6817^{n})"
+  notation: O*
+  parameters: [n]
+properties:
+  randomized: true
+  space:
+    class: polynomial
+    note: "Stated (Theorem 1.2): polynomial space, assuming random read-only access to exponentially many random bits."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: mucha-nederlof-pawlewicz-wegrzycki-2019
+  statements:
+    arxiv-v2: { statement: "Theorem 1.2", page: 3 }
+  note: "Theorem 1.2: \"There exists a Monte Carlo algorithm which solves Equal-Subset-Sum in polynomial space and time $O^*(2.6817^n)$. The algorithm assumes random read-only access to exponentially many random bits.\" Read in arXiv version 2; the ESA 2019 version not read."
+formal: { status: informal }
+status: valid

@@ -1,0 +1,9 @@
+id: nastos-gao-2010
+title: "Bounded Search Tree Algorithms for Parameterized Cograph Deletion: Efficient Branching Rules by Exploiting Structures of Special Graph Classes"
+authors: [James Nastos, Yong Gao]
+versions:
+  arxiv-v2:
+    kind: preprint
+    arxiv: "1006.3020v2"
+    year: 2011
+    open_access: true

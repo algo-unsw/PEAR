@@ -1,0 +1,15 @@
+id: randolph-wegrzycki-2026
+title: "Beating Meet-in-the-Middle for Subset Balancing Problems"
+authors: [Tim Randolph, Karol Węgrzycki]
+versions:
+  arxiv-v1:
+    kind: preprint
+    arxiv: "2511.10823v1"
+    year: 2025
+    open_access: true
+  stoc:
+    kind: conference
+    venue: "Proceedings of the 58th Annual ACM Symposium on Theory of Computing (STOC 2026), pp. 1314–1325"
+    year: 2026
+    doi: "10.1145/3798129.3800841"
+    open_access: false
