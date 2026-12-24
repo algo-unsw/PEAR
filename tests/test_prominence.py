@@ -209,6 +209,11 @@ def test_every_problem_has_fetched_signals(data):
     counted as 0 (3 December 2026)."""
     signals = pm.load_signals(ROOT / "prominence" / "signals.yaml")
     rows = (signals or {}).get("problems", {})
+    # A source that is down for everyone is recorded under `outages` (signal, since, evidence);
+    # its gaps are then allowed, and left out of the scores like any missing signal.
+    down = {o["signal"] for o in (signals or {}).get("outages", [])}
     for key in ("openalex_works", "openlibrary_books", "stackexchange_questions"):
         missing = sorted(pid for pid in data.problems if rows.get(pid, {}).get(key) is None)
+        if key in down:
+            continue
         assert missing == [], f"no {key} for {missing}"
