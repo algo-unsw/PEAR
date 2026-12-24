@@ -56,7 +56,7 @@ Shown in Details only, never in the Overview.
 - paper `yamano-shibuya-2026`: Faster Exact Algorithms for 3- and 4-Coloring: Deterministic Improvements and Further Randomized Speedups
 - paper `zamir-2026`: k-Coloring is Faster than Computing the Chromatic Number
 
-## 4. `TODO(verify)` markers (122)
+## 4. `TODO(verify)` markers (121)
 
 | Record | Field | Text |
 | --- | --- | --- |
@@ -73,7 +73,6 @@ Shown in Details only, never in the Overview.
 | `cluster-vertex-deletion--n--tsur-2019-cvd` | `source.note` | …ithm gives $O(1.477^n)$ this way, improving the previously fastest exact algorithm (Fomin et al. 2010, as cited there). TODO(verify): Serge to say whether this monotone-local-search application should instead come from the technique (add Cl… |
 | `cluster-vertex-deletion--tw--sau-souza-2020` | `source.note` | … is not shown), and the statement and proof were read in the LaTeX of the current arXiv version (v2, 8 September 2022). TODO(verify): the hidden constant in $O(tw)$ is not explicit. |
 | `crossing-number--k--lokshtanov-panolan-saurabh-2025` | `source.note` | … is mentioned. Read in the accepted manuscript (White Rose); the SODA 2025 version (extended abstract) was not checked. TODO(verify): deterministic. |
-| `cycle-packing--tw--folklore` | `source.note` | … of the bag). Optimal under ETH: no $2^{o(tw \log tw)} \|V\|^{O(1)}$ algorithm (Cygan et al., Cut&Count, as cited there). TODO(verify): the textbook location was not opened. |
 | `densest-k-subgraph--nd--hanaka-2022` | `properties.space.note` | …nov's FPT algorithm for Integer Quadratic Programming; no memoization or dynamic programming found in the paper's part. TODO(verify): the space of the IQP algorithm. |
 | `domatic-number--n--nederlof-van-rooij-van-dijk-2014-polyspace` | `source.note` | … of each size (Algorithm 1, reanalysed with new weights, $\alpha = 1.099437$). It computes the number, not a partition. TODO(verify): first published at CIAC 2010 (van Rooij, LNCS 6078); that version was not read. Beats the $O(2.8718^n)$ po… |
 | `edge-dominating-set--pw--van-rooij-2011` | `source.note` | …give the same base for Minimum Maximal Matching. No Edge Dominating Set algorithm parameterized by treewidth was found. TODO(verify): proved_for. |
