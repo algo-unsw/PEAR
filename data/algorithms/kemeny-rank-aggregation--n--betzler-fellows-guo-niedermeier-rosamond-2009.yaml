@@ -1,0 +1,21 @@
+id: kemeny-rank-aggregation--n--betzler-fellows-guo-niedermeier-rosamond-2009
+problem: kemeny-rank-aggregation
+proved_for: optimisation
+bound:
+  as_stated: "O(2^{n} n^{2} m)"
+  notation: O
+  parameters: [n, m]
+properties:
+  randomized: false
+  space: { class: exponential, note: "Dynamic programming over all subsets of candidates (proof of Theorem 3)." }
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: betzler-fellows-guo-niedermeier-rosamond-2009
+  statements:
+    journal: { statement: "Theorem 3", page: 4561 }
+  note: 'Theorem 3: "Kemeny Score can be solved in $O(2^m \cdot m^2 \cdot n)$ time", with $m$ candidates and $n$ votes in the paper (PEAR swaps the letters: $n$ candidates, $m$ votes). The dynamic programme computes, for every subset of candidates, its Kemeny score and a consensus. Footnote 8: the same result also follows from a reduction to Feedback Arc Set in Tournaments and an exact algorithm for it.'
+formal: { status: informal }
+status: valid
