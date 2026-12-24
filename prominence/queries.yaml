@@ -278,3 +278,7 @@ max-3-sat:
   phrases: ["Max-3-SAT", "MAX 3-SAT", "Max 3-SAT"]
   wikipedia: Maximum satisfiability problem
   why: "Max 3-SAT has no Wikipedia article of its own."
+prize-collecting-tsp:
+  phrases: ["prize-collecting traveling salesman", "prize-collecting travelling salesman", "prize collecting TSP"]
+  wikipedia: false
+  why: "The name has many spellings; no Wikipedia article of its own."

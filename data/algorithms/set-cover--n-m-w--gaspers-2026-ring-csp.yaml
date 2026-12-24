@@ -1,0 +1,32 @@
+id: set-cover--n-m-w--gaspers-2026-ring-csp
+problem: set-cover
+proved_for: weighted-max-set-size-3
+bound:
+  as_stated: 2^{O(n \log\log n / \sqrt{\log n})} (m W)^{O(1)}
+  notation: O
+  parameters:
+  - n
+  - m
+  - W
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Stated: space $\mathrm{poly}(n, m, \log W)$ (Theorem 56).'
+  algebraic: true
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+  impractical_constants: No better than brute force on its first $2^{370}$ operations (Serge Gaspers, 22 December 2026).
+  galactic: true
+source:
+  paper: gaspers-2026-ring-csp
+  statements:
+    zenodo-v1:
+      statement: 'Theorem 56 (weighted $k$-Set Cover), with $k = 3$: "Let $n\ge2$, $k\ge1$ and $W\ge0$ be integers with $\varkappa=k/\sqrt{\log n}\le1/3$. The least weight of a cover of a $k$-Set Cover instance with $n$ elements, $m$ sets and weights in $\{0,\dots,W\}$ can be computed in time $2^{O(\varkappa\log(1/\varkappa)n)}\mathrm{poly}(n,m,W)$ and space $\mathrm{poly}(n,m,\log W)$."'
+  note: With $k = 3$, $\varkappa \log(1/\varkappa) n = O(n \log\log n / \sqrt{\log n})$; the condition $\varkappa \le 1/3$ holds for all large $n$. Follows the proof of Theorem 1.1 of Koana, Kumabe and Nederlof (arXiv:2612.05927) with weights. The Lean development maps thm:setcover (time) to RingCSP.Cont.SC.thm_setcover and its space to RingCSP.ContSp.thm_setcover_space (anc/README.md). Formal statement not yet checked against the canonical definition. Unrefereed preprint, read in release v1.0.
+formal:
+  status: proved
+  prover: lean
+  link: https://github.com/serggasp/ring-csp/blob/56346e4b20824dc51edbec2dba249a2a950bb73d/anc/RingCSP/Cont.lean
+status: valid

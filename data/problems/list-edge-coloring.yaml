@@ -1,0 +1,36 @@
+id: list-edge-coloring
+name: List Edge Coloring
+aliases: [List Edge Colouring, List Chromatic Index]
+category: graphs
+complexity:
+  class: NP-complete
+  source:
+    folklore: true
+    note: "Membership in NP is immediate, and Edge Coloring is the special case $L_e = \\{1, \\dots, k\\}$ for every edge $e$; deciding whether a cubic graph has chromatic index 3 is NP-complete (Holyer 1981)."
+objects:
+  n: number of vertices
+  m: number of edges
+  N: total encoding length of the input, lists and costs included
+parameters:
+  l: { meaning: "the total list size $\\ell^* = \\sum_{e \\in E} |L_e|$" }
+  W: { meaning: "the largest cost $\\mathrm{cost}(e, c)$ (min-cost version)", poly_bounded: false }
+constraints:
+  - { constraint: "m \\le l", because: "An instance with an empty list is a no-instance (count 0), recognised in polynomial time." }
+versions:
+  decision:
+    kind: decision
+    input: "A graph $G = (V, E)$ and a finite list $L_e \\subseteq \\mathbb{Z}_{\\ge 1}$ of colours for every edge $e \\in E$."
+    question: "Is there a map $c$ with $c(e) \\in L_e$ for every edge $e$ such that $c(e) \\ne c(f)$ for any two distinct edges $e$ and $f$ with a common endpoint?"
+  counting:
+    kind: counting
+    input: "A graph $G = (V, E)$ and a finite list $L_e \\subseteq \\mathbb{Z}_{\\ge 1}$ of colours for every edge $e \\in E$."
+    goal: "Find the number of maps $c$ with $c(e) \\in L_e$ for every edge $e$ such that $c(e) \\ne c(f)$ for any two distinct edges $e$ and $f$ with a common endpoint."
+  min-cost:
+    kind: optimisation
+    input: "A loopless multigraph $G = (V, E)$, a finite list $L_e \\subseteq \\mathbb{Z}_{\\ge 1}$ of colours for every edge $e \\in E$, and costs $\\mathrm{cost}(e, c) \\in \\{0, \\dots, W\\}$ for every edge $e$ and colour $c \\in L_e$."
+    goal: "Find the minimum total cost $\\sum_{e \\in E} \\mathrm{cost}(e, c(e))$ of a map $c$ with $c(e) \\in L_e$ for every edge $e$ such that $c(e) \\ne c(f)$ for any two distinct edges $e$ and $f$ with a common endpoint, or report that none exists."
+    generalises: [decision]
+default_version: decision
+related:
+  - { problem: edge-coloring, relation: generalisation }
+  - { problem: list-coloring, relation: variant }

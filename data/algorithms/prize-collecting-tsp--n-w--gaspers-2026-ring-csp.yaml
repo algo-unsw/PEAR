@@ -1,0 +1,31 @@
+id: prize-collecting-tsp--n-w--gaspers-2026-ring-csp
+problem: prize-collecting-tsp
+proved_for: directed
+bound:
+  as_stated: 2^{O(n (\log\log n)^{2} / \sqrt{\log n})} W^{O(1)}
+  notation: O
+  parameters:
+  - n
+  - W
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Stated: space $\mathrm{poly}(n, \log W)$ (Theorem 66).'
+  algebraic: true
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+  impractical_constants: No better than brute force on its first $2^{370}$ operations (Serge Gaspers, 22 December 2026).
+  galactic: true
+source:
+  paper: gaspers-2026-ring-csp
+  statements:
+    zenodo-v1:
+      statement: 'Theorem 66 (cycles through a subset): "Longest Cycle, Prize-Collecting TSP and Orienteering on digraphs with $n$ vertices and weights in $\{0, \dots, W\}$ can be solved deterministically in time $2^{O(n(\log\log n)^2/\sqrt{\log n})} \mathrm{poly}(W)$ and space $\mathrm{poly}(n, \log W)$, also for the cycles through a given vertex."'
+  note: Prize-Collecting TSP asks for the least $\mathrm{wt}(H) + \sum_{v \notin V(H)} \mathrm{wt}(v)$ over the cycles $H$. $\mathrm{poly}(W)$ written here as $W^{O(1)}$, with factors polynomial in the input size absorbed in the exponent. The problems are defined on page 53 (a cycle $H$ of a digraph with arc and vertex weights). The Lean development maps thm:subset-cycles (time) to RingCSP.Cont.Y.thm_subset_cycles and its space to RingCSP.ContSp.thm_subset_cycles_space (anc/README.md). Formal statement not yet checked against the canonical definition. Unrefereed preprint, read in release v1.0.
+formal:
+  status: proved
+  prover: lean
+  link: https://github.com/serggasp/ring-csp/blob/56346e4b20824dc51edbec2dba249a2a950bb73d/anc/RingCSP/Cont.lean
+status: valid

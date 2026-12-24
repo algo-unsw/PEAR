@@ -1,0 +1,31 @@
+id: list-edge-coloring--l--gaspers-2026-ring-csp
+problem: list-edge-coloring
+proved_for: counting
+bound:
+  as_stated: 2^{O(l / \sqrt{\log l})}
+  notation: O
+  parameters:
+  - l
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Polynomial space: $\mathrm{poly}(\ell^*)$ registers of polynomially many bits (prop:space, anc/README.md).'
+  algebraic: true
+  fast_matrix_multiplication: false
+  constructive: false
+  quantum: false
+  impractical_constants: No better than brute force on its first $2^{370}$ operations (Serge Gaspers, 22 December 2026).
+  galactic: true
+source:
+  paper: gaspers-2026-ring-csp
+  statements:
+    zenodo-v1:
+      statement: 'Table 4 (tab:further), row "number of list edge colourings, lists $\mathcal L_e$; $\ell^\ast=\sum_e|\mathcal L_e|$": time $2^{O(\ell^\ast/\sqrt{\log\ell^\ast})}$, via Boolean $x_{e,c}$ for $c\in\mathcal L_e$, "exactly one" at every edge and "at most one" at every vertex and colour, Remark 39 and Corollary 38(c).'
+  note: The Lean development maps this row to RingCSP.SpaceLogW3.tabFListEdgeColLogW (anc/README.md). Formal statement not yet checked against the canonical definition. Unrefereed preprint, read in release v1.0.
+formal:
+  status: proved
+  prover: lean
+  link: https://github.com/serggasp/ring-csp/blob/56346e4b20824dc51edbec2dba249a2a950bb73d/anc/RingCSP/SpaceLogW3/LecRow.lean
+  model: 'Non-uniform matrix-product register programs (model B of RingCSP.SpecSpaceLogW3): time counts ring operations of a program that may depend on the graph and lists, with polynomially many registers; reading the count is not charged.'
+status: valid

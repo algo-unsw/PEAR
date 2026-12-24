@@ -1,0 +1,29 @@
+id: list-edge-coloring--m--zamir-2026
+problem: list-edge-coloring
+proved_for: decision
+bound:
+  as_stated: O^*(2^{O(m \log\log m / (\log m)^{1/4})})
+  notation: O*
+  parameters:
+  - m
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Stated: polynomial space (Theorem 1.1).'
+  algebraic: true
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+  impractical_constants: No better than brute force on its first $2^{370}$ operations (Serge Gaspers, 22 December 2026).
+  galactic: true
+source:
+  paper: zamir-2026-edge-coloring
+  statements:
+    hexagon-v1:
+      statement: 'Theorem 1.1: deterministic polynomial-space algorithms for List Edge Coloring and List Total Coloring with running times $O^*(2^{O(m \log\log m/(\log m)^{1/4})})$ and $O^*(2^{O(m \log\log m/(\log m)^{1/6})})$; "In particular, both the chromatic index and the total chromatic number of a graph can be computed in $O^*(2^{o(m)})$ time and polynomial space."'
+      page: 1
+  note: Reduction to bounded-width Set Cover, solved with Theorem 1.1 of Koana, Kumabe and Nederlof (2026), which rests on OpenAI's refutation of ETH; hence tagged galactic. Theorem 1.1 is stated for List Edge Coloring; the record for Edge Coloring is the special case. The Hexagon page labels the text "Primarily AI-generated text". Unrefereed preprint.
+formal:
+  status: informal
+status: valid

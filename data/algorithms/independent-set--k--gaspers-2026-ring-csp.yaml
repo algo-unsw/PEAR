@@ -1,0 +1,32 @@
+id: independent-set--k--gaspers-2026-ring-csp
+problem: independent-set
+proved_for: decision-max-degree-7
+bound:
+  as_stated: 2^{O(k / \sqrt{\log k})} n^{O(1)}
+  notation: O
+  parameters:
+  - k
+  - n
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Polynomial space: $\mathrm{poly}(h)$ registers of polynomially many bits (prop:space, anc/README.md).'
+  algebraic: true
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+  impractical_constants: No better than brute force on its first $2^{370}$ operations (Serge Gaspers, 22 December 2026).
+  galactic: true
+source:
+  paper: gaspers-2026-ring-csp
+  statements:
+    zenodo-v1:
+      statement: 'Table 4 (tab:further), row "Independent Set of size at least $h$, Dominating Set of size at most $h$, and the number of dominating sets of each size at most $h$, maximum degree $\Delta$; $h$": time $2^{O(h/\sqrt{\log h})}$, via "we may assume $n\le(\Delta+1)h$, as otherwise a greedy independent set has size $h$ and no dominating set has size at most $h$".'
+  note: The constant in the $O$ depends on $\Delta$, fixed by the version. The factor $n^{O(1)}$ (reading the graph, the greedy step) is added here. Sukruth (2026) is cited in the row for the same bound. The Lean development maps this row to RingCSP.SpaceLogW3.tabFIndSetDegLogW (anc/README.md). Formal statement not yet checked against the canonical definition. Unrefereed preprint, read in release v1.0.
+formal:
+  status: proved
+  prover: lean
+  link: https://github.com/serggasp/ring-csp/blob/56346e4b20824dc51edbec2dba249a2a950bb73d/anc/RingCSP/SpaceLogW3/ISDeg.lean
+  model: 'Non-uniform register programs (model B of RingCSP.SpecSpaceLogW3): time counts ring operations of a program that may depend on the graph, with polynomially many registers; reading the coefficients and the greedy step are not charged.'
+status: valid

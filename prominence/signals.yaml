@@ -1,6 +1,6 @@
 # Prominence signals, fetched by `python -m pear prominence fetch` (src/pear/prominence.py).
 # Generated: edit prominence/queries.yaml instead, then refetch.
-as_of: '2026-12-23'
+as_of: '2026-12-24'
 problems:
   3-coloring:
     phrases:
@@ -2405,16 +2405,47 @@ problems:
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 13
+  list-edge-coloring:
+    phrases:
+    - List Edge Coloring
+    - List Edge Colouring
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 96
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 6
+  prize-collecting-tsp:
+    phrases:
+    - prize-collecting traveling salesman
+    - prize-collecting travelling salesman
+    - prize collecting TSP
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 115
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: 0
+    wikipedia_mentions: null
+    stackexchange_questions: 1
 errors:
-- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Maximum+satisfiability+problem&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
-- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Max+3-SAT&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
-- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Max+3-sat&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
-- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Max+3-SAT+problem&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
-- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Max+3-sat+problem&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
+- 429 https://en.wikipedia.org/w/api.php?action=query&titles=List+Edge+Coloring&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
+- 429 https://en.wikipedia.org/w/api.php?action=query&titles=List+edge+coloring&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
+- 429 https://en.wikipedia.org/w/api.php?action=query&titles=List+Edge+Coloring+problem&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
+- 429 https://en.wikipedia.org/w/api.php?action=query&titles=List+edge+coloring+problem&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
+- 429 https://en.wikipedia.org/w/api.php?action=query&titles=List+Edge+Colouring&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
 - skipped en.wikipedia.org after 5 failures in a row
-- 'TimeoutError: The read operation timed out https://openlibrary.org/search/inside.json?q=%22Max-3-SAT%22'
-- 'URLError: <urlopen error [Errno 104] Connection reset by peer> https://openlibrary.org/search/inside.json?q=%22MAX+3-SAT%22'
-- 'TimeoutError: The read operation timed out https://openlibrary.org/search/inside.json?q=%22Max+3-SAT%22'
-- 429 https://www.googleapis.com/books/v1/volumes?q=%22Max-3-SAT%22&maxResults=1
-- 429 https://www.googleapis.com/books/v1/volumes?q=%22MAX+3-SAT%22&maxResults=1
-- 429 https://www.googleapis.com/books/v1/volumes?q=%22Max+3-SAT%22&maxResults=1
+- 'TimeoutError: The read operation timed out https://openlibrary.org/search/inside.json?q=%22List+Edge+Coloring%22'
+- 'URLError: <urlopen error [Errno 104] Connection reset by peer> https://openlibrary.org/search/inside.json?q=%22List+Edge+Colouring%22'
+- 429 https://www.googleapis.com/books/v1/volumes?q=%22List+Edge+Coloring%22&maxResults=1
+- 429 https://www.googleapis.com/books/v1/volumes?q=%22List+Edge+Colouring%22&maxResults=1
+- 'TimeoutError: The read operation timed out https://openlibrary.org/search/inside.json?q=%22prize-collecting+traveling+salesman%22'
+- 'TimeoutError: The read operation timed out https://openlibrary.org/search/inside.json?q=%22prize-collecting+travelling+salesman%22'
+- 'URLError: <urlopen error [Errno 104] Connection reset by peer> https://openlibrary.org/search/inside.json?q=%22prize+collecting+TSP%22'
+- skipped openlibrary.org after 5 failures in a row
+- 429 https://www.googleapis.com/books/v1/volumes?q=%22prize-collecting+traveling+salesman%22&maxResults=1
+- 429 https://www.googleapis.com/books/v1/volumes?q=%22prize-collecting+travelling+salesman%22&maxResults=1
+- 429 https://www.googleapis.com/books/v1/volumes?q=%22prize+collecting+TSP%22&maxResults=1
+- skipped www.googleapis.com after 5 failures in a row

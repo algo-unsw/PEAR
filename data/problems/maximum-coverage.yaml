@@ -14,6 +14,7 @@ objects:
 parameters:
   k: { meaning: "the number $k$ of sets allowed in the input (the committee size)" }
   t: { meaning: "the coverage: the integer $t$ in the input (decision, search), or the maximum number of elements covered by $k$ sets (optimisation)" }
+  W: { meaning: "the largest element weight (version weighted-max-set-size-3)", poly_bounded: false }
 constraints:
   - { constraint: "k \\le m", because: "Every instance with $k \\ge m$ is solved by taking all sets, in polynomial time." }
   - { constraint: "t \\le n", because: "At most $n$ elements can be covered; an instance with $t > n$ is a no-instance." }
@@ -30,6 +31,11 @@ versions:
     kind: search
     input: "A finite universe $U$, a family $\\mathcal{F}$ of subsets of $U$, and integers $k$ and $t$."
     goal: "Find a subfamily $S \\subseteq \\mathcal{F}$ with $|S| \\le k$ such that at least $t$ elements of $U$ are in some set of $S$, or report that none exists."
+  weighted-max-set-size-3:
+    kind: optimisation
+    input: "A finite universe $U$ with element weights $w \\colon U \\to \\mathbb{Z}_{\\ge 0}$, a family $\\mathcal{F}$ of subsets of $U$ each of size at most 3, and an integer $k$."
+    goal: "Find the maximum total weight of the elements of $U$ that are in some set of a subfamily $S \\subseteq \\mathcal{F}$ with $|S| \\le k$."
+    weights: nonnegative-integers
 default_version: decision
 shared_bounds:
   - versions: [decision, optimisation, search]

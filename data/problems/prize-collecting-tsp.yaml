@@ -1,0 +1,27 @@
+id: prize-collecting-tsp
+name: Prize-Collecting Travelling Salesperson
+aliases: [Prize-Collecting TSP, PCTSP, Prize-Collecting Travelling Salesman]
+category: networks
+complexity:
+  class: NP-hard
+  source:
+    folklore: true
+    note: "Directed Hamiltonian Cycle is the special case with every arc weight $0$ and every penalty $1$: the optimum is $0$ exactly when $G$ has a Hamiltonian cycle."
+objects:
+  n: number of vertices
+  m: number of arcs
+  N: total encoding length of the input
+parameters:
+  W: { meaning: "the largest arc weight or vertex penalty", poly_bounded: false }
+constraints:
+  - { constraint: "m \\le n(n - 1)", because: "A simple directed graph has at most $n(n-1)$ arcs." }
+versions:
+  directed:
+    kind: optimisation
+    input: "A directed graph $G = (V, A)$ with arc weights $w \\colon A \\to \\mathbb{Z}_{\\ge 0}$ and vertex penalties $p \\colon V \\to \\mathbb{Z}_{\\ge 0}$."
+    goal: "Find the minimum of $\\sum_{a \\in A(H)} w(a) + \\sum_{v \\in V \\setminus V(H)} p(v)$ over the directed cycles $H$ of $G$, or report that $G$ has no directed cycle."
+    weights: nonnegative-integers
+default_version: directed
+related:
+  - { problem: travelling-salesperson, relation: variant }
+  - { problem: orienteering, relation: variant }
