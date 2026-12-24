@@ -1,0 +1,10 @@
+id: alferov-bliznets-2021
+title: "New Length Dependent Algorithm for Maximum Satisfiability Problem"
+authors: [Vasily Alferov, Ivan Bliznets]
+versions:
+  aaai:
+    kind: conference
+    venue: "Proceedings of the AAAI Conference on Artificial Intelligence 35(5) (AAAI 2021), pp. 3634–3641"
+    year: 2021
+    doi: "10.1609/aaai.v35i5.16479"
+    open_access: true

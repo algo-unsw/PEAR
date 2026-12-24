@@ -1,0 +1,23 @@
+id: sat--n-m--schuler-2005
+problem: sat
+proved_for: search
+bound:
+  as_stated: "O^*(2^{n (1 - 1/(1 + \\log m))})"
+  notation: O*
+  parameters: [n, m]
+properties:
+  randomized: { error: one-sided }
+  space:
+    class: polynomial
+    note: "Each trial truncates clauses to $1 + \\log m$ literals and runs the PPZ algorithm, in polynomial time and space."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: schuler-2005
+  statements:
+    journal: { statement: "Theorem 2", page: 42 }
+  note: "Theorem 2: a randomised polynomial-time algorithm \"outputs a satisfying assignment with probability at least $2^{-n(1-1/(1+\\log m))}$\"; repeating it $O^*(2^{n(1-1/(1+\\log m))})$ times gives the bound (abstract: expected run time $O(p(n) \\cdot 2^{n(1-1/(1+c \\log n))})$ when $m \\le n^c$). Never reports a wrong assignment. Read in the J. Algorithms version."
+formal: { status: informal }
+status: valid

@@ -1,0 +1,23 @@
+id: closest-string--d--gramm-niedermeier-rossmanith-2003
+problem: closest-string
+proved_for: decision
+bound:
+  as_stated: "O(m n + m d \\cdot d^{d})"
+  notation: O
+  parameters: [d, m, n]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: "Not stated; educated guess: polynomial. A kernel of $O(md)$ columns followed by a bounded search tree of depth $d$; no tables beyond a distance table of size $m$."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: gramm-niedermeier-rossmanith-2003
+  statements:
+    journal: { statement: "Theorem 1", page: 29 }
+  note: "Theorem 1: Algorithm D \"determines in $O(kL + kd \\cdot d^d)$ time whether there is a string $s$ with $\\max_{i} d_H(s, s_i) \\le d$ and it computes such an $s$ if one exists\" ($k$ strings of length $L$: $m$ and $n$ here). The search tree has at most $(d+1)^d$ leaves. Works for any alphabet. Read in the Algorithmica version; the ISAAC 2001 version not read."
+formal: { status: informal }
+status: valid
