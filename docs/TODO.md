@@ -65,6 +65,14 @@ Serge, 22 December 2026: "ok, add these, find other papers and parameters that h
 - **Not found with an explicit bound or a readable copy**: #2-SAT by $n$ (Wahlström, IWPEC 2008; Fürer and Kasiviswanathan, ECCC TR05-033 behind a bot check), Mixed Chinese Postman by arcs and Test Cover by $k$ (only $f(k)$ stated), Closest String by $d$ before Fischer and Habib (Gramm et al.; Ma and Sun).
 - **Corrections to the suggestions doc**: Geodetic Set is $2^{O(fes^2)}$ (not $2^{O(fes)}$) and Length-Bounded Cut is $(L^{tw^2})^2 2^{tw^2} n$ (not $(L^{tw})^2 2^{tw} n$), both read in the PDFs.
 
+### New problems, batch of 24 December 2026
+
+Serge, 24 December 2026: "do an extensive search to add approx. 50 more problems to pear". 47 problems added (PR #62); their definitions are drafts for Serge's agreement (CLAUDE.md rule 3).
+
+- **Not added**: Weakly Connected Dominating Set and Tropical Connected Set (no readable NP-hardness source; bounds: Gaspers 2026 Theorem 12.4, Chapelle et al. TCS 2017 $O^*(1.5359^n)$, Hajiaghayi–Mittal Corollary 6.7), k-MST, Dominating Tree, Tree Cover and Generalized Minimum Spanning Tree (Hajiaghayi–Mittal; no NP-hardness source read, and their bounds need costs of at most $n^{1-\delta}$ bits), Directed Pathwidth (Kitsunai et al., no open copy), Rectilinear Steiner Tree and Arborescence (Fomin et al., TALG 2020, no open copy), single-machine total tardiness (Garraffa et al., TCS 2018), Max Min Vertex Cover (Boria et al.), Defensive Alliance (no exact algorithm found), Maximum Induced $d$-Degenerate Subgraph (Pilipczuk and Pilipczuk: $(2-\varepsilon_d)^n$ with no explicit $\varepsilon_d$), Rank-Width (Oum, IPL 2009, no open copy).
+- **Galactic bounds not entered**: Hajiaghayi–Mittal's $\tau_{ct}$ bounds for Node-Weighted Steiner Tree and Maximum-Weight Connected Subgraph hold only for costs of at most $n^{1-\delta}$ bits; PEAR's weighted versions allow any costs.
+- **Secondary NP-hardness citations**: Upward Planarity (Garg and Tamassia), Co-Path Set, Perfect Matching Cut, Kidney Exchange, Strong Triadic Closure and others cite the original through the paper read; the originals were not opened (see each complexity note).
+
 ### Papers to read (Serge, 26 November 2026)
 
 Preprints flagged by Serge, read in arXiv v1 on 30 November 2026. Four were entered on 1 December 2026 after Serge agreed the definitions (Directed Multiway Cut; Closest and Shortest Vector Problem; Euclidean $k$-Means, with Tan's small-dimension result under the condition $d = (\log n)^{o(1)}$; #Linear Extensions and Jump Number, posets given as a graph). Still open:

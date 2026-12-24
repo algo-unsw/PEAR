@@ -2430,22 +2430,551 @@ problems:
     wikipedia_pageviews: 0
     wikipedia_mentions: null
     stackexchange_questions: 1
+  binary-r-means:
+    phrases:
+    - Binary r-Means
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 0
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  bipartite-permutation-vertex-deletion:
+    phrases:
+    - Bipartite Permutation Vertex Deletion
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 3
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  block-graph-vertex-deletion:
+    phrases:
+    - Block Graph Vertex Deletion
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 1
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  cactus-vertex-deletion:
+    phrases:
+    - Cactus Vertex Deletion
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 3
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  capacitated-vertex-cover:
+    phrases:
+    - Capacitated Vertex Cover
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 40
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  chain-editing:
+    phrases:
+    - Chain Editing
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 125
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  channel-assignment:
+    phrases:
+    - Channel Assignment
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 5990
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  chordal-editing:
+    phrases:
+    - Chordal Editing
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 6
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  co-path-set:
+    phrases:
+    - Co-Path Set
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 13
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  connected-r-dominating-set:
+    phrases:
+    - Connected r-Dominating Set
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 9
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 1
+  d-cut:
+    phrases:
+    - d-cut problem
+    - bounded degree cut
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 9
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: 0
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  detour:
+    phrases:
+    - detour problem
+    - longest detour
+    - exact detour
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 100
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: 0
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  directed-subset-feedback-vertex-set:
+    phrases:
+    - Directed Subset Feedback Vertex Set
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 11
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  distance-hereditary-vertex-deletion:
+    phrases:
+    - Distance-Hereditary Vertex Deletion
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 5
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  euclidean-tsp:
+    phrases:
+    - Euclidean Travelling Salesperson
+    - Euclidean Traveling Salesperson
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 38
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  even-cycle-transversal:
+    phrases:
+    - Even Cycle Transversal
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 12
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  feedback-vertex-set-in-bipartite-tournaments:
+    phrases:
+    - Feedback Vertex Set in Bipartite Tournaments
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 3
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  fractional-hypertree-width:
+    phrases:
+    - Fractional Hypertree Width
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 49
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 3
+  generalized-hypertree-width:
+    phrases:
+    - Generalized Hypertree Width
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 26
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 3
+  graph-square-root:
+    phrases:
+    - Graph Square Root
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 2
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 2
+  independent-feedback-vertex-set:
+    phrases:
+    - Independent Feedback Vertex Set
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 33
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 1
+  k-center:
+    phrases:
+    - k-center problem
+    - graph k-center
+    - metric k-center
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 405
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 26
+  k-in-a-path:
+    phrases:
+    - k-in-a-Path
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 7
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  kidney-exchange:
+    phrases:
+    - Kidney Exchange
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 1009
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 1
+  line-distortion:
+    phrases:
+    - minimum distortion line embedding
+    - embedding into the line with minimum distortion
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 0
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: 0
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  linear-forest-vertex-deletion:
+    phrases:
+    - Linear Forest Vertex Deletion
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 0
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  low-boolean-rank-approximation:
+    phrases:
+    - Low Boolean-Rank Approximation
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 0
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  low-gf2-rank-approximation:
+    phrases:
+    - Low GF(2)-Rank Approximation
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 0
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  max-regular-induced-subgraph:
+    phrases:
+    - Maximum r-Regular Induced Subgraph
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 3
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  maximum-weight-connected-subgraph:
+    phrases:
+    - Maximum-Weight Connected Subgraph
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 33
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 6
+  node-weighted-steiner-tree:
+    phrases:
+    - Node-Weighted Steiner Tree
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 82
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 4
+  outerplanar-vertex-deletion:
+    phrases:
+    - Outerplanar Vertex Deletion
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 2
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  perfect-matching-cut:
+    phrases:
+    - Perfect Matching Cut
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 21
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  proper-interval-edge-deletion:
+    phrases:
+    - Proper Interval Edge Deletion
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 1
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  pseudoforest-deletion:
+    phrases:
+    - Pseudoforest Deletion
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 18
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  pumpkin-vertex-deletion:
+    phrases:
+    - Pumpkin Vertex Deletion
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 3
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  scattered-set:
+    phrases:
+    - d-scattered set
+    - distance-d independent set
+    - scattered set problem
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 14
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: 0
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  strong-triadic-closure:
+    phrases:
+    - Strong Triadic Closure
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 36
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 3
+  threshold-editing:
+    phrases:
+    - Threshold Editing
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 24
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  topological-minor-containment:
+    phrases:
+    - Topological Minor Containment
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 4
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  total-coloring:
+    phrases:
+    - Total Coloring
+    - Total Colouring
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 1117
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 14
+  tree-deletion-set:
+    phrases:
+    - Tree Deletion Set
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 5
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  treewidth-deletion:
+    phrases:
+    - treewidth-eta deletion
+    - treewidth modulator
+    - treewidth deletion
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 9
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: 0
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  tutte-polynomial:
+    phrases:
+    - Tutte Polynomial
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 1064
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 74
+  two-disjoint-connected-subgraphs:
+    phrases:
+    - 2-Disjoint Connected Subgraphs
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 10
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 2
+  upper-domination:
+    phrases:
+    - Upper Domination
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 85
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 2
+  upward-planarity:
+    phrases:
+    - Upward Planarity Testing
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 36
+    openlibrary_books: null
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
 errors:
-- 429 https://en.wikipedia.org/w/api.php?action=query&titles=List+Edge+Coloring&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
-- 429 https://en.wikipedia.org/w/api.php?action=query&titles=List+edge+coloring&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
-- 429 https://en.wikipedia.org/w/api.php?action=query&titles=List+Edge+Coloring+problem&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
-- 429 https://en.wikipedia.org/w/api.php?action=query&titles=List+edge+coloring+problem&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
-- 429 https://en.wikipedia.org/w/api.php?action=query&titles=List+Edge+Colouring&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
+- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Binary+r-Means&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
+- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Binary+r-means&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
+- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Binary+r-Means+problem&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
+- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Binary+r-means+problem&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
+- 'URLError: <urlopen error [Errno 104] Connection reset by peer> https://openlibrary.org/search/inside.json?q=%22Binary+r-Means%22'
+- 429 https://www.googleapis.com/books/v1/volumes?q=%22Binary+r-Means%22&maxResults=1
+- 429 https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=%22Binary+r-Means%22&srwhat=text&srinfo=totalhits&srlimit=1&format=json
 - skipped en.wikipedia.org after 5 failures in a row
-- 'TimeoutError: The read operation timed out https://openlibrary.org/search/inside.json?q=%22List+Edge+Coloring%22'
-- 'URLError: <urlopen error [Errno 104] Connection reset by peer> https://openlibrary.org/search/inside.json?q=%22List+Edge+Colouring%22'
-- 429 https://www.googleapis.com/books/v1/volumes?q=%22List+Edge+Coloring%22&maxResults=1
-- 429 https://www.googleapis.com/books/v1/volumes?q=%22List+Edge+Colouring%22&maxResults=1
-- 'TimeoutError: The read operation timed out https://openlibrary.org/search/inside.json?q=%22prize-collecting+traveling+salesman%22'
-- 'TimeoutError: The read operation timed out https://openlibrary.org/search/inside.json?q=%22prize-collecting+travelling+salesman%22'
-- 'URLError: <urlopen error [Errno 104] Connection reset by peer> https://openlibrary.org/search/inside.json?q=%22prize+collecting+TSP%22'
+- 'URLError: <urlopen error [Errno 104] Connection reset by peer> https://openlibrary.org/search/inside.json?q=%22Bipartite+Permutation+Vertex+Deletion%22'
+- 429 https://www.googleapis.com/books/v1/volumes?q=%22Bipartite+Permutation+Vertex+Deletion%22&maxResults=1
+- 'URLError: <urlopen error [Errno 104] Connection reset by peer> https://openlibrary.org/search/inside.json?q=%22Block+Graph+Vertex+Deletion%22'
+- 429 https://www.googleapis.com/books/v1/volumes?q=%22Block+Graph+Vertex+Deletion%22&maxResults=1
+- 'URLError: <urlopen error [Errno 104] Connection reset by peer> https://openlibrary.org/search/inside.json?q=%22Cactus+Vertex+Deletion%22'
+- 429 https://www.googleapis.com/books/v1/volumes?q=%22Cactus+Vertex+Deletion%22&maxResults=1
+- 'TimeoutError: The read operation timed out https://openlibrary.org/search/inside.json?q=%22Capacitated+Vertex+Cover%22'
 - skipped openlibrary.org after 5 failures in a row
-- 429 https://www.googleapis.com/books/v1/volumes?q=%22prize-collecting+traveling+salesman%22&maxResults=1
-- 429 https://www.googleapis.com/books/v1/volumes?q=%22prize-collecting+travelling+salesman%22&maxResults=1
-- 429 https://www.googleapis.com/books/v1/volumes?q=%22prize+collecting+TSP%22&maxResults=1
+- 429 https://www.googleapis.com/books/v1/volumes?q=%22Capacitated+Vertex+Cover%22&maxResults=1
 - skipped www.googleapis.com after 5 failures in a row
