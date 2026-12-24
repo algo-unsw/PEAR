@@ -1,0 +1,16 @@
+id: tsur-2019-pumpkin
+title: Faster Parameterized Algorithm for Pumpkin Vertex Deletion Set
+authors:
+- Dekel Tsur
+versions:
+  arxiv-v1:
+    kind: preprint
+    arxiv: 1901.02491v1
+    year: 2019
+    open_access: true
+  journal:
+    kind: journal
+    venue: Information Processing Letters 147, pp. 74–76
+    year: 2019
+    doi: 10.1016/j.ipl.2019.03.009
+    open_access: false

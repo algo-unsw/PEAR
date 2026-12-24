@@ -1,0 +1,18 @@
+id: fischl-gottlob-pichler-2018
+title: 'General and Fractional Hypertree Decompositions: Hard and Easy Cases'
+authors:
+- Wolfgang Fischl
+- Georg Gottlob
+- Reinhard Pichler
+versions:
+  arxiv-v11:
+    kind: preprint
+    arxiv: 1611.01090v11
+    year: 2019
+    open_access: true
+  pods:
+    kind: conference
+    venue: Proceedings of the 37th ACM SIGMOD-SIGACT-SIGAI Symposium on Principles of Database Systems (PODS 2018), pp. 17–32
+    year: 2018
+    doi: 10.1145/3196959.3196962
+    open_access: false

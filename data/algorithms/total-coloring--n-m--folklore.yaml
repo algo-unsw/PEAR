@@ -1,0 +1,24 @@
+id: total-coloring--n-m--folklore
+problem: total-coloring
+proved_for: optimisation
+bound:
+  as_stated: O^*(2^{n + m})
+  notation: O*
+  parameters:
+  - n
+  - m
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: Inclusion–exclusion over the subsets of the $n + m$ vertices of the total graph (the polynomial-space variant takes longer).
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  folklore: true
+  note: A total colouring of $G$ is a proper vertex colouring of its total graph, which has $n + m$ vertices; its chromatic number is computed in $O^*(2^{n+m})$ time by the algorithm of Björklund, Husfeldt and Koivisto (2009).
+formal:
+  status: informal
+status: valid

@@ -1,0 +1,23 @@
+id: pumpkin-vertex-deletion--n--folklore
+problem: pumpkin-vertex-deletion
+proved_for: optimisation
+bound:
+  as_stated: O^*(2^{n})
+  notation: O*
+  parameters:
+  - n
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: Enumerates the sets $S \subseteq V$ one at a time.
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  folklore: true
+  note: 'Brute force: try every set $S \subseteq V$ and test in polynomial time whether $G - S$ is a pumpkin (try every pair $s$, $t$).'
+formal:
+  status: informal
+status: valid
