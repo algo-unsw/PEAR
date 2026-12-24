@@ -1,0 +1,21 @@
+id: metric-dimension--kd--gutin-ramanujan-reidl-wahlstrom-2020-rand
+problem: metric-dimension
+proved_for: decision
+bound:
+  as_stated: 'O^*(4^{kd})'
+  notation: O*
+  parameters: [kd]
+properties:
+  randomized: true
+  space: { class: polynomial, note: "Not stated; educated guess. Each round tests one partition in polynomial time; no tables are stored." }
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: false
+  quantum: false
+source:
+  paper: gutin-ramanujan-reidl-wahlstrom-2020
+  statements:
+    arxiv-v1: { statement: "Theorem 2", page: 6 }
+  note: 'Proof of Theorem 2: repeating $N = 4^k$ uniformly random partitions $V = R \cup B$ gives constant success probability, so "the running time of the randomized algorithm is $O^*(4^k)$". Read in arXiv v1.'
+formal: { status: informal }
+status: valid

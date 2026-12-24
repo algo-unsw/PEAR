@@ -1,0 +1,21 @@
+id: metric-dimension--kd--gutin-ramanujan-reidl-wahlstrom-2020
+problem: metric-dimension
+proved_for: decision
+bound:
+  as_stated: 'O^*(4^{kd + o(kd)})'
+  notation: O*
+  parameters: [kd]
+properties:
+  randomized: false
+  space: { class: polynomial, note: "Not stated; educated guess. Each round tests one partition in polynomial time; no tables are stored." }
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: false
+  quantum: false
+source:
+  paper: gutin-ramanujan-reidl-wahlstrom-2020
+  statements:
+    arxiv-v1: { statement: "Theorem 2", page: 6 }
+  note: 'Theorem 2: Saving Landmarks (is $md(G) \le n - k$?) "can be solved in time $O^*(4^{k+o(k)})$". The proof gives a randomized $O^*(4^k)$ algorithm (random partition into $R \cup B$) and derandomizes it with $(n,k)$-universal sets, which adds $o(k)$ to the exponent. Read in arXiv v1.'
+formal: { status: informal }
+status: valid

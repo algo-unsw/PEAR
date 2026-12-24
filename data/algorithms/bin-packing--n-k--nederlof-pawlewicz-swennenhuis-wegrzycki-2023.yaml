@@ -1,0 +1,21 @@
+id: bin-packing--n-k--nederlof-pawlewicz-swennenhuis-wegrzycki-2023
+problem: bin-packing
+proved_for: decision
+bound:
+  as_stated: 'O(2^{(1 - \varepsilon_{k}) n})'
+  notation: O
+  parameters: [n, k]
+properties:
+  randomized: true
+  space: { class: exponential, note: "Not stated; educated guess: exponential. The algorithm extends the inclusion–exclusion and fast zeta/Möbius transform method of Björklund, Husfeldt and Koivisto (Theorem 2.4 is the fast zeta transform over all subsets)." }
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: false
+  quantum: false
+source:
+  paper: nederlof-pawlewicz-swennenhuis-wegrzycki-2023
+  statements:
+    arxiv-v4: { statement: "Theorem 1.1 (Main Theorem)", page: 2 }
+  note: 'Theorem 1.1: "For every $m \in \mathbb{N}$ there is a constant $\sigma_m > 0$ such that every Bin Packing instance with $m$ bins can be solved in $O(2^{(1-\sigma_m)n})$ time with high probability." The theorem allows different capacities $c_1, \dots, c_m$, so it covers equal capacities; $m$ is PEAR''s $k$ and $\sigma_m$ is written $\varepsilon_k$. Read in arXiv v4.'
+formal: { status: informal }
+status: valid
