@@ -1,0 +1,21 @@
+id: dehne-fellows-langston-rosamond-stevens-2007
+title: An $O(2^{O(k)} n^3)$ FPT Algorithm for the Undirected Feedback Vertex Set Problem
+authors:
+- Frank Dehne
+- Michael Fellows
+- Michael Langston
+- Frances Rosamond
+- Kim Stevens
+versions:
+  cocoon:
+    kind: conference
+    venue: 11th International Computing and Combinatorics Conference (COCOON 2005), LNCS, pp. 859–869
+    year: 2005
+    doi: 10.1007/11533719_87
+    open_access: false
+  journal:
+    kind: journal
+    venue: Theory of Computing Systems 41(3), pp. 479–492
+    year: 2007
+    doi: 10.1007/s00224-007-1345-z
+    open_access: false

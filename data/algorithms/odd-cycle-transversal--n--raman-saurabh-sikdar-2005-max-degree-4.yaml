@@ -1,0 +1,25 @@
+id: odd-cycle-transversal--n--raman-saurabh-sikdar-2005-max-degree-4
+problem: odd-cycle-transversal
+proved_for: optimisation-max-degree-4
+bound:
+  as_stated: O^*(1.945^{n})
+  notation: O*
+  parameters:
+  - n
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: Polynomial space, as stated.
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: raman-saurabh-sikdar-2005
+  statements:
+    ictcs:
+      statement: 'Theorem 3: "Let $G = (V, E)$ be an undirected graph with maximum degree 4 ... Then the Vertex Bipartization problem on G can be solved exactly using polynomial space and in time $O^*(1.945^n)$."'
+formal:
+  status: informal
+status: valid

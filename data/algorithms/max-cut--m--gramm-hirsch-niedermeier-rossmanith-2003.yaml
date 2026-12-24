@@ -1,0 +1,28 @@
+id: max-cut--m--gramm-hirsch-niedermeier-rossmanith-2003
+problem: max-cut
+proved_for: optimisation
+bound:
+  as_stated: N^{O(1)} 2^{m/3}
+  notation: O
+  parameters:
+  - m
+  - N
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated; polynomial: a branching algorithm for MAX-2-SAT with no memoization.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: gramm-hirsch-niedermeier-rossmanith-2003
+  statements:
+    journal:
+      statement: 'Corollary 16: "Given a graph G having n vertices and edges of total weight M, we can solve (weighted) MAX-CUT in time $\mathrm{poly}(|G|) \cdot 2^{M/3}$, where $|G|$ is the length of representation of the input."'
+      page: 152
+  note: Stated in the total edge weight $M$, which is $m$ for unweighted graphs. The same corollary gives $\mathrm{poly}(|G|) \cdot 2^{n/2}$ and $2^{2n/3}$ for unweighted graphs of maximum degree three and four.
+formal:
+  status: informal
+status: valid

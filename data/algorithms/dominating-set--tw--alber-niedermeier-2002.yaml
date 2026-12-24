@@ -1,0 +1,23 @@
+id: dominating-set--tw--alber-niedermeier-2002
+problem: dominating-set
+proved_for: optimisation
+bound:
+  as_stated: "O(4^{tw} n)"
+  notation: O
+  parameters: [tw, n]
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: "Dynamic programming over a tree decomposition with tables of size $4^{tw}$ per bag."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: alber-niedermeier-2002
+  statements:
+    latin: { statement: "Theorem 3.1", page: 616 }
+  note: "Theorem 3.1: given a tree decomposition of width $k$ with $n$ nodes, minimum dominating set can be solved in time $O(4^k n)$ (the paper writes $k$ for the width, $tw$ here). Assumes the tree decomposition is given; $n$ counts its nodes, which can be taken $O(|V|)$. Improves $O(9^k n)$ of Telle and Proskurowski. Read in the LATIN 2002 version."
+formal: { status: informal }
+status: valid

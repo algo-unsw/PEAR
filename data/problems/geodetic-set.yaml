@@ -16,8 +16,10 @@ objects:
 parameters:
   k: { meaning: "the solution size: the integer $k$ in the input (decision), or the geodetic number of $G$ (optimisation)" }
   fes: { shared: feedback-edge-set-number }
+  vc: { shared: vertex-cover-number }
 constraints:
   - { constraint: "k \\le n", because: "$V$ itself is a geodetic set." }
+  - { constraint: "vc \\le n", because: "The whole vertex set is a vertex cover." }
   - { constraint: "fes \\le m", because: "A feedback edge set is a set of edges." }
   - { constraint: "m \\le n(n - 1)/2", because: "A simple graph has at most $n(n-1)/2$ edges." }
 versions:

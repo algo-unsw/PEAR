@@ -1,0 +1,17 @@
+id: telle-villanger-2013
+title: Connecting Terminals and 2-Disjoint Connected Subgraphs
+authors:
+- Jan Arne Telle
+- Yngve Villanger
+versions:
+  arxiv-v1:
+    kind: preprint
+    arxiv: 1301.2506v1
+    year: 2013
+    open_access: true
+  wg:
+    kind: conference
+    venue: Graph-Theoretic Concepts in Computer Science (WG 2013), LNCS, pp. 418–428
+    year: 2013
+    doi: 10.1007/978-3-642-45043-3_36
+    open_access: false

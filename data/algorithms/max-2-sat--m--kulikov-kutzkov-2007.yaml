@@ -1,0 +1,23 @@
+id: max-2-sat--m--kulikov-kutzkov-2007
+problem: max-2-sat
+proved_for: optimisation
+bound:
+  as_stated: "O^*(2^{m/5.88})"
+  notation: O*
+  parameters: [m]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: "Stated (Section 1): \"Both algorithms use only polynomial space.\""
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: kulikov-kutzkov-2007
+  statements:
+    csr: { statement: "Section 4 (abstract: \"MAX-2-SAT can be solved in time $2^{m/5.88}$\")", page: 200 }
+  note: "Abstract: \"We also prove that MAX-2-SAT can be solved in time $2^{m/5.88}$, where $m$ is the number of clauses (this improves the bound $2^{m/5.769}$ proved independently by Kneis et al. and by Scott and Sorkin).\" Section 4 extends the Kojevnikov–Kulikov splitting algorithm with clause learning; the time is stated up to polynomial factors (splitting number $\\tau(5.88, 5.88)$ per clause). Read in the CSR 2007 version."
+formal: { status: informal }
+status: valid

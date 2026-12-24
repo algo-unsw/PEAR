@@ -1,0 +1,43 @@
+id: line-distortion
+name: Minimum Distortion Line Embedding
+aliases:
+- Line Distortion
+- Low-Distortion Embedding into the Line
+- Graph Metric Embedding into the Line
+category: graphs
+complexity:
+  class: NP-complete
+  source:
+    paper: fellows-fomin-lokshtanov-et-al-2008
+    statements:
+      arxiv-v1:
+        statement: Theorem 1.2
+    note: 'Theorem 1.2 (arXiv version 1): deciding whether a weighted graph metric with maximum weight $W < |V(G)|$ embeds into the line with distortion at most $d$ "is NP-Complete for every fixed rational $d \ge 2$". TODO(verify): NP-hardness of the unweighted version (Bădoiu et al.) not read.'
+objects:
+  n: number of vertices
+  m: number of edges
+  N: total encoding length of the input
+parameters:
+  d:
+    meaning: 'the distortion: the integer $d$ in the input'
+  W:
+    meaning: the largest edge weight (weighted version)
+    poly_bounded: false
+constraints:
+- constraint: m \le n(n - 1)/2
+  because: A simple graph has at most $n(n-1)/2$ edges.
+versions:
+  decision:
+    kind: decision
+    input: A connected graph $G = (V, E)$ and an integer $d \ge 1$.
+    question: Is there a map $f \colon V \to \mathbb{R}$ with $d_G(u, v) \le |f(u) - f(v)| \le d \cdot d_G(u, v)$ for all $u, v \in V$?
+  weighted:
+    kind: decision
+    input: A connected graph $G = (V, E)$ with edge weights $w \colon E \to \mathbb{Z}_{\ge 1}$ and an integer $d \ge 1$.
+    question: Is there a map $f \colon V \to \mathbb{R}$ with $d_G(u, v) \le |f(u) - f(v)| \le d \cdot d_G(u, v)$ for all $u, v \in V$, where $d_G$ is the weighted shortest-path distance?
+    generalises:
+    - decision
+default_version: decision
+related:
+- problem: bandwidth
+  relation: variant

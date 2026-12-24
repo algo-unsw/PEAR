@@ -1,0 +1,27 @@
+id: dominating-set--n--grandoni-2006-polyspace
+problem: dominating-set
+proved_for: optimisation
+bound:
+  as_stated: O(1.9053^{n})
+  notation: O
+  parameters:
+  - n
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Stated: Section 2 is titled "A polynomial-space algorithm".'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: grandoni-2006-dominating-set
+  statements:
+    journal:
+      statement: 'Corollary 1: "There is an algorithm which solves minimum dominating set in $O(1.9053^n)$ time, where n is the number of nodes in the graph."'
+      page: 212
+  note: Via the reduction to Minimum Set Cover of dimension $2n$ and Theorem 1 ($O(1.3803^k)$).
+formal:
+  status: informal
+status: valid

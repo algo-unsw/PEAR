@@ -1,0 +1,24 @@
+id: 3-sat--n--brueggemann-kern-2004
+problem: 3-sat
+proved_for: search
+bound:
+  as_stated: O^*(1.473^{n})
+  notation: O*
+  parameters: [n]
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Not stated; educated guess: exponential. It improves the search-ball pruning of Dantsin et al. and keeps their covering code, which Dantsin et al. build greedily and store (their polynomial-space variant costs $+\delta$ in the base). The search inside each ball is a branching procedure; no other memoization or dynamic programming found.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: brueggemann-kern-2004
+  statements:
+    journal:
+      statement: 'Abstract: "We slightly improve the pruning technique presented in Dantsin et al. ... to obtain an $O^*(1.473^n)$ deterministic algorithm for 3-SAT." Section 2: "replacing ... from Theorem 1, we obtain for $\rho \approx 0.264$ an exact algorithm that runs in $O^*(1.473^n)$."'
+      page: 307
+formal: { status: informal }
+status: valid

@@ -1,0 +1,29 @@
+id: shortest-vector-problem--n--gao-2026-linf
+problem: shortest-vector-problem
+proved_for: decision-linf
+bound:
+  as_stated: O^*(3^{n})
+  notation: O*
+  parameters:
+  - n
+properties:
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+  randomized:
+    error: two-sided
+  space:
+    class: exponential
+    bound: O^*(3^{n})
+    note: 'Stated: $\widetilde{O}(3^n)$ space (Theorem 1.1).'
+source:
+  paper: gao-2026-linf-svp
+  statements:
+    arxiv-v2:
+      statement: 'Theorem 1.1 (Main theorem): a classical randomized algorithm that, given a nonsingular rational basis of a full-rank lattice $L \subset \mathbb{R}^n$, "always returns a nonzero vector of $L$, which is shortest in the infinity norm with probability at least 2/3. Every execution uses $T = \widetilde{O}(3^n)$ and $S = \widetilde{O}(3^n)$."'
+      page: 2
+  note: $\widetilde{O}$ is stored as $O^*$ (polynomial factors in the input length; not checked whether the papers tilde hides only these). Improves the $2^{2.443n+o(n)}$ of Mukhopadhyay. The author reports Lean 4 verification of Theorems 1.1 and 1.2 for fixed programs (Section 1); not checked against our definition. Unrefereed preprint, read in arXiv v2 (28 November 2026).
+formal:
+  status: informal
+status: valid

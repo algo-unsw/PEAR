@@ -1,0 +1,11 @@
+id: el-kebir-klau-2014-mwcs
+title: Solving the Maximum-Weight Connected Subgraph Problem to Optimality
+authors:
+- Mohammed El-Kebir
+- Gunnar W. Klau
+versions:
+  arxiv-v2:
+    kind: preprint
+    arxiv: 1409.5308v2
+    year: 2014
+    open_access: true

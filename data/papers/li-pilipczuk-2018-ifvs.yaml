@@ -1,0 +1,23 @@
+id: li-pilipczuk-2018-ifvs
+title: An Improved FPT Algorithm for Independent Feedback Vertex Set
+authors:
+- Shaohua Li
+- Marcin Pilipczuk
+versions:
+  arxiv-v2:
+    kind: preprint
+    arxiv: 1803.00937v2
+    year: 2020
+    open_access: true
+  wg:
+    kind: conference
+    venue: Graph-Theoretic Concepts in Computer Science (WG 2018), LNCS, pp. 344–355
+    year: 2018
+    doi: 10.1007/978-3-030-00256-5_28
+    open_access: false
+  journal:
+    kind: journal
+    venue: Theory of Computing Systems 64(8), pp. 1317–1330
+    year: 2020
+    doi: 10.1007/s00224-020-09973-w
+    open_access: false

@@ -1,0 +1,26 @@
+id: graph-square-root--m--cochefert-et-al-2016
+problem: graph-square-root
+proved_for: maximum
+bound:
+  as_stated: O^*(3^{m/3})
+  notation: O*
+  parameters:
+  - m
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated; educated guess: polynomial. Enumerates maximal independent sets with polynomial delay (Tsukiyama et al.).'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: cochefert-et-al-2016-square-roots
+  statements:
+    arxiv-v1:
+      statement: 'Proposition 2: "Maximum Square Root can be solved in time $O^*(3^{m/3})$ on graphs with $m$ vertices." The proof works with a graph $G$ with $n$ vertices and $m$ edges and enumerates the maximal independent sets of the $m$-vertex graph $P(G)$ whose vertices are the edges of $G$.'
+  note: The statement says "$m$ vertices"; the proof shows $m$ is the number of edges of $G$. It also finds a square root with the maximum number of edges.
+formal:
+  status: informal
+status: valid

@@ -1,0 +1,15 @@
+id: lokshtanov-ramanujan-saurabh-2017-node-ulc
+title: "A Linear Time Parameterized Algorithm for Node Unique Label Cover"
+authors: [Daniel Lokshtanov, M. S. Ramanujan, Saket Saurabh]
+versions:
+  arxiv-v1:
+    kind: preprint
+    arxiv: "1604.08764v1"
+    year: 2016
+    open_access: true
+  esa:
+    kind: conference
+    venue: "25th Annual European Symposium on Algorithms (ESA 2017), LIPIcs 87, pp. 57:1–57:15"
+    year: 2017
+    doi: "10.4230/LIPIcs.ESA.2017.57"
+    open_access: true

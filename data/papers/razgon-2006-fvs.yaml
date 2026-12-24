@@ -1,0 +1,10 @@
+id: razgon-2006-fvs
+title: Exact Computation of Maximum Induced Forest
+authors: [Igor Razgon]
+versions:
+  swat:
+    kind: conference
+    venue: "10th Scandinavian Workshop on Algorithm Theory (SWAT 2006), LNCS 4059, pp. 160–171"
+    year: 2006
+    doi: "10.1007/11785293_17"
+    open_access: false

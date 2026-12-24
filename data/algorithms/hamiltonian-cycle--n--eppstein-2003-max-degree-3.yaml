@@ -1,0 +1,27 @@
+id: hamiltonian-cycle--n--eppstein-2003-max-degree-3
+problem: hamiltonian-cycle
+proved_for: search-max-degree-3
+bound:
+  as_stated: O(2^{n/3})
+  notation: O
+  parameters:
+  - n
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Stated: linear space (abstract).'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: eppstein-2003-cubic-tsp
+  statements:
+    arxiv-v2:
+      statement: 'Abstract: "We show how to find a Hamiltonian cycle in a graph of degree at most three with n vertices, in time $O(2^{n/3}) \approx 1.260^n$ and linear space." Theorem 2 gives the bound for the forced traveling salesman problem on graphs of degree three.'
+      page: 1
+  note: Backtracking with forced edges; it also solves TSP on graphs of maximum degree 3 in the same time.
+formal:
+  status: informal
+status: valid

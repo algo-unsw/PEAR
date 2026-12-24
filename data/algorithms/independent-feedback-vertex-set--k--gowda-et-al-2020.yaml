@@ -1,0 +1,26 @@
+id: independent-feedback-vertex-set--k--gowda-et-al-2020
+problem: independent-feedback-vertex-set
+proved_for: decision
+bound:
+  as_stated: O^*(2.7^{k})
+  notation: O*
+  parameters:
+  - k
+properties:
+  randomized: true
+  space:
+    class: exponential
+    note: 'Stated: exponential space (Theorem 1.3(3)).'
+  algebraic: true
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: gowda-lonkar-panolan-patel-saurabh-2020
+  statements:
+    arxiv-v1:
+      statement: 'Theorem 1.3, item 3: Independent FVS in "$O^\star(2.7^k)$ time and exponential space" (Monte-Carlo).'
+  note: A corollary of Theorem 1.2 (Cut and Count).
+formal:
+  status: informal
+status: valid

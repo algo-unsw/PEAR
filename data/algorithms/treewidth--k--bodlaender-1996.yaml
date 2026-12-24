@@ -1,0 +1,27 @@
+id: treewidth--k--bodlaender-1996
+problem: treewidth
+proved_for: search
+bound:
+  as_stated: 2^{k^{O(1)}} n
+  notation: O
+  parameters:
+  - k
+  - n
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Not stated; educated guess: exponential in $k$ (linear in $n$). The final step is the dynamic programming of Bodlaender and Kloks over a tree decomposition of width at most $2k + 1$, with tables of characteristics.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: bodlaender-1996
+  statements:
+    stoc:
+      statement: 'Theorem 1.1: "For all $k \in \mathbb{N}$, there exists a linear time algorithm, that tests whether a given graph $G = (V, E)$ has treewidth at most $k$, and if so, outputs a tree-decomposition of G with treewidth at most k." Section 1: the constant factor is "''only'' exponential in a polynomial in k".'
+  note: Read in the STOC 1993 version; the usual form $2^{O(k^3)} n$ is quoted from the SIAM J. Comput. 1996 version (for example by Korhonen and Lokshtanov, see `treewidth--k--korhonen-lokshtanov-2022`), which was not read, so the bound is entered as the STOC version states it. Incomparable with $2^{O(k^2)} n^4$.
+formal:
+  status: informal
+status: valid

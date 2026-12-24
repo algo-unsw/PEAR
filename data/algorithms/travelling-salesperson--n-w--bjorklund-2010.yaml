@@ -1,0 +1,28 @@
+id: travelling-salesperson--n-w--bjorklund-2010
+problem: travelling-salesperson
+proved_for: optimisation
+bound:
+  as_stated: O^*(1.657^{n} W)
+  notation: O*
+  parameters:
+  - n
+  - W
+properties:
+  algebraic: true
+  fast_matrix_multiplication: false
+  quantum: false
+  randomized: true
+  space:
+    class: polynomial
+    note: 'Stated: "the general algorithm can be implemented to use space polynomial in $n$" (abstract; Section 4).'
+  constructive: false
+source:
+  paper: bjorklund-2010
+  statements:
+    arxiv:
+      statement: 'Theorem 3: "There is a Monte Carlo algorithm finding the weight of the lightest TSP tour in a positive integer edge weighted graph on $n$ vertices in $O^*(w 1.657^n)$ time, where $w$ is the sum of all weights, with error probability exponentially small in $n$."'
+      page: 2
+  note: 'Stored with $w \le \binom{n}{2} W$, which the $O^*$ absorbs (site-written step). Finds the optimum weight only (not constructive as stated); a tour follows by self-reducibility at a polynomial cost. Algebraic: determinant sums over fields of characteristic two. Read in the arXiv version; the FOCS 2010 and SIAM J. Comput. versions not read.'
+formal:
+  status: informal
+status: valid

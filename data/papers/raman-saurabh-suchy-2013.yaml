@@ -1,0 +1,14 @@
+id: raman-saurabh-suchy-2013
+title: An FPT Algorithm for Tree Deletion Set
+authors:
+- Venkatesh Raman
+- Saket Saurabh
+- Ondřej Suchý
+versions:
+  journal:
+    kind: journal
+    venue: Journal of Graph Algorithms and Applications 17(6), pp. 615–628
+    year: 2013
+    doi: 10.7155/jgaa.00308
+    url: https://jgaa.info/index.php/jgaa/article/view/paper308
+    open_access: true

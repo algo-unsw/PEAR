@@ -1,0 +1,23 @@
+id: maximum-agreement-forest--k--mestel-chaplick-kelk-meuwese-2026
+problem: maximum-agreement-forest
+proved_for: optimisation
+bound:
+  as_stated: "O^*(2.3391^{k})"
+  notation: O*
+  parameters: [k]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: "Not stated; educated guess: polynomial. A branching algorithm (split-or-decompose) with polynomial work per node; no memoization or dynamic programming tables were found."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: mestel-chaplick-kelk-meuwese-2026
+  statements:
+    arxiv-v2: { statement: "Theorem 17", page: 26 }
+  note: "Theorem 17: \"Algorithm rMAF solves the problem rMAF in time $O^*(2.3391^k)$\", for two rooted binary phylogenetic trees, $k$ the size of the optimum. Improves the $O^*(2.3431^k)$ of Chen, Fan and Wang (JOCO 2015). The same paper gives $O^*(2.846^k)$ for unrooted trees (Theorem 10), which is not a version recorded in PEAR. Page 26 is the PDF page of arXiv v2. Read in arXiv version 2; the JCSS 2026 version not read."
+formal: { status: informal }
+status: valid

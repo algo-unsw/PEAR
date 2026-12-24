@@ -1,0 +1,15 @@
+id: bourgeois-escoffier-paschos-van-rooij-2012
+title: "Fast Algorithms for max independent set"
+authors: [Nicolas Bourgeois, Bruno Escoffier, Vangelis Th. Paschos, Johan M. M. van Rooij]
+versions:
+  conference:
+    kind: conference
+    venue: "12th Scandinavian Symposium and Workshops on Algorithm Theory (SWAT 2010) (as \"A Bottom-Up Method and Fast Algorithms for max independent set\")"
+    year: 2010
+    open_access: false
+  journal:
+    kind: journal
+    venue: "Algorithmica 62(1–2), pp. 382–415"
+    year: 2012
+    doi: "10.1007/s00453-010-9460-7"
+    open_access: false

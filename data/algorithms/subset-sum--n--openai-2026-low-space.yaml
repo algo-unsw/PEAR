@@ -1,0 +1,26 @@
+id: subset-sum--n--openai-2026-low-space
+problem: subset-sum
+proved_for: decision
+bound:
+  as_stated: "O^*(2^{n/2})"
+  notation: O*
+  parameters: [n]
+properties:
+  randomized:
+    error: one-sided
+  space:
+    class: exponential
+    bound: "O^*(2^{0.199 n})"
+    note: 'Stated: at most $A_c (n+b+2)^{15} 2^{0.199n}$ writable words (Theorem 1.1); $O_c(2^{n/5})$ words (Corollary 1.2).'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: false
+  quantum: false
+source:
+  paper: openai-2026-subset-sum-low-space
+  statements:
+    preprint: { statement: 'Theorem 1.1: a single uniform classical randomized algorithm that never answers YES incorrectly and answers each YES instance correctly with probability at least $2/3$; for every fixed positive integer $c$, whenever $n \ge N_c$ and $b \le n^c$, every outcome of its randomness "uses at most $A_c n^{k_c} 2^{n/2}$ operations and $A_c (n + b + 2)^{15} 2^{0.199n}$ writable words."', page: 2 }
+  note: 'Time–space trade-off: same time as Horowitz–Sahni and Schroeppel–Shamir, with less space than Nederlof–Węgrzycki ($2^{0.249999n}$) and Belova–Chukhin–Kulikov–Mihajlin ($2^{0.246n}$). Bit lengths polynomial in $n$. A decision algorithm (abstract). Unrefereed preprint.'
+formal:
+  status: informal
+status: valid

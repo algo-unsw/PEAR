@@ -1,0 +1,17 @@
+id: bodlaender-1996
+title: A linear time algorithm for finding tree-decompositions of small treewidth
+authors:
+- Hans L. Bodlaender
+versions:
+  stoc:
+    kind: conference
+    venue: Proceedings of the 25th Annual ACM Symposium on Theory of Computing (STOC '93), pp. 226–234
+    year: 1993
+    doi: 10.1145/167088.167161
+    open_access: false
+  journal:
+    kind: journal
+    venue: SIAM Journal on Computing 25(6), pp. 1305–1317
+    year: 1996
+    doi: 10.1137/S0097539793251219
+    open_access: false

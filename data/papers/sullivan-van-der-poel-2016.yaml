@@ -1,0 +1,11 @@
+id: sullivan-van-der-poel-2016
+title: A Fast Parameterized Algorithm for Co-Path Set
+authors:
+- Blair D. Sullivan
+- Andrew van der Poel
+versions:
+  arxiv-v3:
+    kind: preprint
+    arxiv: 1603.04376v3
+    year: 2016
+    open_access: true

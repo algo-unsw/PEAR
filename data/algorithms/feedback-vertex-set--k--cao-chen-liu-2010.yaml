@@ -1,0 +1,26 @@
+id: feedback-vertex-set--k--cao-chen-liu-2010
+problem: feedback-vertex-set
+proved_for: decision
+bound:
+  as_stated: O^*(3.83^{k})
+  notation: O*
+  parameters:
+  - k
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated; polynomial: iterative compression and branching with a measure, no memoization.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: cao-chen-liu-2010
+  statements:
+    arxiv-v2:
+      statement: 'Theorem 5.2: "The fvs problem is solvable in time $O^*(3.83^k)$."'
+      page: 16
+formal:
+  status: informal
+status: valid

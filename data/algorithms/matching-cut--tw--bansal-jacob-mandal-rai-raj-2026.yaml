@@ -1,0 +1,25 @@
+id: matching-cut--tw--bansal-jacob-mandal-rai-raj-2026
+problem: matching-cut
+proved_for: decision
+bound:
+  as_stated: 'O^*(4^{tw})'
+  notation: O*
+  parameters: [tw]
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Not stated; educated guess: exponential (in $tw$). Dynamic programming over a nice tree decomposition, with tables indexed by pairs $(A, t)$ and assignments $\alpha$ of the bag, and join nodes computed by fast subset convolution over $2^{B_x}$ (Lemma 7, Theorem 8).'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+given: [tree-decomposition]
+source:
+  paper: bansal-jacob-mandal-rai-raj-2026
+  statements:
+    conference: { statement: 'Theorem 8: "The Matching Cut problem can be solved in $O^*(4^{tw})$ time when parameterized by the treewidth of the input graph."', page: 9 }
+  note: 'Refines the dynamic program of Gomes and Sau (Theorem 12 there: $O^*(8^{tw})$ for $d = 1$) at join nodes with fast subset convolution; introduce and forget nodes as in Gomes and Sau. The proof of Lemma 7 (the join-node convolution) is deferred to the full version. Theorem 10 gives $O^*(2^{tw}(d+1)^{tw})$ for $d$-Cut, also given a nice tree decomposition. Remark 17 notes Kratsch and Le (TCS 2016): Matching Cut in $O^*(2^{vc})$.'
+formal:
+  status: informal
+status: valid

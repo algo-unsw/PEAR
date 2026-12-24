@@ -1,0 +1,26 @@
+id: independent-feedback-vertex-set--k--li-pilipczuk-2018
+problem: independent-feedback-vertex-set
+proved_for: decision
+bound:
+  as_stated: O^*(((5 + \sqrt{5}) / 2)^{k})
+  notation: O*
+  parameters:
+  - k
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated; educated guess: polynomial. Iterative compression and a branching algorithm on the disjoint version with a measure inspired by Kociumaka and Pilipczuk (Section 1); no dynamic programming or tables found.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: li-pilipczuk-2018-ifvs
+  statements:
+    arxiv-v2:
+      statement: 'Theorem 1: "The Independent Feedback Vertex Set problem, parameterized by the solution size, can be solved in $O^*((1+\varphi^2)^k) \le O^*(3.619^k)$ time, where $\varphi = \frac{1+\sqrt5}{2} < 1.619$ is the golden ratio."'
+  note: $\varphi$ is the golden ratio, so the base $1 + \varphi^2$ is written here as $(5 + \sqrt{5})/2 \approx 3.618$.
+formal:
+  status: informal
+status: valid

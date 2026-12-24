@@ -1,0 +1,18 @@
+id: bazgan-et-al-2015-upper-domination
+title: Algorithmic Aspects of Upper Domination
+authors:
+- Cristina Bazgan
+- Ljiljana Brankovic
+- Katrin Casel
+- Henning Fernau
+- Klaus Jansen
+- Michael Lampis
+- Mathieu Liedloff
+- Jérôme Monnot
+- Vangelis Th. Paschos
+versions:
+  arxiv-v1:
+    kind: preprint
+    arxiv: 1506.07260v1
+    year: 2015
+    open_access: true

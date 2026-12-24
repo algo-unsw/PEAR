@@ -1,0 +1,28 @@
+id: travelling-salesperson--n-w--bjorklund-2016
+problem: travelling-salesperson
+proved_for: optimisation
+bound:
+  as_stated: W n^{2} 2^{n - \Omega(\sqrt{n / \log(W n)})} + W^{2} n^{4}
+  notation: O
+  parameters:
+  - n
+  - W
+properties:
+  algebraic: true
+  fast_matrix_multiplication: false
+  quantum: false
+  randomized: false
+  space:
+    class: exponential
+    note: 'Not stated; educated guess: exponential. The algorithm tabulates which of the generated small instances occur and how often (Section 3), and the introduction contrasts it with polynomial-space algorithms by "using almost as much space as time".'
+  constructive: false
+source:
+  paper: bjorklund-2016-below-all-subsets
+  statements:
+    arxiv-v3:
+      statement: 'Corollary 12: "The shortest Asymmetric Traveling Salesman Problem route in an $n$-vertex graph with integer arc weights in $[0, \dots, M]$ can be computed in $M n^2 2^{n-\Omega(\sqrt{n/\log(Mn)})} + M^2 n^4$ time."'
+      page: 10
+  note: $M$ is the largest weight ($W$ here); asymmetric TSP includes the canonical symmetric version. The square root covers $n/\log(Mn)$, as in the abstracts $2^{n-\Omega(\sqrt{n/\log n})}$ for the permanent and HamCycles (Theorems 10 and 11). Deterministic; computes the optimum weight, via the smallest nonzero monomial of a polynomial. Read in arXiv v3 (26 August 2013); the SWAT 2016 version (LIPIcs 53, 17:1–17:11) not read. A lead from the reference list of Wu, Reichman and Itty (2026).
+formal:
+  status: informal
+status: valid

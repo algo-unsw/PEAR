@@ -1,0 +1,12 @@
+id: kojevnikov-kulikov-2006
+title: A New Approach to Proving Upper Bounds for MAX-2-SAT
+authors:
+- Arist Kojevnikov
+- Alexander S. Kulikov
+versions:
+  conference:
+    kind: conference
+    venue: 17th Annual ACM-SIAM Symposium on Discrete Algorithms (SODA 2006), pp. 11–17
+    year: 2006
+    doi: 10.1145/1109557.1109559
+    open_access: false

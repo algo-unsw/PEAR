@@ -1,0 +1,10 @@
+id: molle-richter-rossmanith-2008
+title: "Enumerate and Expand: Improved Algorithms for Connected Vertex Cover and Tree Cover"
+authors: [Daniel Mölle, Stefan Richter, Peter Rossmanith]
+versions:
+  journal:
+    kind: journal
+    venue: "Theory of Computing Systems 43(2), pp. 234–253"
+    year: 2008
+    doi: "10.1007/s00224-007-9089-3"
+    open_access: false

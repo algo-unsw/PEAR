@@ -1,0 +1,27 @@
+id: scattered-set--k--marx-pilipczuk-2015
+problem: scattered-set
+proved_for: planar
+bound:
+  as_stated: n^{O(\sqrt{k})}
+  notation: O
+  parameters:
+  - n
+  - k
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated; educated guess: polynomial. Recursion over guessed balanced separator cycles of the Voronoi diagram of a hypothetical solution (Section 1), with no tables of partial solutions found.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: marx-pilipczuk-2015-voronoi
+  statements:
+    arxiv-v1:
+      statement: 'Theorem 1.1 (packing connected sets): "Let $G$ be a planar graph, $\mathcal{D}$ be a family of connected vertex sets of $G$, and $k$ be an integer. In time $|\mathcal{D}|^{O(\sqrt{k})} \cdot n^{O(1)}$, we can find a set of $k$ pairwise disjoint objects in $\mathcal{D}$, if such a set exists." Section 1: with the open balls $B_{v,d/2}$, "Theorem 1.1 gives us an $n^{O(\sqrt{k})}$ time algorithm for d-Scattered Set".'
+  note: Edge-weighted planar graphs; the abstract shows that $f(k) n^{o(\sqrt{k})}$ is impossible under ETH.
+formal:
+  status: informal
+status: valid

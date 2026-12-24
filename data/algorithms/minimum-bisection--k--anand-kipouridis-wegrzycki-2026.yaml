@@ -1,0 +1,24 @@
+id: minimum-bisection--k--anand-kipouridis-wegrzycki-2026
+problem: minimum-bisection
+proved_for: decision
+bound:
+  as_stated: '2^{O(k)} n^{O(1)}'
+  notation: O
+  parameters: [k, n]
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Not stated; educated guess: exponential in $k$. Dynamic programming over a tree decomposition with adhesions of size at most $2k$, a table per node indexed by subsets $T \subseteq \sigma(t)$ of the adhesion, sizes $\ell \le n$ and cut sizes $j \le k$ (Section 4), filled with inclusion–exclusion sums over subsets at large bags; no table exponential in $n$.'
+  algebraic: true
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: anand-kipouridis-wegrzycki-2026
+  statements:
+    arxiv-v1: { statement: 'Corollary 1.2 (page 2): "Minimum Bisection can be solved in time $2^{O(k)} n^{O(1)}$." From Theorem 1.1, which counts, in the same time, the sets $X$ with $|X| = \ell$ and $|\delta(X)| = j$ for all $\ell \le n$ and $j \le k$.' }
+  note: 'Deterministic ("All our algorithms are deterministic", Section 1). Algebraic: the abstract says the dynamic program "can be implemented on top of an unbreakable decomposition using algebraic techniques". A solution is found with Theorem 1.1 as a black box (Lemma 4.7). Concurrent and independent with Kumabe (arXiv:2611.05982), which gives the same bound; both were submitted to STOC 2027 (Section 1). Improves $2^{O(k \log k)} n^{O(1)}$ of Cygan et al. (TALG 2021). Unrefereed preprint, read in arXiv v1 (5 November 2026).'
+formal:
+  status: informal
+status: valid

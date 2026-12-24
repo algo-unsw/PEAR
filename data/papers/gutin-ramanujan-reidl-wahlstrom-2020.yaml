@@ -1,0 +1,15 @@
+id: gutin-ramanujan-reidl-wahlstrom-2020
+title: "Alternative parameterizations of Metric Dimension"
+authors: [Gregory Gutin, M. S. Ramanujan, Felix Reidl, Magnus Wahlström]
+versions:
+  arxiv-v1:
+    kind: preprint
+    arxiv: 1804.10670v1
+    year: 2018
+    open_access: true
+  journal:
+    kind: journal
+    venue: "Theoretical Computer Science 806, 133–143"
+    year: 2020
+    doi: "10.1016/j.tcs.2019.01.028"
+    open_access: false

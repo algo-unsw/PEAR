@@ -1,0 +1,17 @@
+id: niedermeier-rossmanith-2000
+title: New Upper Bounds for Maximum Satisfiability
+authors: [Rolf Niedermeier, Peter Rossmanith]
+versions:
+  icalp:
+    kind: conference
+    title: New Upper Bounds for MaxSat
+    venue: "26th International Colloquium on Automata, Languages and Programming (ICALP 1999), LNCS 1644, pp. 575–584"
+    year: 1999
+    doi: "10.1007/3-540-48523-6_54"
+    open_access: false
+  journal:
+    kind: journal
+    venue: "Journal of Algorithms 36(1), pp. 63–88"
+    year: 2000
+    doi: "10.1006/jagm.2000.1075"
+    open_access: false

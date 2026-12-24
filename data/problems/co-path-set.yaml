@@ -1,0 +1,49 @@
+id: co-path-set
+name: Co-Path Set
+aliases:
+- k-Co-Path Set
+- Linear Forest Edge Deletion
+- Path Edge Deletion
+category: graphs
+complexity:
+  class: NP-complete
+  source:
+    paper: sullivan-van-der-poel-2016
+    statements:
+      arxiv-v3:
+        statement: Section 1
+    note: 'Section 1 (arXiv version 3): "Co-Path Set [3, 16], an NP-complete problem asking for the minimum number of edges whose deletion from a graph results in a collection of disjoint paths" (the cited papers were not opened).'
+objects:
+  n: number of vertices
+  m: number of edges
+  N: total encoding length of the input
+parameters:
+  k:
+    meaning: 'the number of deleted edges: the integer $k$ in the input (decision), or the minimum (optimisation)'
+  tw:
+    shared: treewidth
+constraints:
+- constraint: k \le m
+  because: Deleting all edges leaves isolated vertices, which are paths.
+- constraint: m \le n(n - 1)/2
+  because: A simple graph has at most $n(n-1)/2$ edges.
+- constraint: tw \le n
+  because: A single bag containing all vertices is a tree decomposition of width $n - 1$.
+versions:
+  decision:
+    kind: decision
+    input: A graph $G = (V, E)$ and an integer $k$.
+    question: Is there a set $F \subseteq E$ with $|F| \le k$ such that $G - F$ is a disjoint union of paths?
+  optimisation:
+    kind: optimisation
+    input: A graph $G = (V, E)$.
+    goal: Find the minimum size of a set $F \subseteq E$ such that $G - F$ is a disjoint union of paths.
+default_version: decision
+shared_bounds:
+- versions:
+  - decision
+  - optimisation
+  because: Binary search on $k$, since the optimum is an integer between $0$ and $m$.
+related:
+- problem: hamiltonian-cycle
+  relation: variant

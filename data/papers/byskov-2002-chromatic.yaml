@@ -1,0 +1,10 @@
+id: byskov-2002-chromatic
+title: "Chromatic Number in Time $O(2.4023^n)$ Using Maximal Independent Sets"
+authors: [Jesper Makholm Byskov]
+versions:
+  techreport:
+    kind: technical-report
+    venue: "BRICS Report Series RS-02-45, University of Aarhus"
+    year: 2002
+    url: https://www.brics.dk/RS/02/45/BRICS-RS-02-45.pdf
+    open_access: true

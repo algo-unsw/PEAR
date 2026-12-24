@@ -1,0 +1,25 @@
+id: linear-forest-vertex-deletion--n--fomin-todinca-villanger-2013
+problem: linear-forest-vertex-deletion
+proved_for: optimisation
+bound:
+  as_stated: O(1.7347^{n})
+  notation: O
+  parameters:
+  - n
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: Dynamic programming over potential maximal cliques, enumerated in $O(1.7347^n)$ time.
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: fomin-todinca-villanger-2013
+  statements:
+    arxiv-v1:
+      statement: 'Corollary 2: "Let $G$ be an $n$-vertex graph. All problems from Theorem 3 are solvable in time $O(1.7347^n)$." Theorem 3 includes Maximum Induced Subgraph with $\le \ell$ copies of Minor Models from $F$, where $F$ contains a planar graph; here $\ell = 0$ and $F = \{K_3, K_{1,3}\}$, since a graph is a linear forest exactly when it has neither $K_3$ nor $K_{1,3}$ as a minor.'
+formal:
+  status: informal
+status: valid

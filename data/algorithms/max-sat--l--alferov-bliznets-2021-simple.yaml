@@ -1,0 +1,23 @@
+id: max-sat--l--alferov-bliznets-2021-simple
+problem: max-sat
+proved_for: optimisation
+bound:
+  as_stated: "O(1.1049^{L})"
+  notation: O
+  parameters: [L]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: "Not stated; educated guess: polynomial. A branching algorithm whose leaves call the polynomial-space (n,3)-MaxSAT algorithm of Belova and Bliznets; no memoization found."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: alferov-bliznets-2021
+  statements:
+    aaai: { statement: "Theorem 1" }
+  note: "Theorem 1: \"MAXSAT can be solved in $O(1.1049^d)$ time. Hence, MAXSAT is also solvable in $O(1.1049^L)$ time.\" Improves $O(1.1058^L)$ of Bansal and Raman (abstract); the simpler of the paper's two algorithms. Read in the AAAI 2021 version."
+formal: { status: informal }
+status: valid

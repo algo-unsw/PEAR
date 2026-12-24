@@ -1,0 +1,41 @@
+id: low-boolean-rank-approximation
+name: Low Boolean-Rank Approximation
+aliases:
+- Boolean Matrix Factorization
+- Boolean Low-Rank Approximation
+category: algebra
+complexity:
+  class: NP-complete
+  source:
+    paper: fomin-golovach-panolan-2020-binary
+    statements:
+      arxiv-v1:
+        statement: Section 1.1
+    note: 'Section 1 (arXiv version 1): Boolean rank 1 coincides with GF(2)-rank 1, so by Gillis and Vavasis and Dan et al. (cited, not opened) the problem is NP-complete already for $r = 1$; it is also NP-complete for $k = 0$ (the Boolean rank, equal to the biclique cover number).'
+objects:
+  n: number of columns of $A$
+  m: number of rows of $A$
+  N: total encoding length of the input ($nm$ bits)
+parameters:
+  k:
+    meaning: 'the number of changed entries: the integer $k$ in the input'
+  r:
+    meaning: the integer $r$ in the input
+constraints:
+- constraint: k \le n m
+  because: At most $nm$ entries can change.
+- constraint: r \le n
+  because: The Boolean rank is at most the number of columns.
+- constraint: r \le m
+  because: The Boolean rank is at most the number of rows.
+versions:
+  decision:
+    kind: decision
+    input: A Boolean $m \times n$ matrix $A$, a positive integer $r$ and an integer $k \ge 0$.
+    question: Is there a Boolean $m \times n$ matrix $B$ of Boolean rank at most $r$ (the Boolean OR of at most $r$ matrices of the form $x^\intercal \wedge y$) that differs from $A$ in at most $k$ entries?
+default_version: decision
+related:
+- problem: bipartite-dimension
+  relation: special-case
+- problem: low-gf2-rank-approximation
+  relation: variant

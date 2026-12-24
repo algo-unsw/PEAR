@@ -1,0 +1,10 @@
+id: kneis-molle-richter-rossmanith-2006
+title: "Divide-and-Color"
+authors: [Joachim Kneis, Daniel Mölle, Stefan Richter, Peter Rossmanith]
+versions:
+  wg:
+    kind: conference
+    venue: "Graph-Theoretic Concepts in Computer Science (WG 2006), LNCS 4271, pp. 58–67"
+    year: 2006
+    doi: "10.1007/11917496_6"
+    open_access: false

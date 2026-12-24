@@ -1,0 +1,12 @@
+id: 3-sat--to--sat
+from: { problem: 3-sat, version: decision }
+to: { problem: sat, version: decision }
+type: polytime-deterministic
+calls: 1
+time: "O(N)"
+parameter_map: { n: "n", m: "m" }
+source:
+  folklore: true
+  note: "Identity: a 3-CNF formula is a CNF formula."
+formal: { status: informal }
+status: valid

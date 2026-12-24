@@ -1,0 +1,10 @@
+id: bansal-raman-1999
+title: "Upper Bounds for MaxSat: Further Improved"
+authors: [Nikhil Bansal, Venkatesh Raman]
+versions:
+  isaac:
+    kind: conference
+    venue: "10th International Symposium on Algorithms and Computation (ISAAC 1999), LNCS 1741, pp. 247–258"
+    year: 1999
+    doi: "10.1007/3-540-46632-0_26"
+    open_access: false

@@ -5,6 +5,14 @@ authors:
 - Thore Husfeldt
 - Mikko Koivisto
 versions:
+  focs:
+    kind: conference
+    title: "Inclusion–Exclusion Algorithms for Counting Set Partitions"
+    authors: [Andreas Björklund, Thore Husfeldt]
+    venue: "47th Annual IEEE Symposium on Foundations of Computer Science (FOCS 2006), pp. 575–582"
+    year: 2006
+    doi: 10.1109/FOCS.2006.41
+    open_access: false
   journal:
     kind: journal
     venue: "SIAM Journal on Computing 39(2), pp. 546–563"

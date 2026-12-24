@@ -1,0 +1,10 @@
+id: raman-shankar-2013
+title: "Improved Fixed-Parameter Algorithm for the Minimum Weight 3-SAT Problem"
+authors: [Venkatesh Raman, Bal Sri Shankar]
+versions:
+  walcom:
+    kind: conference
+    venue: "WALCOM: Algorithms and Computation (WALCOM 2013), LNCS 7748, pp. 265–273"
+    year: 2013
+    doi: "10.1007/978-3-642-36065-7_25"
+    open_access: false

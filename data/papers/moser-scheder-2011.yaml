@@ -1,0 +1,11 @@
+id: moser-scheder-2011
+title: A Full Derandomization of Schöning's k-SAT Algorithm
+authors:
+- Robin A. Moser
+- Dominik Scheder
+versions:
+  arxiv-v1:
+    kind: preprint
+    arxiv: 1008.4067v1
+    year: 2010
+    open_access: true

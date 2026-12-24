@@ -1,0 +1,10 @@
+id: kulikov-kutzkov-2007
+title: "New Bounds for MAX-SAT by Clause Learning"
+authors: [Alexander S. Kulikov, Konstantin Kutzkov]
+versions:
+  csr:
+    kind: conference
+    venue: "Computer Science – Theory and Applications (CSR 2007), LNCS 4649, pp. 194–204"
+    year: 2007
+    doi: "10.1007/978-3-540-74510-5_21"
+    open_access: false

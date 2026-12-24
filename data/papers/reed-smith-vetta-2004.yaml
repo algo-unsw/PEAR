@@ -1,0 +1,13 @@
+id: reed-smith-vetta-2004
+title: Finding odd cycle transversals
+authors:
+- Bruce Reed
+- Kaleigh Smith
+- Adrian Vetta
+versions:
+  journal:
+    kind: journal
+    venue: Operations Research Letters 32(4), pp. 299–301
+    year: 2004
+    doi: 10.1016/j.orl.2003.10.009
+    open_access: false

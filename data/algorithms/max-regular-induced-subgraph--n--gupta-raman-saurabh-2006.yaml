@@ -1,0 +1,26 @@
+id: max-regular-induced-subgraph--n--gupta-raman-saurabh-2006
+problem: max-regular-induced-subgraph
+proved_for: optimisation-2-regular
+bound:
+  as_stated: O(1.62355^{n})
+  notation: O
+  parameters:
+  - n
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated; educated guess: polynomial. A branch-and-reduce algorithm with a refined measure (Section 4.1); no dynamic programming or tables found.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: gupta-raman-saurabh-2006
+  statements:
+    fsttcs:
+      statement: 'Theorem 8: "Let $G = (V, E)$ be a graph on $n$ vertices, then the Maximum 2-Regular Induced Subgraph problem can be solved in $O(1.62355^n)$ time."'
+  note: Details omitted in the conference version. Read in the authors' copy of the FSTTCS 2006 paper.
+formal:
+  status: informal
+status: valid

@@ -1,0 +1,42 @@
+id: fractional-hypertree-width
+name: Fractional Hypertree Width
+aliases:
+- FHW
+- fhw
+category: graphs
+complexity:
+  class: NP-complete
+  source:
+    paper: fischl-gottlob-pichler-2018
+    statements:
+      arxiv-v11:
+        statement: Theorem 3.2
+    note: 'Theorem 3.2: "The Check(decomp, k) problem is NP-complete for decomp ∈ {GHD, FHD} and k = 2." So deciding whether the width is at most 2 is NP-complete.'
+objects:
+  n: number of vertices
+  m: number of hyperedges
+  N: total encoding length of the input
+parameters:
+  k:
+    meaning: 'the width bound: the number $k$ in the input'
+constraints:
+- constraint: k \le m
+  because: Every bag is covered by all $m$ hyperedges.
+versions:
+  decision:
+    kind: decision
+    input: A hypergraph $H = (V, E)$ and a number $k$.
+    question: Is there a tree decomposition of $H$ (a tree whose nodes carry bags $B_t \subseteq V$ such that every hyperedge lies in some bag and the bags containing any vertex form a subtree) with $\rho^*(B_t) \le k$ for every bag, where $\rho^*(B_t)$ is the minimum total weight of a fractional edge cover of $B_t$ (weights $\gamma \colon E \to [0, 1]$ with $\sum_{e \ni v} \gamma(e) \ge 1$ for every $v \in B_t$)?
+  optimisation:
+    kind: optimisation
+    input: A hypergraph $H = (V, E)$.
+    goal: Find the minimum over all tree decompositions of $H$ of $\max_t \rho^*(B_t)$, where $\rho^*(B_t)$ is the minimum total weight of a fractional edge cover of $B_t$ (weights $\gamma \colon E \to [0, 1]$ with $\sum_{e \ni v} \gamma(e) \ge 1$ for every $v \in B_t$).
+default_version: optimisation
+shared_bounds:
+- versions:
+  - decision
+  - optimisation
+  because: The optimisation algorithm decides the decision version; conversely the width is one of polynomially many candidate values $\rho(X)$ or a rational of polynomial size, found by binary search.
+related:
+- problem: treewidth
+  relation: variant

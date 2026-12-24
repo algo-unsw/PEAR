@@ -1,0 +1,38 @@
+id: k-center
+name: k-Center
+aliases:
+- (k, d)-Center
+- d-Dominating Set
+- Distance Dominating Set
+- Graph k-Center
+category: graphs
+complexity:
+  class: NP-complete
+  source:
+    folklore: true
+    note: 'With unit edge weights and $d = 1$, it is Dominating Set, which is NP-complete, also on planar graphs (Garey and Johnson). Membership in NP: distances are computed in polynomial time.'
+objects:
+  n: number of vertices
+  m: number of edges
+  N: total encoding length of the input
+parameters:
+  k:
+    meaning: 'the number of centers: the integer $k$ in the input'
+constraints:
+- constraint: k \le n
+  because: Every instance with $k \ge n$ is a yes-instance ($S = V$).
+- constraint: m \le n(n - 1)/2
+  because: A simple graph has at most $n(n-1)/2$ edges.
+versions:
+  decision:
+    kind: decision
+    input: A graph $G = (V, E)$ with edge weights $w \colon E \to \mathbb{Z}_{\ge 1}$ and integers $k$ and $d$.
+    question: Is there a set $S \subseteq V$ with $|S| \le k$ such that every vertex is at distance at most $d$ from $S$?
+  planar:
+    kind: decision
+    input: A planar graph $G = (V, E)$ with edge weights $w \colon E \to \mathbb{Z}_{\ge 1}$ and integers $k$ and $d$.
+    question: Is there a set $S \subseteq V$ with $|S| \le k$ such that every vertex is at distance at most $d$ from $S$?
+default_version: decision
+related:
+- problem: dominating-set
+  relation: special-case

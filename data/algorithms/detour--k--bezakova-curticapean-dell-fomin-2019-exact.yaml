@@ -1,0 +1,27 @@
+id: detour--k--bezakova-curticapean-dell-fomin-2019-exact
+problem: detour
+proved_for: exact
+bound:
+  as_stated: 6.745^{k} n^{O(1)}
+  notation: O
+  parameters:
+  - k
+  - n
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Not stated; educated guess: exponential. Polynomially many queries to an exact-length path algorithm with parameter at most $2k + 1$ (Zehavi''s deterministic algorithm), which uses representative families stored in tables.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: bezakova-curticapean-dell-fomin-2019
+  statements:
+    arxiv-v2:
+      statement: 'Theorem 22: "Exact Detour is fixed-parameter tractable. In particular, it has a bounded-error randomized algorithm with running time $2.746^k \mathrm{poly}(n)$, and a deterministic algorithm with running time $6.745^k \mathrm{poly}(n)$."'
+  note: A polynomial-time Turing reduction to Exact Path with parameter at most $2k + 1$ (Lemma 23), combined with Zehavi's deterministic algorithm. Also for directed graphs.
+formal:
+  status: informal
+status: valid

@@ -1,0 +1,25 @@
+id: de-berg-bodlaender-kisfaludi-bak-kolay-2023
+title: An ETH-Tight Exact Algorithm for Euclidean TSP
+authors:
+- Mark de Berg
+- Hans L. Bodlaender
+- Sándor Kisfaludi-Bak
+- Sudeshna Kolay
+versions:
+  arxiv-v3:
+    kind: preprint
+    arxiv: 1807.06933v3
+    year: 2023
+    open_access: true
+  focs:
+    kind: conference
+    venue: 2018 IEEE 59th Annual Symposium on Foundations of Computer Science (FOCS 2018), pp. 450–461
+    year: 2018
+    doi: 10.1109/focs.2018.00050
+    open_access: false
+  journal:
+    kind: journal
+    venue: SIAM Journal on Computing 52(3), pp. 740–760
+    year: 2023
+    doi: 10.1137/22m1469122
+    open_access: false

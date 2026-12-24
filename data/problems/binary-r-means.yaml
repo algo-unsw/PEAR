@@ -1,0 +1,40 @@
+id: binary-r-means
+name: Binary r-Means
+aliases:
+- Clustering in the Hamming Cube
+- Discrete Basis Partitioning
+- Low-Rank Binary Matrix Approximation with r Distinct Columns
+category: mathematical-programming
+complexity:
+  class: NP-complete
+  source:
+    paper: fomin-golovach-panolan-2020-binary
+    statements:
+      arxiv-v1:
+        statement: Section 1.1
+    note: 'Section 1 (arXiv version 1): Binary r-Means "is NP-complete for every $r \ge 2$", shown by Feige (cited, not opened); also in the abstract ("known to be NP-complete already for $r = 2$").'
+objects:
+  n: number of columns of $A$
+  m: number of rows of $A$
+  N: total encoding length of the input ($nm$ bits)
+parameters:
+  k:
+    meaning: 'the number of changed entries: the integer $k$ in the input'
+  r:
+    meaning: the integer $r$ in the input
+constraints:
+- constraint: k \le n m
+  because: At most $nm$ entries can change.
+- constraint: r \le n
+  because: There are at most $n$ distinct columns, so a larger $r$ means $r = n$ (and $k = 0$ suffices).
+versions:
+  decision:
+    kind: decision
+    input: A binary $m \times n$ matrix $A$ with columns $a^1, \dots, a^n$, a positive integer $r$ and an integer $k \ge 0$.
+    question: Is there a partition $I_1, \dots, I_{r'}$ of the columns into $r' \le r$ parts and vectors $c^1, \dots, c^{r'} \in \{0, 1\}^m$ with $\sum_i \sum_{j \in I_i} d_H(c^i, a^j) \le k$, where $d_H$ is the Hamming distance (equivalently, a binary matrix $B$ with at most $r$ distinct columns and at most $k$ entries different from $A$)?
+default_version: decision
+related:
+- problem: euclidean-k-means
+  relation: variant
+- problem: closest-string
+  relation: variant

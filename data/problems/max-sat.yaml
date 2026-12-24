@@ -45,6 +45,7 @@ shared_bounds:
     because: 'Binary search on $k$ and self-reducibility: fix variables one at a time.'
 related:
   - { problem: max-2-sat, relation: special-case }
+  - { problem: max-3-sat, relation: special-case }
   - { problem: sat, relation: variant }
 lean: { status: none }
 review: { approved_by: null, date: null }

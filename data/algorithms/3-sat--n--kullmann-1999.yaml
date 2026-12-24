@@ -1,0 +1,25 @@
+id: 3-sat--n--kullmann-1999
+problem: 3-sat
+proved_for: decision
+bound:
+  as_stated: O^*(1.5045^{n})
+  notation: O*
+  parameters: [n]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated; educated guess: polynomial. A DLL-style splitting algorithm (branching on clauses, with blocked-clause and autarky reductions) whose recursion depth is at most $n$; no memoization or dynamic programming found.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: kullmann-1999
+  statements:
+    journal:
+      statement: 'Abstract: "We prove the worst-case upper bound $1.5045..^n$ for the time complexity of 3-SAT decision, where n is the number of variables in the input formula." Section 1 gives the base as $1.5044..$ (numerically $1.504432..$, Section 1.2.7).'
+      page: 1
+  note: 'The bound is up to a polynomial factor in the input length (Section 1).'
+formal: { status: informal }
+status: valid

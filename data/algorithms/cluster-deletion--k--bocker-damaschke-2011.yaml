@@ -1,0 +1,23 @@
+id: cluster-deletion--k--bocker-damaschke-2011
+problem: cluster-deletion
+proved_for: decision
+bound:
+  as_stated: "O^*(1.415^{k})"
+  notation: O*
+  parameters: [k]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: "Not stated; educated guess: polynomial. A branching algorithm with polynomial work per node; no memoization or dynamic programming tables were found."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: bocker-damaschke-2011
+  statements:
+    preprint: { statement: "Theorem 8" }
+  note: "Theorem 8: \"Cluster Deletion can be solved in $O^*(1.415^k)$ time.\" Tsur (2019) found an error in the analysis and gave a corrected analysis with the same bound. Read in the authors' preprint; the Information Processing Letters version not read."
+formal: { status: informal }
+status: valid

@@ -1,0 +1,16 @@
+id: williams-2009-k-path
+title: Finding paths of length k in O*(2^k) time
+authors:
+- Ryan Williams
+versions:
+  arxiv-v3:
+    kind: preprint
+    arxiv: 0807.3026v3
+    year: 2008
+    open_access: true
+  journal:
+    kind: journal
+    venue: Information Processing Letters 109(6), pp. 315–318
+    year: 2009
+    doi: 10.1016/j.ipl.2008.11.004
+    open_access: false

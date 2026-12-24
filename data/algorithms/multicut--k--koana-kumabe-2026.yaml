@@ -1,0 +1,24 @@
+id: multicut--k--koana-kumabe-2026
+problem: multicut
+proved_for: search
+bound:
+  as_stated: '2^{9k} N^{O(1)}'
+  notation: O
+  parameters: [k, N]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Stated: "polynomial space" (Theorem 1).'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: koana-kumabe-2026-multicut
+  statements:
+    hexagon-v1: { statement: 'Theorem 1: "There is a deterministic algorithm for Edge Multicut that returns a minimum multicut if its size is at most $k$, and reports failure otherwise. On an input of bit length $N$ the algorithm runs in $2^{9k} N^{O(1)}$ bit time and polynomial space. It allows parallel unit edges listed separately."', page: 1 }
+  note: 'Improves $k^{O(k)} N^{O(1)}$ through Vertex Multicut (abstract). The Hexagon page labels the text "primarily AI-generated" with human understanding of "no parts"; its provenance statement says GPT-6 Pro generated the original proof of Theorem 1. Unrefereed preprint, read in Hexagon v1.'
+formal:
+  status: informal
+status: valid

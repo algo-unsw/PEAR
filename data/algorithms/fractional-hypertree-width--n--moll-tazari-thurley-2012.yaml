@@ -1,0 +1,27 @@
+id: fractional-hypertree-width--n--moll-tazari-thurley-2012
+problem: fractional-hypertree-width
+proved_for: optimisation
+bound:
+  as_stated: O(1.734601^{n} m)
+  notation: O
+  parameters:
+  - n
+  - m
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Stated after Theorem 1: "All of these algorithms require exponential space in the worst case."'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: moll-tazari-thurley-2012
+  statements:
+    arxiv-v1:
+      statement: 'Theorem 1: "Let $H$ be a hypergraph on $n$ vertices and $m$ hyperedges. (ii) The fractional hypertree-width of $H$ can be computed in time $O(1.734601^n \cdot m)$."'
+  note: Computes minimal triangulations of the Gaifman graph while measuring bags in the hypergraph, following Fomin, Kratsch, Todinca and Villanger.
+formal:
+  status: informal
+status: valid

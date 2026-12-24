@@ -1,0 +1,27 @@
+id: max-2-sat--p--cygan-pilipczuk-pilipczuk-wojtaszczyk-2011
+problem: max-2-sat
+proved_for: decision
+bound:
+  as_stated: O^*(4^{p})
+  notation: O*
+  parameters:
+  - p
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated; educated guess: polynomial. Branching on the LP-relaxation of Node Multiway Cut (half-integral, computed by flows) with measure $2L(I)$; no memoization or tables found.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: cygan-pilipczuk-pilipczuk-wojtaszczyk-2011-multiway
+  statements:
+    arxiv-v1:
+      statement: 'Theorem 3.2: "There exists an algorithm that solves Almost 2-SAT in $O^*(4^k)$ time."'
+      page: 6
+  note: Through Vertex Cover above Maximum Matching (Theorem 3.1) and Node Multiway Cut above the LP bound (Theorem 2.5). Almost 2-SAT with $k$ deleted clauses is Max 2-SAT with $p = k$ unsatisfied clauses (see `max-2-sat--p--lokshtanov-narayanaswamy-raman-ramanujan-saurabh-2012`). The abstract also gives $O^*(2^k)$ for Node Multiway Cut, which is not in PEAR. Read in arXiv v1 (8 July 2011).
+formal:
+  status: informal
+status: valid

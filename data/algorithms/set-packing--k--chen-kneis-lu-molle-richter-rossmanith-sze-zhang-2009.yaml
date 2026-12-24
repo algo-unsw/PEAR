@@ -1,0 +1,28 @@
+id: set-packing--k--chen-kneis-lu-molle-richter-rossmanith-sze-zhang-2009
+problem: set-packing
+proved_for: decision-max-set-size-3
+bound:
+  as_stated: O(16^{k} k^{\log k / 3} m)
+  notation: O
+  parameters:
+  - k
+  - m
+properties:
+  randomized:
+    error: one-sided
+  space:
+    class: polynomial
+    note: 'Stated: space $O(rk\log k + rn)$ (Theorem 4.1).'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: chen-kneis-lu-molle-richter-rossmanith-sze-zhang-2009
+  statements:
+    journal:
+      statement: 'Theorem 4.1, with $r = 3$: "There is a randomized algorithm that solves the p-max r-set packing problem in time $O(4^{(r-1)k} k^{\log k/3} r n)$ and space $O(rk \log k + rn)$, where n is the number of r-sets"'
+  note: The paper's $n$ (number of 3-sets) is PEAR's $m$.
+formal:
+  status: informal
+status: valid

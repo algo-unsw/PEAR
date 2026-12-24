@@ -1,0 +1,12 @@
+id: hertli-moser-scheder-2011
+title: Improving PPSZ for 3-SAT using Critical Variables
+authors:
+- Timon Hertli
+- Robin A. Moser
+- Dominik Scheder
+versions:
+  arxiv-v3:
+    kind: preprint
+    arxiv: 1009.4830v3
+    year: 2011
+    open_access: true

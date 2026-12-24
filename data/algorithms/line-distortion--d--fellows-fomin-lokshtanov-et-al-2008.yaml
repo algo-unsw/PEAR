@@ -1,0 +1,27 @@
+id: line-distortion--d--fellows-fomin-lokshtanov-et-al-2008
+problem: line-distortion
+proved_for: decision
+bound:
+  as_stated: O(n d^{4} (2d + 1)^{2d})
+  notation: O
+  parameters:
+  - n
+  - d
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Not stated; educated guess: exponential. Dynamic programming over partial embeddings of bounded local density (Corollary 2.11 bounds their number), with a table of feasible partial embeddings.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: fellows-fomin-lokshtanov-et-al-2008
+  statements:
+    arxiv-v1:
+      statement: 'Theorem 1.1: "Given an unweighted graph $G = (V, E)$ we can decide whether $M(G)$ can be embedded into the real line with distortion at most $d$ in time $O(nd^4(2d+1)^{2d})$."'
+  note: Linear time for every fixed $d$ (Section 1). An embedding is non-contracting with expansion at most $d$.
+formal:
+  status: informal
+status: valid

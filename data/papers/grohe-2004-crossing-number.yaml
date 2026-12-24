@@ -1,0 +1,21 @@
+id: grohe-2004-crossing-number
+title: "Computing crossing numbers in quadratic time"
+authors: [Martin Grohe]
+versions:
+  arxiv-v2:
+    kind: preprint
+    arxiv: "cs/0009010v2"
+    year: 2000
+    open_access: true
+  stoc:
+    kind: conference
+    venue: "Proceedings of the 33rd Annual ACM Symposium on Theory of Computing (STOC 2001), pp. 231–236"
+    year: 2001
+    doi: "10.1145/380752.380805"
+    open_access: false
+  journal:
+    kind: journal
+    venue: "Journal of Computer and System Sciences 68(2), pp. 285–302"
+    year: 2004
+    doi: "10.1016/j.jcss.2003.07.008"
+    open_access: false

@@ -1,0 +1,13 @@
+id: chen-jin-randolph-servedio-2023
+title: Subset Sum in Time $2^{n/2}/\mathrm{poly}(n)$
+authors:
+- Xi Chen
+- Yaonan Jin
+- Tim Randolph
+- Rocco A. Servedio
+versions:
+  arxiv-v2:
+    kind: preprint
+    arxiv: 2301.07134v2
+    year: 2023
+    open_access: true

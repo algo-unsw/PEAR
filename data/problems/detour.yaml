@@ -1,0 +1,37 @@
+id: detour
+name: Detour
+aliases:
+- Longest Detour
+- Exact Detour
+- Path Above Distance
+category: graphs
+complexity:
+  class: NP-complete
+  source:
+    folklore: true
+    note: A Hamiltonian $(s, t)$-path is an $(s, t)$-path of length $n - 1$, which is a detour of offset $k = n - 1 - d_G(s, t)$; Hamiltonian Path between two given vertices is NP-complete (Garey and Johnson, GT39). Membership in NP is immediate.
+objects:
+  n: number of vertices
+  m: number of edges
+  N: total encoding length of the input
+parameters:
+  k:
+    meaning: 'the offset: the integer $k$ in the input, the required excess of the path length over the distance $d_G(s, t)$'
+constraints:
+- constraint: k \le n
+  because: A path has at most $n - 1$ edges, so every instance with $k > n - 1$ is a no-instance.
+- constraint: m \le n(n - 1)/2
+  because: A simple graph has at most $n(n-1)/2$ edges.
+versions:
+  longest:
+    kind: decision
+    input: A graph $G = (V, E)$, vertices $s, t \in V$, and an integer $k \ge 0$.
+    question: Is there an $(s, t)$-path in $G$ of length at least $d_G(s, t) + k$, where $d_G(s, t)$ is the distance from $s$ to $t$?
+  exact:
+    kind: decision
+    input: A graph $G = (V, E)$, vertices $s, t \in V$, and an integer $k \ge 0$.
+    question: Is there an $(s, t)$-path in $G$ of length exactly $d_G(s, t) + k$, where $d_G(s, t)$ is the distance from $s$ to $t$?
+default_version: longest
+related:
+- problem: longest-path
+  relation: variant

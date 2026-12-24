@@ -1,0 +1,10 @@
+id: ameli-mohrin-nederlof-wang-2026
+title: "A Subexponential-Time Algorithm for the Traveling Salesperson Problem"
+authors: [Afrouz Jabal Ameli, Niklas Mohrin, Jesper Nederlof, Shengzhe Wang]
+identifiers: { dblp: null }
+versions:
+  arxiv-v1:
+    kind: preprint
+    arxiv: "2612.27184v1"
+    year: 2026
+    open_access: true

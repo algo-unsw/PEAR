@@ -1,0 +1,27 @@
+id: max-2-sat--m--kneis-molle-richter-rossmanith-2005
+problem: max-2-sat
+proved_for: optimisation
+bound:
+  as_stated: O^*(2^{m/5.217})
+  notation: O*
+  parameters:
+  - m
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: Polynomial space, as stated in Corollary 1.
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: kneis-molle-richter-rossmanith-2005
+  statements:
+    wg:
+      statement: 'Corollary 1: "Max-2-SAT and Max-2-XSAT can be solved in $O^*(2^{t/5.217})$ and thus in $O^*(2^{m/5.217})$ time. Max-Cut can be solved in $O^*(2^{m/5.217})$ time. All algorithms require only polynomial space."'
+      page: 394
+  note: Branches on a set of at most $m/5.217 + 1$ vertices whose removal leaves a graph of treewidth at most 2, then solves each branch in polynomial time.
+formal:
+  status: informal
+status: valid

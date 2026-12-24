@@ -1,0 +1,24 @@
+id: independent-set--n--kneis-langer-rossmanith-2009
+problem: independent-set
+proved_for: optimisation
+bound:
+  as_stated: 'O^*(1.2132^{n})'
+  notation: O*
+  parameters: [n]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated; educated guess: polynomial. Branch-and-reduce based on the polynomial-space algorithm of Fomin, Grandoni and Kratsch ("requires only polynomial space", Section 1); no memoization or tables found.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: false
+  quantum: false
+source:
+  paper: kneis-langer-rossmanith-2009
+  statements:
+    conference: { statement: 'Theorem 20: "Let $G = (V, E)$ be a graph. Algorithm 1 solves Independent Set on $G$ in time bounded by $O^*(1.2132^n)$."', page: 11 }
+  note: 'Algorithm 1 returns $\alpha(G)$ (Theorem 7). Computer-aided case analysis with the satellite branching rule; certificates online. Improves $O^*(1.2201^n)$ of Fomin, Grandoni and Kratsch.'
+formal:
+  status: informal
+status: valid

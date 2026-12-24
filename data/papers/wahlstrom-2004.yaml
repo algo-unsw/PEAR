@@ -1,0 +1,10 @@
+id: wahlstrom-2004
+title: Exact Algorithms for Finding Minimum Transversals in Rank-3 Hypergraphs
+authors: [Magnus Wahlström]
+versions:
+  journal:
+    kind: journal
+    venue: "Journal of Algorithms 51(2), pp. 107–121"
+    year: 2004
+    doi: "10.1016/j.jalgor.2004.01.001"
+    open_access: false

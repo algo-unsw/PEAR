@@ -5,14 +5,16 @@ Generated from `data/` by `python -m pear verify-list`; do not edit by hand (a t
 Papers we tried and failed to read, and that have no record yet, are listed in the research notes (`unreachable/` ledger), not here.
 
 
-## 1. Entered from an abstract or title only (6)
+## 1. Entered from an abstract or title only (8)
 
 Read the paper; record the theorem; check the bound, the problem version, randomness and space; drop the `TODO(verify)` markers.
 
 | Record | Based on | Paper | Approval |
 | --- | --- | --- | --- |
 | `directed-feedback-vertex-set--n--razgon-2007` | title | Computing Minimum Directed Feedback Vertex Set in O*(1.9977^n) ([Theoretical Computer Science, 10th Italian Conference (ICTCS 2007), World Scientific, pp. 70–81](https://doi.org/10.1142/9789812770998_0010)) | approved 2026-11-22 |
+| `hamiltonian-cycle--n--bax-1993` | abstract | Inclusion and exclusion algorithm for the Hamiltonian path problem ([Information Processing Letters 47(4), pp. 203–207](https://doi.org/10.1016/0020-0190(93)90033-6)) | not yet approved |
 | `integer-linear-programming--n--kannan-1987` | abstract | Minkowski's Convex Body Theorem and Integer Programming ([Mathematics of Operations Research 12(3), pp. 415–440](https://doi.org/10.1287/moor.12.3.415)) | not yet approved |
+| `maximum-agreement-forest--k--chen-fan-wang-2015-rspr` | abstract | Faster exact computation of rSPR distance ([Journal of Combinatorial Optimization 29(3), pp. 605–635](https://doi.org/10.1007/s10878-013-9695-8)) | not yet approved |
 | `shortest-vector-problem--n--gao-feng-hu-2026-bdgl` | abstract | Discrete Gaussian Sampling Meets BDGL Decoding: Solving the Shortest Vector Problem in 2^{0.5596n+o(n)} Time ([Cryptology ePrint Archive, Paper 2026/1844](https://eprint.iacr.org/2026/1844)) | not yet approved |
 | `shortest-vector-problem--n--gao-feng-hu-2026-superlattices` | abstract | Solving the Shortest Vector Problem in 2^{0.7314n+o(n)} Time via Discrete Gaussian Sampling on Superlattices ([Cryptology ePrint Archive, Paper 2026/1587](https://eprint.iacr.org/2026/1587)) | not yet approved |
 | `convex-recoloring` (complexity.source) | abstract | Quadratic Kernelization for Convex Recoloring of Trees ([13th Annual International Computing and Combinatorics Conference (COCOON 2007), LNCS, pp. 86–96](https://doi.org/10.1007/978-3-540-73545-8_11); [Algorithmica 61(2), pp. 362–388](https://doi.org/10.1007/s00453-010-9404-2)) | not yet approved |
@@ -22,7 +24,7 @@ Read the paper; record the theorem; check the bound, the problem version, random
 
 None.
 
-## 3. Marked unverified (23)
+## 3. Marked unverified (31)
 
 Shown in Details only, never in the Overview.
 
@@ -36,16 +38,24 @@ Shown in Details only, never in the Overview.
 - algorithm `sharp-independent-set--n--anthropic-2026-theorem-1`
 - algorithm `vertex-cover--n--anthropic-2026-theorem-1`
 - paper `anthropic-2026-eth`: A $2^{o(n)}$ Time Algorithm for 3-SAT
+- paper `bhattacharjee-2026`: Subexponential Weighted Counting and Exact Optimisation
+- paper `gao-hu-2026-cvp`: Breaking the $2^n$ Barrier for the Closest Vector Problem
 - paper `gaspers-2026-pathwidth`: Path Decompositions of Sparse Graphs via Gaussian Sweeps and Faster Exponential Algorithms
 - paper `gaspers-2026`: Monotone Local Search with Sample-Dependent Running Times
 - paper `kloks-2012`: A Note on Triangle Partitions
+- paper `koana-kumabe-2026-chordal`: A Single-Exponential Algorithm for Chordal Vertex Deletion
+- paper `koana-kumabe-2026-multicut`: A single-exponential algorithm for Edge Multicut
 - paper `kundu-panolan-saurabh-xue-zehavi-2026`: Reverse Reductions: From Faster SAT to Subexponential Algorithms
+- paper `liu-tian-xiao-2026-copath-tw`: Deterministic Single Exponential Time Algorithms for Co-Path Packing and Co-Path Set Parameterized by Treewidth
+- paper `majdoddin-2026`: Lowered crossover points of Anthropic's subexponential 3-SAT algorithm
 - paper `meijer-2023`: 3-coloring in Time $O^*(1.3217^n)$
 - paper `openai-2026-eth`: The Exponential Time Hypothesis is False
 - paper `pratt-2026`: Breaking the 2^n barrier for graph k-coloring
 - paper `robson-2001`: Finding a maximum independent set in time $O(2^{n/4})$
 - paper `scheffler-1994`: A Practical Linear Time Algorithm for Disjoint Paths in Graphs with Bounded Tree-width
+- paper `song-zhang-2026-ilp`: Faster Integer Linear Programming
 - paper `sukruth-2026`: Subexponential parameterized algorithms from the claimed refutation of ETH
+- paper `tsur-2026-copath`: Subexponential parameterized algorithms for graph modification problems
 - paper `wu-wang-2026`: Counting Feedback Vertex Sets of All Sizes in Subexponential Time, Conditionally
 - paper `yamano-shibuya-2026`: Faster Exact Algorithms for 3- and 4-Coloring: Deterministic Improvements and Further Randomized Speedups
 - paper `zamir-2026`: k-Coloring is Faster than Computing the Chromatic Number
@@ -67,7 +77,6 @@ Shown in Details only, never in the Overview.
 | `cluster-vertex-deletion--n--tsur-2019-cvd` | `source.note` | …ithm gives $O(1.477^n)$ this way, improving the previously fastest exact algorithm (Fomin et al. 2010, as cited there). TODO(verify): Serge to say whether this monotone-local-search application should instead come from the technique (add Cl… |
 | `cluster-vertex-deletion--tw--sau-souza-2020` | `source.note` | … is not shown), and the statement and proof were read in the LaTeX of the current arXiv version (v2, 8 September 2022). TODO(verify): the hidden constant in $O(tw)$ is not explicit. |
 | `crossing-number--k--lokshtanov-panolan-saurabh-2025` | `source.note` | … is mentioned. Read in the accepted manuscript (White Rose); the SODA 2025 version (extended abstract) was not checked. TODO(verify): deterministic. |
-| `cycle-packing--tw--folklore` | `source.note` | … of the bag). Optimal under ETH: no $2^{o(tw \log tw)} \|V\|^{O(1)}$ algorithm (Cygan et al., Cut&Count, as cited there). TODO(verify): the textbook location was not opened. |
 | `densest-k-subgraph--nd--hanaka-2022` | `properties.space.note` | …nov's FPT algorithm for Integer Quadratic Programming; no memoization or dynamic programming found in the paper's part. TODO(verify): the space of the IQP algorithm. |
 | `domatic-number--n--nederlof-van-rooij-van-dijk-2014-polyspace` | `source.note` | … of each size (Algorithm 1, reanalysed with new weights, $\alpha = 1.099437$). It computes the number, not a partition. TODO(verify): first published at CIAC 2010 (van Rooij, LNCS 6078); that version was not read. Beats the $O(2.8718^n)$ po… |
 | `edge-dominating-set--pw--van-rooij-2011` | `source.note` | …give the same base for Minimum Maximal Matching. No Edge Dominating Set algorithm parameterized by treewidth was found. TODO(verify): proved_for. |
@@ -156,6 +165,7 @@ Shown in Details only, never in the Overview.
 | `induced-biclique` | `complexity.source.note` | … Raible (CTW 2009) state that maximum cardinality induced biclique is NP-complete on general graphs, citing Yannakakis. TODO(verify): add a paper file yannakakis-1978 with three attestations (Wikipedia could not be fetched). |
 | `integer-linear-programming` | `shared_bounds[0].because` | The decision version asks whether the maximum is at least $v$ (or unbounded); conversely, binary search on $v$ finds a finite maximum, whose encoding length is polynomial in the input (Papadimitriou, J. ACM 1981; not read, TODO(verify)). |
 | `interval-vertex-deletion` | `complexity.source.note` | … hereditary class"; interval graphs form such a class. Membership in NP: interval graphs are recognised in linear time. TODO(verify): Lewis and Yannakakis (J. Comput. Syst. Sci. 20(2), 1980) not read. |
+| `line-distortion` | `complexity.source.note` | …ight $W < \|V(G)\|$ embeds into the line with distortion at most $d$ "is NP-Complete for every fixed rational $d \ge 2$". TODO(verify): NP-hardness of the unweighted version (Bădoiu et al.) not read. |
 | `max-bisection` | `complexity.source.note` | …u/complexity/2005/20050602.pdf) prove that max bisection is NP-complete in the same way. Membership in NP is immediate. TODO(verify): Wikipedia's choice of source could not be checked (the page could not be fetched). |
 | `maximum-common-subgraph` | `complexity.source.note` | …ate that the problem is NP-complete, and remains so on forests. Wikipedia cites Garey and Johnson (1979), GT48, p. 202. TODO(verify): switch to garey-johnson-1979 with three attestations. |
 | `minimum-bisection` | `complexity.source.note` | …hnson and Stockmeyer (Theoretical Computer Science 1976), and the TRACER problem page states that Bisection is NP-hard. TODO(verify): Wikipedia's choice of source could not be checked (the page could not be fetched). |
@@ -177,7 +187,7 @@ Shown in Details only, never in the Overview.
 | `treedepth` | `complexity.source.note` | …13]") cite the same report. Wikipedia and Kobayashi and Tamaki give the report number as CS-88-13, Trimble as CS 88-16 (TODO(verify)). No open copy was found. |
 | `trivially-perfect-completion` | `complexity.source.note` | Section 2 (arXiv version 2): "The decision version of the problem was shown to be NP-complete by Yannakakis." TODO(verify): Yannakakis's paper not read. |
 
-## 5. Classic results accepted from attestations (96)
+## 5. Classic results accepted from attestations (100)
 
 Rule 2 accepts these without reading the paper (at least three independent sources each). Listed for completeness.
 
@@ -186,7 +196,10 @@ Rule 2 accepts these without reading the paper (at least three independent sourc
 - `hamiltonian-cycle--n--bellman-1962`: 3 attestations; Dynamic Programming Treatment of the Travelling Salesman Problem ([Journal of the ACM 9(1), pp. 61–63](https://doi.org/10.1145/321105.321111))
 - `hamiltonian-cycle--n--held-karp-1962`: 3 attestations; A Dynamic Programming Approach to Sequencing Problems ([Journal of the Society for Industrial and Applied Mathematics 10(1), pp. 196–210](https://doi.org/10.1137/0110015))
 - `hamiltonian-cycle--n--karp-1982`: 3 attestations; Dynamic programming meets the principle of inclusion and exclusion ([Operations Research Letters 1(2), pp. 49–51](https://doi.org/10.1016/0167-6377(82)90044-X))
+- `independent-set--n--robson-1986`: 3 attestations; Algorithms for Maximum Independent Sets ([Journal of Algorithms 7(3), pp. 425–440](https://doi.org/10.1016/0196-6774(86)90032-5))
+- `independent-set--n--tarjan-trojanowski-1977`: 3 attestations; Finding a Maximum Independent Set (Stanford University, Computer Science Department, Technical Report STAN-CS-76-550 (June 1976); [SIAM Journal on Computing 6(3), pp. 537–546](https://doi.org/10.1137/0206038))
 - `permanent--n--ryser-1963`: 4 attestations; Combinatorial Mathematics (Carus Mathematical Monographs 14, Mathematical Association of America)
+- `steiner-tree--t--dreyfus-wagner-1971`: 4 attestations; The Steiner problem in graphs ([Networks 1(3), pp. 195–207](https://doi.org/10.1002/net.3230010302))
 - `subset-sum--n--horowitz-sahni-1974`: 3 attestations; Computing Partitions with Applications to the Knapsack Problem ([Journal of the ACM 21(2), pp. 277–292](https://doi.org/10.1145/321812.321823))
 - `subset-sum--n--schroeppel-shamir-1981`: 4 attestations; A T = O(2^{n/2}), S = O(2^{n/4}) Algorithm for Certain NP-Complete Problems ([SIAM Journal on Computing 10(3), pp. 456–464](https://doi.org/10.1137/0210033))
 - `travelling-salesperson--n--held-karp-1962`: 3 attestations; A Dynamic Programming Approach to Sequencing Problems ([Journal of the Society for Industrial and Applied Mathematics 10(1), pp. 196–210](https://doi.org/10.1137/0110015))
@@ -194,6 +207,7 @@ Rule 2 accepts these without reading the paper (at least three independent sourc
 - `vertex-disjoint-paths--tw--scheffler-1994`: 3 attestations; A Practical Linear Time Algorithm for Disjoint Paths in Graphs with Bounded Tree-width ([Technical Report 396/1994, Fachbereich 3 Mathematik, Technische Universität Berlin](https://page.math.tu-berlin.de/~combi/coga-old/publications/techreports/1994/Report-396-1994.html))
 - `3-coloring` (complexity.source): 3 attestations; Some Simplified NP-Complete Problems ([Proceedings of the Sixth Annual ACM Symposium on Theory of Computing (STOC 1974), pp. 47–63](https://doi.org/10.1145/800119.803884); [Theoretical Computer Science 1(3), pp. 237–267](https://doi.org/10.1016/0304-3975(76)90059-1))
 - `3-dimensional-matching` (complexity.source): 3 attestations; Reducibility among Combinatorial Problems ([Complexity of Computer Computations (R. E. Miller, J. W. Thatcher, J. D. Bohlinger, eds.), Plenum Press, pp. 85–103](https://doi.org/10.1007/978-1-4684-2001-2_9))
+- `3-sat` (complexity.source): 3 attestations; Reducibility among Combinatorial Problems ([Complexity of Computer Computations (R. E. Miller, J. W. Thatcher, J. D. Bohlinger, eds.), Plenum Press, pp. 85–103](https://doi.org/10.1007/978-1-4684-2001-2_9))
 - `4-coloring` (complexity.source): 3 attestations; Some Simplified NP-Complete Problems ([Proceedings of the Sixth Annual ACM Symposium on Theory of Computing (STOC 1974), pp. 47–63](https://doi.org/10.1145/800119.803884); [Theoretical Computer Science 1(3), pp. 237–267](https://doi.org/10.1016/0304-3975(76)90059-1))
 - `achromatic-number` (complexity.source): 3 attestations; Edge Dominating Sets in Graphs ([SIAM Journal on Applied Mathematics 38(3), pp. 364–372](https://doi.org/10.1137/0138030))
 - `balanced-biclique` (complexity.source): 3 attestations; Computers and Intractability: A Guide to the Theory of NP-Completeness (W. H. Freeman and Company, New York)

@@ -1,6 +1,6 @@
 # Prominence signals, fetched by `python -m pear prominence fetch` (src/pear/prominence.py).
 # Generated: edit prominence/queries.yaml instead, then refetch.
-as_of: '2026-12-22'
+as_of: '2026-12-24'
 problems:
   3-coloring:
     phrases:
@@ -14,7 +14,7 @@ problems:
     wikipedia_section: null
     openalex_works: 2916
     openlibrary_books: 210
-    google_books: null
+    google_books: 1087
     wikipedia_pageviews: 0
     wikipedia_mentions: 2
     stackexchange_questions: 50
@@ -25,7 +25,7 @@ problems:
     wikipedia_section: null
     openalex_works: 39
     openlibrary_books: 12
-    google_books: null
+    google_books: 346
     wikipedia_pageviews: 0
     wikipedia_mentions: 0
     stackexchange_questions: 7
@@ -37,7 +37,7 @@ problems:
     wikipedia_section: null
     openalex_works: 274
     openlibrary_books: 176
-    google_books: null
+    google_books: 1620
     wikipedia_pageviews: 5005
     wikipedia_mentions: 13
     stackexchange_questions: 5
@@ -48,7 +48,7 @@ problems:
     wikipedia_section: null
     openalex_works: 19
     openlibrary_books: 0
-    google_books: null
+    google_books: 48
     wikipedia_pageviews: 0
     wikipedia_mentions: 0
     stackexchange_questions: 0
@@ -59,7 +59,7 @@ problems:
     wikipedia_section: null
     openalex_works: 9421
     openlibrary_books: 1327
-    google_books: null
+    google_books: 466
     wikipedia_pageviews: 78254
     wikipedia_mentions: 323
     stackexchange_questions: 1171
@@ -71,7 +71,7 @@ problems:
     wikipedia_section: null
     openalex_works: 2077
     openlibrary_books: 698
-    google_books: null
+    google_books: 1153
     wikipedia_pageviews: 31712
     wikipedia_mentions: 60
     stackexchange_questions: 185
@@ -82,7 +82,7 @@ problems:
     wikipedia_section: null
     openalex_works: 474
     openlibrary_books: 148
-    google_books: null
+    google_books: 281
     wikipedia_pageviews: 4699
     wikipedia_mentions: 22
     stackexchange_questions: 53
@@ -94,7 +94,7 @@ problems:
     wikipedia_section: null
     openalex_works: 687
     openlibrary_books: 32
-    google_books: null
+    google_books: 721
     wikipedia_pageviews: 3367
     wikipedia_mentions: 32
     stackexchange_questions: 34
@@ -105,7 +105,7 @@ problems:
     wikipedia_section: null
     openalex_works: 301
     openlibrary_books: 212
-    google_books: null
+    google_books: 1254
     wikipedia_pageviews: 0
     wikipedia_mentions: 2
     stackexchange_questions: 1
@@ -116,7 +116,7 @@ problems:
     wikipedia_section: null
     openalex_works: 234
     openlibrary_books: 17
-    google_books: null
+    google_books: 892
     wikipedia_pageviews: 0
     wikipedia_mentions: 2
     stackexchange_questions: 1
@@ -127,7 +127,7 @@ problems:
     wikipedia_section: null
     openalex_works: 88
     openlibrary_books: 3
-    google_books: null
+    google_books: 437
     wikipedia_pageviews: 0
     wikipedia_mentions: 1
     stackexchange_questions: 1
@@ -138,7 +138,7 @@ problems:
     wikipedia_section: null
     openalex_works: 2045
     openlibrary_books: 146
-    google_books: null
+    google_books: 924
     wikipedia_pageviews: 1959
     wikipedia_mentions: 14
     stackexchange_questions: 9
@@ -149,7 +149,7 @@ problems:
     wikipedia_section: null
     openalex_works: 146
     openlibrary_books: 11
-    google_books: null
+    google_books: 120
     wikipedia_pageviews: 0
     wikipedia_mentions: 3
     stackexchange_questions: 2
@@ -160,7 +160,7 @@ problems:
     wikipedia_section: null
     openalex_works: 288
     openlibrary_books: 80
-    google_books: null
+    google_books: 1155
     wikipedia_pageviews: 1537
     wikipedia_mentions: 13
     stackexchange_questions: 1
@@ -171,7 +171,7 @@ problems:
     wikipedia_section: null
     openalex_works: 86
     openlibrary_books: 10
-    google_books: null
+    google_books: 83
     wikipedia_pageviews: 0
     wikipedia_mentions: 3
     stackexchange_questions: 2
@@ -182,7 +182,7 @@ problems:
     wikipedia_section: null
     openalex_works: 147
     openlibrary_books: 52
-    google_books: null
+    google_books: 632
     wikipedia_pageviews: 0
     wikipedia_mentions: 2
     stackexchange_questions: 6
@@ -193,7 +193,7 @@ problems:
     wikipedia_section: null
     openalex_works: 10654
     openlibrary_books: 758
-    google_books: null
+    google_books: 595
     wikipedia_pageviews: 21633
     wikipedia_mentions: 83
     stackexchange_questions: 229
@@ -204,7 +204,7 @@ problems:
     wikipedia_section: null
     openalex_works: 20
     openlibrary_books: 4
-    google_books: null
+    google_books: 49
     wikipedia_pageviews: 0
     wikipedia_mentions: 2
     stackexchange_questions: 0
@@ -215,7 +215,7 @@ problems:
     wikipedia_section: null
     openalex_works: 96
     openlibrary_books: 11
-    google_books: null
+    google_books: 445
     wikipedia_pageviews: 0
     wikipedia_mentions: 4
     stackexchange_questions: 7
@@ -227,7 +227,7 @@ problems:
     wikipedia_section: null
     openalex_works: 3684
     openlibrary_books: 549
-    google_books: null
+    google_books: 1279
     wikipedia_pageviews: 13549
     wikipedia_mentions: 80
     stackexchange_questions: 269
@@ -238,7 +238,7 @@ problems:
     wikipedia_section: null
     openalex_works: 379
     openlibrary_books: 37
-    google_books: null
+    google_books: 362
     wikipedia_pageviews: 1242
     wikipedia_mentions: 8
     stackexchange_questions: 6
@@ -250,7 +250,7 @@ problems:
     wikipedia_section: null
     openalex_works: 255
     openlibrary_books: 19
-    google_books: null
+    google_books: 520
     wikipedia_pageviews: 2375
     wikipedia_mentions: 6
     stackexchange_questions: 5
@@ -261,7 +261,7 @@ problems:
     wikipedia_section: null
     openalex_works: 315
     openlibrary_books: 100
-    google_books: null
+    google_books: 1827
     wikipedia_pageviews: 7085
     wikipedia_mentions: 23
     stackexchange_questions: 19
@@ -272,7 +272,7 @@ problems:
     wikipedia_section: null
     openalex_works: 28
     openlibrary_books: 2
-    google_books: null
+    google_books: 35
     wikipedia_pageviews: 0
     wikipedia_mentions: 1
     stackexchange_questions: 0
@@ -283,7 +283,7 @@ problems:
     wikipedia_section: null
     openalex_works: 1138
     openlibrary_books: 147
-    google_books: null
+    google_books: 978
     wikipedia_pageviews: 5406
     wikipedia_mentions: 17
     stackexchange_questions: 40
@@ -294,7 +294,7 @@ problems:
     wikipedia_section: null
     openalex_works: 802
     openlibrary_books: 76
-    google_books: null
+    google_books: 170
     wikipedia_pageviews: 5844
     wikipedia_mentions: 8
     stackexchange_questions: 13
@@ -305,7 +305,7 @@ problems:
     wikipedia_section: null
     openalex_works: 726
     openlibrary_books: 182
-    google_books: null
+    google_books: 453
     wikipedia_pageviews: 10134
     wikipedia_mentions: 34
     stackexchange_questions: 108
@@ -316,7 +316,7 @@ problems:
     wikipedia_section: null
     openalex_works: 208
     openlibrary_books: 10
-    google_books: null
+    google_books: 59
     wikipedia_pageviews: 0
     wikipedia_mentions: 0
     stackexchange_questions: 1
@@ -327,7 +327,7 @@ problems:
     wikipedia_section: null
     openalex_works: 167
     openlibrary_books: 33
-    google_books: null
+    google_books: 599
     wikipedia_pageviews: 0
     wikipedia_mentions: 1
     stackexchange_questions: 1
@@ -339,7 +339,7 @@ problems:
     wikipedia_section: null
     openalex_works: 3345
     openlibrary_books: 1054
-    google_books: null
+    google_books: 1203
     wikipedia_pageviews: 76226
     wikipedia_mentions: 159
     stackexchange_questions: 656
@@ -350,7 +350,7 @@ problems:
     wikipedia_section: null
     openalex_works: 1307
     openlibrary_books: 440
-    google_books: null
+    google_books: 1274
     wikipedia_pageviews: 2082
     wikipedia_mentions: 25
     stackexchange_questions: 82
@@ -361,7 +361,7 @@ problems:
     wikipedia_section: null
     openalex_works: 454
     openlibrary_books: 85
-    google_books: null
+    google_books: 481
     wikipedia_pageviews: 293
     wikipedia_mentions: 8
     stackexchange_questions: 16
@@ -372,7 +372,7 @@ problems:
     wikipedia_section: null
     openalex_works: 18171
     openlibrary_books: 15244
-    google_books: null
+    google_books: 1344
     wikipedia_pageviews: 33795
     wikipedia_mentions: 355
     stackexchange_questions: 2083
@@ -383,7 +383,7 @@ problems:
     wikipedia_section: null
     openalex_works: 582
     openlibrary_books: 43
-    google_books: null
+    google_books: 780
     wikipedia_pageviews: 1637
     wikipedia_mentions: 10
     stackexchange_questions: 12
@@ -394,7 +394,7 @@ problems:
     wikipedia_section: null
     openalex_works: 62
     openlibrary_books: 10
-    google_books: null
+    google_books: 124
     wikipedia_pageviews: 3818
     wikipedia_mentions: 11
     stackexchange_questions: 8
@@ -406,7 +406,7 @@ problems:
     wikipedia_section: null
     openalex_works: 734
     openlibrary_books: 83
-    google_books: null
+    google_books: 1359
     wikipedia_pageviews: 4459
     wikipedia_mentions: 30
     stackexchange_questions: 31
@@ -418,7 +418,7 @@ problems:
     wikipedia_section: null
     openalex_works: 210
     openlibrary_books: 193
-    google_books: null
+    google_books: 929
     wikipedia_pageviews: 21051
     wikipedia_mentions: 6
     stackexchange_questions: 55
@@ -429,7 +429,7 @@ problems:
     wikipedia_section: null
     openalex_works: 96
     openlibrary_books: 44
-    google_books: null
+    google_books: 805
     wikipedia_pageviews: 0
     wikipedia_mentions: 1
     stackexchange_questions: 6
@@ -441,7 +441,7 @@ problems:
     wikipedia_section: null
     openalex_works: 1947
     openlibrary_books: 2037
-    google_books: null
+    google_books: 1248
     wikipedia_pageviews: 29005
     wikipedia_mentions: 44
     stackexchange_questions: 153
@@ -452,7 +452,7 @@ problems:
     wikipedia_section: null
     openalex_works: 12
     openlibrary_books: 9
-    google_books: null
+    google_books: 81
     wikipedia_pageviews: 0
     wikipedia_mentions: 3
     stackexchange_questions: 0
@@ -464,7 +464,7 @@ problems:
     wikipedia_section: null
     openalex_works: 282
     openlibrary_books: 94
-    google_books: null
+    google_books: 1220
     wikipedia_pageviews: 1444
     wikipedia_mentions: 11
     stackexchange_questions: 0
@@ -475,7 +475,7 @@ problems:
     wikipedia_section: null
     openalex_works: 118
     openlibrary_books: 58
-    google_books: null
+    google_books: 864
     wikipedia_pageviews: 0
     wikipedia_mentions: 4
     stackexchange_questions: 3
@@ -486,7 +486,7 @@ problems:
     wikipedia_section: null
     openalex_works: 136
     openlibrary_books: 148
-    google_books: null
+    google_books: 940
     wikipedia_pageviews: 0
     wikipedia_mentions: 4
     stackexchange_questions: 2
@@ -497,7 +497,7 @@ problems:
     wikipedia_section: null
     openalex_works: 132
     openlibrary_books: 31
-    google_books: null
+    google_books: 655
     wikipedia_pageviews: 0
     wikipedia_mentions: 0
     stackexchange_questions: 2
@@ -508,7 +508,7 @@ problems:
     wikipedia_section: null
     openalex_works: 810
     openlibrary_books: 330
-    google_books: null
+    google_books: 1496
     wikipedia_pageviews: 0
     wikipedia_mentions: 9
     stackexchange_questions: 18
@@ -519,7 +519,7 @@ problems:
     wikipedia_section: null
     openalex_works: 337
     openlibrary_books: 47
-    google_books: null
+    google_books: 1254
     wikipedia_pageviews: 0
     wikipedia_mentions: 0
     stackexchange_questions: 7
@@ -530,7 +530,7 @@ problems:
     wikipedia_section: null
     openalex_works: 190
     openlibrary_books: 3
-    google_books: null
+    google_books: 17
     wikipedia_pageviews: 1513
     wikipedia_mentions: 6
     stackexchange_questions: 9
@@ -543,7 +543,7 @@ problems:
     wikipedia_section: null
     openalex_works: 907
     openlibrary_books: 115
-    google_books: null
+    google_books: 1252
     wikipedia_pageviews: 4846
     wikipedia_mentions: 40
     stackexchange_questions: 20
@@ -554,7 +554,7 @@ problems:
     wikipedia_section: null
     openalex_works: 6
     openlibrary_books: 0
-    google_books: null
+    google_books: 11
     wikipedia_pageviews: 0
     wikipedia_mentions: 0
     stackexchange_questions: 1
@@ -566,7 +566,7 @@ problems:
     wikipedia_section: null
     openalex_works: 93
     openlibrary_books: 18
-    google_books: null
+    google_books: 381
     wikipedia_pageviews: 568
     wikipedia_mentions: 6
     stackexchange_questions: 4
@@ -577,7 +577,7 @@ problems:
     wikipedia_section: null
     openalex_works: 186
     openlibrary_books: 25
-    google_books: null
+    google_books: 1038
     wikipedia_pageviews: 0
     wikipedia_mentions: 3
     stackexchange_questions: 5
@@ -588,7 +588,7 @@ problems:
     wikipedia_section: null
     openalex_works: 23
     openlibrary_books: 4
-    google_books: null
+    google_books: 111
     wikipedia_pageviews: 0
     wikipedia_mentions: 0
     stackexchange_questions: 0
@@ -601,7 +601,7 @@ problems:
     wikipedia_section: null
     openalex_works: 5175
     openlibrary_books: 1520
-    google_books: null
+    google_books: 1252
     wikipedia_pageviews: 140608
     wikipedia_mentions: 181
     stackexchange_questions: 106
@@ -612,7 +612,7 @@ problems:
     wikipedia_section: null
     openalex_works: 4421
     openlibrary_books: 4804
-    google_books: null
+    google_books: 2213
     wikipedia_pageviews: 40521
     wikipedia_mentions: 169
     stackexchange_questions: 387
@@ -624,7 +624,7 @@ problems:
     wikipedia_section: null
     openalex_works: 1
     openlibrary_books: 0
-    google_books: null
+    google_books: 542
     wikipedia_pageviews: 1488
     wikipedia_mentions: 0
     stackexchange_questions: 0
@@ -635,7 +635,7 @@ problems:
     wikipedia_section: null
     openalex_works: 290
     openlibrary_books: 45
-    google_books: null
+    google_books: 278
     wikipedia_pageviews: 0
     wikipedia_mentions: 5
     stackexchange_questions: 4
@@ -646,7 +646,7 @@ problems:
     wikipedia_section: null
     openalex_works: 4460
     openlibrary_books: 916
-    google_books: null
+    google_books: 499
     wikipedia_pageviews: 38852
     wikipedia_mentions: 66
     stackexchange_questions: 104
@@ -657,7 +657,7 @@ problems:
     wikipedia_section: null
     openalex_works: 1416
     openlibrary_books: 588
-    google_books: null
+    google_books: 1139
     wikipedia_pageviews: 10783
     wikipedia_mentions: 44
     stackexchange_questions: 77
@@ -668,7 +668,7 @@ problems:
     wikipedia_section: null
     openalex_works: 67
     openlibrary_books: 3
-    google_books: null
+    google_books: 100
     wikipedia_pageviews: 0
     wikipedia_mentions: 0
     stackexchange_questions: 0
@@ -679,7 +679,7 @@ problems:
     wikipedia_section: null
     openalex_works: 1592
     openlibrary_books: 512
-    google_books: null
+    google_books: 410
     wikipedia_pageviews: 54053
     wikipedia_mentions: 60
     stackexchange_questions: 594
@@ -690,7 +690,7 @@ problems:
     wikipedia_section: Dominating set#Variants
     openalex_works: 693
     openlibrary_books: 22
-    google_books: null
+    google_books: 414
     wikipedia_pageviews: 134
     wikipedia_mentions: 5
     stackexchange_questions: 3
@@ -702,7 +702,7 @@ problems:
     wikipedia_section: null
     openalex_works: 21370
     openlibrary_books: 56436
-    google_books: null
+    google_books: 997
     wikipedia_pageviews: 286349
     wikipedia_mentions: 1110
     stackexchange_questions: 254
@@ -715,7 +715,7 @@ problems:
     wikipedia_section: null
     openalex_works: 263
     openlibrary_books: 167
-    google_books: null
+    google_books: 1041
     wikipedia_pageviews: 5846
     wikipedia_mentions: 6
     stackexchange_questions: 0
@@ -728,7 +728,7 @@ problems:
     wikipedia_section: null
     openalex_works: 4328
     openlibrary_books: 330
-    google_books: null
+    google_books: 1246
     wikipedia_pageviews: 19232
     wikipedia_mentions: 138
     stackexchange_questions: 218
@@ -739,7 +739,7 @@ problems:
     wikipedia_section: null
     openalex_works: 4099
     openlibrary_books: 704
-    google_books: null
+    google_books: 496
     wikipedia_pageviews: 37012
     wikipedia_mentions: 102
     stackexchange_questions: 702
@@ -750,7 +750,7 @@ problems:
     wikipedia_section: null
     openalex_works: 44
     openlibrary_books: 0
-    google_books: null
+    google_books: 111
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 0
@@ -762,7 +762,7 @@ problems:
     wikipedia_section: null
     openalex_works: 274
     openlibrary_books: 887
-    google_books: null
+    google_books: 3443
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 61
@@ -773,7 +773,7 @@ problems:
     wikipedia_section: null
     openalex_works: 142
     openlibrary_books: 46
-    google_books: null
+    google_books: 679
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 2
@@ -785,7 +785,7 @@ problems:
     wikipedia_section: null
     openalex_works: 254
     openlibrary_books: 401
-    google_books: null
+    google_books: 516
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 4
@@ -796,7 +796,7 @@ problems:
     wikipedia_section: null
     openalex_works: 52
     openlibrary_books: 1
-    google_books: null
+    google_books: 45
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 4
@@ -807,7 +807,7 @@ problems:
     wikipedia_section: null
     openalex_works: 8
     openlibrary_books: 2
-    google_books: null
+    google_books: 108
     wikipedia_pageviews: 2135
     wikipedia_mentions: 8
     stackexchange_questions: 2
@@ -818,7 +818,7 @@ problems:
     wikipedia_section: null
     openalex_works: 305
     openlibrary_books: 65
-    google_books: null
+    google_books: 1072
     wikipedia_pageviews: 3262
     wikipedia_mentions: null
     stackexchange_questions: 12
@@ -829,7 +829,7 @@ problems:
     wikipedia_section: null
     openalex_works: 10
     openlibrary_books: 0
-    google_books: null
+    google_books: 10
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 0
@@ -840,7 +840,7 @@ problems:
     wikipedia_section: null
     openalex_works: 790218
     openlibrary_books: 39
-    google_books: null
+    google_books: 328
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 7
@@ -851,7 +851,7 @@ problems:
     wikipedia_section: null
     openalex_works: 27
     openlibrary_books: 1
-    google_books: null
+    google_books: 46
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 0
@@ -862,7 +862,7 @@ problems:
     wikipedia_section: null
     openalex_works: 3171
     openlibrary_books: 114
-    google_books: null
+    google_books: 354
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 9
@@ -873,7 +873,7 @@ problems:
     wikipedia_section: null
     openalex_works: 173
     openlibrary_books: 43
-    google_books: null
+    google_books: 1837
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 17
@@ -884,7 +884,7 @@ problems:
     wikipedia_section: null
     openalex_works: 379
     openlibrary_books: 58
-    google_books: null
+    google_books: 212
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 21
@@ -895,7 +895,7 @@ problems:
     wikipedia_section: null
     openalex_works: 20
     openlibrary_books: 2
-    google_books: null
+    google_books: 9
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 0
@@ -906,7 +906,7 @@ problems:
     wikipedia_section: null
     openalex_works: 310
     openlibrary_books: 59
-    google_books: null
+    google_books: 1403
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 0
@@ -918,7 +918,7 @@ problems:
     wikipedia_section: null
     openalex_works: 9
     openlibrary_books: 1
-    google_books: null
+    google_books: 1165
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 0
@@ -929,7 +929,7 @@ problems:
     wikipedia_section: null
     openalex_works: 2126
     openlibrary_books: 747
-    google_books: null
+    google_books: 877
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 155
@@ -940,7 +940,7 @@ problems:
     wikipedia_section: null
     openalex_works: 8561
     openlibrary_books: 1128
-    google_books: null
+    google_books: 632
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 67
@@ -951,7 +951,7 @@ problems:
     wikipedia_section: null
     openalex_works: 167
     openlibrary_books: 32
-    google_books: null
+    google_books: 233
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 3
@@ -963,7 +963,7 @@ problems:
     wikipedia_section: null
     openalex_works: 70
     openlibrary_books: 106
-    google_books: null
+    google_books: 409
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 1
@@ -974,7 +974,7 @@ problems:
     wikipedia_section: null
     openalex_works: 165
     openlibrary_books: 7
-    google_books: null
+    google_books: 820
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 8
@@ -985,7 +985,7 @@ problems:
     wikipedia_section: null
     openalex_works: 0
     openlibrary_books: 0
-    google_books: null
+    google_books: 316
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 0
@@ -996,7 +996,7 @@ problems:
     wikipedia_section: null
     openalex_works: 2
     openlibrary_books: 0
-    google_books: null
+    google_books: 5
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 0
@@ -1007,7 +1007,7 @@ problems:
     wikipedia_section: null
     openalex_works: 14
     openlibrary_books: 6
-    google_books: null
+    google_books: 45
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 0
@@ -1018,7 +1018,7 @@ problems:
     wikipedia_section: null
     openalex_works: 306
     openlibrary_books: 33
-    google_books: null
+    google_books: 766
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 2
@@ -1029,7 +1029,7 @@ problems:
     wikipedia_section: null
     openalex_works: 24
     openlibrary_books: 3
-    google_books: null
+    google_books: 20
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 0
@@ -1040,7 +1040,7 @@ problems:
     wikipedia_section: null
     openalex_works: 807
     openlibrary_books: 468
-    google_books: null
+    google_books: 877
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 89
@@ -1051,7 +1051,7 @@ problems:
     wikipedia_section: null
     openalex_works: 33
     openlibrary_books: 0
-    google_books: null
+    google_books: 95
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 1
@@ -1062,7 +1062,7 @@ problems:
     wikipedia_section: null
     openalex_works: 66
     openlibrary_books: 11
-    google_books: null
+    google_books: 66
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 4
@@ -1073,7 +1073,7 @@ problems:
     wikipedia_section: null
     openalex_works: 295
     openlibrary_books: 349
-    google_books: null
+    google_books: 414
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 97
@@ -1084,7 +1084,7 @@ problems:
     wikipedia_section: null
     openalex_works: 68
     openlibrary_books: 6
-    google_books: null
+    google_books: 384
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 0
@@ -1095,7 +1095,7 @@ problems:
     wikipedia_section: null
     openalex_works: 17
     openlibrary_books: 0
-    google_books: null
+    google_books: 53
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 1
@@ -1106,7 +1106,7 @@ problems:
     wikipedia_section: null
     openalex_works: 21174
     openlibrary_books: 71819
-    google_books: null
+    google_books: 1832
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 5
@@ -1117,7 +1117,7 @@ problems:
     wikipedia_section: null
     openalex_works: 11
     openlibrary_books: 4
-    google_books: null
+    google_books: 78
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 0
@@ -1128,7 +1128,7 @@ problems:
     wikipedia_section: null
     openalex_works: 98
     openlibrary_books: 31
-    google_books: null
+    google_books: 130
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 1
@@ -1139,7 +1139,7 @@ problems:
     wikipedia_section: null
     openalex_works: 29
     openlibrary_books: 41
-    google_books: null
+    google_books: 438
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 6
@@ -1151,7 +1151,7 @@ problems:
     wikipedia_section: null
     openalex_works: 58
     openlibrary_books: 8
-    google_books: null
+    google_books: 272
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 0
@@ -1162,7 +1162,7 @@ problems:
     wikipedia_section: null
     openalex_works: 3213
     openlibrary_books: 3905
-    google_books: null
+    google_books: 410
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 0
@@ -1173,7 +1173,7 @@ problems:
     wikipedia_section: null
     openalex_works: 25
     openlibrary_books: 0
-    google_books: null
+    google_books: 49
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 1
@@ -1184,7 +1184,7 @@ problems:
     wikipedia_section: null
     openalex_works: 82
     openlibrary_books: 48
-    google_books: null
+    google_books: 281
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 0
@@ -1195,7 +1195,7 @@ problems:
     wikipedia_section: null
     openalex_works: 204
     openlibrary_books: 608
-    google_books: null
+    google_books: 1337
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 5
@@ -1206,7 +1206,7 @@ problems:
     wikipedia_section: null
     openalex_works: 38
     openlibrary_books: 3
-    google_books: null
+    google_books: 252
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 1
@@ -1217,7 +1217,7 @@ problems:
     wikipedia_section: null
     openalex_works: 170
     openlibrary_books: 1
-    google_books: null
+    google_books: 107
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 0
@@ -1228,7 +1228,7 @@ problems:
     wikipedia_section: null
     openalex_works: 44
     openlibrary_books: 13
-    google_books: null
+    google_books: 112
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 3
@@ -1239,7 +1239,7 @@ problems:
     wikipedia_section: null
     openalex_works: 108
     openlibrary_books: 968
-    google_books: null
+    google_books: 818
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 3
@@ -1250,7 +1250,7 @@ problems:
     wikipedia_section: null
     openalex_works: 32
     openlibrary_books: 4
-    google_books: null
+    google_books: 268
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 0
@@ -1261,7 +1261,7 @@ problems:
     wikipedia_section: null
     openalex_works: 137
     openlibrary_books: 53
-    google_books: null
+    google_books: 938
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 15
@@ -1272,7 +1272,7 @@ problems:
     wikipedia_section: null
     openalex_works: 29
     openlibrary_books: 0
-    google_books: null
+    google_books: 41
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 0
@@ -1283,7 +1283,7 @@ problems:
     wikipedia_section: null
     openalex_works: 678
     openlibrary_books: 147
-    google_books: null
+    google_books: 538
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 3
@@ -1294,7 +1294,7 @@ problems:
     wikipedia_section: null
     openalex_works: 3309
     openlibrary_books: 10340
-    google_books: null
+    google_books: 1223
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 45
@@ -1305,7 +1305,7 @@ problems:
     wikipedia_section: null
     openalex_works: 45
     openlibrary_books: 11
-    google_books: null
+    google_books: 291
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 4
@@ -1316,7 +1316,7 @@ problems:
     wikipedia_section: null
     openalex_works: 44
     openlibrary_books: 29
-    google_books: null
+    google_books: 277
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 2
@@ -1327,7 +1327,7 @@ problems:
     wikipedia_section: null
     openalex_works: 1793
     openlibrary_books: 631
-    google_books: null
+    google_books: 433
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 19
@@ -1338,7 +1338,7 @@ problems:
     wikipedia_section: null
     openalex_works: 6
     openlibrary_books: 0
-    google_books: null
+    google_books: 5
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 3
@@ -1349,7 +1349,7 @@ problems:
     wikipedia_section: null
     openalex_works: 42
     openlibrary_books: 38
-    google_books: null
+    google_books: 287
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 1
@@ -1360,7 +1360,7 @@ problems:
     wikipedia_section: null
     openalex_works: 40
     openlibrary_books: 25
-    google_books: null
+    google_books: 222
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 4
@@ -1371,7 +1371,7 @@ problems:
     wikipedia_section: null
     openalex_works: 16
     openlibrary_books: 15
-    google_books: null
+    google_books: 63
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 1
@@ -1382,7 +1382,7 @@ problems:
     wikipedia_section: null
     openalex_works: 858
     openlibrary_books: 413
-    google_books: null
+    google_books: 2852
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 44
@@ -1393,7 +1393,7 @@ problems:
     wikipedia_section: null
     openalex_works: 18
     openlibrary_books: 11
-    google_books: null
+    google_books: 46
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 3
@@ -1404,7 +1404,7 @@ problems:
     wikipedia_section: null
     openalex_works: 29
     openlibrary_books: 9
-    google_books: null
+    google_books: 46
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 0
@@ -1415,7 +1415,7 @@ problems:
     wikipedia_section: null
     openalex_works: 3359
     openlibrary_books: 19730
-    google_books: null
+    google_books: 1318
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 7
@@ -1426,7 +1426,7 @@ problems:
     wikipedia_section: null
     openalex_works: 224
     openlibrary_books: 3
-    google_books: null
+    google_books: 803
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 0
@@ -1437,7 +1437,7 @@ problems:
     wikipedia_section: null
     openalex_works: 17
     openlibrary_books: 42
-    google_books: null
+    google_books: 129
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 7
@@ -1448,7 +1448,7 @@ problems:
     wikipedia_section: null
     openalex_works: 46
     openlibrary_books: 72
-    google_books: null
+    google_books: 164
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 1
@@ -1459,7 +1459,7 @@ problems:
     wikipedia_section: null
     openalex_works: 8
     openlibrary_books: 1
-    google_books: null
+    google_books: 9
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 0
@@ -1470,7 +1470,7 @@ problems:
     wikipedia_section: null
     openalex_works: 138
     openlibrary_books: 0
-    google_books: null
+    google_books: 199
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 0
@@ -1481,7 +1481,7 @@ problems:
     wikipedia_section: null
     openalex_works: 69
     openlibrary_books: 1
-    google_books: null
+    google_books: 87
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 0
@@ -1492,7 +1492,7 @@ problems:
     wikipedia_section: null
     openalex_works: 708
     openlibrary_books: 140
-    google_books: null
+    google_books: 548
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 35
@@ -1503,7 +1503,7 @@ problems:
     wikipedia_section: null
     openalex_works: 1043
     openlibrary_books: 17795
-    google_books: null
+    google_books: 877
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 0
@@ -1514,7 +1514,7 @@ problems:
     wikipedia_section: null
     openalex_works: 307
     openlibrary_books: 1863
-    google_books: null
+    google_books: 1259
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 2
@@ -1525,7 +1525,7 @@ problems:
     wikipedia_section: null
     openalex_works: 247
     openlibrary_books: 13291
-    google_books: null
+    google_books: 561
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 0
@@ -1536,7 +1536,7 @@ problems:
     wikipedia_section: null
     openalex_works: 572
     openlibrary_books: 527
-    google_books: null
+    google_books: 1379
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 36
@@ -1547,7 +1547,7 @@ problems:
     wikipedia_section: null
     openalex_works: 186
     openlibrary_books: 228
-    google_books: null
+    google_books: 1171
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 11
@@ -1559,7 +1559,7 @@ problems:
     wikipedia_section: null
     openalex_works: 725
     openlibrary_books: 1307
-    google_books: null
+    google_books: 2
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 156
@@ -1571,7 +1571,7 @@ problems:
     wikipedia_section: null
     openalex_works: 274
     openlibrary_books: 887
-    google_books: null
+    google_books: 0
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 61
@@ -1582,7 +1582,7 @@ problems:
     wikipedia_section: null
     openalex_works: 10869
     openlibrary_books: 758
-    google_books: null
+    google_books: 4
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 229
@@ -1593,7 +1593,7 @@ problems:
     wikipedia_section: null
     openalex_works: 18354
     openlibrary_books: 15246
-    google_books: null
+    google_books: 3
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 2083
@@ -1604,7 +1604,7 @@ problems:
     wikipedia_section: null
     openalex_works: 2822
     openlibrary_books: 1284
-    google_books: null
+    google_books: 4
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 99
@@ -1615,7 +1615,7 @@ problems:
     wikipedia_section: null
     openalex_works: 4504
     openlibrary_books: 4832
-    google_books: null
+    google_books: 3
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 387
@@ -1626,7 +1626,7 @@ problems:
     wikipedia_section: null
     openalex_works: 639
     openlibrary_books: 98
-    google_books: null
+    google_books: 328
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 26
@@ -1637,7 +1637,7 @@ problems:
     wikipedia_section: null
     openalex_works: 47
     openlibrary_books: 63
-    google_books: null
+    google_books: 574
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 29
@@ -1648,7 +1648,7 @@ problems:
     wikipedia_section: null
     openalex_works: 286
     openlibrary_books: 23
-    google_books: null
+    google_books: 1375
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 20
@@ -1659,7 +1659,7 @@ problems:
     wikipedia_section: null
     openalex_works: 393
     openlibrary_books: 106
-    google_books: null
+    google_books: 1353
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 2
@@ -1670,7 +1670,7 @@ problems:
     wikipedia_section: null
     openalex_works: 12
     openlibrary_books: 1
-    google_books: null
+    google_books: 17
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 0
@@ -1681,7 +1681,7 @@ problems:
     wikipedia_section: null
     openalex_works: 129
     openlibrary_books: 6
-    google_books: null
+    google_books: 70
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 0
@@ -1692,7 +1692,7 @@ problems:
     wikipedia_section: null
     openalex_works: 10
     openlibrary_books: 2
-    google_books: null
+    google_books: 121
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 0
@@ -1703,7 +1703,7 @@ problems:
     wikipedia_section: null
     openalex_works: 125
     openlibrary_books: 142
-    google_books: null
+    google_books: 1442
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 1
@@ -1714,7 +1714,7 @@ problems:
     wikipedia_section: null
     openalex_works: 121
     openlibrary_books: 43
-    google_books: null
+    google_books: 180
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 8
@@ -1725,7 +1725,7 @@ problems:
     wikipedia_section: null
     openalex_works: 798
     openlibrary_books: 342
-    google_books: null
+    google_books: 763
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 72
@@ -1736,7 +1736,7 @@ problems:
     wikipedia_section: null
     openalex_works: 1146
     openlibrary_books: 147
-    google_books: null
+    google_books: 13
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 40
@@ -1748,7 +1748,7 @@ problems:
     wikipedia_section: null
     openalex_works: 176
     openlibrary_books: 141
-    google_books: null
+    google_books: 979
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 17
@@ -1760,7 +1760,7 @@ problems:
     wikipedia_section: null
     openalex_works: 140
     openlibrary_books: 91
-    google_books: null
+    google_books: 635
     wikipedia_pageviews: 6369
     wikipedia_mentions: 19
     stackexchange_questions: 31
@@ -1771,7 +1771,7 @@ problems:
     wikipedia_section: null
     openalex_works: 5108
     openlibrary_books: 1250
-    google_books: null
+    google_books: 421
     wikipedia_pageviews: 62479
     wikipedia_mentions: null
     stackexchange_questions: 227
@@ -1783,7 +1783,7 @@ problems:
     wikipedia_section: null
     openalex_works: 53072
     openlibrary_books: 8912
-    google_books: null
+    google_books: 377
     wikipedia_pageviews: 68333
     wikipedia_mentions: null
     stackexchange_questions: 266
@@ -1795,7 +1795,7 @@ problems:
     wikipedia_section: null
     openalex_works: 9247
     openlibrary_books: 2303
-    google_books: null
+    google_books: 897
     wikipedia_pageviews: null
     wikipedia_mentions: 88
     stackexchange_questions: 524
@@ -1807,7 +1807,7 @@ problems:
     wikipedia_section: null
     openalex_works: 6297
     openlibrary_books: 1207
-    google_books: null
+    google_books: 1331
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 257
@@ -1819,7 +1819,7 @@ problems:
     wikipedia_section: null
     openalex_works: 406
     openlibrary_books: 145
-    google_books: null
+    google_books: 979
     wikipedia_pageviews: 0
     wikipedia_mentions: 20
     stackexchange_questions: 18
@@ -1831,7 +1831,7 @@ problems:
     wikipedia_section: null
     openalex_works: 69
     openlibrary_books: 57
-    google_books: null
+    google_books: 148
     wikipedia_pageviews: 0
     wikipedia_mentions: 5
     stackexchange_questions: 15
@@ -1843,7 +1843,7 @@ problems:
     wikipedia_section: null
     openalex_works: 127
     openlibrary_books: 75
-    google_books: null
+    google_books: 186
     wikipedia_pageviews: 0
     wikipedia_mentions: 7
     stackexchange_questions: 12
@@ -1854,7 +1854,7 @@ problems:
     wikipedia_section: null
     openalex_works: 25
     openlibrary_books: 1
-    google_books: null
+    google_books: 37
     wikipedia_pageviews: 0
     wikipedia_mentions: null
     stackexchange_questions: 0
@@ -1865,7 +1865,7 @@ problems:
     wikipedia_section: null
     openalex_works: 7
     openlibrary_books: 0
-    google_books: null
+    google_books: 15
     wikipedia_pageviews: 0
     wikipedia_mentions: null
     stackexchange_questions: 0
@@ -1876,7 +1876,7 @@ problems:
     wikipedia_section: null
     openalex_works: 13
     openlibrary_books: 0
-    google_books: null
+    google_books: 57
     wikipedia_pageviews: 0
     wikipedia_mentions: null
     stackexchange_questions: 0
@@ -1887,7 +1887,7 @@ problems:
     wikipedia_section: null
     openalex_works: 14
     openlibrary_books: 0
-    google_books: null
+    google_books: 17
     wikipedia_pageviews: 0
     wikipedia_mentions: null
     stackexchange_questions: 1
@@ -1898,7 +1898,7 @@ problems:
     wikipedia_section: null
     openalex_works: 12
     openlibrary_books: 0
-    google_books: null
+    google_books: 22
     wikipedia_pageviews: 0
     wikipedia_mentions: null
     stackexchange_questions: 0
@@ -1909,7 +1909,7 @@ problems:
     wikipedia_section: null
     openalex_works: 5
     openlibrary_books: 0
-    google_books: null
+    google_books: 9
     wikipedia_pageviews: 0
     wikipedia_mentions: 0
     stackexchange_questions: 0
@@ -1920,7 +1920,7 @@ problems:
     wikipedia_section: null
     openalex_works: 15
     openlibrary_books: 0
-    google_books: null
+    google_books: 25
     wikipedia_pageviews: 0
     wikipedia_mentions: 0
     stackexchange_questions: 0
@@ -1931,7 +1931,7 @@ problems:
     wikipedia_section: null
     openalex_works: 9
     openlibrary_books: 0
-    google_books: null
+    google_books: 7
     wikipedia_pageviews: 0
     wikipedia_mentions: null
     stackexchange_questions: 0
@@ -1943,7 +1943,7 @@ problems:
     wikipedia_section: null
     openalex_works: 428
     openlibrary_books: 185
-    google_books: null
+    google_books: 1129
     wikipedia_pageviews: 2238
     wikipedia_mentions: 23
     stackexchange_questions: 6
@@ -1955,7 +1955,7 @@ problems:
     wikipedia_section: null
     openalex_works: 141
     openlibrary_books: 46
-    google_books: null
+    google_books: 658
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 3
@@ -1967,7 +1967,7 @@ problems:
     wikipedia_section: null
     openalex_works: 433
     openlibrary_books: 33920
-    google_books: null
+    google_books: 873
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 9
@@ -1978,7 +1978,7 @@ problems:
     wikipedia_section: null
     openalex_works: 62
     openlibrary_books: 127
-    google_books: null
+    google_books: 539
     wikipedia_pageviews: 0
     wikipedia_mentions: null
     stackexchange_questions: 2
@@ -1990,7 +1990,7 @@ problems:
     wikipedia_section: null
     openalex_works: 15
     openlibrary_books: 1
-    google_books: null
+    google_books: 135
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 4
@@ -2002,7 +2002,7 @@ problems:
     wikipedia_section: null
     openalex_works: 287
     openlibrary_books: 10
-    google_books: null
+    google_books: 338
     wikipedia_pageviews: 0
     wikipedia_mentions: null
     stackexchange_questions: 1
@@ -2013,7 +2013,7 @@ problems:
     wikipedia_section: null
     openalex_works: 61
     openlibrary_books: 98
-    google_books: null
+    google_books: 350
     wikipedia_pageviews: 0
     wikipedia_mentions: null
     stackexchange_questions: 0
@@ -2025,7 +2025,7 @@ problems:
     wikipedia_section: null
     openalex_works: 1816
     openlibrary_books: 46
-    google_books: null
+    google_books: 1199
     wikipedia_pageviews: 0
     wikipedia_mentions: null
     stackexchange_questions: 18
@@ -2038,7 +2038,7 @@ problems:
     wikipedia_section: null
     openalex_works: 46
     openlibrary_books: 5
-    google_books: null
+    google_books: 67
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 0
@@ -2050,7 +2050,7 @@ problems:
     wikipedia_section: null
     openalex_works: 217
     openlibrary_books: 3
-    google_books: null
+    google_books: 212
     wikipedia_pageviews: 0
     wikipedia_mentions: null
     stackexchange_questions: 0
@@ -2062,7 +2062,7 @@ problems:
     wikipedia_section: null
     openalex_works: 20
     openlibrary_books: 1
-    google_books: null
+    google_books: 23
     wikipedia_pageviews: 0
     wikipedia_mentions: null
     stackexchange_questions: 1
@@ -2074,7 +2074,7 @@ problems:
     wikipedia_section: null
     openalex_works: 25
     openlibrary_books: 2
-    google_books: null
+    google_books: 211
     wikipedia_pageviews: 0
     wikipedia_mentions: null
     stackexchange_questions: 0
@@ -2085,7 +2085,7 @@ problems:
     wikipedia_section: null
     openalex_works: 2099
     openlibrary_books: 482
-    google_books: null
+    google_books: 524
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 54
@@ -2097,7 +2097,7 @@ problems:
     wikipedia_section: null
     openalex_works: 92
     openlibrary_books: 13
-    google_books: null
+    google_books: 325
     wikipedia_pageviews: 0
     wikipedia_mentions: null
     stackexchange_questions: 0
@@ -2109,7 +2109,7 @@ problems:
     wikipedia_section: null
     openalex_works: 0
     openlibrary_books: 44
-    google_books: null
+    google_books: 701
     wikipedia_pageviews: 0
     wikipedia_mentions: null
     stackexchange_questions: 0
@@ -2120,7 +2120,7 @@ problems:
     wikipedia_section: null
     openalex_works: 79
     openlibrary_books: 3
-    google_books: null
+    google_books: 179
     wikipedia_pageviews: 0
     wikipedia_mentions: null
     stackexchange_questions: 0
@@ -2131,7 +2131,7 @@ problems:
     wikipedia_section: null
     openalex_works: 52
     openlibrary_books: 5
-    google_books: null
+    google_books: 161
     wikipedia_pageviews: 0
     wikipedia_mentions: null
     stackexchange_questions: 1
@@ -2142,7 +2142,7 @@ problems:
     wikipedia_section: null
     openalex_works: 32
     openlibrary_books: 12
-    google_books: null
+    google_books: 238
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 0
@@ -2153,7 +2153,7 @@ problems:
     wikipedia_section: null
     openalex_works: 29
     openlibrary_books: 6
-    google_books: null
+    google_books: 32
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 4
@@ -2165,7 +2165,7 @@ problems:
     wikipedia_section: null
     openalex_works: 5453
     openlibrary_books: 121
-    google_books: null
+    google_books: 1007
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 4
@@ -2176,7 +2176,7 @@ problems:
     wikipedia_section: null
     openalex_works: 72
     openlibrary_books: 6
-    google_books: null
+    google_books: 274
     wikipedia_pageviews: 0
     wikipedia_mentions: null
     stackexchange_questions: 2
@@ -2187,7 +2187,7 @@ problems:
     wikipedia_section: null
     openalex_works: 27
     openlibrary_books: 1
-    google_books: null
+    google_books: 112
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 1
@@ -2199,7 +2199,7 @@ problems:
     wikipedia_section: null
     openalex_works: 69
     openlibrary_books: 505
-    google_books: null
+    google_books: 286
     wikipedia_pageviews: 0
     wikipedia_mentions: null
     stackexchange_questions: 0
@@ -2210,7 +2210,7 @@ problems:
     wikipedia_section: null
     openalex_works: 11
     openlibrary_books: 5
-    google_books: null
+    google_books: 41
     wikipedia_pageviews: 0
     wikipedia_mentions: null
     stackexchange_questions: 1
@@ -2222,7 +2222,7 @@ problems:
     wikipedia_section: null
     openalex_works: 133
     openlibrary_books: 17
-    google_books: null
+    google_books: 220
     wikipedia_pageviews: 0
     wikipedia_mentions: null
     stackexchange_questions: 0
@@ -2234,7 +2234,7 @@ problems:
     wikipedia_section: null
     openalex_works: 903
     openlibrary_books: 2473
-    google_books: null
+    google_books: 40
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 173
@@ -2245,7 +2245,7 @@ problems:
     wikipedia_section: null
     openalex_works: 121
     openlibrary_books: 79
-    google_books: null
+    google_books: 830
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 5
@@ -2257,7 +2257,7 @@ problems:
     wikipedia_section: null
     openalex_works: 27
     openlibrary_books: 4
-    google_books: null
+    google_books: 34
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 1
@@ -2269,7 +2269,7 @@ problems:
     wikipedia_section: null
     openalex_works: 32658936
     openlibrary_books: 0
-    google_books: null
+    google_books: 1738
     wikipedia_pageviews: 0
     wikipedia_mentions: null
     stackexchange_questions: 0
@@ -2280,7 +2280,7 @@ problems:
     wikipedia_section: null
     openalex_works: 24
     openlibrary_books: 1
-    google_books: null
+    google_books: 20
     wikipedia_pageviews: 0
     wikipedia_mentions: null
     stackexchange_questions: 0
@@ -2293,7 +2293,7 @@ problems:
     wikipedia_section: null
     openalex_works: 61
     openlibrary_books: 6
-    google_books: null
+    google_books: 303
     wikipedia_pageviews: 0
     wikipedia_mentions: null
     stackexchange_questions: 1
@@ -2304,7 +2304,7 @@ problems:
     wikipedia_section: null
     openalex_works: 16
     openlibrary_books: 1
-    google_books: null
+    google_books: 16
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 2
@@ -2316,7 +2316,7 @@ problems:
     wikipedia_section: null
     openalex_works: 14327350
     openlibrary_books: 56
-    google_books: null
+    google_books: 804
     wikipedia_pageviews: 0
     wikipedia_mentions: null
     stackexchange_questions: 0
@@ -2328,7 +2328,7 @@ problems:
     wikipedia_section: null
     openalex_works: 92
     openlibrary_books: 13
-    google_books: null
+    google_books: 325
     wikipedia_pageviews: 0
     wikipedia_mentions: null
     stackexchange_questions: 0
@@ -2339,7 +2339,7 @@ problems:
     wikipedia_section: null
     openalex_works: 67
     openlibrary_books: 6
-    google_books: null
+    google_books: 215
     wikipedia_pageviews: 0
     wikipedia_mentions: null
     stackexchange_questions: 0
@@ -2351,7 +2351,7 @@ problems:
     wikipedia_section: null
     openalex_works: 0
     openlibrary_books: 0
-    google_books: null
+    google_books: 1449
     wikipedia_pageviews: 0
     wikipedia_mentions: null
     stackexchange_questions: 0
@@ -2363,7 +2363,7 @@ problems:
     wikipedia_section: null
     openalex_works: 215
     openlibrary_books: 41
-    google_books: null
+    google_books: 669
     wikipedia_pageviews: 0
     wikipedia_mentions: null
     stackexchange_questions: 0
@@ -2375,38 +2375,600 @@ problems:
     wikipedia_section: null
     openalex_works: 148
     openlibrary_books: 37
-    google_books: null
+    google_books: 779
     wikipedia_pageviews: 0
     wikipedia_mentions: null
     stackexchange_questions: 9
+  3-sat:
+    phrases:
+    - 3-SAT
+    - 3-satisfiability
+    - 3-CNF satisfiability
+    wikipedia_title: 3-satisfiability
+    wikipedia_section: Boolean satisfiability problem#3-satisfiability
+    openalex_works: 1763
+    openlibrary_books: null
+    google_books: 1482
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 500
+  max-3-sat:
+    phrases:
+    - Max-3-SAT
+    - MAX 3-SAT
+    - Max 3-SAT
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 89
+    openlibrary_books: null
+    google_books: 276
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 13
+  list-edge-coloring:
+    phrases:
+    - List Edge Coloring
+    - List Edge Colouring
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 96
+    openlibrary_books: null
+    google_books: 81
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 6
+  prize-collecting-tsp:
+    phrases:
+    - prize-collecting traveling salesman
+    - prize-collecting travelling salesman
+    - prize collecting TSP
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 115
+    openlibrary_books: null
+    google_books: 584
+    wikipedia_pageviews: 0
+    wikipedia_mentions: null
+    stackexchange_questions: 1
+  binary-r-means:
+    phrases:
+    - Binary r-Means
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 0
+    openlibrary_books: null
+    google_books: 911
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  bipartite-permutation-vertex-deletion:
+    phrases:
+    - Bipartite Permutation Vertex Deletion
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 3
+    openlibrary_books: null
+    google_books: 2
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  block-graph-vertex-deletion:
+    phrases:
+    - Block Graph Vertex Deletion
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 1
+    openlibrary_books: null
+    google_books: 11
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  cactus-vertex-deletion:
+    phrases:
+    - Cactus Vertex Deletion
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 3
+    openlibrary_books: null
+    google_books: 9
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  capacitated-vertex-cover:
+    phrases:
+    - Capacitated Vertex Cover
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 40
+    openlibrary_books: null
+    google_books: 374
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  chain-editing:
+    phrases:
+    - Chain Editing
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 125
+    openlibrary_books: null
+    google_books: 254
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  channel-assignment:
+    phrases:
+    - Channel Assignment
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 5990
+    openlibrary_books: null
+    google_books: 1086
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  chordal-editing:
+    phrases:
+    - Chordal Editing
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 6
+    openlibrary_books: null
+    google_books: 24
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  co-path-set:
+    phrases:
+    - Co-Path Set
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 13
+    openlibrary_books: null
+    google_books: 15
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  connected-r-dominating-set:
+    phrases:
+    - Connected r-Dominating Set
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 9
+    openlibrary_books: null
+    google_books: 25
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 1
+  d-cut:
+    phrases:
+    - d-cut problem
+    - bounded degree cut
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 9
+    openlibrary_books: null
+    google_books: 4
+    wikipedia_pageviews: 0
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  detour:
+    phrases:
+    - detour problem
+    - longest detour
+    - exact detour
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 100
+    openlibrary_books: null
+    google_books: 652
+    wikipedia_pageviews: 0
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  directed-subset-feedback-vertex-set:
+    phrases:
+    - Directed Subset Feedback Vertex Set
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 11
+    openlibrary_books: null
+    google_books: 26
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  distance-hereditary-vertex-deletion:
+    phrases:
+    - Distance-Hereditary Vertex Deletion
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 5
+    openlibrary_books: null
+    google_books: 21
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  euclidean-tsp:
+    phrases:
+    - Euclidean Travelling Salesperson
+    - Euclidean Traveling Salesperson
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 38
+    openlibrary_books: null
+    google_books: 416
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  even-cycle-transversal:
+    phrases:
+    - Even Cycle Transversal
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 12
+    openlibrary_books: null
+    google_books: 24
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  feedback-vertex-set-in-bipartite-tournaments:
+    phrases:
+    - Feedback Vertex Set in Bipartite Tournaments
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 3
+    openlibrary_books: null
+    google_books: 2
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  fractional-hypertree-width:
+    phrases:
+    - Fractional Hypertree Width
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 49
+    openlibrary_books: null
+    google_books: 63
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 3
+  generalized-hypertree-width:
+    phrases:
+    - Generalized Hypertree Width
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 26
+    openlibrary_books: null
+    google_books: 21
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 3
+  graph-square-root:
+    phrases:
+    - Graph Square Root
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 2
+    openlibrary_books: null
+    google_books: 110
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 2
+  independent-feedback-vertex-set:
+    phrases:
+    - Independent Feedback Vertex Set
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 33
+    openlibrary_books: null
+    google_books: 62
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 1
+  k-center:
+    phrases:
+    - k-center problem
+    - graph k-center
+    - metric k-center
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 405
+    openlibrary_books: null
+    google_books: 454
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 26
+  k-in-a-path:
+    phrases:
+    - k-in-a-Path
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 7
+    openlibrary_books: null
+    google_books: 21
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  kidney-exchange:
+    phrases:
+    - Kidney Exchange
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 1009
+    openlibrary_books: null
+    google_books: 902
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 1
+  line-distortion:
+    phrases:
+    - minimum distortion line embedding
+    - embedding into the line with minimum distortion
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 0
+    openlibrary_books: null
+    google_books: 1041
+    wikipedia_pageviews: 0
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  linear-forest-vertex-deletion:
+    phrases:
+    - Linear Forest Vertex Deletion
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 0
+    openlibrary_books: null
+    google_books: 345
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  low-boolean-rank-approximation:
+    phrases:
+    - Low Boolean-Rank Approximation
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 0
+    openlibrary_books: null
+    google_books: 312
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  low-gf2-rank-approximation:
+    phrases:
+    - Low GF(2)-Rank Approximation
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 0
+    openlibrary_books: null
+    google_books: 196
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  max-regular-induced-subgraph:
+    phrases:
+    - Maximum r-Regular Induced Subgraph
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 3
+    openlibrary_books: null
+    google_books: 11
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  maximum-weight-connected-subgraph:
+    phrases:
+    - Maximum-Weight Connected Subgraph
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 33
+    openlibrary_books: null
+    google_books: 141
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 6
+  node-weighted-steiner-tree:
+    phrases:
+    - Node-Weighted Steiner Tree
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 82
+    openlibrary_books: null
+    google_books: 388
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 4
+  outerplanar-vertex-deletion:
+    phrases:
+    - Outerplanar Vertex Deletion
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 2
+    openlibrary_books: null
+    google_books: 5
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  perfect-matching-cut:
+    phrases:
+    - Perfect Matching Cut
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 21
+    openlibrary_books: null
+    google_books: 19
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  proper-interval-edge-deletion:
+    phrases:
+    - Proper Interval Edge Deletion
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 1
+    openlibrary_books: null
+    google_books: 2
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  pseudoforest-deletion:
+    phrases:
+    - Pseudoforest Deletion
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 18
+    openlibrary_books: null
+    google_books: 35
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  pumpkin-vertex-deletion:
+    phrases:
+    - Pumpkin Vertex Deletion
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 3
+    openlibrary_books: null
+    google_books: 7
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  scattered-set:
+    phrases:
+    - d-scattered set
+    - distance-d independent set
+    - scattered set problem
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 14
+    openlibrary_books: null
+    google_books: 87
+    wikipedia_pageviews: 0
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  strong-triadic-closure:
+    phrases:
+    - Strong Triadic Closure
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 36
+    openlibrary_books: null
+    google_books: 66
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 3
+  threshold-editing:
+    phrases:
+    - Threshold Editing
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 24
+    openlibrary_books: null
+    google_books: 63
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  topological-minor-containment:
+    phrases:
+    - Topological Minor Containment
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 4
+    openlibrary_books: null
+    google_books: 3
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  total-coloring:
+    phrases:
+    - Total Coloring
+    - Total Colouring
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 1117
+    openlibrary_books: null
+    google_books: 1437
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 14
+  tree-deletion-set:
+    phrases:
+    - Tree Deletion Set
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 5
+    openlibrary_books: null
+    google_books: 10
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  treewidth-deletion:
+    phrases:
+    - treewidth-eta deletion
+    - treewidth modulator
+    - treewidth deletion
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 9
+    openlibrary_books: null
+    google_books: 161
+    wikipedia_pageviews: 0
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  tutte-polynomial:
+    phrases:
+    - Tutte Polynomial
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 1064
+    openlibrary_books: null
+    google_books: 1092
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 74
+  two-disjoint-connected-subgraphs:
+    phrases:
+    - 2-Disjoint Connected Subgraphs
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 10
+    openlibrary_books: null
+    google_books: 11
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 2
+  upper-domination:
+    phrases:
+    - Upper Domination
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 85
+    openlibrary_books: null
+    google_books: 509
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 2
+  upward-planarity:
+    phrases:
+    - Upward Planarity Testing
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 36
+    openlibrary_books: null
+    google_books: 446
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
 errors:
-- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Branch-decomposition&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
-- 'TimeoutError: The read operation timed out https://openlibrary.org/search/inside.json?q=%22branchwidth%22'
-- 'TimeoutError: The read operation timed out https://openlibrary.org/search/inside.json?q=%22branch-width%22'
-- 429 https://www.googleapis.com/books/v1/volumes?q=%22branchwidth%22&maxResults=1
-- 429 https://www.googleapis.com/books/v1/volumes?q=%22branch-width%22&maxResults=1
-- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Closest+string&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
-- 429 https://en.wikipedia.org/w/api.php?action=query&titles=closest+string&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
-- 'TimeoutError: The read operation timed out https://openlibrary.org/search/inside.json?q=%22closest+string+problem%22'
-- 429 https://www.googleapis.com/books/v1/volumes?q=%22closest+string+problem%22&maxResults=1
-- 429 https://www.googleapis.com/books/v1/volumes?q=%22closest+string%22&maxResults=1
-- 429 https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=%22closest+string+problem%22&srwhat=text&srinfo=totalhits&srlimit=1&format=json
-- 429 https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=%22closest+string%22&srwhat=text&srinfo=totalhits&srlimit=1&format=json
-- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Cop+number&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
-- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Cops+and+Robbers&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
+- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Binary+r-Means&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
+- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Binary+r-means&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
+- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Binary+r-Means+problem&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
+- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Binary+r-means+problem&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
+- 'URLError: <urlopen error [Errno 104] Connection reset by peer> https://openlibrary.org/search/inside.json?q=%22Binary+r-Means%22'
+- 429 https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=%22Binary+r-Means%22&srwhat=text&srinfo=totalhits&srlimit=1&format=json
 - skipped en.wikipedia.org after 5 failures in a row
-- 'URLError: <urlopen error [Errno 104] Connection reset by peer> https://openlibrary.org/search/inside.json?q=%22cops+and+robbers%22'
-- 'TimeoutError: The read operation timed out https://openlibrary.org/search/inside.json?q=%22cop+number%22'
-- 429 https://www.googleapis.com/books/v1/volumes?q=%22cops+and+robbers%22&maxResults=1
-- skipped www.googleapis.com after 5 failures in a row
-- 'TimeoutError: The read operation timed out https://openlibrary.org/search/inside.json?q=%22dominating+clique%22'
-- 'TimeoutError: The read operation timed out https://openlibrary.org/search/inside.json?q=%22equal+subset+sum%22'
-- 'TimeoutError: The read operation timed out https://openlibrary.org/search/inside.json?q=%22equal-subset-sum%22'
+- 'URLError: <urlopen error [Errno 104] Connection reset by peer> https://openlibrary.org/search/inside.json?q=%22Bipartite+Permutation+Vertex+Deletion%22'
+- 'URLError: <urlopen error [Errno 104] Connection reset by peer> https://openlibrary.org/search/inside.json?q=%22Block+Graph+Vertex+Deletion%22'
+- 'URLError: <urlopen error [Errno 104] Connection reset by peer> https://openlibrary.org/search/inside.json?q=%22Cactus+Vertex+Deletion%22'
+- 'TimeoutError: The read operation timed out https://openlibrary.org/search/inside.json?q=%22Capacitated+Vertex+Cover%22'
 - skipped openlibrary.org after 5 failures in a row
-- 400 https://api.openalex.org/works?filter=title_and_abstract.search:%22Q%7C%7CCmax%22&per-page=1
-- 400 https://api.openalex.org/works?filter=title_and_abstract.search:%22P%7C%7C%CE%A3wjCj%22&per-page=1
-- 400 https://api.openalex.org/works?filter=title_and_abstract.search:%22P%7C%7C%CE%A3wjUj%22&per-page=1
-- 429 https://www.googleapis.com/books/v1/volumes?q=%22Euclidean+Steiner+tree%22&maxResults=1
-- 429 https://www.googleapis.com/books/v1/volumes?q=%22Euclidean+k-Steiner+tree%22&maxResults=1
-- 429 https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=%22Euclidean+Steiner+tree%22&srwhat=text&srinfo=totalhits&srlimit=1&format=json
-- 429 https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=%22Euclidean+k-Steiner+tree%22&srwhat=text&srinfo=totalhits&srlimit=1&format=json

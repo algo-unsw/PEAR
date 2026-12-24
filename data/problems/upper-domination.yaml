@@ -1,0 +1,67 @@
+id: upper-domination
+name: Upper Domination
+aliases:
+- Maximum Minimal Dominating Set
+- Upper Domination Number
+- Co-Upper Domination
+category: graphs
+complexity:
+  class: NP-complete
+  source:
+    paper: bazgan-et-al-2015-upper-domination
+    statements:
+      arxiv-v1:
+        statement: Section 1 and Theorem 8
+    note: 'Section 1 (arXiv version 1): Upper Domination and Co-Upper Domination are "trivially equivalent and known to be NP-complete for quite some time", citing Cheston, Fricke, Hedetniemi and Jacobs (not opened); Theorem 8: "Upper Domination is NP-hard on cubic graphs."'
+objects:
+  n: number of vertices
+  m: number of edges
+  N: total encoding length of the input
+parameters:
+  k:
+    meaning: 'the solution size: the integer $k$ in the input (decision), or $\Gamma(G)$ (optimisation)'
+  kd:
+    meaning: the dual parameter $\ell = n - k$ (Co-Upper Domination); in the optimisation version, $n - \Gamma(G)$
+constraints:
+- constraint: k \le n
+  because: $k$ counts vertices.
+- constraint: kd \le n
+  because: $\ell = n - k$ with $k \ge 0$.
+- constraint: m \le n(n - 1)/2
+  because: A simple graph has at most $n(n-1)/2$ edges.
+versions:
+  decision:
+    kind: decision
+    input: A graph $G = (V, E)$ and an integer $k$.
+    question: Is there a minimal dominating set $S \subseteq V$ with $|S| \ge k$?
+    generalises:
+    - decision-max-degree-3
+  optimisation:
+    kind: optimisation
+    input: A graph $G = (V, E)$.
+    goal: 'Find the upper domination number $\Gamma(G)$: the maximum size of a minimal dominating set of $G$.'
+    generalises:
+    - optimisation-max-degree-3
+  decision-max-degree-3:
+    kind: decision
+    input: A graph $G = (V, E)$ of maximum degree at most $3$ and an integer $k$.
+    question: Is there a minimal dominating set $S \subseteq V$ with $|S| \ge k$?
+  optimisation-max-degree-3:
+    kind: optimisation
+    input: A graph $G = (V, E)$ of maximum degree at most $3$.
+    goal: 'Find the upper domination number $\Gamma(G)$: the maximum size of a minimal dominating set of $G$.'
+default_version: optimisation
+shared_bounds:
+- versions:
+  - decision
+  - optimisation
+  because: Binary search on $k$, since $\Gamma(G)$ is an integer between $1$ and $n$.
+- versions:
+  - decision-max-degree-3
+  - optimisation-max-degree-3
+  because: Binary search on $k$.
+related:
+- problem: dominating-set
+  relation: variant
+- problem: upper-irredundance
+  relation: variant

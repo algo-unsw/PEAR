@@ -1,0 +1,16 @@
+id: gramm-niedermeier-rossmanith-2003
+title: "Fixed-Parameter Algorithms for CLOSEST STRING and Related Problems"
+authors: [Jens Gramm, Rolf Niedermeier, Peter Rossmanith]
+versions:
+  isaac:
+    kind: conference
+    venue: "Algorithms and Computation (ISAAC 2001), LNCS 2223, pp. 441–453 (as \"Exact Solutions for Closest String and Related Problems\")"
+    year: 2001
+    doi: "10.1007/3-540-45678-3_38"
+    open_access: false
+  journal:
+    kind: journal
+    venue: "Algorithmica 37(1), pp. 25–42"
+    year: 2003
+    doi: "10.1007/s00453-003-1028-3"
+    open_access: false

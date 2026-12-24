@@ -1,0 +1,11 @@
+id: kapila-2026-subset-sum
+title: Subset Sum in time $O(2^{0.4877n})$
+authors:
+- Annanay Kapila
+versions:
+  hexagon-v1:
+    kind: preprint
+    venue: Hexagon preprint 2610.00261v1 (15 October 2026)
+    year: 2026
+    url: https://hexagonmath.org/2610.00261v1
+    open_access: true

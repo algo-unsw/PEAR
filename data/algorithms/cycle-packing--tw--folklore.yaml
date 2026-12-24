@@ -16,7 +16,7 @@ properties:
   quantum: false
 source:
   folklore: true
-  note: "'A naive dynamic programming (DP) scheme solves Cycle Packing in time $2^{O(tw\\log tw)}\\cdot|V|$ and exponential space (see, e.g., [Cygan et al., Parameterized Algorithms])' (Lokshtanov, Mouawad, Saurabh and Zehavi, Section 1): for each bag, guess how the partial cycles connect the bag vertices (a matching-like partition of the bag). Optimal under ETH: no $2^{o(tw \\log tw)} |V|^{O(1)}$ algorithm (Cygan et al., Cut&Count, as cited there). TODO(verify): the textbook location was not opened."
+  note: "'A naive dynamic programming (DP) scheme solves Cycle Packing in time $2^{O(tw\\log tw)}\\cdot|V|$ and exponential space (see, e.g., [Cygan et al., Parameterized Algorithms])' (Lokshtanov, Mouawad, Saurabh and Zehavi, Section 1): for each bag, guess how the partial cycles connect the bag vertices (a matching-like partition of the bag). Optimal under ETH: no $2^{o(tw \\log tw)} |V|^{O(1)}$ algorithm (Cygan et al., Cut&Count, as cited there). The textbook states it as Theorem 7.10 (Cygan et al., Parameterized Algorithms, p. 176): given a tree decomposition of width at most $k$, Cycle Packing is solved in time $k^{O(k)} \\cdot n$, with the proof left to the exercises (Exercise 7.19); checked 24 December 2026."
   reference: { paper: lokshtanov-mouawad-saurabh-zehavi-2017, version: arxiv, statement: "Section 1" }
 formal: { status: informal }
 status: valid

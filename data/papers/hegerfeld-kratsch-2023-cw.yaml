@@ -1,0 +1,11 @@
+id: hegerfeld-kratsch-2023-cw
+title: Tight algorithms for connectivity problems parameterized by clique-width
+authors:
+- Falko Hegerfeld
+- Stefan Kratsch
+versions:
+  arxiv-v1:
+    kind: preprint
+    arxiv: 2302.03627v1
+    year: 2023
+    open_access: true

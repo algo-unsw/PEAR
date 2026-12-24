@@ -1,0 +1,12 @@
+id: iwama-nakashima-2007
+title: An Improved Exact Algorithm for Cubic Graph TSP
+authors:
+- Kazuo Iwama
+- Takuya Nakashima
+versions:
+  cocoon:
+    kind: conference
+    venue: Computing and Combinatorics (COCOON 2007), LNCS 4598, pp. 108–117
+    year: 2007
+    doi: 10.1007/978-3-540-73545-8_13
+    open_access: false

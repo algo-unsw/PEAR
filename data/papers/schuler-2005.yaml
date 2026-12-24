@@ -1,0 +1,10 @@
+id: schuler-2005
+title: "An algorithm for the satisfiability problem of formulas in conjunctive normal form"
+authors: [Rainer Schuler]
+versions:
+  journal:
+    kind: journal
+    venue: "Journal of Algorithms 54(1), pp. 40–44"
+    year: 2005
+    doi: "10.1016/j.jalgor.2004.04.012"
+    open_access: false

@@ -1,0 +1,54 @@
+id: total-coloring
+name: Total Coloring
+aliases:
+- Total Colouring
+- Total Chromatic Number
+- List Total Coloring
+category: graphs
+complexity:
+  class: NP-complete
+  source:
+    paper: zamir-2026-edge-coloring
+    statements:
+      hexagon-v1:
+        statement: Section 1
+    note: 'Section 1: "Computing the minimum number of colors needed for a total coloring is NP-hard [SA89]" (Sánchez-Arroyo, Discrete Mathematics 78(3), 1989; not opened). Membership in NP of the decision version is immediate.'
+objects:
+  n: number of vertices
+  m: number of edges
+  N: total encoding length of the input
+parameters:
+  k:
+    meaning: 'the number of colours: the integer $k$ in the input (decision), or the total chromatic number (optimisation)'
+constraints:
+- constraint: k \le n + m
+  because: One colour per vertex and edge always suffices.
+- constraint: m \le n(n - 1)/2
+  because: A simple graph has at most $n(n-1)/2$ edges.
+versions:
+  decision:
+    kind: decision
+    input: A graph $G = (V, E)$ and an integer $k$.
+    question: Is there a map $c \colon V \cup E \to \{1, \dots, k\}$ that gives distinct colours to adjacent vertices, to edges with a common endpoint, and to an edge and each of its endpoints?
+  optimisation:
+    kind: optimisation
+    input: A graph $G = (V, E)$.
+    goal: 'Find the total chromatic number: the minimum $k$ such that there is a map $c \colon V \cup E \to \{1, \dots, k\}$ that gives distinct colours to adjacent vertices, to edges with a common endpoint, and to an edge and each of its endpoints.'
+  list:
+    kind: decision
+    input: A graph $G = (V, E)$ and a list $L(x)$ of colours for every $x \in V \cup E$.
+    question: Is there a map $c$ with $c(x) \in L(x)$ for every $x \in V \cup E$ that gives distinct colours to adjacent vertices, to edges with a common endpoint, and to an edge and each of its endpoints?
+    generalises: [decision]
+default_version: optimisation
+shared_bounds:
+- versions:
+  - decision
+  - optimisation
+  because: Binary search on $k$, since the optimum is an integer between $1$ and $n + m$.
+related:
+- problem: edge-coloring
+  relation: variant
+- problem: chromatic-number
+  relation: variant
+- problem: list-edge-coloring
+  relation: variant

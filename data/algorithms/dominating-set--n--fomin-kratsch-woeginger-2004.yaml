@@ -1,0 +1,27 @@
+id: dominating-set--n--fomin-kratsch-woeginger-2004
+problem: dominating-set
+proved_for: optimisation
+bound:
+  as_stated: O^*(1.93782^{n})
+  notation: O*
+  parameters:
+  - n
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated; polynomial: branching on vertices of degree one and two, then testing all vertex subsets of size at most $3t/8$ (Reeds bound); no memoization or tables.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: fomin-kratsch-woeginger-2004
+  statements:
+    conference:
+      statement: 'Theorem 1: "A minimum dominating set of a graph on n vertices can be computed in time $O^*(1.93782^n)$ time."'
+      page: 250
+  note: The first algorithm for Dominating Set faster than $2^n$ (with Grandoni and Randerath–Schiermeyer, 2004).
+formal:
+  status: informal
+status: valid

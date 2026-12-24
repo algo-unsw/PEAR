@@ -1,0 +1,12 @@
+id: jiang-liu-2026-cvp
+title: Exact Euclidean CVP in $2^{0.776n+o(n)}$ Time
+authors:
+- Kaijie Jiang
+- Guowei Liu
+versions:
+  hexagon-v2:
+    kind: preprint
+    venue: Hexagon preprint 2612.03082v2 (17 December 2026)
+    year: 2026
+    url: https://hexagonmath.org/2612.03082v2
+    open_access: true

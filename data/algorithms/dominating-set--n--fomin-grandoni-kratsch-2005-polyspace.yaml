@@ -1,0 +1,30 @@
+id: dominating-set--n--fomin-grandoni-kratsch-2005-polyspace
+problem: dominating-set
+proved_for: optimisation
+bound:
+  as_stated: O^*(2^{0.610 n})
+  notation: O*
+  parameters:
+  - n
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: Stated (journal version, Corollary 3.3).
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: fomin-grandoni-kratsch-2005-domination
+  statements:
+    icalp:
+      statement: 'Corollary 1: "There is a $O^*(2^{0.305(2n)}) = O^*(2^{0.610n})$ algorithm for MDS."'
+      page: 199
+    journal:
+      statement: 'Corollary 3.3: "Algorithm mds solves MDS in time $O^*(2^{0.305(2n)}) = O^*(2^{0.610n})$ and polynomial space."'
+      page: '25:14'
+  note: Measure and Conquer. Algorithm mds reduces to Minimum Set Cover with $|S| = |U| = n$.
+formal:
+  status: informal
+status: valid

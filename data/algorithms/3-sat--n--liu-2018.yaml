@@ -1,0 +1,26 @@
+id: 3-sat--n--liu-2018
+problem: 3-sat
+proved_for: search
+bound:
+  as_stated: O(1.32793^{n})
+  notation: O
+  parameters:
+  - n
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated; educated guess: polynomial. Branching plus deterministic local search over covering codes for blocks of bounded size (chains); no exponential table was found.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: liu-2018-k-sat
+  statements:
+    arxiv-v7:
+      statement: 'Theorem 6.7: "There exists a deterministic algorithm for 3-SAT that runs in time $O(3^{n \log 3 / \log 21})$." "This immediately implies the upper bound $O(1.32793^n)$ for 3-SAT" (Section 6).'
+  note: Stored as the decimal bound $O(1.32793^n)$ that the paper derives from $3^{\log 3/\log 21} < 1.32793$. A preliminary version appeared at ICALP 2018 (not read). Read in arXiv v7 (17 March 2020).
+formal:
+  status: informal
+status: valid

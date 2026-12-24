@@ -1,0 +1,11 @@
+id: fernau-2006-edge-dominating-set
+title: 'edge dominating set: Efficient Enumeration-Based Exact Algorithms'
+authors:
+- Henning Fernau
+versions:
+  conference:
+    kind: conference
+    venue: 2nd International Workshop on Parameterized and Exact Computation (IWPEC 2006), LNCS, pp. 142–153
+    year: 2006
+    doi: 10.1007/11847250_13
+    open_access: false

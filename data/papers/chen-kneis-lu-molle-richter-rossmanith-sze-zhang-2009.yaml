@@ -1,0 +1,18 @@
+id: chen-kneis-lu-molle-richter-rossmanith-sze-zhang-2009
+title: 'Randomized Divide-and-Conquer: Improved Path, Matching, and Packing Algorithms'
+authors:
+- Jianer Chen
+- Joachim Kneis
+- Songjian Lu
+- Daniel Mölle
+- Stefan Richter
+- Peter Rossmanith
+- Sing-Hoi Sze
+- Fenghui Zhang
+versions:
+  journal:
+    kind: journal
+    venue: SIAM Journal on Computing 38(6), pp. 2526–2547
+    year: 2009
+    doi: 10.1137/080716475
+    open_access: false

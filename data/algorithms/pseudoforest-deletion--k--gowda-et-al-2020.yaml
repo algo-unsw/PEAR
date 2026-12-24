@@ -1,0 +1,26 @@
+id: pseudoforest-deletion--k--gowda-et-al-2020
+problem: pseudoforest-deletion
+proved_for: decision
+bound:
+  as_stated: O^*(2.85^{k})
+  notation: O*
+  parameters:
+  - k
+properties:
+  randomized: true
+  space:
+    class: polynomial
+    note: 'Stated: polynomial space (Theorem 1.4).'
+  algebraic: true
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: gowda-lonkar-panolan-patel-saurabh-2020
+  statements:
+    arxiv-v1:
+      statement: 'Theorem 1.4: "There exists a Monte-Carlo algorithm that solves Pseudoforest Deletion in $O^\star(2.85^k)$ time and polynomial space."'
+  note: Cut and Count with the technique of Li and Nederlof. Section 1 cites a deterministic $O^\star(3^k)$ algorithm in exponential space by Bodlaender, Ono and Otachi (not opened).
+formal:
+  status: informal
+status: valid

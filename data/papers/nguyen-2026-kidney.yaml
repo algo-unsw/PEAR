@@ -1,0 +1,10 @@
+id: nguyen-2026-kidney
+title: Kidney Exchange in Deterministic $O^*(4^{t+o(t)})$ Time
+authors:
+- Binh T. Nguyen
+versions:
+  arxiv-v1:
+    kind: preprint
+    arxiv: 2611.27841v1
+    year: 2026
+    open_access: true

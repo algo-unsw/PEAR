@@ -1,0 +1,15 @@
+id: scott-sorkin-2007
+title: Linear-Programming Design and Analysis of Fast Algorithms for Max 2-CSP
+authors: [Alexander D. Scott, Gregory B. Sorkin]
+versions:
+  arxiv:
+    kind: preprint
+    arxiv: cs/0604080v3
+    year: 2008
+    open_access: true
+  journal:
+    kind: journal
+    venue: "Discrete Optimization 4(3–4), pp. 260–287"
+    year: 2007
+    doi: "10.1016/j.disopt.2007.08.001"
+    open_access: false

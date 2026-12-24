@@ -1,0 +1,26 @@
+id: knapsack--n--horowitz-sahni-1974
+problem: knapsack
+proved_for: optimisation
+bound:
+  as_stated: O(2^{n/2})
+  notation: O
+  parameters: [n]
+properties:
+  randomized: false
+  space:
+    class: exponential
+    bound: 'O(2^{n/2})'
+    note: 'Stated: time and storage $O(\min\{2^{r/2}, rM\})$ (Section 5).'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: horowitz-sahni-1974
+  statements:
+    journal:
+      statement: 'Section 5, Algorithm KNAP(1) (meet in the middle on the two halves of the items, keeping the sums of each half in increasing order with dominated (sum, profit) pairs removed): "the worst case time and storage requirements for KNAP (1) are $O(\min\{2^{r/2}, rM\})$."'
+      page: 288
+  note: 'Here r is the number of items (n) and M the capacity. The bound $rM$ is the pseudo-polynomial dynamic program; Knapsack by $t$ already has it.'
+formal: { status: informal }
+status: valid

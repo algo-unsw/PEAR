@@ -1,0 +1,14 @@
+id: gramm-hirsch-niedermeier-rossmanith-2003
+title: Worst-case upper bounds for MAX-2-SAT with an application to MAX-CUT
+authors:
+- Jens Gramm
+- Edward A. Hirsch
+- Rolf Niedermeier
+- Peter Rossmanith
+versions:
+  journal:
+    kind: journal
+    venue: Discrete Applied Mathematics 130(2), pp. 139–155
+    year: 2003
+    doi: 10.1016/S0166-218X(02)00402-X
+    open_access: false

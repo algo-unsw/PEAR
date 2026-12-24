@@ -1,0 +1,26 @@
+id: bicluster-editing--k--xiao-kou-2022
+problem: bicluster-editing
+proved_for: bipartite
+bound:
+  as_stated: O^*(2.9312^{k})
+  notation: O*
+  parameters:
+  - k
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: Polynomial space, as stated in Theorem 1.
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: xiao-kou-2022
+  statements:
+    journal:
+      statement: 'Theorem 1: "Bicluster Editing can be solved in $O^*(2.9312^k)$ time and polynomial space."'
+  note: Branch and reduce on bipartite graphs (the abstract defines Bicluster Editing on a bipartite input graph).
+formal:
+  status: informal
+status: valid

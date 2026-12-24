@@ -1,0 +1,35 @@
+id: 3-sat
+name: 3-SAT
+aliases: [3-Satisfiability, 3-CNF-SAT, 3SAT]
+category: logic
+complexity:
+  class: NP-complete
+  source:
+    paper: karp-1972
+    attested_by:
+      - "https://en.wikipedia.org/wiki/Boolean_satisfiability_problem#3-satisfiability"
+      - "https://webdocs.cs.ualberta.ca/~mreza/courses/lectures/lecture33.pdf"
+      - "https://www.iitg.ac.in/rinkulu/note/npprobs-note.pdf"
+    note: "Satisfiability with at most 3 literals per clause is one of Karp's 21 NP-complete problems (as on Wikipedia, whose Karp's 21 list names \"Satisfiability with at most 3 literals per clause\")."
+objects:
+  n: number of variables
+  m: number of clauses
+  N: total encoding length of the input
+constraints:
+  - { constraint: "m \\le 8 n^{3}", because: "Up to duplicates, there are at most $(2n)^3$ clauses with at most three literals; duplicate clauses can be removed." }
+versions:
+  decision:
+    kind: decision
+    input: "A formula $\\varphi$ in conjunctive normal form over variables $x_1, \\dots, x_n$, with at most three literals per clause."
+    question: "Is there an assignment of the variables that satisfies every clause of $\\varphi$?"
+  search:
+    kind: search
+    input: "A formula $\\varphi$ in conjunctive normal form over variables $x_1, \\dots, x_n$, with at most three literals per clause."
+    goal: "Find an assignment of the variables that satisfies every clause of $\\varphi$, or report that none exists."
+default_version: decision
+shared_bounds:
+  - versions: [decision, search]
+    because: "Self-reducibility: fix variables one at a time; fixing a variable keeps at most three literals per clause."
+related:
+  - { problem: sat, relation: generalisation }
+  - { problem: sharp-3-sat, relation: counting }

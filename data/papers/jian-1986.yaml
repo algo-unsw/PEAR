@@ -1,0 +1,10 @@
+id: jian-1986
+title: "An $O(2^{0.304n})$ Algorithm for Solving Maximum Independent Set Problem"
+authors: [Tang Jian]
+versions:
+  journal:
+    kind: journal
+    venue: "IEEE Transactions on Computers C-35(9), pp. 847–851"
+    year: 1986
+    doi: "10.1109/TC.1986.1676847"
+    open_access: false

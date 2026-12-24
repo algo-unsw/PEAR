@@ -1,0 +1,15 @@
+id: mestel-chaplick-kelk-meuwese-2026
+title: "Split-or-decompose: Improved FPT branching algorithms for maximum agreement forests"
+authors: [David Mestel, Steven Chaplick, Steven Kelk, Ruben Meuwese]
+versions:
+  arxiv-v2:
+    kind: preprint
+    arxiv: 2409.18634v2
+    year: 2026
+    open_access: true
+  journal:
+    kind: journal
+    venue: "Journal of Computer and System Sciences 160, Article 103800"
+    year: 2026
+    doi: "10.1016/j.jcss.2026.103800"
+    open_access: false

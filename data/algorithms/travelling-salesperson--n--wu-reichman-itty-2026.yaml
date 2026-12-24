@@ -1,0 +1,27 @@
+id: travelling-salesperson--n--wu-reichman-itty-2026
+problem: travelling-salesperson
+proved_for: optimisation
+bound:
+  as_stated: '2^{O(n \log\log n / (\log n)^{1/8})} N^{O(1)}'
+  notation: O
+  parameters: [n, N]
+properties:
+  randomized:
+    error: one-sided
+  space:
+    class: exponential
+    note: 'Stated: $2^{o(n)} B^{O(1)}$ space for rational costs (Section 1, after Theorem 1.1); subexponential but superpolynomial.'
+  algebraic: true
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+  impractical_constants: 'No better than brute force on its first $2^{370}$ operations (Serge Gaspers, 22 December 2026).'
+  galactic: true
+source:
+  paper: wu-reichman-itty-2026
+  statements:
+    arxiv-v1: { statement: 'Theorem 1.1: "Assume the ETH counting algorithm (Theorem 3.2). On simple $n$-vertex digraphs with arbitrary real edge costs, there is a randomized ATSP algorithm running in time $2^{O(n \log\log n/(\log n)^{1/8})} = 2^{o(n)}$ with unit-cost exact additions and comparisons of reals. If the input consists of rational costs of total bit length $B$, the algorithm runs in $2^{O(n \log\log n/(\log n)^{1/8})} B^{O(1)}$ time. The algorithm decides feasibility exactly. On feasible inputs it always returns a tour, which is optimal with probability at least 2/3."', page: 1 }
+  note: 'The assumption holds: "the ETH counting algorithm follows from OpenAI''s bound [16, Theorem D.1] (Section C.1)", with the reduction of Koana, Kumabe and Nederlof (Theorem A.1 and Appendix A); recorded in this note only, as for Jabal Ameli, Mohrin, Nederlof and Wang, whose exponent $(\log n)^{1/36}$ this improves to $(\log n)^{1/8}$. Covers symmetric TSP too (Section 1). Algebraic: the counting algorithm relies on algebraic cancellation. Found with ChatGPT Astra 6.3 (Section 1). Unrefereed preprint, read in arXiv v1 (17 December 2026).'
+formal:
+  status: informal
+status: valid

@@ -1,0 +1,27 @@
+id: capacitated-vertex-cover--k--lampis-vasilakis-2026
+problem: capacitated-vertex-cover
+proved_for: decision
+bound:
+  as_stated: k^{O(k)} n^{O(1)}
+  notation: O
+  parameters:
+  - k
+  - n
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Not stated; educated guess: exponential. Dynamic programming over a tree decomposition that records, for every vertex of a bag, how many incident edges it covers.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: lampis-vasilakis-2026-cvc
+  statements:
+    arxiv-v2:
+      statement: 'Abstract: "Natural dynamic programs lead to complexities of the form $C^{O(tw)} n^{O(1)}$, $\Delta^{O(tw)} n^{O(1)}$, or $k^{O(tw)} n^{O(1)}$ … These results imply an FPT algorithm for parameter $k$ with complexity $k^{O(k)} n^{O(1)}$, as $tw \le k$."'
+  note: 'Stated as known ([17, 27, 49] in the paper: Dom, Lokshtanov, Saurabh and Villanger 2008, and others, not opened). Theorem 4 shows that $k^{o(k)} n^{O(1)}$ would refute the ETH.'
+formal:
+  status: informal
+status: valid

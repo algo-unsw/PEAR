@@ -1,0 +1,17 @@
+id: kumar-lokshtanov-2016-bipartite
+title: Faster Exact and Parameterized Algorithm for Feedback Vertex Set in Bipartite Tournaments
+authors:
+- Mithilesh Kumar
+- Daniel Lokshtanov
+versions:
+  arxiv-v1:
+    kind: preprint
+    arxiv: 2411.02821v1
+    year: 2024
+    open_access: true
+  fsttcs:
+    kind: conference
+    venue: 36th IARCS Annual Conference on Foundations of Software Technology and Theoretical Computer Science (FSTTCS 2016), LIPIcs 65, 24:1–24:15
+    year: 2016
+    doi: 10.4230/LIPIcs.FSTTCS.2016.24
+    open_access: true

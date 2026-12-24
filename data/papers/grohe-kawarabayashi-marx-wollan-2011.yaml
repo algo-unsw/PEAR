@@ -1,0 +1,19 @@
+id: grohe-kawarabayashi-marx-wollan-2011
+title: Finding Topological Subgraphs is Fixed-Parameter Tractable
+authors:
+- Martin Grohe
+- Ken-ichi Kawarabayashi
+- Dániel Marx
+- Paul Wollan
+versions:
+  arxiv-v1:
+    kind: preprint
+    arxiv: 1011.1827v1
+    year: 2010
+    open_access: true
+  stoc:
+    kind: conference
+    venue: Proceedings of the 43rd Annual ACM Symposium on Theory of Computing (STOC 2011), pp. 479–488
+    year: 2011
+    doi: 10.1145/1993636.1993700
+    open_access: false

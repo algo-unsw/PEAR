@@ -1,0 +1,10 @@
+id: guo-huffner-komusiewicz-zhang-2008
+title: "Improved Algorithms for Bicluster Editing"
+authors: [Jiong Guo, Falk Hüffner, Christian Komusiewicz, Yong Zhang]
+versions:
+  tamc:
+    kind: conference
+    venue: "Theory and Applications of Models of Computation (TAMC 2008), LNCS 4978, pp. 445–456"
+    year: 2008
+    doi: "10.1007/978-3-540-79228-4_39"
+    open_access: false

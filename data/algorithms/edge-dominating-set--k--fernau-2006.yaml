@@ -1,0 +1,26 @@
+id: edge-dominating-set--k--fernau-2006
+problem: edge-dominating-set
+proved_for: decision
+bound:
+  as_stated: O^*(2.6181^{k})
+  notation: O*
+  parameters:
+  - k
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated; polynomial: enumerates minimal vertex covers of size at most $2k$ one at a time.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: fernau-2006-edge-dominating-set
+  statements:
+    conference:
+      statement: 'Theorem 3: "edge dominating set can be solved in time $O^*((2.6181)^k)$."'
+      page: 148
+formal:
+  status: informal
+status: valid

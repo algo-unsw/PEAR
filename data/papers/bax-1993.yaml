@@ -1,0 +1,10 @@
+id: bax-1993
+title: "Inclusion and exclusion algorithm for the Hamiltonian path problem"
+authors: [Eric T. Bax]
+versions:
+  journal:
+    kind: journal
+    venue: "Information Processing Letters 47(4), pp. 203–207"
+    year: 1993
+    doi: "10.1016/0020-0190(93)90033-6"
+    open_access: false

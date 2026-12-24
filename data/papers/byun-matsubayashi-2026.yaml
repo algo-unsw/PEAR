@@ -1,0 +1,10 @@
+id: byun-matsubayashi-2026
+title: "A Faster Algorithm for Fewer Vertex-Disjoint Paths Parameterized by Treewidth"
+authors: [DongYun Byun, Akira Matsubayashi]
+identifiers: { dblp: null }
+versions:
+  arxiv-v1:
+    kind: preprint
+    arxiv: "2609.29294v1"
+    year: 2026
+    open_access: true

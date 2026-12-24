@@ -1,0 +1,27 @@
+id: sharp-perfect-matching--m--furer-2012
+problem: sharp-perfect-matching
+proved_for: counting
+bound:
+  as_stated: O^*(1.4205^{m - n})
+  notation: O*
+  parameters:
+  - m
+  - n
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated; educated guess: polynomial. A branching algorithm (Faster-Matching-Count) on edges, analysed with the measure $m - n$; no memoization found.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: furer-2012
+  statements:
+    fun:
+      statement: 'Theorem 2: "The running time is bounded by $O^*(\tau(2,5,4,7)^{m-n}) = O^*(1.4205^{m-n})$, and thus by $O^*(\sqrt{\tau(2,5,4,7)}^{\,n}) = O^*(1.1918^n)$ for degree 3 graphs."'
+  note: Theorem 1 gives the simpler $O^*(1.4656^{m-n})$. Computes the weighted sum over perfect matchings; with unit weights it counts them.
+formal:
+  status: informal
+status: valid

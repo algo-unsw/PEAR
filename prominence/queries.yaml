@@ -270,3 +270,39 @@ euclidean-k-steiner-tree:
   phrases: ["Euclidean Steiner tree", "Euclidean k-Steiner tree"]
   wikipedia: false
   why: "The name with k is rare; the Euclidean problem is a section of Wikipedia's Steiner tree problem article."
+3-sat:
+  phrases: ["3-SAT", "3-satisfiability", "3-CNF satisfiability"]
+  wikipedia: Boolean satisfiability problem
+  why: "3-SAT is the usual name; 3-CNF-SAT and 3-satisfiability are common variants."
+max-3-sat:
+  phrases: ["Max-3-SAT", "MAX 3-SAT", "Max 3-SAT"]
+  wikipedia: Maximum satisfiability problem
+  why: "Max 3-SAT has no Wikipedia article of its own."
+prize-collecting-tsp:
+  phrases: ["prize-collecting traveling salesman", "prize-collecting travelling salesman", "prize collecting TSP"]
+  wikipedia: false
+  why: "The name has many spellings; no Wikipedia article of its own."
+detour:
+  phrases: ["detour problem", "longest detour", "exact detour"]
+  wikipedia: false
+  why: "Detour alone matches ordinary English."
+k-center:
+  phrases: ["k-center problem", "graph k-center", "metric k-center"]
+  wikipedia: Metric k-center
+  why: "k-center alone also matches unrelated uses; the Wikipedia article has another title."
+d-cut:
+  phrases: ["d-cut problem", "bounded degree cut"]
+  wikipedia: false
+  why: "d-cut alone matches unrelated technical terms."
+line-distortion:
+  phrases: ["minimum distortion line embedding", "embedding into the line with minimum distortion"]
+  wikipedia: false
+  why: "Line distortion alone matches optics and signal processing."
+scattered-set:
+  phrases: ["d-scattered set", "distance-d independent set", "scattered set problem"]
+  wikipedia: false
+  why: "Scattered set alone matches topology."
+treewidth-deletion:
+  phrases: ["treewidth-eta deletion", "treewidth modulator", "treewidth deletion"]
+  wikipedia: false
+  why: "The name contains a Greek letter; no Wikipedia article of its own."

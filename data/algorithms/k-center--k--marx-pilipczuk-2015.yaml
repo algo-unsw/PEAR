@@ -1,0 +1,27 @@
+id: k-center--k--marx-pilipczuk-2015
+problem: k-center
+proved_for: planar
+bound:
+  as_stated: n^{O(\sqrt{k})}
+  notation: O
+  parameters:
+  - n
+  - k
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated; educated guess: polynomial. Recursion over guessed balanced separator cycles of the Voronoi diagram of a hypothetical solution (Section 1), with no tables of partial solutions found.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: marx-pilipczuk-2015-voronoi
+  statements:
+    arxiv-v1:
+      statement: 'Theorem 1.2 (covering vertices with centers of different radii): "In time $|D|^{O(\sqrt{k})} \cdot n^{O(1)}$, we can find a set $S \subseteq D$ of $k$ vertices that maximizes the number of vertices covered in $C$". Section 1: with $D = C = V(G)$ and radius $d$, "Theorem 1.2 gives an $n^{O(\sqrt{k})}$ time algorithm for this problem (with $d$ being part of the input)."'
+  note: Edge-weighted planar graphs; the abstract shows that $f(k) n^{o(\sqrt{k})}$ is impossible under ETH.
+formal:
+  status: informal
+status: valid

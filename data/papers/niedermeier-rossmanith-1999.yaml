@@ -1,0 +1,10 @@
+id: niedermeier-rossmanith-1999
+title: "Upper Bounds for Vertex Cover Further Improved"
+authors: [Rolf Niedermeier, Peter Rossmanith]
+versions:
+  conference:
+    kind: conference
+    venue: "16th Annual Symposium on Theoretical Aspects of Computer Science (STACS 1999), LNCS 1563, pp. 561–570"
+    year: 1999
+    doi: "10.1007/3-540-49116-3_53"
+    open_access: false

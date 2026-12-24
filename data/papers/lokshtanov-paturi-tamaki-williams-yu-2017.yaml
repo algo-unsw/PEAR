@@ -1,0 +1,11 @@
+id: lokshtanov-paturi-tamaki-williams-yu-2017
+title: "Beating Brute Force for Systems of Polynomial Equations over Finite Fields"
+authors: [Daniel Lokshtanov, Ramamohan Paturi, Suguru Tamaki, Ryan Williams, Huacheng Yu]
+versions:
+  soda:
+    kind: conference
+    venue: "Proceedings of the 28th Annual ACM-SIAM Symposium on Discrete Algorithms (SODA 2017), pp. 2190–2202"
+    year: 2017
+    doi: "10.1137/1.9781611974782.143"
+    url: "https://www.cs.princeton.edu/~hy2/files/polyEq.pdf"
+    open_access: true

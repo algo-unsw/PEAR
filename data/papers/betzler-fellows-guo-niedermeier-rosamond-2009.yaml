@@ -1,0 +1,10 @@
+id: betzler-fellows-guo-niedermeier-rosamond-2009
+title: "Fixed-parameter algorithms for Kemeny rankings"
+authors: [Nadja Betzler, Michael R. Fellows, Jiong Guo, Rolf Niedermeier, Frances A. Rosamond]
+versions:
+  journal:
+    kind: journal
+    venue: "Theoretical Computer Science 410(45), 4554–4570"
+    year: 2009
+    doi: "10.1016/j.tcs.2009.08.033"
+    open_access: false

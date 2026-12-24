@@ -1,0 +1,10 @@
+id: dahllof-jonsson-wahlstrom-2005
+title: "Counting models for 2SAT and 3SAT formulae"
+authors: [Vilhelm Dahllöf, Peter Jonsson, Magnus Wahlström]
+versions:
+  journal:
+    kind: journal
+    venue: "Theoretical Computer Science 332(1–3), pp. 265–291"
+    year: 2005
+    doi: "10.1016/j.tcs.2004.10.037"
+    open_access: false

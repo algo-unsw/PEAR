@@ -1,0 +1,27 @@
+id: topological-minor-containment--h--grohe-kawarabayashi-marx-wollan-2011
+problem: topological-minor-containment
+proved_for: decision
+bound:
+  as_stated: f(h) n^{3}
+  notation: O
+  parameters:
+  - h
+  - n
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated; educated guess: polynomial for fixed $H$. Recursive irrelevant-vertex and decomposition steps with folio computations of size depending only on $H$ (Section 3).'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: grohe-kawarabayashi-marx-wollan-2011
+  statements:
+    arxiv-v1:
+      statement: 'Theorem 1.1: "For every fixed graph $H$, there is a $O(|V(G)|^3)$ time algorithm that decides if $H$ is a topological subgraph of $G$." Section 1: "our algorithm is uniform in $H$, and this shows that the problem ... is fixed-parameter tractable parameterized by the number of vertices of $H$."'
+  note: The function $f$ is computable but not given explicitly. Corollary 1.2 gives the same for immersions.
+formal:
+  status: informal
+status: valid

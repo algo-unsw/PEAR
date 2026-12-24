@@ -1,0 +1,21 @@
+id: nederlof-pawlewicz-swennenhuis-wegrzycki-2023
+title: "A Faster Exponential Time Algorithm for Bin Packing With a Constant Number of Bins via Additive Combinatorics"
+authors: [Jesper Nederlof, Jakub Pawlewicz, Céline M. F. Swennenhuis, Karol Węgrzycki]
+versions:
+  arxiv-v4:
+    kind: preprint
+    arxiv: 2007.08204v4
+    year: 2023
+    open_access: true
+  soda:
+    kind: conference
+    venue: "SODA 2021, pp. 1682–1701"
+    year: 2021
+    doi: "10.1137/1.9781611976465.102"
+    open_access: false
+  journal:
+    kind: journal
+    venue: "SIAM Journal on Computing 52(6), 1369–1412"
+    year: 2023
+    doi: "10.1137/22M1478112"
+    open_access: false

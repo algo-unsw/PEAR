@@ -1,0 +1,28 @@
+id: low-gf2-rank-approximation--r-k--fomin-golovach-panolan-2020
+problem: low-gf2-rank-approximation
+proved_for: decision
+bound:
+  as_stated: 2^{O(r^{3/2} \sqrt{k \log k})} (n m)^{O(1)}
+  notation: O
+  parameters:
+  - r
+  - k
+  - n
+  - m
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Not stated; educated guess: exponential.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: fomin-golovach-panolan-2020-binary
+  statements:
+    arxiv-v1:
+      statement: 'Theorem 6: "Low GF(2)-Rank Approximation is solvable in time $2^{O(r^{3/2}\sqrt{k\log k})}\cdot (nm)^{O(1)}$." (exponent checked in the LaTeX source of arXiv version 1)'
+formal:
+  status: informal
+status: valid

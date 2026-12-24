@@ -1,0 +1,12 @@
+id: xiao-kou-2022
+title: A simple and improved parameterized algorithm for bicluster editing
+authors:
+- Mingyu Xiao
+- Shaowei Kou
+versions:
+  journal:
+    kind: journal
+    venue: Information Processing Letters 174, article 106193
+    year: 2022
+    doi: 10.1016/j.ipl.2021.106193
+    open_access: false

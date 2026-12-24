@@ -18,6 +18,9 @@ properties:
 source:
   paper: bjorklund-husfeldt-koivisto-2009
   statements:
+    focs:
+      statement: 'Proposition 1: "The chromatic number can be found in time $2^n n^{O(1)}$ and space $2^n n$."'
+      page: 579
     journal:
       statement: Proposition 1 and the remark after it
   note: 'Proposition 1: $O(2^n n^k \operatorname{polylog}(nk))$ time and $O(2^n n)$ space; the paper notes that $O^*(2^n)$ is immediate from Theorem 1. Inclusion–exclusion; deterministic.'

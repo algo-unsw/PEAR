@@ -1,0 +1,23 @@
+id: aoike-et-al-2021-cactus
+title: An Improved Deterministic Parameterized Algorithm for Cactus Vertex Deletion
+authors:
+- Yuuki Aoike
+- Tatsuya Gima
+- Tesshu Hanaka
+- Masashi Kiyomi
+- Yasuaki Kobayashi
+- Yusuke Kobayashi
+- Kazuhiro Kurita
+- Yota Otachi
+versions:
+  arxiv-v3:
+    kind: preprint
+    arxiv: 2012.04910v3
+    year: 2021
+    open_access: true
+  journal:
+    kind: journal
+    venue: Theory of Computing Systems 66(2), pp. 502–515
+    year: 2022
+    doi: 10.1007/s00224-022-10076-x
+    open_access: false

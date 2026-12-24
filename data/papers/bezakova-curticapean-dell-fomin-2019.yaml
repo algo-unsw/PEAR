@@ -1,0 +1,19 @@
+id: bezakova-curticapean-dell-fomin-2019
+title: Finding Detours is Fixed-Parameter Tractable
+authors:
+- Ivona Bezáková
+- Radu Curticapean
+- Holger Dell
+- Fedor V. Fomin
+versions:
+  arxiv-v2:
+    kind: preprint
+    arxiv: 1607.07737v2
+    year: 2017
+    open_access: true
+  journal:
+    kind: journal
+    venue: SIAM Journal on Discrete Mathematics 33(4), pp. 2326–2345
+    year: 2019
+    doi: 10.1137/17m1148566
+    open_access: false

@@ -1,0 +1,17 @@
+id: cygan-kowalik-2011
+title: Channel Assignment via Fast Zeta Transform
+authors:
+- Marek Cygan
+- Łukasz Kowalik
+versions:
+  arxiv-v1:
+    kind: preprint
+    arxiv: 1103.2275v1
+    year: 2011
+    open_access: true
+  journal:
+    kind: journal
+    venue: Information Processing Letters 111(15), pp. 727–730
+    year: 2011
+    doi: 10.1016/j.ipl.2011.05.008
+    open_access: false

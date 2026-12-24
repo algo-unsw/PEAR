@@ -14,11 +14,14 @@ properties:
   fast_matrix_multiplication: false
   constructive: true
   quantum: false
+  impractical_constants: 'The saving in the exponent is $\varepsilon n$ with $\varepsilon = 1/(10(2^{337}+37))$ (Hamiltonian cycles) or $1/(10(2^{94}+10))$ (perfect matchings), so the bound beats $2^n$ only for astronomically large $n$.'
+  galactic: true
 source:
   paper: fan-kang-2026
   statements:
     arxiv-v1: { statement: 'Theorem 1' }
-  note: 'Theorem 1: "Given an $n \times n$ zero-one adjacency matrix, a deterministic algorithm counts directed Hamiltonian cycles in $2^{n-\Omega(n)}$ time. More generally, given an explicit nonnegative integer matrix $A$ of binary input length $N$, it computes $\mathrm{HC}(A)$ on a multitape Turing machine in $2^{(1-\varepsilon)n}\mathrm{poly}(N)$ bit operations, where $\varepsilon = 8/(2^{968}+63)$." Stored in the first form ($\varepsilon$ is far below double precision). "The improvement is asymptotic": ordinary inclusion–exclusion is used for $n < 2^{968} + 63$. Improves $2^{n-\Omega(\sqrt n)}$ of Li (ICALP 2026). Preprint.'
+    arxiv-v2: { statement: 'Theorem 1: "There are deterministic algorithms that count Hamiltonian cycles in $n$-vertex directed graphs and perfect matchings in $2n$-vertex undirected graphs in $2^{n-\Omega(n)}$ time. More generally, for an explicit integer matrix $A$ of binary input length $N$, the following bit bounds hold on a multitape Turing machine": $\mathrm{hc}(A)$ for $A \in \mathbb{Z}^{n \times n}$ in $2^{(1-\varepsilon_H)n}\,\mathrm{poly}(N)$ with $\varepsilon_H = 1/(10(2^{337}+37))$, and $\mathrm{haf}(A)$ for symmetric $A \in \mathbb{Z}^{2n \times 2n}$ in $2^{(1-\varepsilon_M)n}\,\mathrm{poly}(N)$ with $\varepsilon_M = 1/(10(2^{94}+10))$.', page: 2 }
+  note: 'Theorem 1: "Given an $n \times n$ zero-one adjacency matrix, a deterministic algorithm counts directed Hamiltonian cycles in $2^{n-\Omega(n)}$ time. More generally, given an explicit nonnegative integer matrix $A$ of binary input length $N$, it computes $\mathrm{HC}(A)$ on a multitape Turing machine in $2^{(1-\varepsilon)n}\mathrm{poly}(N)$ bit operations, where $\varepsilon = 8/(2^{968}+63)$." Stored in the first form ($\varepsilon$ is far below double precision). "The improvement is asymptotic": ordinary inclusion–exclusion is used for $n < 2^{968} + 63$. Improves $2^{n-\Omega(\sqrt n)}$ of Li (ICALP 2026). Version 2 adds perfect matchings and changes the constant to $\varepsilon_H = 1/(10(2^{337}+37))$ (Theorem 1); the stored form is unchanged. Preprint.'
 formal:
   status: informal
 status: valid

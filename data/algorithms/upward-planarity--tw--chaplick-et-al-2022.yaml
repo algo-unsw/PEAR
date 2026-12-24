@@ -1,0 +1,27 @@
+id: upward-planarity--tw--chaplick-et-al-2022
+problem: upward-planarity
+proved_for: decision
+bound:
+  as_stated: n^{O(tw)}
+  notation: O
+  parameters:
+  - n
+  - tw
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Not stated; educated guess: exponential. Dynamic programming over an SPQR tree and tree decompositions.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: chaplick-et-al-2022-upward
+  statements:
+    arxiv-v1:
+      statement: 'Theorem 45: "It is possible to solve Upward Planarity in time $n^{O(tw(G))}$ and time $2^{O(td(G)^2)} \cdot n^2$, where $n$ is the number of vertices of the input digraph $G$."'
+  note: Treewidth of the underlying undirected graph.
+formal:
+  status: informal
+status: valid

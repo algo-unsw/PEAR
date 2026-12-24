@@ -1,0 +1,24 @@
+id: 3-sat--n--schoning-1999
+problem: 3-sat
+proved_for: search
+bound:
+  as_stated: O^*((4/3)^{n})
+  notation: O*
+  parameters: [n]
+properties:
+  randomized: { error: one-sided }
+  space:
+    class: polynomial
+    note: 'Educated guess: polynomial. Random initial assignments followed by $3n$ steps of random walk, repeated; nothing is stored between repetitions. No memoization or dynamic programming found.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: schoning-1999
+  statements:
+    focs:
+      statement: 'Abstract, with $k = 3$: "for any satisfiable k-CNF formula with n variables this process has to be repeated only t times, on the average, to find a satisfying assignment, where t is within a polynomial factor of $(2(1-1/k))^n$." Section 2: "Therefore the complexity of k-SAT is within a polynomial factor of $(2(1-1/k))^n$."'
+  note: 'Monte Carlo: an unsatisfiable formula is always rejected; a satisfiable one is found with high probability after $O^*((4/3)^n)$ repetitions.'
+formal: { status: informal }
+status: valid

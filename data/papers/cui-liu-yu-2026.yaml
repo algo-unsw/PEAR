@@ -1,0 +1,12 @@
+id: cui-liu-yu-2026
+title: 'Improved Deterministic Algorithms for k-SAT: Generalization of Chains and Recurrence Proof'
+authors:
+- Binbin Cui
+- S. Cliff Liu
+- Yongrui Yu
+versions:
+  arxiv-v1:
+    kind: preprint
+    arxiv: 2611.16814v1
+    year: 2026
+    open_access: true

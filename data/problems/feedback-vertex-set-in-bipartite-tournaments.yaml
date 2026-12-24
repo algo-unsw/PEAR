@@ -1,0 +1,46 @@
+id: feedback-vertex-set-in-bipartite-tournaments
+name: Feedback Vertex Set in Bipartite Tournaments
+aliases:
+- BTFVS
+- FVS in Bipartite Tournaments
+category: graphs
+complexity:
+  class: NP-complete
+  source:
+    paper: kumar-lokshtanov-2016-bipartite
+    statements:
+      arxiv-v1:
+        statement: Section 1
+    note: 'Section 1 (arXiv version 1, the FSTTCS 2016 paper): "Feedback Vertex Set remains NP-complete on tournaments and bipartite tournaments [5]" (Cai, Deng and Zang; not opened). Membership in NP is immediate.'
+objects:
+  n: number of vertices
+  m: number of arcs ($|A| \cdot |B|$ in a bipartite tournament)
+  N: total encoding length of the input
+parameters:
+  k:
+    meaning: 'the solution size: the integer $k$ in the input (decision, search), or the minimum size of a feedback vertex set (optimisation)'
+constraints:
+- constraint: k \le n
+  because: Every instance with $k \ge n$ is a yes-instance ($S = V$).
+- constraint: m \le n^{2}/4
+  because: A bipartite tournament on $n$ vertices has $|A| \cdot |B| \le n^2/4$ arcs.
+versions:
+  decision:
+    kind: decision
+    input: A bipartite tournament $T = (A \cup B, E)$ (exactly one arc between every $a \in A$ and $b \in B$, none inside $A$ or $B$) and an integer $k$.
+    question: Is there a set $S \subseteq A \cup B$ with $|S| \le k$ such that $T - S$ has no directed cycle?
+  optimisation:
+    kind: optimisation
+    input: A bipartite tournament $T = (A \cup B, E)$.
+    goal: Find the minimum size of a set $S \subseteq A \cup B$ such that $T - S$ has no directed cycle.
+default_version: decision
+shared_bounds:
+- versions:
+  - decision
+  - optimisation
+  because: Binary search on $k$, since the optimum is an integer between $0$ and $n$.
+related:
+- problem: feedback-vertex-set-in-tournaments
+  relation: variant
+- problem: directed-feedback-vertex-set
+  relation: generalisation

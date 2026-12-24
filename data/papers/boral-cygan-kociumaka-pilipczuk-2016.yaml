@@ -1,0 +1,21 @@
+id: boral-cygan-kociumaka-pilipczuk-2016
+title: "A Fast Branching Algorithm for Cluster Vertex Deletion"
+authors: [Anudhyan Boral, Marek Cygan, Tomasz Kociumaka, Marcin Pilipczuk]
+versions:
+  arxiv-v1:
+    kind: preprint
+    arxiv: "1306.3877v1"
+    year: 2013
+    open_access: true
+  csr:
+    kind: conference
+    venue: "Computer Science – Theory and Applications (CSR 2014), LNCS 8476, pp. 111–124"
+    year: 2014
+    doi: "10.1007/978-3-319-06686-8_9"
+    open_access: false
+  journal:
+    kind: journal
+    venue: "Theory of Computing Systems 58(2), pp. 357–376"
+    year: 2016
+    doi: "10.1007/s00224-015-9631-7"
+    open_access: false

@@ -1,0 +1,26 @@
+id: kidney-exchange--t--tian-xiao-2026
+problem: kidney-exchange
+proved_for: decision
+bound:
+  as_stated: O^*(6.855^{t})
+  notation: O*
+  parameters:
+  - t
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Not stated; educated guess: exponential. Dynamic programming over path–cycle packings with representative sets stored per state (Section 3).'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: tian-xiao-2026-kidney
+  statements:
+    arxiv-v2:
+      statement: 'Theorem 1: "KEP can be deterministically solved in $O^*(6.855^t)$ time."'
+  note: Section 1 cites the earlier deterministic $O^*(14.34^t)$ algorithm of Maiti and Dey and a randomized $O^*(4^t)$ algorithm of Hébert-Johnson et al. (neither opened).
+formal:
+  status: informal
+status: valid

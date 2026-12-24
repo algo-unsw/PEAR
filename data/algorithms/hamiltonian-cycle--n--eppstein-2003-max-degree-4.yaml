@@ -1,0 +1,27 @@
+id: hamiltonian-cycle--n--eppstein-2003-max-degree-4
+problem: hamiltonian-cycle
+proved_for: search-max-degree-4
+bound:
+  as_stated: O((27/4 + \delta)^{n/3}) \text{ for every } \delta > 0
+  notation: O
+  parameters:
+  - n
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated for degree four; polynomial: it runs the linear-space degree-three algorithm on expanded graphs, one at a time.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: eppstein-2003-cubic-tsp
+  statements:
+    arxiv-v2:
+      statement: 'Abstract: TSP in graphs of degree at most four by "randomized and deterministic algorithms with runtime $O((27/4)^{n/3}) \approx 1.890^n$ and $O((27/4 + \epsilon)^{n/3})$ respectively"; Section 6: "we can achieve time $O((27/4 + \epsilon)^{n/3})$ for any constant $\epsilon > 0$."'
+      page: 11
+  note: Deterministic version; the randomized one runs in $O((27/4)^{n/3})$.
+formal:
+  status: informal
+status: valid

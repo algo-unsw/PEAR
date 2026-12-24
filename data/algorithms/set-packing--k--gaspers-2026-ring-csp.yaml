@@ -1,0 +1,28 @@
+id: set-packing--k--gaspers-2026-ring-csp
+problem: set-packing
+proved_for: decision-max-set-size-3
+bound:
+  as_stated: '2^{O(k (\log\log(k + 4))^{2/3} / (\log(k + 2))^{1/6})} N^{O(1)}'
+  notation: O
+  parameters: [k, N]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Stated: space $|I|^{O_d(1)}$ (Theorem 60).'
+  algebraic: true
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+  impractical_constants: 'No better than brute force on its first $2^{370}$ operations (Serge Gaspers, 22 December 2026).'
+  galactic: true
+source:
+  paper: gaspers-2026-ring-csp
+  statements:
+    zenodo-v1: { statement: 'Theorem 60 (weighted packing and coverage), with $d = 3$ and unit weights ($W = 1$): Maximum-Weight $d$-Set Packing "for sets of size at most $d$, solutions of at most $k$ sets and weights in $\{0, \dots, W\}$, can be solved deterministically in time $2^{O_d(k(\log\log(k+4))^{1-1/d}/(\log(k+2))^{1/(2d)})} |I|^{O_d(1)} \mathrm{poly}(W)$ and space $|I|^{O_d(1)}$".' }
+  note: 'With every set of weight 1, the largest weight of a packing of at most $k$ sets is $k$ exactly when a packing of $k$ sets exists. $|I|$ is the input size, $N$ here. Partially answers a question of Kundu, Panolan, Saurabh and Zehavi (arXiv:2612.10660), whose algorithm needs constant weights (Section 1). The Lean development maps thm:packing (time) to RingCSP.Cont.Pack.thm_packing, with the sparsification of Kundu et al. as a cited input, and the polynomial-space version to RingCSP.Sparse2.sparse2_targets (anc/README.md). Formal statement not yet checked against the canonical definition. Unrefereed preprint, read in release v1.0.'
+formal:
+  status: proved
+  prover: lean
+  link: https://github.com/serggasp/ring-csp/blob/56346e4b20824dc51edbec2dba249a2a950bb73d/anc/RingCSP/Cont.lean
+status: valid

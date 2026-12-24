@@ -1,0 +1,27 @@
+id: longest-path--k--es-lokshtanov-saurabh-xue-2026
+problem: longest-path
+proved_for: search
+bound:
+  as_stated: '2^{O(k \log\log k / (\log k)^{1/4})} n^{O(1)}'
+  notation: O
+  parameters: [k, n]
+properties:
+  randomized:
+    error: one-sided
+  space:
+    class: exponential
+    note: 'Not stated; educated guess: subexponential in $k$ but superpolynomial. It evaluates Boolean tensor networks with OpenAI''s contraction bound (Lemma 3.4), whose contraction stores intermediate tables; not checked in detail.'
+  algebraic: true
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+  impractical_constants: 'No better than brute force on its first $2^{370}$ operations (Serge Gaspers, 22 December 2026).'
+  galactic: true
+source:
+  paper: es-lokshtanov-saurabh-xue-2026-paths
+  statements:
+    arxiv-v1: { statement: 'Theorem 1.1: "Assuming the Boolean tensor contraction bound of Lemma 3.4, there is a randomized algorithm for Undirected $k$-Path with running time $2^{O(k \log\log k/(\log k)^{1/4})} n^{O(1)}$ for $k \ge 64$. If a path on $k$ vertices exists, the algorithm returns one with probability at least 2/3. Every returned path is a valid witness in the input graph."', page: 1 }
+  note: 'The assumption, Lemma 3.4, "is obtained from Theorem D.1 of [Ope26]" (OpenAI''s ETH refutation, `openai-2026-eth`); recorded in this note only, as for the other results built on it. Theorem 1.2 gives the same bound for Long Cycle (undirected, at least $k$ edges), not in PEAR. Theorem 1.3: a deterministic $2^{k/s(k)} N^{O(1)}$ algorithm for Directed $k$-Path would give FPT = W[1]. Unrefereed preprint, read in arXiv v1 (8 December 2026).'
+formal:
+  status: informal
+status: valid

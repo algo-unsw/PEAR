@@ -1,0 +1,23 @@
+id: co-path-set--m--folklore
+problem: co-path-set
+proved_for: optimisation
+bound:
+  as_stated: O^*(2^{m})
+  notation: O*
+  parameters:
+  - m
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: Enumerates the edge sets one at a time.
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  folklore: true
+  note: 'Brute force: try every set $F \subseteq E$ and check whether $G - F$ is a union of paths.'
+formal:
+  status: informal
+status: valid

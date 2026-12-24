@@ -1,0 +1,24 @@
+id: smallest-grammar--n--chen-2026
+problem: smallest-grammar
+proved_for: optimisation
+bound:
+  as_stated: 'O^*(2^{n})'
+  notation: O*
+  parameters: [n]
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Stated: $O(2^n)$ space; "The DP table stores one value and one parent pointer for each CutState" (Section 2.4).'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: chen-2026-smallest-grammar
+  statements:
+    conference: { statement: 'Theorem 9 (correctness) and Section 2.4 (complexity: "the total time complexity is $O^*(2^n)$"); the abstract: "a frontier-refinement dynamic program that solves SGP over arbitrary alphabets in $O^*(2^n)$ time and $O(2^n)$ space, where $n = |w|$".', page: 7 }
+  note: 'Dynamic program over the $2^{n-1}$ cut states of $w$, with $O(n^2 2^n)$ refinements in total (Section 2.4); parent pointers recover a smallest grammar. Improves $O^*(3^n)$ of Casel, Fernau, Gaspers, Gras and Schmid. For a fixed alphabet of size $\sigma$, Section 3 gives $O^*(\sigma^{(2/5 + o(1))n})$ time (bases about 1.32, 1.55, 1.74 and 1.90 for $\sigma = 2, 3, 4, 5$; abstract), not entered: PEAR''s Smallest Grammar has no fixed-alphabet version. Full version: Zenodo, doi:10.5281/zenodo.24339842 (not read).'
+formal:
+  status: informal
+status: valid

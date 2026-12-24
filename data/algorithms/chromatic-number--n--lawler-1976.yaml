@@ -1,0 +1,28 @@
+id: chromatic-number--n--lawler-1976
+problem: chromatic-number
+proved_for: optimisation
+bound:
+  as_stated: O(m n (1 + 3^{1/3})^{n})
+  notation: O
+  parameters:
+  - n
+  - m
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Not stated; exponential: dynamic programming that stores $\chi(N)$ for every vertex subset $N$.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: lawler-1976
+  statements:
+    journal:
+      statement: 'Section 4: the overall running time required to solve eqs. (1) is bounded by a function of order $mn(1 + \sqrt[3]{3})^n$.'
+      page: 67
+  note: The first non-trivial exact algorithm for Chromatic Number; dynamic programming over subsets, minimising over maximal stable sets.
+formal:
+  status: informal
+status: valid

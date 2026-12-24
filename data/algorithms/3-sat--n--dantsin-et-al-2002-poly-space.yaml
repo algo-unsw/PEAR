@@ -1,0 +1,24 @@
+id: 3-sat--n--dantsin-et-al-2002-poly-space
+problem: 3-sat
+proved_for: search
+bound:
+  as_stated: O^*((3/2 + \delta)^{n}) \text{ for every } \delta > 0
+  notation: O*
+  parameters: [n]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Stated: polynomial space (Theorem 2).'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: dantsin-et-al-2002
+  statements:
+    journal:
+      statement: 'Theorem 2 with $k = 3$: "For any $\varepsilon > 0$ and integer k, Main Algorithm can be modified so that it runs in time $\mathrm{poly}(n) \cdot (2 - 2/(k + 1) + \varepsilon)^n$ using polynomial space."'
+      page: 76
+formal: { status: informal }
+status: valid

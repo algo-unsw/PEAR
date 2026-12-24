@@ -1,0 +1,11 @@
+id: tsur-2026-copath
+title: Subexponential parameterized algorithms for graph modification problems
+authors:
+- Dekel Tsur
+unverified: true
+versions:
+  arxiv-v2:
+    kind: preprint
+    arxiv: 2612.04656v2
+    year: 2026
+    open_access: true

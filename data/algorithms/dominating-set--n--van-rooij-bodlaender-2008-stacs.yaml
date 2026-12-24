@@ -1,0 +1,27 @@
+id: dominating-set--n--van-rooij-bodlaender-2008-stacs
+problem: dominating-set
+proved_for: optimisation
+bound:
+  as_stated: O(1.5063^{n})
+  notation: O
+  parameters:
+  - n
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Stated (Corollary 3.4): memoization of solved subproblems.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: van-rooij-bodlaender-2008
+  statements:
+    stacs:
+      statement: 'Corollary 3.4: "There exists an algorithm that solves the Dominating Set problem in $O(1.5063^n)$ time and space."'
+      page: 663
+  note: Conference version; the technical report improves this to $O(1.4969^n)$ in polynomial space.
+formal:
+  status: informal
+status: valid

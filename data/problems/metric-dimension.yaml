@@ -17,6 +17,7 @@ objects:
   N: total encoding length of the input
 parameters:
   k: { meaning: "the solution size: the integer $k$ in the input (decision), or the minimum size of a resolving set (optimisation)" }
+  kd: { meaning: "the dual parameter $n - k$: the size of a co-resolving set (the Saving Landmarks parameterization); in the optimisation version, $n$ minus the optimum" }
   vc: { shared: vertex-cover-number }
   tw: { shared: treewidth }
   diam: { meaning: "the diameter of $G$: the maximum distance $d(u, v)$ over all pairs of vertices" }
@@ -24,6 +25,7 @@ parameters:
   mw: { meaning: "the modular-width of $G$: the maximum number of children of a prime node in the modular decomposition of $G$ (the graph is built from single vertices by disjoint union, join, and substituting graphs for the vertices of a prime graph with at most $mw$ vertices)" }
 constraints:
   - { constraint: "k \\le n", because: "Every instance with $k \\ge n - 1$ is a yes-instance: all vertices but one form a resolving set." }
+  - { constraint: "kd \\le n", because: "$kd = n - k$ with $k \\ge 0$." }
   - { constraint: "m \\le n(n - 1)/2", because: "A simple graph has at most $n(n-1)/2$ edges." }
   - { constraint: "vc \\le n", because: "The whole vertex set is a vertex cover." }
   - { constraint: "tw \\le vc", because: "For a vertex cover $C$, the bags $C \\cup \\{v\\}$ for $v \\notin C$, arranged on a path, form a tree decomposition of width $|C|$." }

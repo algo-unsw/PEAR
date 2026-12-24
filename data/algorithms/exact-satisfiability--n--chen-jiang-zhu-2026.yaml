@@ -1,0 +1,26 @@
+id: exact-satisfiability--n--chen-jiang-zhu-2026
+problem: exact-satisfiability
+proved_for: decision
+bound:
+  as_stated: '2^{O(n \log\log n / \sqrt{\log n})} N^{O(1)}'
+  notation: O
+  parameters: [n, N]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Stated: "in polynomial space".'
+  algebraic: true
+  fast_matrix_multiplication: false
+  constructive: false
+  quantum: false
+uses:
+- sharp-3-sat--n--openai-2026-lean
+source:
+  paper: chen-jiang-zhu-2026-xsat
+  statements:
+    arxiv-v1: { statement: 'Theorem 5.1 (Signed XSAT): "The count of a signed XSAT instance can be computed deterministically in polynomial space and time (3). Except for the empty-family and empty-clause cases, it is the difference of two 3-CNF counts, each on at most $2r$ variables and with $O(r^2)$ clauses." Time (3) (Theorem 1.1): $\mathrm{poly}(L+1)\, 2^{O(r \log\log(r+16)/\sqrt{\log(r+16)})}$, with $r$ the number of variables and $L$ the input length.', page: 13 }
+  note: 'Signed XSAT (Section 5.1): clauses of positive and negative literals, exactly one literal true per clause, "distinct literals in a clause have distinct underlying variables" (a clause with both $x$ and $\neg x$ is simplified in polynomial time), number and widths of clauses unrestricted. The two 3-CNF counts are made with the fixed-width counting theorem of OpenAI, hence `uses`. Counting, so the decision version follows. Unrefereed preprint, read in arXiv v1.'
+formal:
+  status: informal
+status: valid

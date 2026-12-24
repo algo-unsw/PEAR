@@ -1,0 +1,26 @@
+id: upper-domination--kd--bazgan-et-al-2015
+problem: upper-domination
+proved_for: decision
+bound:
+  as_stated: O^*(4.3077^{kd})
+  notation: O*
+  parameters:
+  - kd
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated; educated guess: polynomial. A branching algorithm on a partition $(F, I, P, O)$ with a measure (proof sketch of Proposition 2); no dynamic programming or tables found.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: bazgan-et-al-2015-upper-domination
+  statements:
+    arxiv-v1:
+      statement: 'Proposition 2: "Co-Upper Domination can be solved in time $O^*(4.3077^\ell)$."'
+  note: 'Proof sketched in the arXiv version. Theorem 3 gives a kernel with at most $\ell^2 + \ell$ vertices. Theorem 2: Upper Domination is W[1]-hard by $k$.'
+formal:
+  status: informal
+status: valid

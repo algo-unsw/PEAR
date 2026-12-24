@@ -1,0 +1,34 @@
+id: directed-subset-feedback-vertex-set
+name: Directed Subset Feedback Vertex Set
+aliases:
+- Subset-DFVS
+- Subset Directed Feedback Vertex Set
+category: graphs
+complexity:
+  class: NP-complete
+  source:
+    folklore: true
+    note: 'Directed Feedback Vertex Set is the special case $S = V(G)$ (Section 2 of Chitnis, Cygan, Hajiaghayi and Marx), and it is NP-complete (Karp 1972). Membership in NP: a closed walk through $S$ in $G - T$ is found in polynomial time.'
+objects:
+  n: number of vertices
+  m: number of arcs
+  N: total encoding length of the input
+parameters:
+  k:
+    meaning: 'the solution size: the integer $k$ in the input (decision, search), or the minimum size of a set hitting every closed walk through $S$ (optimisation)'
+constraints:
+- constraint: k \le n
+  because: Every instance with $k \ge n$ is a yes-instance ($S = V$), answered in polynomial time.
+- constraint: m \le n(n - 1)
+  because: A simple directed graph has at most $n(n-1)$ arcs.
+versions:
+  decision:
+    kind: decision
+    input: A directed graph $G = (V, A)$, a set $S \subseteq V$, and an integer $k$.
+    question: Is there a set $T \subseteq V$ with $|T| \le k$ such that $G - T$ has no closed walk containing a vertex of $S$?
+default_version: decision
+related:
+- problem: directed-feedback-vertex-set
+  relation: special-case
+- problem: subset-feedback-vertex-set
+  relation: directed

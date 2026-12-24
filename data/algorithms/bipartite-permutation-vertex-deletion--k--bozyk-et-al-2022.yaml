@@ -1,0 +1,26 @@
+id: bipartite-permutation-vertex-deletion--k--bozyk-et-al-2022
+problem: bipartite-permutation-vertex-deletion
+proved_for: decision
+bound:
+  as_stated: O(9^{k} n^{9})
+  notation: O
+  parameters:
+  - k
+  - n
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated; educated guess: polynomial. Branching on small obstructions and hole cuts; no dynamic programming found.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: bozyk-et-al-2022-bipartite-permutation
+  statements:
+    arxiv-v2:
+      statement: 'Theorem 1: "There is an $O(9^k \cdot |V(G)|^9)$-time algorithm for instances $(G, k)$ of the vertex deletion problem into bipartite permutation graphs."'
+formal:
+  status: informal
+status: valid

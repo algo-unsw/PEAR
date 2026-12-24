@@ -1,0 +1,28 @@
+id: max-2-sat--m--gramm-hirsch-niedermeier-rossmanith-2003
+problem: max-2-sat
+proved_for: optimisation
+bound:
+  as_stated: N^{O(1)} 2^{m/5}
+  notation: O
+  parameters:
+  - m
+  - N
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated; polynomial: a branching algorithm with transformation rules and no memoization.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: gramm-hirsch-niedermeier-rossmanith-2003
+  statements:
+    journal:
+      statement: 'Theorem 10: "Given a formula F in 2-CNF, Algorithm 1 finds OptVal(F) in time $\mathrm{poly}(|F|) \cdot 2^{K_2/5}$, where $K_2$ is the total weight of 2-clauses in F and $|F|$ is the length of representation of the input."'
+      page: 148
+  note: $K_2 \le m$ for unweighted formulas. Corollary 11 also gives $\mathrm{poly}(L) \cdot 2^{L/10}$ in the formula length $L$.
+formal:
+  status: informal
+status: valid

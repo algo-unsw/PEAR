@@ -1,0 +1,15 @@
+id: piovesan-kelk-2013
+title: "A simple fixed parameter tractable algorithm for computing the hybridization number of two (not necessarily binary) trees"
+authors: [Teresa Piovesan, Steven Kelk]
+versions:
+  arxiv-v1:
+    kind: preprint
+    arxiv: "1207.6090v1"
+    year: 2012
+    open_access: true
+  journal:
+    kind: journal
+    venue: "IEEE/ACM Transactions on Computational Biology and Bioinformatics 10(1), pp. 18–25"
+    year: 2013
+    doi: "10.1109/TCBB.2012.134"
+    open_access: false

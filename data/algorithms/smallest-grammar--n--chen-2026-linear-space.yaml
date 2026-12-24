@@ -1,0 +1,24 @@
+id: smallest-grammar--n--chen-2026-linear-space
+problem: smallest-grammar
+proved_for: optimisation
+bound:
+  as_stated: 'O^*(1.8722572196^{n})'
+  notation: O*
+  parameters: [n]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Stated: "$O(n)$ machine words of space" (Theorem 1.3).'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: chen-2026-smallest-grammar-arxiv
+  statements:
+    arxiv-v2: { statement: 'Theorem 1.3 (Linear-space algorithms), part 1: "SGP can be solved exactly in $O^*(\rho^n)$ time and $O(n)$ machine words of space, and an optimal grammar can be output within the same asymptotic bounds, where $\rho = 1.8722572196\ldots < 2$."', page: 3 }
+  note: 'Self-contained (does not use the OpenAI contraction theorem). Enumerates partitions of the input given by the disjoint-representatives lemma (Theorem 3.2), with a dynamic program for the rules of a fixed dictionary (Lemma 2.3). Grammars are fully nested, size = total length of right-hand sides (abstract), as in PEAR''s definition. Unrefereed preprint by Xiangle Chen (Tsinghua), not the ISAAC 2026 paper of Yuhan Chen; read in arXiv v2.'
+formal:
+  status: informal
+status: valid

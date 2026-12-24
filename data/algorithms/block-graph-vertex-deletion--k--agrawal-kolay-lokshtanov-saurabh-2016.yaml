@@ -1,0 +1,26 @@
+id: block-graph-vertex-deletion--k--agrawal-kolay-lokshtanov-saurabh-2016
+problem: block-graph-vertex-deletion
+proved_for: decision
+bound:
+  as_stated: O^*(4^{k})
+  notation: O*
+  parameters:
+  - k
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated; educated guess: polynomial. Iterative compression, with the disjoint problem reduced to Disjoint Weighted FVS and solved by branching (Sections 3 and 4); no dynamic programming or tables found.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: agrawal-kolay-lokshtanov-saurabh-2016
+  statements:
+    arxiv-v1:
+      statement: 'Theorem 1: "BGVD has an FPT algorithm running in time $O^\star(4^k)$."'
+  note: Theorem 2 gives a kernel of size $O(k^4)$.
+formal:
+  status: informal
+status: valid

@@ -1,0 +1,25 @@
+id: connected-dominating-set--cw--hegerfeld-kratsch-2023
+problem: connected-dominating-set
+proved_for: decision
+bound:
+  as_stated: 'O^*(5^{cw})'
+  notation: O*
+  parameters: [cw]
+properties:
+  randomized: { error: one-sided }
+  space:
+    class: exponential
+    note: 'Not stated; educated guess: exponential, $5^{cw} n^{O(1)}$: cut-and-count dynamic programming over the clique-width expression, with tables indexed by states of the labels (Section 4).'
+  algebraic: true
+  fast_matrix_multiplication: false
+  constructive: false
+  quantum: false
+given: [clique-width-expression]
+source:
+  paper: hegerfeld-kratsch-2023-cw
+  statements:
+    arxiv-v1: { statement: 'Theorem 4.8: "There is a randomized algorithm that given a nice $k$-expression $\mu$ for a graph $G = (V, E)$ can solve Connected Dominating Set in time $O^*(5^k)$. The algorithm does not return false positives and returns false negatives with probability at most 1/2."', page: 24 }
+  note: 'The $k$-expression is part of the input (any $k$-expression can be made nice, Theorem 3.7). Cut and count with the isolation lemma (branch on the closed neighbourhood of a vertex, then count consistent cuts modulo 2). SETH-tight: no $O^*((5-\varepsilon)^{cw})$ algorithm (Theorem 1.2). Read in arXiv v1 (7 February 2023).'
+formal:
+  status: informal
+status: valid

@@ -13,4 +13,10 @@ versions:
     year: 2026
     url: https://github.com/sigact-stoc/stoc2027/releases/download/papers-2/1683.pdf
     open_access: true
+  arxiv-v1:
+    kind: preprint
+    title: 'After ETH: Foundations of Subexponential Parameterized Algorithms'
+    arxiv: '2612.03668v1'
+    year: 2026
+    open_access: true
 unverified: true

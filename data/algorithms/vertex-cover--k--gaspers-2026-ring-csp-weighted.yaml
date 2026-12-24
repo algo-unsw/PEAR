@@ -1,0 +1,29 @@
+id: vertex-cover--k--gaspers-2026-ring-csp-weighted
+problem: vertex-cover
+proved_for: weighted
+bound:
+  as_stated: '2^{O(k_w \log\log k_w / \sqrt{\log k_w})} N^{O(1)}'
+  notation: O
+  parameters: [k_w, N]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated for this row; educated guess: polynomial. The paper says its algorithms use space polynomial in the input size, with the exceptions named in its space proposition; the row uses the kernel of Nemhauser and Trotter and the row (K) of Table 3, with no table or memoization found.'
+  algebraic: true
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+  impractical_constants: 'No better than brute force on its first $2^{370}$ operations (Serge Gaspers, 22 December 2026).'
+  galactic: true
+source:
+  paper: gaspers-2026-ring-csp
+  statements:
+    zenodo-v1: { statement: 'Table 4 (further consequences), row "Vertex Cover with positive integer vertex weights, decision; weight $h$ of the cover": time $2^{O(h \log\log h/\sqrt{\log h})}$, up to a factor polynomial in the input size (text after Table 4).' }
+  note: 'The half-integral LP optimum leaves at most $2h$ vertices (Nemhauser and Trotter), with weights capped at $h + 1$; then row (K) of Table 3. Decision for each weight $h$; the least weight $k_w$ is found by trying $h = 1, 2, \dots$, within the same bound. Sukruth (unweighted) proves the same bound. Unrefereed preprint, read in release v1.0.'
+formal:
+  status: proved
+  prover: lean
+  link: https://github.com/serggasp/ring-csp/blob/56346e4b20824dc51edbec2dba249a2a950bb73d/anc/RingCSP/SpaceLogW3/VCRow.lean
+  model: 'Non-uniform register programs over Galois rings whose text may depend on the graph, h and a half-integral LP optimum (computed for free); the capped weights are read through queries; time is the sum of the bit costs. Proved by tabFVertexCoverLogW (statement TabFVertexCoverLogW in RingCSP/SpecSpaceLogW3.lean).'
+status: valid

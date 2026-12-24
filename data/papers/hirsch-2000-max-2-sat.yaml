@@ -1,0 +1,11 @@
+id: hirsch-2000-max-2-sat
+title: A New Algorithm for MAX-2-SAT
+authors:
+- Edward A. Hirsch
+versions:
+  conference:
+    kind: conference
+    venue: 17th Annual Symposium on Theoretical Aspects of Computer Science (STACS 2000), LNCS, pp. 65–73
+    year: 2000
+    doi: 10.1007/3-540-46541-3_5
+    open_access: false

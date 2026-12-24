@@ -1,0 +1,10 @@
+id: bojikian-kratsch-2025
+title: "Tight Bounds for Feedback Vertex Set Parameterized by Clique-width"
+authors: [Narek Bojikian, Stefan Kratsch]
+identifiers: { dblp: null }
+versions:
+  arxiv-v1:
+    kind: preprint
+    arxiv: "2512.01900v1"
+    year: 2025
+    open_access: true

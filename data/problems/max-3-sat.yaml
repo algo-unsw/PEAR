@@ -1,0 +1,41 @@
+id: max-3-sat
+name: Max 3-SAT
+aliases: [MAX-3-SAT, Max-3-SAT, MAX3SAT, Maximum 3-Satisfiability, 3-MAXSAT]
+category: logic
+complexity:
+  class: NP-complete
+  source:
+    folklore: true
+    note: "Max 2-SAT, which is NP-complete, is the special case with at most two literals per clause (reduction `max-2-sat--to--max-3-sat`); the decision version is in NP."
+objects:
+  n: number of variables
+  m: number of clauses
+  N: total encoding length of the input
+parameters:
+  k: { meaning: "the number of satisfied clauses: the integer $k$ in the input (decision, search), or the maximum number of clauses satisfied by an assignment (optimisation)" }
+constraints:
+  - { constraint: "k \\le m", because: "At most $m$ clauses can be satisfied; an instance with $k > m$ is a no-instance." }
+  - { constraint: "n \\le 3m", because: "Each clause has at most three variables; variables that occur in no clause can be removed." }
+versions:
+  decision:
+    kind: decision
+    input: "A formula $\\varphi$ in conjunctive normal form over variables $x_1, \\dots, x_n$, with at most three literals per clause (a set of clauses: no clause repeats), and an integer $k$."
+    question: "Is there an assignment of the variables that satisfies at least $k$ clauses of $\\varphi$?"
+  optimisation:
+    kind: optimisation
+    input: "A formula $\\varphi$ in conjunctive normal form over variables $x_1, \\dots, x_n$, with at most three literals per clause (a set of clauses: no clause repeats)."
+    goal: "Find the maximum number of clauses of $\\varphi$ satisfied by an assignment of the variables."
+  search:
+    kind: search
+    input: "A formula $\\varphi$ in conjunctive normal form over variables $x_1, \\dots, x_n$, with at most three literals per clause (a set of clauses: no clause repeats), and an integer $k$."
+    goal: "Find an assignment of the variables that satisfies at least $k$ clauses of $\\varphi$, or report that none exists."
+default_version: decision
+shared_bounds:
+  - versions: [decision, optimisation, search]
+    because: "Binary search on $k$ and self-reducibility: fix variables one at a time."
+related:
+  - { problem: max-2-sat, relation: special-case }
+  - { problem: max-sat, relation: generalisation }
+  - { problem: 3-sat, relation: variant }
+lean: { status: none }
+review: { approved_by: null, date: null }

@@ -1,0 +1,33 @@
+id: euclidean-tsp
+name: Euclidean Travelling Salesperson
+aliases:
+- Euclidean TSP
+- Planar Euclidean TSP
+- Euclidean Traveling Salesman
+category: networks
+complexity:
+  class: NP-hard
+  source:
+    paper: de-berg-bodlaender-kisfaludi-bak-kolay-2023
+    statements:
+      arxiv-v3:
+        statement: Section 1
+    note: 'Section 1 (arXiv version 3): "Already in the mid-1970s, Euclidean TSP was shown to be NP-hard", citing Garey, Graham and Johnson, and Papadimitriou (not opened).'
+objects:
+  n: number of points
+  N: total encoding length of the input
+parameters: {}
+constraints: []
+versions:
+  plane:
+    kind: optimisation
+    input: A set $P$ of $n$ points in $\mathbb{Q}^2$.
+    goal: Find the minimum Euclidean length of a tour (a cycle visiting every point of $P$ exactly once).
+  three-dimensional:
+    kind: optimisation
+    input: 'A set $P$ of $n$ points in $\mathbb{Q}^3$.'
+    goal: Find the minimum Euclidean length of a tour (a cycle visiting every point of $P$ exactly once).
+default_version: plane
+related:
+- problem: travelling-salesperson
+  relation: generalisation

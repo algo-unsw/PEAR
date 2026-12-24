@@ -1,0 +1,28 @@
+id: d-cut--tw--gomes-sau-2021
+problem: d-cut
+proved_for: decision
+bound:
+  as_stated: O^*(2^{tw + 1} (d + 1)^{2 tw + 2})
+  notation: O*
+  parameters:
+  - tw
+  - d
+given:
+- tree-decomposition
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: Dynamic programming over a nice tree decomposition (Theorem 12).
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: gomes-sau-2021-d-cut
+  statements:
+    arxiv:
+      statement: 'Theorem 12: "For every integer $d \ge 1$, given a nice tree decomposition of $G$ of width $tw(G)$, d-Cut can be solved in time $O^*(2^{tw(G)+1} (d + 1)^{2tw(G)+2})$."'
+formal:
+  status: informal
+status: valid

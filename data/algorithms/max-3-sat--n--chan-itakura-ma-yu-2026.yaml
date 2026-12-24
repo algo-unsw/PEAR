@@ -1,0 +1,29 @@
+id: max-3-sat--n--chan-itakura-ma-yu-2026
+problem: max-3-sat
+proved_for: optimisation
+bound:
+  as_stated: O(2^{0.99 n})
+  notation: O
+  parameters:
+  - n
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Educated guess: exponential. The reduction of Lincoln, Vassilevska Williams and Williams (SODA 2018) splits the variables into four groups and builds a 3-uniform hypergraph on $4 \cdot 2^{n/4}$ vertices whose hyperedges (up to $2^{3n/4}$ of them) are stored explicitly; the hyperclique algorithm uses rectangular matrix multiplication on matrices of that size.'
+  algebraic: true
+  fast_matrix_multiplication: true
+  constructive: true
+  quantum: false
+  galactic: true
+  impractical_constants: 'Needs the rectangular matrix multiplication bounds of [Uzn26], which build on OpenAI''s $\omega \le 9/4$; the paper notes that the earlier bounds do not give a subquartic algorithm.'
+source:
+  paper: chan-itakura-ma-yu-2026
+  statements:
+    arxiv-v1:
+      statement: 'Corollary 2.9: "Max-3-SAT for $n$ variables can be solved in $O(2^{0.99n})$ deterministic time." It follows from Theorem 2.8 ("The 3-uniform 4-hyperclique problem can be solved in $O(n^{3.957})$ deterministic time") by the reductions of [LVW18], replacing $n$ with $2^{n/4}$.'
+      page: 6
+  note: 'The introduction states the general form $O(2^{(1-\varepsilon/4+o(1))n})$ from an $O(n^{4-\varepsilon})$ 4-hyperclique algorithm, and calls the previous best bound $O(2^{n - n/O(\log^2 n \log^2\log n)})$ (Alman, Chan and Williams 2016). Unrefereed preprint (both proofs found with AI, as the paper says), read in arXiv v1 (4 November 2026).'
+formal:
+  status: informal
+status: valid

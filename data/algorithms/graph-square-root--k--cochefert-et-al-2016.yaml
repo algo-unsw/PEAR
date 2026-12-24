@@ -1,0 +1,25 @@
+id: graph-square-root--k--cochefert-et-al-2016
+problem: graph-square-root
+proved_for: maximum
+bound:
+  as_stated: O^*(2^{k})
+  notation: O*
+  parameters:
+  - k
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated; educated guess: polynomial. Enumerates vertex covers of an auxiliary graph by branching.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: cochefert-et-al-2016-square-roots
+  statements:
+    arxiv-v1:
+      statement: 'Proposition 1: "Maximum Square Root can be solved in time $O^*(2^k)$."'
+formal:
+  status: informal
+status: valid

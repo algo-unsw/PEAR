@@ -1,0 +1,27 @@
+id: travelling-salesperson--n--ameli-mohrin-nederlof-wang-2026
+problem: travelling-salesperson
+proved_for: optimisation
+bound:
+  as_stated: 'O^*(2^{O(n \log\log n / (\log n)^{1/36})})'
+  notation: O*
+  parameters: [n]
+properties:
+  randomized:
+    error: one-sided
+  space:
+    class: exponential
+    note: 'Not stated; educated guess: subexponential but superpolynomial. The weighted CSP algorithm (Algorithm 1) keeps families of vectors $A''_j$ and $D$, of size up to $O^*(2^{O(N (\log t)/t)})$ after compression (Lemma 2.6); no table exponential in $n$.'
+  algebraic: true
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+  impractical_constants: 'No better than brute force on its first $2^{370}$ operations (Serge Gaspers, 22 December 2026).'
+  galactic: true
+source:
+  paper: ameli-mohrin-nederlof-wang-2026
+  statements:
+    arxiv-v1: { statement: 'Theorem 1.2 (page 2): "There is a randomized algorithm that solves the TSP with constant probability in $O^*\big(2^{O(n \log\log n/(\log n)^{1/36})}\big)$ time."' }
+  note: 'Directed graphs with integer edge weights in binary; $O^*$ hides factors polynomial in the input size, $\mathrm{poly}(n, \log(2 + W))$ (footnote 1). Finds a minimum-weight Hamiltonian cycle with constant probability; every returned tour is verified, so the error is one-sided (proof of Theorem 1.2). It relies on a subexponential algorithm for sparse CSPs (Theorem 2.1: time $2^{O(n/\sqrt{\log n})}$, a reformulation of the ETH refutations of Anthropic and OpenAI following Theorem 2.2 of Koana, Kumabe and Nederlof, arXiv:2612.05927), whose proof there uses Theorem D.1 (Boolean tensor contraction) of OpenAI''s unrefereed preprint (`openai-2026-eth`); recorded in this note only, as for Wu and Wang (decided by Serge Gaspers, 3 December 2026). Algebraic: those algorithms rely on algebraic cancellation (Section 1). Unrefereed preprint, read in arXiv v1 (16 December 2026).'
+formal:
+  status: informal
+status: valid

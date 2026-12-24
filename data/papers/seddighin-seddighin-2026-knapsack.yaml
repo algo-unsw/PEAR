@@ -1,0 +1,10 @@
+id: seddighin-seddighin-2026-knapsack
+title: "Faster Pseudopolynomial Time Algorithm for Knapsack"
+authors: [Masoud Seddighin, Saeed Seddighin]
+identifiers: { dblp: null }
+versions:
+  arxiv-v1:
+    kind: preprint
+    arxiv: "2612.12790v1"
+    year: 2026
+    open_access: true

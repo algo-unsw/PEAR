@@ -1,0 +1,23 @@
+id: sharp-3-sat--n--dahllof-jonsson-wahlstrom-2005
+problem: sharp-3-sat
+proved_for: counting
+bound:
+  as_stated: "O(1.6737^{n})"
+  notation: O
+  parameters: [n]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: "Stated in the abstract: the algorithms \"use polynomial space\"."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: dahllof-jonsson-wahlstrom-2005
+  statements:
+    journal: { statement: "Theorem 12", page: 283 }
+  note: "Theorem 12: \"D(F) runs in $O(1.6737^n)$ time\". The algorithm counts max-weight models of a 3SAT formula; with equal weights this counts all models (abstract: faster than the previous $O(1.6894^n)$ for counting non-weighted models). Deterministic branching algorithm."
+formal: { status: informal }
+status: valid

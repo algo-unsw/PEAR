@@ -1,0 +1,48 @@
+id: channel-assignment
+name: Channel Assignment
+aliases:
+- Channel Assignment Problem
+- Span Minimisation
+category: graphs
+complexity:
+  class: NP-complete
+  source:
+    paper: cygan-kowalik-2011
+    statements:
+      arxiv-v1:
+        statement: Section 1
+    note: 'Section 1 (arXiv version 1): "As a generalization of graph coloring, the decision version of channel assignment is NP-complete": with every positive weight equal to 1, a proper assignment of span $s$ is a proper $s$-colouring.'
+objects:
+  n: number of vertices
+  N: total encoding length of the input
+parameters:
+  l:
+    meaning: the largest weight $\ell = \max_{x, y} w(x, y)$ (instances are $\ell$-bounded)
+constraints: []
+versions:
+  decision:
+    kind: decision
+    input: A finite set $V$, a symmetric weight function $w \colon V^2 \to \mathbb{Z}_{\ge 0}$, and an integer $s$.
+    question: Is there an assignment $c \colon V \to \{1, \dots, s\}$ with $|c(x) - c(y)| \ge w(x, y)$ for all distinct $x, y \in V$?
+    weights: nonnegative-integers
+  optimisation:
+    kind: optimisation
+    input: A finite set $V$ and a symmetric weight function $w \colon V^2 \to \mathbb{Z}_{\ge 0}$.
+    goal: Find the minimum span $s$ of an assignment $c \colon V \to \{1, \dots, s\}$ with $|c(x) - c(y)| \ge w(x, y)$ for all distinct $x, y \in V$.
+    weights: nonnegative-integers
+  counting:
+    kind: counting
+    input: A finite set $V$, a symmetric weight function $w \colon V^2 \to \mathbb{Z}_{\ge 0}$, and an integer $s$.
+    goal: Find the number of assignments $c \colon V \to \{1, \dots, s\}$ with $|c(x) - c(y)| \ge w(x, y)$ for all distinct $x, y \in V$.
+    weights: nonnegative-integers
+default_version: optimisation
+shared_bounds:
+- versions:
+  - decision
+  - optimisation
+  because: 'Binary search on $s$: the minimum span is at most $(n - 1)\ell + 1$ (Section 2).'
+related:
+- problem: l21-labelling
+  relation: special-case
+- problem: chromatic-number
+  relation: special-case

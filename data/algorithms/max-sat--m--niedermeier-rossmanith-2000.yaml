@@ -1,0 +1,25 @@
+id: max-sat--m--niedermeier-rossmanith-2000
+problem: max-sat
+proved_for: optimisation
+bound:
+  as_stated: O(1.3803^{m} L)
+  notation: O
+  parameters: [m, L]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated; educated guess: polynomial. A branching algorithm with transformation and splitting rules (search tree of depth at most the formula length); no memoization or dynamic programming found.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: niedermeier-rossmanith-2000
+  statements:
+    journal:
+      statement: 'Theorem 10: "The running time of Algorithm B is $O(|F| \cdot 1.3995^k)$ and for a slight modification in the algorithm $O(|F| \cdot 1.3803^K)$, where $|F|$ is the length of the given formula F, k is the number of satisfiable clauses in F, and K is the number of clauses in F."'
+      page: 79
+  note: 'K is $m$ and $|F|$ is $L$ in PEARs notation. The ICALP 1999 version gave $1.3972^K$ (as Bansal and Raman report); not opened.'
+formal: { status: informal }
+status: valid

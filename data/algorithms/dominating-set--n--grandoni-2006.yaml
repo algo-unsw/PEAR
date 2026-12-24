@@ -1,0 +1,26 @@
+id: dominating-set--n--grandoni-2006
+problem: dominating-set
+proved_for: optimisation
+bound:
+  as_stated: O(1.8021^{n})
+  notation: O
+  parameters:
+  - n
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Stated: Section 3, "An exponential-space algorithm" (memoization as in Robsons algorithm).'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: grandoni-2006-dominating-set
+  statements:
+    journal:
+      statement: 'Corollary 2: "There is an algorithm which solves minimum dominating set in $O(1.8021^n)$ time, where n is the number of nodes in the graph."'
+      page: 213
+formal:
+  status: informal
+status: valid

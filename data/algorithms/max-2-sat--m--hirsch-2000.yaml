@@ -1,0 +1,27 @@
+id: max-2-sat--m--hirsch-2000
+problem: max-2-sat
+proved_for: optimisation
+bound:
+  as_stated: m^{O(1)} 2^{m/4}
+  notation: O
+  parameters:
+  - m
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated; polynomial: a branching algorithm with transformation rules and no memoization.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: hirsch-2000-max-2-sat
+  statements:
+    conference:
+      statement: 'Theorem 1: "Given a formula F in 2-CNF, Algorithm 1 always correctly finds OptVal(F) in time $p(K(F)) \cdot 2^{K_2(F)/4}$, where p is a polynomial."'
+      page: 70
+  note: $K_2(F)$ is the number (total weight) of 2-clauses, at most $m$.
+formal:
+  status: informal
+status: valid

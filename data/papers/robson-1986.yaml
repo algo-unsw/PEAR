@@ -1,0 +1,10 @@
+id: robson-1986
+title: "Algorithms for Maximum Independent Sets"
+authors: [J. M. Robson]
+versions:
+  journal:
+    kind: journal
+    venue: "Journal of Algorithms 7(3), pp. 425–440"
+    year: 1986
+    doi: "10.1016/0196-6774(86)90032-5"
+    open_access: false

@@ -1,0 +1,14 @@
+id: kawarabayashi-kobayashi-reed-2012
+title: "The disjoint paths problem in quadratic time"
+authors: [Ken-ichi Kawarabayashi, Yusuke Kobayashi, Bruce Reed]
+versions:
+  manuscript:
+    kind: preprint
+    year: 2011
+    open_access: false
+  journal:
+    kind: journal
+    venue: "Journal of Combinatorial Theory, Series B 102(2), 424–435"
+    year: 2012
+    doi: "10.1016/j.jctb.2011.07.004"
+    open_access: false

@@ -1,0 +1,17 @@
+id: eppstein-2003-cubic-tsp
+title: The Traveling Salesman Problem for Cubic Graphs
+authors:
+- David Eppstein
+versions:
+  arxiv-v2:
+    kind: preprint
+    venue: arXiv
+    year: 2004
+    arxiv: cs/0302030v2
+    open_access: true
+  journal:
+    kind: journal
+    venue: Journal of Graph Algorithms and Applications 11(1), pp. 61–81
+    year: 2007
+    doi: 10.7155/jgaa.00137
+    open_access: true

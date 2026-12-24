@@ -1,0 +1,10 @@
+id: max-2-sat--to--max-3-sat
+from: { problem: max-2-sat, version: decision }
+to: { problem: max-3-sat, version: decision }
+type: polytime-deterministic
+calls: 1
+time: "O(N)"
+parameter_map: { n: "n", m: "m", k: "k" }
+source:
+  folklore: true
+  note: "Max 2-SAT is the special case of Max 3-SAT with at most two literals per clause; the instance is unchanged."

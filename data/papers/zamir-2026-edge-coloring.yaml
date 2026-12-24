@@ -1,0 +1,11 @@
+id: zamir-2026-edge-coloring
+title: Subexponential-Time Algorithms for Edge Coloring and Total Coloring
+authors:
+- Or Zamir
+versions:
+  hexagon-v1:
+    kind: preprint
+    venue: Hexagon preprint 2612.00667v1 (7 December 2026)
+    year: 2026
+    url: https://hexagonmath.org/2612.00667v1
+    open_access: true

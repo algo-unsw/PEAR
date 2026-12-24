@@ -1,0 +1,12 @@
+id: scott-sorkin-2003
+title: Faster Algorithms for MAX CUT and MAX CSP, with Polynomial Expected Time for Sparse Instances
+authors:
+- Alexander D. Scott
+- Gregory B. Sorkin
+versions:
+  conference:
+    kind: conference
+    venue: APPROX 2003 + RANDOM 2003, LNCS 2764, pp. 382–395
+    year: 2003
+    doi: 10.1007/978-3-540-45198-3_32
+    open_access: false

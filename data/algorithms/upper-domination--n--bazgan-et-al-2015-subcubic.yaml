@@ -1,0 +1,26 @@
+id: upper-domination--n--bazgan-et-al-2015-subcubic
+problem: upper-domination
+proved_for: optimisation-max-degree-3
+bound:
+  as_stated: O^*(1.3481^{n})
+  notation: O*
+  parameters:
+  - n
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Stated: "using the same amount of space" (Corollary 2).'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: bazgan-et-al-2015-upper-domination
+  statements:
+    arxiv-v1:
+      statement: 'Corollary 2: "Upper Domination on subcubic graphs of order $n$ can be solved in time $O^*(1.3481^n)$, using the same amount of space."'
+  note: Dynamic programming over a path decomposition of width at most $n/6 + \varepsilon$ (Theorem 9) in $O^*(6^p)$ time for bounded degree (Proposition 3).
+formal:
+  status: informal
+status: valid

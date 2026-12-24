@@ -1,0 +1,26 @@
+id: max-2-csp--m--scott-sorkin-2007-exponential-space
+problem: max-2-csp
+proved_for: optimisation
+bound:
+  as_stated: O^*(r^{13m/75 + o(m)})
+  notation: O*
+  parameters: [r, m]
+properties:
+  randomized: false
+  space:
+    class: exponential
+    bound: 'O^*(r^{m/9 + o(m)})'
+    note: 'Stated: space $O^\star(r^{(1/9+o(1))m})$ (Corollary 23); dynamic programming over a tree decomposition of the cubic subinstances.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: scott-sorkin-2007
+  statements:
+    arxiv:
+      statement: 'Corollary 23: "A Max 2-CSP instance with domain size r and m dyadic constraints can be solved in time $O^\star(r^{(13/75+o(1))m})$, and if $\Delta(G) \le 4$, time $O^\star(r^{(1/6+o(1))m})$, in either case in space $O^\star(r^{(1/9+o(1))m})$."'
+      page: 28
+  note: 'Read in arXiv v3 (26 March 2008); the Discrete Optimization version was not opened.'
+formal: { status: informal }
+status: valid

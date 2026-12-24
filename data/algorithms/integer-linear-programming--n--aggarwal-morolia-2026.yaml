@@ -1,0 +1,28 @@
+id: integer-linear-programming--n--aggarwal-morolia-2026
+problem: integer-linear-programming
+proved_for: optimisation
+bound:
+  as_stated: 2^{O(n)} N^{O(1)}
+  notation: O
+  parameters:
+  - n
+  - N
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Not stated; educated guess: exponential. Lattice enumeration over $2^{O(n)}$ subproblems in the Dadush / Reis–Rothvoss framework; no polynomial-space claim for the main algorithm.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: aggarwal-morolia-2026-ilp
+  statements:
+    hexagon-v1:
+      statement: 'Theorem 1.1: "There is a deterministic algorithm that solves IP in time $2^{O(n)} \mathrm{poly}(|I|)$. In the optimization version it finds an optimal solution or reports infeasibility or unboundedness."'
+      page: 3
+  note: The first deterministic $2^{O(n)}$ algorithm for Integer Programming (earlier $2^{O(n)}$ algorithms are randomized). The Hexagon page labels the text "Primarily AI-generated text". Unrefereed preprint.
+formal:
+  status: informal
+status: valid

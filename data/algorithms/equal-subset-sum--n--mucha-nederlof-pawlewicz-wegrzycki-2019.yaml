@@ -1,0 +1,23 @@
+id: equal-subset-sum--n--mucha-nederlof-pawlewicz-wegrzycki-2019
+problem: equal-subset-sum
+proved_for: decision
+bound:
+  as_stated: "O^*(1.7088^{n})"
+  notation: O*
+  parameters: [n]
+properties:
+  randomized: true
+  space:
+    class: exponential
+    note: "Not stated; educated guess: exponential. Combines meet-in-the-middle enumeration with representation-technique lists of exponential size."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: mucha-nederlof-pawlewicz-wegrzycki-2019
+  statements:
+    arxiv-v2: { statement: "Theorem 1.1", page: 3 }
+  note: "Theorem 1.1: \"Equal-Subset-Sum can be solved in $O^*(1.7088^n)$ time with high probability.\" A Monte Carlo algorithm (abstract). Improves the meet-in-the-middle $O^*(3^{n/2}) \\le O^*(1.7321^n)$. Read in arXiv version 2; the ESA 2019 version not read."
+formal: { status: informal }
+status: valid

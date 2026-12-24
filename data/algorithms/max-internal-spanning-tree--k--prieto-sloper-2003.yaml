@@ -1,0 +1,27 @@
+id: max-internal-spanning-tree--k--prieto-sloper-2003
+problem: max-internal-spanning-tree
+proved_for: decision
+bound:
+  as_stated: O(2^{4k \log k} k^{7/2} + k^{2} n^{2})
+  notation: O
+  parameters:
+  - k
+  - n
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated; educated guess: polynomial. A kernel of $O(k^2)$ vertices (via the vertex cover structure), then brute force over vertex subsets of the kernel; no tables found.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: prieto-sloper-2003
+  statements:
+    wads:
+      statement: 'Abstract: "We give an algorithm running in time $O(2^{4k\log k} \cdot k^{7/2} + k^2 \cdot n^2)$."'
+  note: The first constructive FPT algorithm for k-Internal Spanning Tree; Lemma 2 notes nonconstructive membership in FPT through the Graph Minor Theorem.
+formal:
+  status: informal
+status: valid

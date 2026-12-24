@@ -1,0 +1,25 @@
+id: set-splitting--k--lokshtanov-saurabh-2009
+problem: set-splitting
+proved_for: decision
+bound:
+  as_stated: O(1.9630^{k} + N)
+  notation: O
+  parameters: [k, N]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated; educated guess: polynomial. A kernel with $2k$ sets and $k$ elements, then a measure-and-conquer branching algorithm on the kernel; no memoization or dynamic programming found.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: lokshtanov-saurabh-2009-set-splitting
+  statements:
+    iwpec:
+      statement: 'Theorem 2: "There is an $O(1.9630^k + N)$ time algorithm for the p-Set Splitting problem".'
+      page: 289
+  note: 'Here $N$ is the input size.'
+formal: { status: informal }
+status: valid

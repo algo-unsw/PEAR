@@ -1,0 +1,16 @@
+id: gaspers-2026-ring-csp
+title: "A Refutation of #ETH via Ring CSPs, and Its Algorithmic Consequences"
+authors: [Serge Gaspers]
+versions:
+  zenodo-v1:
+    kind: preprint
+    venue: "Zenodo, release v1.0 of the repository serggasp/ring-csp (21 December 2026), with a Lean 4 development"
+    year: 2026
+    doi: "10.5281/zenodo.25488230"
+    url: https://github.com/serggasp/ring-csp
+    open_access: true
+  arxiv-v1:
+    kind: preprint
+    arxiv: 2612.34699v1
+    year: 2026
+    open_access: true

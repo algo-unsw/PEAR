@@ -1,0 +1,23 @@
+id: split-vertex-deletion--k--ghosh-kolay-kumar-misra-panolan-rai-ramanujan-2015
+problem: split-vertex-deletion
+proved_for: decision
+bound:
+  as_stated: "O^*(2^{k})"
+  notation: O*
+  parameters: [k]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: "Not stated; educated guess: polynomial. Iterative compression; the compression step goes through the at most $n + 1$ split partitions of the split graph $G - S$ and solves each case in polynomial time, with no tables."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: ghosh-kolay-kumar-misra-panolan-rai-ramanujan-2015
+  statements:
+    journal: { statement: "Theorem 1", page: 995 }
+  note: "Theorem 1: \"Split Vertex Deletion can be solved in $O^*(2^k)$ time.\" Improves the $O^*(2.32^k)$ of Lokshtanov et al. Read in the Algorithmica 2015 version (author copy); the SWAT 2012 version not read."
+formal: { status: informal }
+status: valid

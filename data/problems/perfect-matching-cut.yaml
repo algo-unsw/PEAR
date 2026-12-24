@@ -1,0 +1,30 @@
+id: perfect-matching-cut
+name: Perfect Matching Cut
+aliases:
+- PMC
+category: graphs
+complexity:
+  class: NP-complete
+  source:
+    paper: le-telle-2022-pmc
+    statements:
+      arxiv-v1:
+        statement: Section 1
+    note: 'Section 1 (arXiv version 1): perfect matching cut "is NP-complete", proved in [13] (Heggernes and Telle; not opened). Theorem 2 of this paper shows NP-completeness on bipartite graphs of maximum degree 3 and arbitrarily large girth.'
+objects:
+  n: number of vertices
+  m: number of edges
+  N: total encoding length of the input
+parameters: {}
+constraints:
+- constraint: m \le n(n - 1)/2
+  because: A simple graph has at most $n(n-1)/2$ edges.
+versions:
+  decision:
+    kind: decision
+    input: A graph $G = (V, E)$.
+    question: Is there a partition $V = X \cup Y$ into non-empty sets such that the edges between $X$ and $Y$ form a perfect matching of $G$?
+default_version: decision
+related:
+- problem: matching-cut
+  relation: variant

@@ -1,0 +1,27 @@
+id: 3-coloring--n--lawler-1976
+problem: 3-coloring
+proved_for: decision
+bound:
+  as_stated: O(m n 3^{n/3})
+  notation: O
+  parameters:
+  - n
+  - m
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated; polynomial: enumerates maximal stable sets one at a time and tests the rest for bipartiteness, with no tables.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: lawler-1976
+  statements:
+    journal:
+      statement: 'Section 6: to test a graph for three-colorability, generate all maximal stable subsets and check the complement of each for bipartiteness; "such a test can be made in $O(mn3^{n/3})$ time."'
+      page: 67
+formal:
+  status: informal
+status: valid

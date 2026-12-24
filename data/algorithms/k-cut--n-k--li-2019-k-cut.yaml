@@ -1,0 +1,23 @@
+id: k-cut--n-k--li-2019-k-cut
+problem: k-cut
+proved_for: optimisation
+bound:
+  as_stated: "k^{O(k)} n^{(1 + o(1)) k}"
+  notation: O
+  parameters: [n, k]
+properties:
+  randomized: true
+  space:
+    class: exponential
+    note: "Not stated; educated guess: exponential (at most $n^{O(k)}$). Color coding and dynamic programming on a spanning tree (Sections 2 and 4), whose tables are indexed by subsets of the colours and tree nodes."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: li-2019-k-cut
+  statements:
+    arxiv-v1: { statement: "Theorem 1.1", page: 2 }
+  note: "Theorem 1.1 (Main Result): \"For any parameter $k$, there is a (combinatorial, randomized) algorithm that computes the $k$-Cut of a simple graph in $k^{O(k)} n^{(1+o(1))k}$ time.\" Simple unweighted graphs. Improves the $n^{(2\\omega/3 + o(1))k}$ and $n^{(1.981 + o(1))k}$ algorithms of Gupta et al. Page 2 is the PDF page of arXiv v1. Read in arXiv version 1; the FOCS 2019 version not read."
+formal: { status: informal }
+status: valid

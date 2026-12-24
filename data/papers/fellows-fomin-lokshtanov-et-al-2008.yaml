@@ -1,0 +1,15 @@
+id: fellows-fomin-lokshtanov-et-al-2008
+title: Parameterized Low-distortion Embeddings - Graph metrics into lines and trees
+authors:
+- Michael Fellows
+- Fedor V. Fomin
+- Daniel Lokshtanov
+- Elena Losievskaja
+- Frances Rosamond
+- Saket Saurabh
+versions:
+  arxiv-v1:
+    kind: preprint
+    arxiv: 0804.3028v1
+    year: 2008
+    open_access: true

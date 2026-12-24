@@ -1,0 +1,24 @@
+id: 3-sat--n--scheder-2008
+problem: 3-sat
+proved_for: decision
+bound:
+  as_stated: O(1.465^{n} \mathrm{poly}(n))
+  notation: O
+  parameters: [n]
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Not stated; educated guess: exponential. A new search-ball procedure plugged into the covering-code framework of Dantsin et al., whose time-optimal version builds and stores the covering code (their polynomial-space variant costs $+\delta$ in the base). The ball search itself is a branching procedure.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: scheder-2008
+  statements:
+    latin:
+      statement: 'Section 4: "Br-satisfiability can be decided in time $O(a^r \mathrm{poly}(n))$, and thus, by the results of Danstin et al., we can decide 3-SAT in time $O(1.465^n \mathrm{poly}(n))$", with $a \approx 2.74$ the largest root of $x^2 - 2x - 2$.'
+      page: 70
+formal: { status: informal }
+status: valid

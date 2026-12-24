@@ -1,0 +1,11 @@
+id: voitle-2026-subset-sum
+title: A self-contained proof of the exponent threshold 0.4875754036 for worst-case Subset Sum
+authors:
+- Jennifer Voitle
+versions:
+  hexagon-v1:
+    kind: preprint
+    venue: Hexagon preprint 2611.00558v1 (November 2026)
+    year: 2026
+    url: https://hexagonmath.org/2611.00558v1
+    open_access: true

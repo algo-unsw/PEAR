@@ -1,0 +1,10 @@
+id: schoning-1999
+title: A Probabilistic Algorithm for k-SAT and Constraint Satisfaction Problems
+authors: [Uwe Schöning]
+versions:
+  focs:
+    kind: conference
+    venue: "40th Annual Symposium on Foundations of Computer Science (FOCS 1999), pp. 410–414"
+    year: 1999
+    doi: "10.1109/SFFCS.1999.814612"
+    open_access: false

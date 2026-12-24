@@ -605,7 +605,9 @@ def chain_items(data: Dataset, d: Derivation, row: dict[str, Any], refs: Referen
             })
         elif step["kind"] == "special-case":
             general, special = step["id"].rsplit(":", 1)[1].split(">")
-            symbols = problem.symbols()
+            # The step's own problem: a chain may pass through special cases of other problems.
+            step_problem = data.problems.get(step["id"].split(":")[1], problem)
+            symbols = step_problem.symbols()
             pmap = [f"{render(Var(k))} \\mapsto {render(parse_expr(v, symbols))}" for k, v in step["parameter_map"].items()]
             current = set().union(*(
                 variables(parse_expr(step["parameter_map"][var], symbols)) if var in step["parameter_map"] else {var}

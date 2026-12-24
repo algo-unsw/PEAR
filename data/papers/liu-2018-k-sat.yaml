@@ -1,0 +1,10 @@
+id: liu-2018-k-sat
+title: Chain, Generalization of Covering Code, and Deterministic Algorithm for k-SAT
+authors:
+- S. Cliff Liu
+versions:
+  arxiv-v7:
+    kind: preprint
+    arxiv: 1804.07901v7
+    year: 2020
+    open_access: true

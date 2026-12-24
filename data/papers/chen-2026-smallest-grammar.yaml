@@ -1,0 +1,11 @@
+id: chen-2026-smallest-grammar
+title: "Improved Exact Algorithms for the Smallest Grammar Problem"
+authors: [Yuhan Chen]
+identifiers: { dblp: null }
+versions:
+  conference:
+    kind: conference
+    venue: "37th International Symposium on Algorithms and Computation (ISAAC 2026), LIPIcs 399, pp. 22:1–22:14"
+    year: 2026
+    doi: "10.4230/LIPIcs.ISAAC.2026.22"
+    open_access: true

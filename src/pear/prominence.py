@@ -37,6 +37,7 @@ import datetime as dt
 import gzip
 import json
 import os
+import re
 import time
 import urllib.error
 import urllib.parse
@@ -169,6 +170,11 @@ def phrases_for(name: str, override: dict[str, Any] | None) -> list[str]:
     return out
 
 
+def without_key(text: str) -> str:
+    """The text with API keys in URLs blanked: errors are stored in the public signals.yaml."""
+    return re.sub(r"([?&]key=)[^&\s]+", r"\1REDACTED", text)
+
+
 class Fetcher:
     def __init__(self, delay: float = 0.3, opener: Callable[[str], Any] | None = None):
         self.delay = delay
@@ -204,12 +210,12 @@ class Fetcher:
                 if exc.code in (429, 500, 502, 503, 504) and attempt + 1 < tries:
                     time.sleep(5 * (attempt + 1))
                     continue
-                problem = f"{exc.code} {url}"
+                problem = f"{exc.code} {without_key(url)}"
             except Exception as exc:  # noqa: BLE001 (network errors of every kind become a gap)
                 if attempt + 1 < tries:
                     time.sleep(2)
                     continue
-                problem = f"{type(exc).__name__}: {exc} {url}"
+                problem = without_key(f"{type(exc).__name__}: {exc} {url}")
             self.errors.append(problem)
             self._failures[host] = self._failures.get(host, 0) + 1
             if self._failures[host] >= 5:
@@ -316,7 +322,6 @@ class Fetcher:
 
 
 def significant_words(text: str) -> set[str]:
-    import re
     return {w for w in re.findall(r"[a-z]+", text.lower()) if len(w) >= 4}
 
 

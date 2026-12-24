@@ -1,0 +1,10 @@
+id: chen-yao-2026-qbf
+title: "An Improved Algorithm for Quantified Boolean Formulas"
+authors: [Zhiyang Chen, Hailong Yao]
+identifiers: { dblp: null }
+versions:
+  arxiv-v1:
+    kind: preprint
+    arxiv: "2611.10633v1"
+    year: 2026
+    open_access: true

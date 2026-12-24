@@ -1,0 +1,21 @@
+id: edge-disjoint-paths--k--kawarabayashi-kobayashi-reed-2012
+problem: edge-disjoint-paths
+proved_for: search
+bound:
+  as_stated: "O(f(k) n^{2})"
+  notation: O
+  parameters: [n, k]
+properties:
+  randomized: false
+  space: { class: exponential, note: "Not stated; educated guess: exponential (in $k$), polynomial in $n$ for fixed $k$. The algorithm removes irrelevant vertices until the treewidth is bounded by a function of $k$ and then runs dynamic programming over a tree decomposition of that width." }
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: kawarabayashi-kobayashi-reed-2012
+  statements:
+    manuscript: { statement: "Corollary 1.4", page: 3 }
+  note: 'Corollary 1.4: "There is an $O(n^2)$ time algorithm for the $k$ edge disjoint paths problem" (for fixed $k$; obtained from Theorem 1.1, the $O(n^2)$ algorithm for vertex-disjoint paths). The dependence on $k$ is not explicit, written $f(k)$. The journal abstract states the same. Read in the authors'' manuscript.'
+formal: { status: informal }
+status: valid
