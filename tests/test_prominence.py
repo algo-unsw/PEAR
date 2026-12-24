@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import datetime as dt
+import urllib.error
 from pathlib import Path
 
 import pytest
@@ -201,19 +202,33 @@ def test_every_problem_has_fetched_signals(data):
     k-Path Vertex Cover third in Graph theory (3 December 2026): fetch signals for every new
     problem (`python -m pear prominence fetch --only <id>`).
 
-    Required: OpenAlex (literature), Open Library (books) and Stack Exchange, which answer
-    from every environment so far. Not required: Google Books, which has answered HTTP 429 to
-    every fetch since the first snapshot (null for every problem, so the books group rests on
-    Open Library alone, alike for all problems), and Wikipedia, which rate-limits the cloud
-    machines that run the fetch; a missing signal is left out of the average (`scores`), never
-    counted as 0 (3 December 2026)."""
+    Required: OpenAlex (literature), a book count from Open Library or Google Books (which
+    needs GOOGLE_BOOKS_API_KEY; without a key it answers HTTP 429), and Stack Exchange. Not
+    required: Wikipedia, which rate-limits the cloud machines that run the fetch; a missing
+    signal is left out of the average (`scores`), never counted as 0 (24 December 2026)."""
     signals = pm.load_signals(ROOT / "prominence" / "signals.yaml")
     rows = (signals or {}).get("problems", {})
     # A source that is down for everyone is recorded under `outages` (signal, since, evidence);
     # its gaps are then allowed, and left out of the scores like any missing signal.
     down = {o["signal"] for o in (signals or {}).get("outages", [])}
-    for key in ("openalex_works", "openlibrary_books", "stackexchange_questions"):
-        missing = sorted(pid for pid in data.problems if rows.get(pid, {}).get(key) is None)
-        if key in down:
+    for keys in (["openalex_works"], ["openlibrary_books", "google_books"], ["stackexchange_questions"]):
+        if down.issuperset(keys):
             continue
-        assert missing == [], f"no {key} for {missing}"
+        missing = sorted(pid for pid in data.problems if all(rows.get(pid, {}).get(k) is None for k in keys))
+        assert missing == [], f"no {' or '.join(keys)} for {missing}"
+
+
+def test_api_keys_are_not_stored_in_errors(monkeypatch):
+    """Errors are written to the public signals.yaml, so the keys in the URLs are blanked."""
+    monkeypatch.setenv("GOOGLE_BOOKS_API_KEY", "secret-key")
+
+    def http_error(url: str):
+        raise urllib.error.HTTPError(url, 403, "Forbidden", None, None)
+
+    def other_error(url: str):
+        raise OSError(f"cannot open {url}")
+    for fake in (http_error, other_error):
+        f = pm.Fetcher(delay=0, opener=fake)
+        monkeypatch.setattr(pm.time, "sleep", lambda s: None)
+        assert f.google_books("vertex cover") is None
+        assert f.errors and "secret-key" not in " ".join(f.errors)
