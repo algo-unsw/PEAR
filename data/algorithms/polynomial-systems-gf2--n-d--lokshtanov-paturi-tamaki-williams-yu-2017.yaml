@@ -1,0 +1,25 @@
+id: polynomial-systems-gf2--n-d--lokshtanov-paturi-tamaki-williams-yu-2017
+problem: polynomial-systems-gf2
+proved_for: decision
+bound:
+  as_stated: "O^*(2^{(1 - 1/(5 d)) n} n^{3 d})"
+  notation: O*
+  parameters: [n, d]
+conditions:
+  - { condition: "d \\ge 3", note: "Theorem 1.1 states this bound for $p = 2$ with $q > 2$ or $k > 2$; over $\\mathbb{F}_2$ that means degree $d = k \\ge 3$. For $d = 2$ it states $O^*(2^{0.8765 n})$." }
+properties:
+  randomized: true
+  space:
+    class: exponential
+    note: "Not stated; educated guess: exponential. The polynomial method evaluates a probabilistic polynomial on all assignments of a subset of the variables by fast multipoint evaluation (Möbius transform), which keeps a table of exponential size."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: false
+  quantum: false
+source:
+  paper: lokshtanov-paturi-tamaki-williams-yu-2017
+  statements:
+    soda: { statement: "Theorem 1.1" }
+  note: "Theorem 1.1: running time $O^*(q^{(1 - 1/(5k))n} \\cdot n^{3k})$ when $p = 2$ (but $q > 2$ or $k > 2$), for systems of degree at most $k$ over $\\mathbb{F}_q$; here $q = 2$ and $k = d$. Randomized, correct with high probability. Read in the authors' copy of the SODA 2017 version."
+formal: { status: informal }
+status: valid

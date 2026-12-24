@@ -1,0 +1,23 @@
+id: polynomial-systems-gf2--n--bjorklund-kaski-williams-2019-gf2-quadratic
+problem: polynomial-systems-gf2
+proved_for: search-quadratic
+bound:
+  as_stated: "O^*(2^{0.803225 n})"
+  notation: O*
+  parameters: [n]
+properties:
+  randomized: true
+  space:
+    class: exponential
+    note: "Not stated as a bound; the recursion keeps $2^{n - \\ell}$ scoreboards and runs fast zeta transforms (Section 3.7, inequality (20))."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: bjorklund-kaski-williams-2019-gf2
+  statements:
+    icalp: { statement: "Section 3.7", page: 12 }
+  note: "End of Section 3.7: \"For $d = 2$, we can select $\\lambda = 0.196774680497$ to obtain the running time $O^*(2^{0.803225n})$\"; the abstract rounds it to $O^*(2^{0.804n})$. Finding a solution goes through the Valiant–Vazirani reduction to parity counting (Section 2.5), so the algorithm is randomized. Improves the $O^*(2^{0.876n})$ of Lokshtanov et al. (SODA 2017). Read in the ICALP 2019 version."
+formal: { status: informal }
+status: valid

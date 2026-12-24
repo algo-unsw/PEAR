@@ -1,0 +1,25 @@
+id: polynomial-systems-gf2--n-d--bjorklund-kaski-williams-2019-gf2
+problem: polynomial-systems-gf2
+proved_for: search
+bound:
+  as_stated: "O^*(2^{(1 - 1/(2.7 d)) n})"
+  notation: O*
+  parameters: [n, d]
+conditions:
+  - { condition: "d \\ge 2", note: "Stated for every $d \\ge 2$." }
+properties:
+  randomized: true
+  space:
+    class: exponential
+    note: "Not stated as a bound; the recursion keeps $2^{n - \\ell}$ scoreboards and runs fast zeta transforms (Section 3.7, inequality (20))."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: bjorklund-kaski-williams-2019-gf2
+  statements:
+    icalp: { statement: "Section 3.7", page: 12 }
+  note: "End of Section 3.7: \"for any $d \\ge 2$ we can select $\\lambda = 1/(2.7d)$ to obtain the running time $O^*(2^{(1-1/(2.7d))n})$\". Improves the $O^*(2^{(1-1/(5d))n})$ of Lokshtanov et al. (SODA 2017). Read in the ICALP 2019 version."
+formal: { status: informal }
+status: valid

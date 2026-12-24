@@ -1,0 +1,15 @@
+id: li-2019-k-cut
+title: "Faster Minimum k-cut of a Simple Graph"
+authors: [Jason Li]
+versions:
+  arxiv-v1:
+    kind: preprint
+    year: 2019
+    arxiv: 1910.02665v1
+    open_access: true
+  focs:
+    kind: conference
+    venue: "60th IEEE Annual Symposium on Foundations of Computer Science (FOCS 2019), pp. 1056–1077"
+    year: 2019
+    doi: "10.1109/FOCS.2019.00068"
+    open_access: false

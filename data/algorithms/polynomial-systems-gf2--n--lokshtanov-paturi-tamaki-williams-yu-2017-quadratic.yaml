@@ -1,0 +1,23 @@
+id: polynomial-systems-gf2--n--lokshtanov-paturi-tamaki-williams-yu-2017-quadratic
+problem: polynomial-systems-gf2
+proved_for: decision-quadratic
+bound:
+  as_stated: "O^*(2^{0.8765 n})"
+  notation: O*
+  parameters: [n]
+properties:
+  randomized: true
+  space:
+    class: exponential
+    note: "Not stated; educated guess: exponential. The polynomial method evaluates a probabilistic polynomial on all assignments of a subset of the variables by fast multipoint evaluation (Möbius transform), which keeps a table of exponential size."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: false
+  quantum: false
+source:
+  paper: lokshtanov-paturi-tamaki-williams-yu-2017
+  statements:
+    soda: { statement: "Theorem 1.1" }
+  note: "Theorem 1.1: a randomized algorithm that decides the satisfiability of a system of $m$ polynomial equations of degree at most $k$ in $n$ variables over $\\mathbb{F}_q$ correctly with high probability, in time $O^*(2^{0.8765n})$ when $q = k = 2$. The first algorithm to beat brute force. Read in the authors' copy of the SODA 2017 version."
+formal: { status: informal }
+status: valid

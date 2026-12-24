@@ -1,0 +1,11 @@
+id: bjorklund-kaski-williams-2019-gf2
+title: "Solving Systems of Polynomial Equations over GF(2) by a Parity-Counting Self-Reduction"
+authors: [Andreas Björklund, Petteri Kaski, Ryan Williams]
+versions:
+  icalp:
+    kind: conference
+    venue: "46th International Colloquium on Automata, Languages, and Programming (ICALP 2019), LIPIcs 132, pp. 26:1–26:13"
+    year: 2019
+    doi: "10.4230/LIPIcs.ICALP.2019.26"
+    url: "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ICALP.2019.26"
+    open_access: true
