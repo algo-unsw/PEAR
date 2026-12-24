@@ -1,0 +1,27 @@
+id: node-weighted-steiner-tree--t--hajiaghayi-mittal-2026
+problem: node-weighted-steiner-tree
+proved_for: optimisation
+bound:
+  as_stated: 3^{t} n^{O(1)}
+  notation: O
+  parameters:
+  - t
+  - n
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: Dreyfus–Wagner dynamic programming over subsets of terminals.
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: hajiaghayi-mittal-2026-steiner
+  statements:
+    arxiv-v2:
+      statement: 'Section 6.6 (arXiv version 2): "For Node-Weighted Steiner Tree with $k$ terminals, the Dreyfus–Wagner recursion extends to vertex costs and runs in time $3^k \mathrm{poly}(n)$; combined with the enumeration of the $2^{n-k}$ sets of non-terminals, this gives $O(1.53^n)$."'
+  note: Stated as known (the Dreyfus–Wagner recursion extended to vertex costs), not as a theorem. Unrefereed preprint.
+formal:
+  status: informal
+status: valid

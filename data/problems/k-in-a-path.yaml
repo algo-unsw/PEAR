@@ -1,0 +1,35 @@
+id: k-in-a-path
+name: k-in-a-Path
+aliases:
+- Induced Path Through Terminals
+- 3-in-a-Path
+category: graphs
+complexity:
+  class: NP-complete
+  source:
+    paper: fomin-todinca-villanger-2013
+    statements:
+      arxiv-v1:
+        statement: Section 1
+    note: 'Section 1 (arXiv version 1): "k-in-a-Path is clearly solvable in polynomial time for $k = 2$. For $k = 3$ the problem is NP-complete already on graph of maximum vertex degree at most three [27]" (Derhy and Picouleau; not opened).'
+objects:
+  n: number of vertices
+  m: number of edges
+  N: total encoding length of the input
+parameters:
+  k:
+    meaning: the number of terminals $|T|$
+constraints:
+- constraint: k \le n
+  because: The terminals are vertices.
+- constraint: m \le n(n - 1)/2
+  because: A simple graph has at most $n(n-1)/2$ edges.
+versions:
+  decision:
+    kind: decision
+    input: A graph $G = (V, E)$ and a set $T \subseteq V$ of terminals.
+    question: Is there an induced path in $G$ that contains every vertex of $T$?
+default_version: decision
+related:
+- problem: longest-induced-path
+  relation: variant

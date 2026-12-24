@@ -1,0 +1,34 @@
+id: maximum-weight-connected-subgraph
+name: Maximum-Weight Connected Subgraph
+aliases:
+- MWCS
+- Maximum Weight Connected Subgraph
+category: networks
+complexity:
+  class: NP-complete
+  source:
+    paper: el-kebir-klau-2014-mwcs
+    statements:
+      arxiv-v2:
+        statement: Abstract and Section 1
+    note: 'Abstract (arXiv version 2): "The problem is NP-hard and even hard to approximate within a constant factor." Section 1 derives it from a cited result and Theorem 1 of the paper.'
+objects:
+  n: number of vertices
+  m: number of edges
+  N: total encoding length of the input
+parameters: {}
+constraints:
+- constraint: m \le n(n - 1)/2
+  because: A simple graph has at most $n(n-1)/2$ edges.
+versions:
+  optimisation:
+    kind: optimisation
+    input: A graph $G = (V, E)$ and vertex weights $w \colon V \to \mathbb{Z}$.
+    goal: Find the maximum weight $\sum_{v \in S} w(v)$ of a set $S \subseteq V$ such that $G[S]$ is connected.
+    weights: integers
+default_version: optimisation
+related:
+- problem: node-weighted-steiner-tree
+  relation: variant
+- problem: prize-collecting-steiner-tree
+  relation: variant

@@ -1,0 +1,24 @@
+id: node-weighted-steiner-tree--n--folklore
+problem: node-weighted-steiner-tree
+proved_for: optimisation
+bound:
+  as_stated: O^*(2^{n - t})
+  notation: O*
+  parameters:
+  - n
+  - t
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: Enumerates the sets of non-terminals one at a time.
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  folklore: true
+  note: 'Brute force: for every set $S$ of non-terminals, check whether $G[T \cup S]$ is connected; the best such set gives the optimum (a spanning tree of $G[T \cup S]$).'
+formal:
+  status: informal
+status: valid

@@ -1,0 +1,35 @@
+id: node-weighted-steiner-tree
+name: Node-Weighted Steiner Tree
+aliases:
+- NWST
+- Vertex-Weighted Steiner Tree
+category: networks
+complexity:
+  class: NP-complete
+  source:
+    folklore: true
+    note: With unit vertex weights the cost of a tree is its number of edges plus one, so Steiner Tree, which is NP-complete (Karp 1972), is a special case.
+objects:
+  n: number of vertices
+  m: number of edges
+  N: total encoding length of the input
+parameters:
+  t:
+    meaning: the number of terminals $|T|$
+constraints:
+- constraint: t \le n
+  because: The terminals are vertices.
+- constraint: m \le n(n - 1)/2
+  because: A simple graph has at most $n(n-1)/2$ edges.
+versions:
+  optimisation:
+    kind: optimisation
+    input: A graph $G = (V, E)$, a set $T \subseteq V$ of terminals and vertex weights $w \colon V \to \mathbb{Z}_{\ge 0}$.
+    goal: Find the minimum weight $\sum_{v \in V(H)} w(v)$ of a tree $H \subseteq G$ that contains every vertex of $T$, or report that none exists.
+    weights: nonnegative-integers
+default_version: optimisation
+related:
+- problem: steiner-tree
+  relation: variant
+- problem: connected-dominating-set
+  relation: variant

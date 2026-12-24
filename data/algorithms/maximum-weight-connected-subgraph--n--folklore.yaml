@@ -1,0 +1,23 @@
+id: maximum-weight-connected-subgraph--n--folklore
+problem: maximum-weight-connected-subgraph
+proved_for: optimisation
+bound:
+  as_stated: O^*(2^{n})
+  notation: O*
+  parameters:
+  - n
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: Enumerates the sets $S \subseteq V$ one at a time.
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  folklore: true
+  note: 'Brute force: try every set $S \subseteq V$ and check connectivity. Hajiaghayi and Mittal (arXiv 2612.02338v2, Section 6.6) write: "For Maximum-Weight Connected Subgraph we know of nothing faster than $2^n \mathrm{poly}(n)$ in the worst case."'
+formal:
+  status: informal
+status: valid
