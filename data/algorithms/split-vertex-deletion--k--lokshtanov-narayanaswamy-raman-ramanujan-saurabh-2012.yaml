@@ -1,0 +1,23 @@
+id: split-vertex-deletion--k--lokshtanov-narayanaswamy-raman-ramanujan-saurabh-2012
+problem: split-vertex-deletion
+proved_for: decision
+bound:
+  as_stated: "O^*(2.3146^{k})"
+  notation: O*
+  parameters: [k]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: "Not stated; educated guess: polynomial. Branching on an LP-based measure (Above Guarantee Vertex Cover), with no tables."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: lokshtanov-narayanaswamy-raman-ramanujan-saurabh-2012
+  statements:
+    arxiv-v2: { statement: "Corollary 3", page: 29 }
+  note: "Corollary 3: \"Odd Cycle Transversal and Split Vertex Deletion can be solved in time $O^*(2.3146^k)$.\" Through Above Guarantee Vertex Cover. Page 29 is the PDF page of arXiv v2. Read in arXiv version 2."
+formal: { status: informal }
+status: valid

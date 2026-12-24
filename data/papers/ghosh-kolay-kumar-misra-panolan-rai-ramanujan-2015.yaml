@@ -1,0 +1,24 @@
+id: ghosh-kolay-kumar-misra-panolan-rai-ramanujan-2015
+title: Faster Parameterized Algorithms for Deletion to Split Graphs
+authors:
+- Esha Ghosh
+- Sudeshna Kolay
+- Mrinal Kumar
+- Pranabendu Misra
+- Fahad Panolan
+- Ashutosh Rai
+- M. S. Ramanujan
+versions:
+  swat:
+    kind: conference
+    venue: "13th Scandinavian Symposium and Workshops on Algorithm Theory (SWAT 2012), LNCS 7357, pp. 107–118"
+    year: 2012
+    doi: "10.1007/978-3-642-31155-0_10"
+    open_access: false
+  journal:
+    kind: journal
+    venue: "Algorithmica 71(4), pp. 989–1006"
+    year: 2015
+    doi: "10.1007/s00453-013-9837-5"
+    url: "https://cse.iitkgp.ac.in/~skolay/papers/splitdel"
+    open_access: true

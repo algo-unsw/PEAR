@@ -1,0 +1,24 @@
+id: geodetic-set--vc--foucaud-et-al-2024
+problem: geodetic-set
+proved_for: decision
+bound:
+  as_stated: "2^{O(vc^{2})} \\cdot n^{O(1)}"
+  notation: O
+  parameters: [vc, n]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: "Not stated; educated guess: polynomial. A kernel with $2^{O(vc)}$ vertices (false twins, Lemma 24 of arXiv v2) followed by an enumeration of candidate sets after computing a minimum vertex cover by branching; no dynamic programming or tables."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: foucaud-et-al-2024
+  statements:
+    stacs: { statement: "Theorem 1" }
+    arxiv-v2: { statement: "Theorem 1" }
+  note: "Theorem 1: Metric Dimension and Geodetic Set admit FPT algorithms running in $2^{O(vc^2)} \\cdot n^{O(1)}$ time. For Geodetic Set it is proved in Section 5 of arXiv v2 (false-twin reduction rule and Lemma 24). Theorem 2 of the same paper shows that there is no $2^{o(vc^2)} n^{O(1)}$ algorithm unless ETH fails (ETH is claimed refuted; see CLAUDE.md rule 7)."
+formal: { status: informal }
+status: valid
