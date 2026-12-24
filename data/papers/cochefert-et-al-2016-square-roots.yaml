@@ -1,0 +1,20 @@
+id: cochefert-et-al-2016-square-roots
+title: Parameterized Algorithms for Finding Square Roots
+authors:
+- Manfred Cochefert
+- Jean-François Couturier
+- Petr A. Golovach
+- Dieter Kratsch
+- Daniël Paulusma
+versions:
+  arxiv-v1:
+    kind: preprint
+    arxiv: 1310.5469v1
+    year: 2013
+    open_access: true
+  journal:
+    kind: journal
+    venue: Algorithmica 74(2), pp. 602–629
+    year: 2016
+    doi: 10.1007/s00453-014-9967-4
+    open_access: false

@@ -1,0 +1,42 @@
+id: graph-square-root
+name: Graph Square Root
+aliases:
+- Square Root
+- Square Root Recognition
+- Maximum Square Root
+category: graphs
+complexity:
+  class: NP-complete
+  source:
+    paper: cochefert-et-al-2016-square-roots
+    statements:
+      arxiv-v1:
+        statement: Section 1
+    note: 'Section 1 (arXiv version 1): "in 1994, Motwani and Sudan showed that the Square Root problem, which is that of testing whether a graph has a square root, is NP-complete" (not opened).'
+objects:
+  n: number of vertices
+  m: number of edges
+  N: total encoding length of the input
+parameters:
+  k:
+    meaning: 'the number of edges of $G$ missing from the square root: the integer $k$ in version maximum'
+constraints:
+- constraint: k \le m
+  because: A square root is a spanning subgraph of $G$.
+- constraint: m \le n(n - 1)/2
+  because: A simple graph has at most $n(n-1)/2$ edges.
+versions:
+  decision:
+    kind: decision
+    input: A graph $G = (V, E)$.
+    question: Is there a graph $H$ on $V$ with $H^2 = G$, that is, two vertices are adjacent in $G$ exactly when they are at distance at most 2 in $H$?
+  maximum:
+    kind: decision
+    input: A graph $G = (V, E)$ and an integer $k$.
+    question: Is there a graph $H$ on $V$ with $H^2 = G$ and $|E(G) \setminus E(H)| \le k$?
+    generalises:
+    - decision
+default_version: decision
+related:
+- problem: graph-homomorphism
+  relation: variant

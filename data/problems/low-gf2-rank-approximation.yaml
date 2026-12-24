@@ -1,0 +1,41 @@
+id: low-gf2-rank-approximation
+name: Low GF(2)-Rank Approximation
+aliases:
+- Binary Matrix Factorization over GF(2)
+- Matrix Rigidity over GF(2)
+category: algebra
+complexity:
+  class: NP-complete
+  source:
+    paper: fomin-golovach-panolan-2020-binary
+    statements:
+      arxiv-v1:
+        statement: Section 1.1
+    note: 'Section 1 (arXiv version 1): "Gillis and Vavasis and Dan et al. have shown that Low GF(2)-Rank Approximation is NP-complete for every $r \ge 1$" (cited, not opened).'
+objects:
+  n: number of columns of $A$
+  m: number of rows of $A$
+  N: total encoding length of the input ($nm$ bits)
+parameters:
+  k:
+    meaning: 'the number of changed entries: the integer $k$ in the input'
+  r:
+    meaning: the integer $r$ in the input
+constraints:
+- constraint: k \le n m
+  because: At most $nm$ entries can change.
+- constraint: r \le n
+  because: The rank is at most the number of columns.
+- constraint: r \le m
+  because: The rank is at most the number of rows.
+versions:
+  decision:
+    kind: decision
+    input: An $m \times n$ matrix $A$ over GF(2), a positive integer $r$ and an integer $k \ge 0$.
+    question: Is there a binary $m \times n$ matrix $B$ of GF(2)-rank at most $r$ that differs from $A$ in at most $k$ entries?
+default_version: decision
+related:
+- problem: binary-r-means
+  relation: variant
+- problem: low-boolean-rank-approximation
+  relation: variant

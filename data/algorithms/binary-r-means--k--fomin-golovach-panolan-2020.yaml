@@ -1,0 +1,27 @@
+id: binary-r-means--k--fomin-golovach-panolan-2020
+problem: binary-r-means
+proved_for: decision
+bound:
+  as_stated: 2^{O(k \log k)} (n m)^{O(1)}
+  notation: O
+  parameters:
+  - k
+  - n
+  - m
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated; educated guess: polynomial. Two Turing reductions: color coding (colourings tried one at a time) and the Consensus Patterns algorithm of Marx; no dynamic programming tables found.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: fomin-golovach-panolan-2020-binary
+  statements:
+    arxiv-v1:
+      statement: 'Theorem 1: "Binary r-Means is solvable in time $2^{O(k\log k)}\cdot (nm)^{O(1)}$."'
+formal:
+  status: informal
+status: valid
