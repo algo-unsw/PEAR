@@ -213,7 +213,7 @@ properties:
 conditional_on: []                    # hypothesis IDs; the weakest known to suffice
 uses: []                              # algorithm IDs this result relies on as black boxes (13 November 2026)
 source: { paper: chen-kanj-xia-YYYY, statements: { journal: { statement: "Theorem X.Y" } } }
-formal: { status: informal }          # informal | statement | proved; prover, link; statement_checked (proved only)
+formal: { status: informal }          # informal | statement | proved; prover, link; statement_checked (proved only); model
 status: valid                         # Phase 2 grading via data/flags/
 status_note: "…"                     # why the status is not valid (Phase 1)
 ```
@@ -221,6 +221,8 @@ status_note: "…"                     # why the status is not valid (Phase 1)
 
 
 - `unverified: true` on a result (18 November 2026): its statement is in no peer-reviewed version of the paper, for example dropped from the journal version (Kociumaka–Pilipczuk's $O^*(3.592^k)$, arXiv v1 only). Such a result is treated like one from an unverified paper: tagged in Details, out of the Overview unless included.
+
+- `formal.model` (Serge, 24 December 2026: "update the rules to allow such lean proofs"): the cost model of a formal proof whose running time is not proved for Turing machines or a RAM, for example non-uniform straight-line or register programs that count ring operations by their bit size and leave the bookkeeping free. Such a proof counts as `proved` (and as Lean-verified when the prover is Lean); `model` says in which model the time bound holds.
 
 - `galactic: true` (Serge, 22 December 2026): the algorithm is no better than brute force on any instance of practical size, such as the subexponential #3-SAT algorithms of 2026 (no better on their first $2^{370}$ operations). `impractical_constants` says why. A result that `uses` a galactic result, and every bound derived from one, is galactic automatically, so only results that do not list a galactic result in `uses` carry the tag. It never affects the Overview; Details has a "non-galactic" filter.
 - The site never states a bound that is not in `as_stated`. The O* form and comparisons are computed.

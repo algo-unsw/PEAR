@@ -365,6 +365,14 @@ def test_statement_checked_needs_a_proof():
         Formal(status="statement", prover="lean", link="x", statement_checked="checked")
 
 
+def test_formal_model_needs_a_formal_status():
+    from pear.schema import Formal
+
+    Formal(status="proved", prover="lean", link="x", model="non-uniform straight-line programs")
+    with pytest.raises(ValueError):
+        Formal(status="informal", model="non-uniform straight-line programs")
+
+
 def test_uses_must_resolve_and_be_acyclic():
     from pear.validate import validate_raw
     from test_derive import alg, paper, problem

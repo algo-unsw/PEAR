@@ -22,5 +22,8 @@ source:
     zenodo-v1: { statement: 'Table 4 (further consequences), row "Vertex Cover with positive integer vertex weights, decision; weight $h$ of the cover": time $2^{O(h \log\log h/\sqrt{\log h})}$, up to a factor polynomial in the input size (text after Table 4).' }
   note: 'The half-integral LP optimum leaves at most $2h$ vertices (Nemhauser and Trotter), with weights capped at $h + 1$; then row (K) of Table 3. Decision for each weight $h$; the least weight $k_w$ is found by trying $h = 1, 2, \dots$, within the same bound. Sukruth (unweighted) proves the same bound. Unrefereed preprint, read in release v1.0.'
 formal:
-  status: informal
+  status: proved
+  prover: lean
+  link: https://github.com/serggasp/ring-csp/blob/56346e4b20824dc51edbec2dba249a2a950bb73d/anc/RingCSP/SpaceLogW3/VCRow.lean
+  model: 'Non-uniform register programs over Galois rings whose text may depend on the graph, h and a half-integral LP optimum (computed for free); the capped weights are read through queries; time is the sum of the bit costs. Proved by tabFVertexCoverLogW (statement TabFVertexCoverLogW in RingCSP/SpecSpaceLogW3.lean).'
 status: valid

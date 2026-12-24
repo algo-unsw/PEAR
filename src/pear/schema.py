@@ -113,6 +113,10 @@ class Formal(Model):
     # mapping, and when; a proved, checked result counts as verified even if its paper is
     # marked unverified (decided 12 November 2026)
     statement_checked: Text | None = None
+    # the cost model of the formal running-time bound when it is not a Turing machine or RAM,
+    # e.g. non-uniform straight-line programs counting ring operations; such a proof still
+    # counts as proved (Serge, 24 December 2026)
+    model: Text | None = None
 
     @model_validator(mode="after")
     def _link_when_formal(self) -> Formal:
@@ -120,6 +124,8 @@ class Formal(Model):
             raise ValueError(f"formal status '{self.status}' needs a prover and a link")
         if self.statement_checked is not None and self.status != "proved":
             raise ValueError("statement_checked needs formal status 'proved'")
+        if self.model is not None and self.status == "informal":
+            raise ValueError("model needs formal status 'statement' or 'proved'")
         return self
 
 
