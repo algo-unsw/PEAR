@@ -1,0 +1,16 @@
+id: gramm-guo-huffner-niedermeier-2005
+title: "Graph-Modeled Data Clustering: Exact Algorithms for Clique Generation"
+authors: [Jens Gramm, Jiong Guo, Falk Hüffner, Rolf Niedermeier]
+versions:
+  ciac:
+    kind: conference
+    venue: "Algorithms and Complexity (CIAC 2003), LNCS 2653, pp. 108–119 (as \"Graph-Modeled Data Clustering: Fixed-Parameter Algorithms for Clique Generation\")"
+    year: 2003
+    doi: "10.1007/3-540-44849-7_17"
+    open_access: false
+  journal:
+    kind: journal
+    venue: "Theory of Computing Systems 38(4), pp. 373–392"
+    year: 2005
+    doi: "10.1007/s00224-004-1178-y"
+    open_access: false

@@ -1,0 +1,23 @@
+id: min-ones-sat--k--raman-shankar-2013
+problem: min-ones-sat
+proved_for: decision-max-clause-size-3
+bound:
+  as_stated: "O^*(2.85^{k})"
+  notation: O*
+  parameters: [k]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: "Not stated; educated guess: polynomial. A branching algorithm on clauses."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: raman-shankar-2013
+  statements:
+    walcom: { statement: "Theorem 1", page: 271 }
+  note: "Theorem 1: \"Given a 3-CNF formula, and an integer $k$, we can determine in $O^*(2.85^k)$ time, whethere it has a satisfying assignment with weight at most $k$.\" The first algorithm to beat the trivial $O^*(3^k)$ (Conclusions). Read in the WALCOM 2013 version."
+formal: { status: informal }
+status: valid

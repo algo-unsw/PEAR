@@ -1,0 +1,23 @@
+id: cluster-vertex-deletion--k--boral-cygan-kociumaka-pilipczuk-2016
+problem: cluster-vertex-deletion
+proved_for: decision
+bound:
+  as_stated: "O(1.9102^{k} (n + m))"
+  notation: O
+  parameters: [k, n, m]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: "Stated (Theorem 1): polynomial space."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: boral-cygan-kociumaka-pilipczuk-2016
+  statements:
+    arxiv-v1: { statement: "Theorem 1" }
+  note: "Theorem 1: \"Cluster Vertex Deletion can be solved in $O(1.9102^k(n + m))$ time and polynomial space on an input $(G, k)$ with $|V(G)| = n$ and $|E(G)| = m$.\" Improves $O(2^k k^9 + nm)$ of Hüffner et al. Read in arXiv version 1; the CSR 2014 and TOCS versions not read."
+formal: { status: informal }
+status: valid

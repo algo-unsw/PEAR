@@ -1,0 +1,23 @@
+id: longest-path--k--kneis-molle-richter-rossmanith-2006
+problem: longest-path
+proved_for: decision
+bound:
+  as_stated: "O^*(4^{k})"
+  notation: O*
+  parameters: [k]
+properties:
+  randomized: { error: one-sided }
+  space:
+    class: polynomial
+    note: "Not stated; educated guess: polynomial. Divide-and-color recursion on random 2-colourings, with no tables."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: kneis-molle-richter-rossmanith-2006
+  statements:
+    wg: { statement: "Theorem 1", page: 63 }
+  note: "Theorem 1: \"Longest Path can be solved with exponentially small error probability in time $O^*(4^k)$.\" Read in the WG 2006 version."
+formal: { status: informal }
+status: valid

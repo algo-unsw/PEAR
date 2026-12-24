@@ -1,0 +1,10 @@
+id: alber-niedermeier-2002
+title: "Improved Tree Decomposition Based Algorithms for Domination-like Problems"
+authors: [Jochen Alber, Rolf Niedermeier]
+versions:
+  latin:
+    kind: conference
+    venue: "LATIN 2002: Theoretical Informatics, LNCS 2286, pp. 613–627"
+    year: 2002
+    doi: "10.1007/3-540-45995-2_52"
+    open_access: false

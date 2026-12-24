@@ -1,0 +1,23 @@
+id: bicluster-editing--k--guo-huffner-komusiewicz-zhang-2008
+problem: bicluster-editing
+proved_for: bipartite
+bound:
+  as_stated: "O(3.24^{k} + m)"
+  notation: O
+  parameters: [k, m]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: "Not stated; educated guess: polynomial. A linear kernel followed by a search tree on $P_4$-containing subgraphs."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: guo-huffner-komusiewicz-zhang-2008
+  statements:
+    tamc: { statement: "Theorem 3", page: 451 }
+  note: "Theorem 3: \"Bicluster Editing can be solved in $O(3.24^k + m)$ time.\" The search tree of Section 3 is for bipartite input graphs; improves the trivial $O(4^k + m)$. Read in the TAMC 2008 version."
+formal: { status: informal }
+status: valid

@@ -1,0 +1,23 @@
+id: longest-path--k--kneis-molle-richter-rossmanith-2006-deterministic
+problem: longest-path
+proved_for: decision
+bound:
+  as_stated: "O^*(16^{k})"
+  notation: O*
+  parameters: [k]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: "Not stated; educated guess: polynomial. Divide-and-color recursion on random 2-colourings, with no tables."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: kneis-molle-richter-rossmanith-2006
+  statements:
+    wg: { statement: "Theorem 4", page: 65 }
+  note: "Theorem 4: \"There is a deterministic algorithm solving Longest Path in time $O^*(16^k)$.\" Read in the WG 2006 version."
+formal: { status: informal }
+status: valid

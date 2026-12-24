@@ -1,0 +1,23 @@
+id: hamiltonian-cycle--n--bax-1993
+problem: hamiltonian-cycle
+proved_for: decision
+bound:
+  as_stated: "O(2^{n} n^{4})"
+  notation: O
+  parameters: [n]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: "Stated (abstract): $O(n^3 \\log^2 n)$ bits of storage."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: false
+  quantum: false
+source:
+  paper: bax-1993
+  statements:
+    journal: { statement: "Abstract" }
+  note: "Abstract: inclusion–exclusion algorithms count the Hamiltonian paths between two given vertices and the Hamiltonian cycles of a graph, with \"an upper bound on time complexity of $O(2^n \\times n^4)$\" and \"only $O(n^3 \\log^2 n)$ bits of storage space\". Entered from the abstract on the publisher's page; the full text was not read."
+formal: { status: informal }
+status: valid
