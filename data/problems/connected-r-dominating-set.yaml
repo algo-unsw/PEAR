@@ -1,0 +1,47 @@
+id: connected-r-dominating-set
+name: Connected r-Dominating Set
+aliases:
+- Connected Distance-r Dominating Set
+- d-Hop Connected Dominating Set
+category: graphs
+complexity:
+  class: NP-complete
+  source:
+    folklore: true
+    note: 'With $r = 1$ it is Connected Dominating Set, which is NP-complete (Garey and Johnson). Membership in NP: distances are computed in polynomial time.'
+objects:
+  n: number of vertices
+  m: number of edges
+  N: total encoding length of the input
+parameters:
+  k:
+    meaning: 'the solution size: the integer $k$ in the input (decision), or the minimum size (optimisation)'
+  r:
+    meaning: 'the distance: the integer $r \ge 1$ in the input'
+constraints:
+- constraint: k \le n
+  because: In a connected graph $V$ itself is a connected $r$-dominating set.
+- constraint: r \le n
+  because: For $r \ge n - 1$ every single vertex of a connected graph $r$-dominates it.
+- constraint: m \le n(n - 1)/2
+  because: A simple graph has at most $n(n-1)/2$ edges.
+versions:
+  decision:
+    kind: decision
+    input: A connected graph $G = (V, E)$ and integers $r \ge 1$ and $k$.
+    question: Is there a set $S \subseteq V$ with $|S| \le k$ such that $G[S]$ is connected and every vertex is at distance at most $r$ from $S$?
+  optimisation:
+    kind: optimisation
+    input: A connected graph $G = (V, E)$ and an integer $r \ge 1$.
+    goal: Find the minimum size of a set $S \subseteq V$ such that $G[S]$ is connected and every vertex is at distance at most $r$ from $S$.
+default_version: decision
+shared_bounds:
+- versions:
+  - decision
+  - optimisation
+  because: Binary search on $k$, since the optimum is an integer between $1$ and $n$.
+related:
+- problem: connected-dominating-set
+  relation: special-case
+- problem: k-center
+  relation: variant

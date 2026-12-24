@@ -1,0 +1,26 @@
+id: connected-r-dominating-set--n--gaspers-2026-deterministic
+problem: connected-r-dominating-set
+proved_for: optimisation
+bound:
+  as_stated: (\sqrt{5} - 1/2)^{n} 2^{O(n (\log\log n)^{2} / \sqrt{\log n})}
+  notation: O
+  parameters:
+  - n
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: Polynomial space, as stated.
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: gaspers-2026
+  statements:
+    arxiv-v1:
+      statement: 'Theorem 12.2 (Connected $N$-domination): "For connected $n$-vertex graphs $G$, the value $\gamma_{cN}(G)$, in particular the minimum size of a connected $r$-dominating set for every $r \ge 1$ (with $r$ part of the input), can be computed (a) by a randomized algorithm with one-sided error in time $O(1.7204^n)$ and polynomial space; (b) deterministically in time $O((\sqrt{5} - \frac12)^n 2^{O(n(\log\log n)^2/\sqrt{\log n})}) = O(1.7361^n)$ and polynomial space." Part (b).'
+  note: Section 12.1 also notes $O^*(1.8619^n)$ through a reduction to Connected Red-Blue Dominating Set and the algorithm of Abu-Khzam, Mouawad and Liedloff. arXiv v1, 1 November 2026; unrefereed preprint.
+formal:
+  status: informal
+status: valid
