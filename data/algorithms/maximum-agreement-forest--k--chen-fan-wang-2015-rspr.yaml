@@ -1,0 +1,23 @@
+id: maximum-agreement-forest--k--chen-fan-wang-2015-rspr
+problem: maximum-agreement-forest
+proved_for: decision
+bound:
+  as_stated: "O(2.344^{k} n)"
+  notation: O
+  parameters: [k, n]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: "Not stated; educated guess: polynomial. A depth-bounded search tree refining the $O(2.42^k n)$ branching of Whidden, Beiko and Zeh; only the abstract was read, so no exponential-space technique could be checked for."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: chen-fan-wang-2015-rspr
+  statements:
+    journal: { statement: "Abstract" }
+  note: "Abstract: \"The previously fastest exact algorithm for this problem runs in $O(2.415^d n)$ time, where $n$ and $d$ are the number of leaves and the rSPR distance of the input trees, respectively. In this paper, we present a faster exact algorithm which runs in $O(2.344^d n)$ time.\" The rSPR distance of two rooted binary trees equals the number of components of a maximum agreement forest minus one (here $k$). Entered from the abstract (publisher's metadata); the full text was not read."
+formal: { status: informal }
+status: valid

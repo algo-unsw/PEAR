@@ -1,0 +1,23 @@
+id: cluster-editing--k--bocker-damaschke-2011
+problem: cluster-editing
+proved_for: decision
+bound:
+  as_stated: "O^*(1.76^{k})"
+  notation: O*
+  parameters: [k]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: "Not stated; educated guess: polynomial. A branching algorithm with polynomial work per node; no memoization or dynamic programming tables were found."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: bocker-damaschke-2011
+  statements:
+    preprint: { statement: "Theorem 10" }
+  note: "Theorem 10: \"Integer-Weighted Cluster Editing without zero-edges can be solved in $O^*(1.76^k)$ time\"; unweighted Cluster Editing is the special case with all weights 1. Read in the authors' preprint; the Information Processing Letters version not read."
+formal: { status: informal }
+status: valid

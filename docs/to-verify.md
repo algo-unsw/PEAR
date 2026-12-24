@@ -5,7 +5,7 @@ Generated from `data/` by `python -m pear verify-list`; do not edit by hand (a t
 Papers we tried and failed to read, and that have no record yet, are listed in the research notes (`unreachable/` ledger), not here.
 
 
-## 1. Entered from an abstract or title only (7)
+## 1. Entered from an abstract or title only (8)
 
 Read the paper; record the theorem; check the bound, the problem version, randomness and space; drop the `TODO(verify)` markers.
 
@@ -14,6 +14,7 @@ Read the paper; record the theorem; check the bound, the problem version, random
 | `directed-feedback-vertex-set--n--razgon-2007` | title | Computing Minimum Directed Feedback Vertex Set in O*(1.9977^n) ([Theoretical Computer Science, 10th Italian Conference (ICTCS 2007), World Scientific, pp. 70–81](https://doi.org/10.1142/9789812770998_0010)) | approved 2026-11-22 |
 | `hamiltonian-cycle--n--bax-1993` | abstract | Inclusion and exclusion algorithm for the Hamiltonian path problem ([Information Processing Letters 47(4), pp. 203–207](https://doi.org/10.1016/0020-0190(93)90033-6)) | not yet approved |
 | `integer-linear-programming--n--kannan-1987` | abstract | Minkowski's Convex Body Theorem and Integer Programming ([Mathematics of Operations Research 12(3), pp. 415–440](https://doi.org/10.1287/moor.12.3.415)) | not yet approved |
+| `maximum-agreement-forest--k--chen-fan-wang-2015-rspr` | abstract | Faster exact computation of rSPR distance ([Journal of Combinatorial Optimization 29(3), pp. 605–635](https://doi.org/10.1007/s10878-013-9695-8)) | not yet approved |
 | `shortest-vector-problem--n--gao-feng-hu-2026-bdgl` | abstract | Discrete Gaussian Sampling Meets BDGL Decoding: Solving the Shortest Vector Problem in 2^{0.5596n+o(n)} Time ([Cryptology ePrint Archive, Paper 2026/1844](https://eprint.iacr.org/2026/1844)) | not yet approved |
 | `shortest-vector-problem--n--gao-feng-hu-2026-superlattices` | abstract | Solving the Shortest Vector Problem in 2^{0.7314n+o(n)} Time via Discrete Gaussian Sampling on Superlattices ([Cryptology ePrint Archive, Paper 2026/1587](https://eprint.iacr.org/2026/1587)) | not yet approved |
 | `convex-recoloring` (complexity.source) | abstract | Quadratic Kernelization for Convex Recoloring of Trees ([13th Annual International Computing and Combinatorics Conference (COCOON 2007), LNCS, pp. 86–96](https://doi.org/10.1007/978-3-540-73545-8_11); [Algorithmica 61(2), pp. 362–388](https://doi.org/10.1007/s00453-010-9404-2)) | not yet approved |

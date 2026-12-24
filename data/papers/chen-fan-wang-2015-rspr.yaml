@@ -1,0 +1,10 @@
+id: chen-fan-wang-2015-rspr
+title: "Faster exact computation of rSPR distance"
+authors: [Zhi-Zhong Chen, Ying Fan, Lusheng Wang]
+versions:
+  journal:
+    kind: journal
+    venue: "Journal of Combinatorial Optimization 29(3), pp. 605–635"
+    year: 2015
+    doi: "10.1007/s10878-013-9695-8"
+    open_access: false

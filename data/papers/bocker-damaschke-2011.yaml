@@ -1,0 +1,15 @@
+id: bocker-damaschke-2011
+title: "Even faster parameterized cluster deletion and cluster editing"
+authors: [Sebastian Böcker, Peter Damaschke]
+versions:
+  preprint:
+    kind: preprint
+    year: 2011
+    url: "https://www.cse.chalmers.se/~ptr/fastcluster.pdf"
+    open_access: true
+  journal:
+    kind: journal
+    venue: "Information Processing Letters 111(14), pp. 717–721"
+    year: 2011
+    doi: "10.1016/j.ipl.2011.05.003"
+    open_access: false
