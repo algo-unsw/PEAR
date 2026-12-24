@@ -1,0 +1,28 @@
+id: longest-path--k--chen-kneis-lu-molle-richter-rossmanith-sze-zhang-2009
+problem: longest-path
+proved_for: decision
+bound:
+  as_stated: O(4^{k} k^{2.7} m)
+  notation: O
+  parameters:
+  - k
+  - m
+properties:
+  randomized:
+    error: one-sided
+  space:
+    class: polynomial
+    note: 'Stated: space $O(nk\log k + m)$ (Corollary 3.2).'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: chen-kneis-lu-molle-richter-rossmanith-sze-zhang-2009
+  statements:
+    journal:
+      statement: 'Corollary 3.2: "There is a randomized algorithm of time $O(4^k k^{2.7} m)$ and space $O(nk \log k + m)$ that solves the p-max path problem with an arbitrarily small error bound."'
+  note: The p-max path problem asks for a path with $k$ vertices (of maximum weight); the Remark after Corollary 3.2 extends it to directed graphs.
+formal:
+  status: informal
+status: valid

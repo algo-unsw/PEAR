@@ -1,0 +1,11 @@
+id: furer-2012
+title: Counting Perfect Matchings in Graphs of Degree 3
+authors:
+- Martin Fürer
+versions:
+  fun:
+    kind: conference
+    venue: Fun with Algorithms (FUN 2012), LNCS 7288, pp. 189–197
+    year: 2012
+    doi: 10.1007/978-3-642-30347-0_20
+    open_access: false

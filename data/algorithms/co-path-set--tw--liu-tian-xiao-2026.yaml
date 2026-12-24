@@ -1,0 +1,29 @@
+id: co-path-set--tw--liu-tian-xiao-2026
+problem: co-path-set
+proved_for: decision
+bound:
+  as_stated: (12 + 3 \cdot 2^{\omega + 1})^{tw} \cdot tw^{O(1)} \cdot n
+  notation: O
+  parameters:
+  - tw
+  - n
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Not stated; educated guess: exponential. Dynamic programming over the given tree decomposition, with tables exponential in the width.'
+  algebraic: true
+  fast_matrix_multiplication: true
+  constructive: true
+  quantum: false
+given:
+- tree-decomposition
+source:
+  paper: liu-tian-xiao-2026-copath-tw
+  statements:
+    arxiv-v1:
+      statement: 'Theorem 1: "Given a tree decomposition of G with width tw. Co-Path Set can be solved in $O((12 + 3 \cdot 2^{\omega+1})^{tw} tw^{O(1)} n)$ time."'
+  note: Deterministic, answering the question of derandomizing the $O^*(4^{tw})$ Cut&Count algorithm (Abstract). Theorem 1 also gives $O((1 + 2^{\omega+1})^{pw} pw^{O(1)} n)$ for a given path decomposition of width pw. Unrefereed preprint, read in arXiv v1 (19 May 2026). Constructive assumed (dynamic programming).
+formal:
+  status: informal
+status: valid

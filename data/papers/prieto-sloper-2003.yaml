@@ -1,0 +1,12 @@
+id: prieto-sloper-2003
+title: 'Either/Or: Using Vertex Cover Structure in Designing FPT-Algorithms — The Case of k-Internal Spanning Tree'
+authors:
+- Elena Prieto
+- Christian Sloper
+versions:
+  wads:
+    kind: conference
+    venue: Algorithms and Data Structures (WADS 2003), LNCS 2748, pp. 474–483
+    year: 2003
+    doi: 10.1007/978-3-540-45078-8_41
+    open_access: false

@@ -1,0 +1,29 @@
+id: co-path-set--k--tsur-2026
+problem: co-path-set
+proved_for: decision
+bound:
+  as_stated: n^{O(1)} + 2^{O(k (\log\log k)^{2} / \sqrt{\log k})}
+  notation: O
+  parameters:
+  - k
+  - n
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated; educated guess: polynomial. A polynomial kernel to at most $4k$ vertices and $5k$ edges (Li and Hu), then Wu and Wang''s counting algorithm for feedback vertex sets of the line graph, which they state in polynomial working space; no tables found.'
+  algebraic: true
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+  impractical_constants: Relies on Theorem D.1 of `openai-2026-eth`, whose algorithms are no better than brute force on their first $2^{370}$ operations (Serge Gaspers, 22 December 2026).
+  galactic: true
+source:
+  paper: tsur-2026-copath
+  statements:
+    arxiv-v2:
+      statement: 'Theorem 5: "Co-Path Set can be solved deterministically in $2^{o(k)} n^{O(1)}$ time." The proof gives $n^{O(1)} + 2^{O(k(\log\log k)^2/\sqrt{\log k})}$.'
+  note: Kernel of Li and Hu (Theorem 2 of their paper), then Co-Path Set on the kernel is Feedback Vertex Set on its line graph, solved by counting with Wu and Wang's Theorem 1 (`sharp-feedback-vertex-set--n--wu-wang-2026`), which is conditional on Theorem D.1 (Boolean tensor contraction) of OpenAI's unrefereed preprint (`openai-2026-eth`); that dependence is recorded in this note only, as for Wu and Wang (decided by Serge Gaspers, 3 December 2026). Deterministic. Unrefereed preprint, read in arXiv v2 (7 December 2026).
+formal:
+  status: informal
+status: valid

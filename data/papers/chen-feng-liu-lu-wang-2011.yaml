@@ -1,0 +1,15 @@
+id: chen-feng-liu-lu-wang-2011
+title: Improved deterministic algorithms for weighted matching and packing problems
+authors:
+- Jianer Chen
+- Qilong Feng
+- Yang Liu
+- Songjian Lu
+- Jianxin Wang
+versions:
+  journal:
+    kind: journal
+    venue: Theoretical Computer Science 412, pp. 2503–2512
+    year: 2011
+    doi: 10.1016/j.tcs.2010.10.042
+    open_access: false

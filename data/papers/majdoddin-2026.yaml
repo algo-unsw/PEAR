@@ -1,0 +1,11 @@
+id: majdoddin-2026
+title: Lowered crossover points of Anthropic's subexponential 3-SAT algorithm
+authors:
+- Ruhollah Majdoddin
+unverified: true
+versions:
+  arxiv-v1:
+    kind: preprint
+    arxiv: 2610.41622v1
+    year: 2026
+    open_access: true

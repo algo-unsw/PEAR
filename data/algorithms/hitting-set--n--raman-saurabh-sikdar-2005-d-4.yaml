@@ -1,0 +1,25 @@
+id: hitting-set--n--raman-saurabh-sikdar-2005-d-4
+problem: hitting-set
+proved_for: optimisation-d-4
+bound:
+  as_stated: O^*(1.9799^{n})
+  notation: O*
+  parameters:
+  - n
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated; educated guess: polynomial. Enumeration of maximal independent sets and branching; no tables found.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: raman-saurabh-sikdar-2005
+  statements:
+    ictcs:
+      statement: 'Abstract: "an $O^*(1.9799^n)$ algorithm for 4-Hitting Set problem"'
+formal:
+  status: informal
+status: valid

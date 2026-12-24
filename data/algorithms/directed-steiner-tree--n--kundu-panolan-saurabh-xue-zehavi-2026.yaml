@@ -1,0 +1,30 @@
+id: directed-steiner-tree--n--kundu-panolan-saurabh-xue-zehavi-2026
+problem: directed-steiner-tree
+proved_for: search
+bound:
+  as_stated: 2^{O(n / (\log n)^{1/4})} N^{O(1)}
+  notation: O
+  parameters:
+  - n
+  - N
+properties:
+  randomized:
+    error: one-sided
+  space:
+    class: polynomial
+    note: 'Educated guess: polynomial. The reduction builds polynomial-size formulas and calls the counting algorithm of the Counting d-SAT Assumption; OpenAI''s Lean theorem proves polynomial space for that algorithm. No memoization or dynamic programming found in the reduction.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+uses:
+- sharp-3-sat--n--openai-2026-lean
+source:
+  paper: kundu-panolan-saurabh-xue-zehavi-2026
+  statements:
+    arxiv-v1:
+      statement: Theorem 10.2 (also Theorem 1.4, item 1), under the Counting d-SAT Assumption (Assumption 4.5)
+  note: 'Randomized: no false positives, success probability at least 2/3 on yes-instances. Stated as $2^{O(n/\lambda(n)^{1/4})}|I|^{O(1)}$ ($\lambda(t) = \log_2(t+2)$, $\eta(t) = \log_2\log_2(t+4)$). Reachability sparsification into $2^{O(n/\log n)}$ spanning subdigraphs with $O(n \log^2 n)$ arcs each, then a parity count of rooted trees encoded by parent choices in a fixed-width CNF formula. Read in arXiv v1 (2 December 2026).'
+formal:
+  status: informal
+status: valid

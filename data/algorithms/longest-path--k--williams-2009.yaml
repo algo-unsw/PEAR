@@ -1,0 +1,28 @@
+id: longest-path--k--williams-2009
+problem: longest-path
+proved_for: decision
+bound:
+  as_stated: O(2^{k} (n + k)^{O(1)})
+  notation: O
+  parameters:
+  - k
+  - n
+properties:
+  randomized:
+    error: one-sided
+  space:
+    class: polynomial
+    note: 'Section 3: the evaluation as described needs $\Omega(2^k)$ space, but detecting whether the polynomial is zero "can be done in $O(\mathrm{poly}(n, k))$ space" with Koutis''s technique (not worked out in the paper).'
+  algebraic: true
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: williams-2009-k-path
+  statements:
+    arxiv-v3:
+      statement: 'Abstract: "We give a randomized algorithm that determines if a given graph has a simple path of length at least k in $O(2^k \cdot \mathrm{poly}(n, k))$ time."'
+  note: Extends Koutis's algebraic method (multilinear monomial detection over the group algebra $\mathbb{F}_{2^\ell}[\mathbb{Z}_2^k]$). $\mathrm{poly}(n,k)$ is written as $(n+k)^{O(1)}$. Read in arXiv v3 (9 November 2008); published in Information Processing Letters 109(6), 2009.
+formal:
+  status: informal
+status: valid

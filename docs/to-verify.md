@@ -24,7 +24,7 @@ Read the paper; record the theorem; check the bound, the problem version, random
 
 None.
 
-## 3. Marked unverified (27)
+## 3. Marked unverified (31)
 
 Shown in Details only, never in the Overview.
 
@@ -38,6 +38,7 @@ Shown in Details only, never in the Overview.
 - algorithm `sharp-independent-set--n--anthropic-2026-theorem-1`
 - algorithm `vertex-cover--n--anthropic-2026-theorem-1`
 - paper `anthropic-2026-eth`: A $2^{o(n)}$ Time Algorithm for 3-SAT
+- paper `bhattacharjee-2026`: Subexponential Weighted Counting and Exact Optimisation
 - paper `gao-hu-2026-cvp`: Breaking the $2^n$ Barrier for the Closest Vector Problem
 - paper `gaspers-2026-pathwidth`: Path Decompositions of Sparse Graphs via Gaussian Sweeps and Faster Exponential Algorithms
 - paper `gaspers-2026`: Monotone Local Search with Sample-Dependent Running Times
@@ -45,6 +46,8 @@ Shown in Details only, never in the Overview.
 - paper `koana-kumabe-2026-chordal`: A Single-Exponential Algorithm for Chordal Vertex Deletion
 - paper `koana-kumabe-2026-multicut`: A single-exponential algorithm for Edge Multicut
 - paper `kundu-panolan-saurabh-xue-zehavi-2026`: Reverse Reductions: From Faster SAT to Subexponential Algorithms
+- paper `liu-tian-xiao-2026-copath-tw`: Deterministic Single Exponential Time Algorithms for Co-Path Packing and Co-Path Set Parameterized by Treewidth
+- paper `majdoddin-2026`: Lowered crossover points of Anthropic's subexponential 3-SAT algorithm
 - paper `meijer-2023`: 3-coloring in Time $O^*(1.3217^n)$
 - paper `openai-2026-eth`: The Exponential Time Hypothesis is False
 - paper `pratt-2026`: Breaking the 2^n barrier for graph k-coloring
@@ -52,6 +55,7 @@ Shown in Details only, never in the Overview.
 - paper `scheffler-1994`: A Practical Linear Time Algorithm for Disjoint Paths in Graphs with Bounded Tree-width
 - paper `song-zhang-2026-ilp`: Faster Integer Linear Programming
 - paper `sukruth-2026`: Subexponential parameterized algorithms from the claimed refutation of ETH
+- paper `tsur-2026-copath`: Subexponential parameterized algorithms for graph modification problems
 - paper `wu-wang-2026`: Counting Feedback Vertex Sets of All Sizes in Subexponential Time, Conditionally
 - paper `yamano-shibuya-2026`: Faster Exact Algorithms for 3- and 4-Coloring: Deterministic Improvements and Further Randomized Speedups
 - paper `zamir-2026`: k-Coloring is Faster than Computing the Chromatic Number

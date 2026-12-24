@@ -1,0 +1,29 @@
+id: linear-forest-vertex-deletion--k--tsur-2026
+problem: linear-forest-vertex-deletion
+proved_for: decision
+bound:
+  as_stated: 2^{O(k (\log\log k)^{3/2} / (\log k)^{1/4})} n^{O(1)}
+  notation: O
+  parameters:
+  - k
+  - n
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated; educated guess: polynomial. A depth-first branching algorithm whose leaves, of $O(Dk)$ vertices, are solved by Wu and Wang''s counting algorithm (Theorem 8 and Corollary 9 of their paper), stated there in polynomial working space; no memoization found.'
+  algebraic: true
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+  impractical_constants: Relies on Theorem D.1 of `openai-2026-eth`, whose algorithms are no better than brute force on their first $2^{370}$ operations (Serge Gaspers, 22 December 2026).
+  galactic: true
+source:
+  paper: tsur-2026-copath
+  statements:
+    arxiv-v2:
+      statement: 'Theorem 4: "Co-Path Packing can be solved deterministically in $2^{o(k)} n^{O(1)}$ time." The proof gives $2^{O(k(\log\log k)^{3/2}/(\log k)^{1/4})} n^{O(1)}$ with $D = \lceil (\log k)^{1/4}/\sqrt{\log\log k} \rceil$.'
+  note: Co-Path Packing is PEAR's Linear Forest Vertex Deletion. Branching rule (B1) and reduction rule of Liu and Xiao bound the maximum degree by $D$; each leaf has $O(Dk)$ vertices and is solved by counting the sets $S$ of each size for which $G - S$ is a linear forest (Wu and Wang, under their Hypothesis 1, which is Theorem D.1 of OpenAI's unrefereed preprint `openai-2026-eth`; recorded in this note only, as decided by Serge Gaspers on 3 December 2026). Deterministic. Unrefereed preprint, read in arXiv v2 (7 December 2026).
+formal:
+  status: informal
+status: valid

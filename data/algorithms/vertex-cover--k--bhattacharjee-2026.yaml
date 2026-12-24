@@ -1,0 +1,30 @@
+id: vertex-cover--k--bhattacharjee-2026
+problem: vertex-cover
+proved_for: decision
+bound:
+  as_stated: 2^{O(k (\log\log k)^{2} / (\log k)^{1/4})} + n^{O(1)}
+  notation: O
+  parameters:
+  - k
+  - n
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: Stated for the independence polynomial (Theorem 6.7, polynomial space); the kernel is polynomial-time.
+  algebraic: true
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+  impractical_constants: No better than brute force on its first $2^{370}$ operations (Serge Gaspers, 22 December 2026).
+  galactic: true
+source:
+  paper: bhattacharjee-2026
+  statements:
+    hexagon-v1:
+      statement: 'Theorem 6.13: "Parameterised Vertex Cover is decided deterministically in time $2^{O(k(\log\log k)^2/(\log k)^{1/4})} + \mathrm{poly}(n)$"'
+      page: '26'
+  note: Chen–Kanj–Jia kernel to at most $2k$ vertices, then the independence polynomial of the kernel by Theorem 6.7, which reproduces and extends the sparse counting routine of OpenAI's unrefereed preprint (`openai-2026-eth`). Remark 6.14 calls it the first bound of this shape; later bounds (`vertex-cover--k--sukruth-2026`, `vertex-cover--k--kundu-panolan-saurabh-xue-zehavi-2026`) are faster. Unrefereed preprint, read in Hexagon v1 (October 2026).
+formal:
+  status: informal
+status: valid

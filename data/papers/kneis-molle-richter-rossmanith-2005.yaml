@@ -1,0 +1,14 @@
+id: kneis-molle-richter-rossmanith-2005
+title: Algorithms Based on the Treewidth of Sparse Graphs
+authors:
+- Joachim Kneis
+- Daniel Mölle
+- Stefan Richter
+- Peter Rossmanith
+versions:
+  wg:
+    kind: conference
+    venue: Graph-Theoretic Concepts in Computer Science (WG 2005), LNCS 3787, pp. 385–396
+    year: 2005
+    doi: 10.1007/11604686_34
+    open_access: false

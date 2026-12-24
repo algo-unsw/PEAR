@@ -1,0 +1,13 @@
+id: liu-tian-xiao-2026-copath-tw
+title: Deterministic Single Exponential Time Algorithms for Co-Path Packing and Co-Path Set Parameterized by Treewidth
+authors:
+- Yuxi Liu
+- Kangyi Tian
+- Mingyu Xiao
+unverified: true
+versions:
+  arxiv-v1:
+    kind: preprint
+    arxiv: 2605.19870v1
+    year: 2026
+    open_access: true

@@ -1,0 +1,15 @@
+id: dom-guo-huffner-niedermeier-truss-2006
+title: Fixed-Parameter Tractability Results for Feedback Set Problems in Tournaments
+authors:
+- Michael Dom
+- Jiong Guo
+- Falk Hüffner
+- Rolf Niedermeier
+- Anke Truß
+versions:
+  ciac:
+    kind: conference
+    venue: Algorithms and Complexity (CIAC 2006), LNCS 3998, pp. 320–331
+    year: 2006
+    doi: 10.1007/11758471_31
+    open_access: false

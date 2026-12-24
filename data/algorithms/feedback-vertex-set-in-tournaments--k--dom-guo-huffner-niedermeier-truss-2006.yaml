@@ -1,0 +1,26 @@
+id: feedback-vertex-set-in-tournaments--k--dom-guo-huffner-niedermeier-truss-2006
+problem: feedback-vertex-set-in-tournaments
+proved_for: decision
+bound:
+  as_stated: O(2^{k} n^{2} (\log n + k))
+  notation: O
+  parameters:
+  - k
+  - n
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated; educated guess: polynomial. Iterative compression: for each of the $2^{|S|}$ subsets of the old solution, a polynomial-time check; no tables found.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: dom-guo-huffner-niedermeier-truss-2006
+  statements:
+    ciac:
+      statement: 'Theorem 1: "Feedback Vertex Set in tournaments of n vertices with k vertex deletions can be solved in $O(2^k \cdot n^2(\log n + k))$ time."'
+formal:
+  status: informal
+status: valid
