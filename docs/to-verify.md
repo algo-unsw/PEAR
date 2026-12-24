@@ -56,7 +56,7 @@ Shown in Details only, never in the Overview.
 - paper `yamano-shibuya-2026`: Faster Exact Algorithms for 3- and 4-Coloring: Deterministic Improvements and Further Randomized Speedups
 - paper `zamir-2026`: k-Coloring is Faster than Computing the Chromatic Number
 
-## 4. `TODO(verify)` markers (121)
+## 4. `TODO(verify)` markers (122)
 
 | Record | Field | Text |
 | --- | --- | --- |
@@ -161,6 +161,7 @@ Shown in Details only, never in the Overview.
 | `induced-biclique` | `complexity.source.note` | … Raible (CTW 2009) state that maximum cardinality induced biclique is NP-complete on general graphs, citing Yannakakis. TODO(verify): add a paper file yannakakis-1978 with three attestations (Wikipedia could not be fetched). |
 | `integer-linear-programming` | `shared_bounds[0].because` | The decision version asks whether the maximum is at least $v$ (or unbounded); conversely, binary search on $v$ finds a finite maximum, whose encoding length is polynomial in the input (Papadimitriou, J. ACM 1981; not read, TODO(verify)). |
 | `interval-vertex-deletion` | `complexity.source.note` | … hereditary class"; interval graphs form such a class. Membership in NP: interval graphs are recognised in linear time. TODO(verify): Lewis and Yannakakis (J. Comput. Syst. Sci. 20(2), 1980) not read. |
+| `line-distortion` | `complexity.source.note` | …ight $W < \|V(G)\|$ embeds into the line with distortion at most $d$ "is NP-Complete for every fixed rational $d \ge 2$". TODO(verify): NP-hardness of the unweighted version (Bădoiu et al.) not read. |
 | `max-bisection` | `complexity.source.note` | …u/complexity/2005/20050602.pdf) prove that max bisection is NP-complete in the same way. Membership in NP is immediate. TODO(verify): Wikipedia's choice of source could not be checked (the page could not be fetched). |
 | `maximum-common-subgraph` | `complexity.source.note` | …ate that the problem is NP-complete, and remains so on forests. Wikipedia cites Garey and Johnson (1979), GT48, p. 202. TODO(verify): switch to garey-johnson-1979 with three attestations. |
 | `minimum-bisection` | `complexity.source.note` | …hnson and Stockmeyer (Theoretical Computer Science 1976), and the TRACER problem page states that Bisection is NP-hard. TODO(verify): Wikipedia's choice of source could not be checked (the page could not be fetched). |

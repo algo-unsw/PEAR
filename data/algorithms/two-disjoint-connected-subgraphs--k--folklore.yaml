@@ -1,0 +1,27 @@
+id: two-disjoint-connected-subgraphs--k--folklore
+problem: two-disjoint-connected-subgraphs
+proved_for: decision
+bound:
+  as_stated: 2^{k} n^{O(1)}
+  notation: O
+  parameters:
+  - k
+  - n
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: Tries the 2-partitions of the non-terminals one at a time.
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: telle-villanger-2013
+  statements:
+    arxiv-v1:
+      statement: 'Section 1: "the naive brute-force algorithm that tries all 2-partitions of non-terminal vertices runs in time $O(2^k n^{O(1)})$, where $k = n - |Z_1 \cup Z_2|$."'
+  note: 'Section 1 also cites Cygan et al. for a lower bound: beating $2^k$ would refute the Set Cover Conjecture (not opened).'
+formal:
+  status: informal
+status: valid

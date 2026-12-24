@@ -1,0 +1,43 @@
+id: tree-deletion-set
+name: Tree Deletion Set
+aliases:
+- TDS
+- Tree Vertex Deletion
+category: graphs
+complexity:
+  class: NP-complete
+  source:
+    paper: raman-saurabh-suchy-2013
+    statements:
+      journal:
+        statement: Proposition 1
+    note: 'Proposition 1 (JGAA version): "Tree Deletion Set is NP-complete", by a reduction from Vertex Cover; the section notes that it also follows from a general result of Yannakakis.'
+objects:
+  n: number of vertices
+  m: number of edges
+  N: total encoding length of the input
+parameters:
+  k:
+    meaning: 'the solution size: the integer $k$ in the input (decision, search), or the minimum number of vertices whose deletion leaves a tree (optimisation)'
+constraints:
+- constraint: k \le n
+  because: Every instance with $k \ge n$ is a yes-instance ($S = V$), answered in polynomial time.
+- constraint: m \le n(n - 1)/2
+  because: A simple graph has at most $n(n-1)/2$ edges.
+versions:
+  decision:
+    kind: decision
+    input: A graph $G = (V, E)$ and an integer $k$.
+    question: Is there a set $S \subseteq V$ with $|S| \le k$ such that $G - S$ is a tree (connected and acyclic)?
+  optimisation:
+    kind: optimisation
+    input: A graph $G = (V, E)$.
+    goal: Find the minimum size of a set $S \subseteq V$ such that $G - S$ is a tree (connected and acyclic).
+  search:
+    kind: search
+    input: A graph $G = (V, E)$ and an integer $k$.
+    goal: Find a set $S \subseteq V$ with $|S| \le k$ such that $G - S$ is a tree (connected and acyclic), or report that none exists.
+default_version: decision
+related:
+- problem: feedback-vertex-set
+  relation: variant

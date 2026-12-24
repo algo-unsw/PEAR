@@ -1,0 +1,26 @@
+id: upper-domination--n--bazgan-et-al-2015
+problem: upper-domination
+proved_for: optimisation
+bound:
+  as_stated: O^*(1.7159^{n})
+  notation: O*
+  parameters:
+  - n
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated; educated guess: polynomial. Enumeration of the minimal dominating sets (Fomin, Grandoni, Pyatkin and Stepanov), a branching algorithm.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: bazgan-et-al-2015-upper-domination
+  statements:
+    arxiv-v1:
+      statement: 'Proposition 7: "Upper Domination can be solved in time $O^*(1.7159^n)$ on general graphs of order $n$."'
+  note: By enumerating all minimal dominating sets; Section 6 remarks that nothing better than enumeration is known.
+formal:
+  status: informal
+status: valid

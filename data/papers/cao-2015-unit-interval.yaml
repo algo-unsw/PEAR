@@ -1,0 +1,22 @@
+id: cao-2015-unit-interval
+title: Unit Interval Editing is Fixed-Parameter Tractable
+authors:
+- Yixin Cao
+versions:
+  arxiv-v2:
+    kind: preprint
+    arxiv: 1504.04470v2
+    year: 2016
+    open_access: true
+  icalp:
+    kind: conference
+    venue: Automata, Languages, and Programming (ICALP 2015), LNCS, pp. 306–317
+    year: 2015
+    doi: 10.1007/978-3-662-47672-7_25
+    open_access: false
+  journal:
+    kind: journal
+    venue: Information and Computation 253, pp. 109–126
+    year: 2017
+    doi: 10.1016/j.ic.2017.01.008
+    open_access: false

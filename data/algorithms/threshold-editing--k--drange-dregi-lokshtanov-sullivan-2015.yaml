@@ -1,0 +1,27 @@
+id: threshold-editing--k--drange-dregi-lokshtanov-sullivan-2015
+problem: threshold-editing
+proved_for: decision
+bound:
+  as_stated: 2^{O(\sqrt{k} \log k)} + n^{O(1)}
+  notation: O
+  parameters:
+  - k
+  - n
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Not stated; educated guess: exponential. The recursive algorithm on the kernel "uses memoization to solve already computed inputs" (Section 5).'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: drange-dregi-lokshtanov-sullivan-2015
+  statements:
+    arxiv-v1:
+      statement: 'Theorem 3: "Threshold Editing and Chain Editing admit $2^{O(\sqrt{k}\log k)} + \mathrm{poly}(n)$ subexponential time algorithms."'
+  note: 'Section 1: the results also hold for the completion and deletion variants. Theorem 4 gives kernels with $O(k^2)$ vertices.'
+formal:
+  status: informal
+status: valid

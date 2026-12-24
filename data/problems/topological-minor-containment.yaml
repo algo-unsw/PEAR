@@ -1,0 +1,34 @@
+id: topological-minor-containment
+name: Topological Minor Containment
+aliases:
+- Topological Subgraph Isomorphism
+- Subgraph Homeomorphism
+- Topological Minor Testing
+category: graphs
+complexity:
+  class: NP-complete
+  source:
+    paper: grohe-kawarabayashi-marx-wollan-2011
+    statements:
+      arxiv-v1:
+        statement: Section 1
+    note: 'Section 1 (arXiv version 1): "Given graphs $H$ and $G$, it is NP-complete to decide if $H$ is a topological subgraph of $G$ (e.g., a cycle of length $|V(G)|$ is a topological subgraph of $G$ if and only if $G$ is Hamiltonian)."'
+objects:
+  n: number of vertices of $G$
+  m: number of edges of $G$
+  N: total encoding length of the input
+parameters:
+  h:
+    meaning: the number of vertices of the pattern graph $H$
+constraints:
+- constraint: h \le n
+  because: A topological minor of $G$ has at most $|V(G)|$ vertices, so every instance with $h > n$ is a no-instance.
+versions:
+  decision:
+    kind: decision
+    input: Graphs $H$ and $G$.
+    question: Is $H$ a topological minor (topological subgraph) of $G$, that is, does $G$ contain a subdivision of $H$ as a subgraph?
+default_version: decision
+related:
+- problem: subgraph-isomorphism
+  relation: variant

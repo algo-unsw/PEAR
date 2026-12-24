@@ -1,0 +1,35 @@
+id: two-disjoint-connected-subgraphs
+name: 2-Disjoint Connected Subgraphs
+aliases:
+- 2DCS
+- Two Disjoint Connected Subgraphs
+category: graphs
+complexity:
+  class: NP-complete
+  source:
+    paper: telle-villanger-2013
+    statements:
+      arxiv-v1:
+        statement: Section 1
+    note: 'Section 1 (arXiv version 1): Gray et al. showed NP-completeness on planar graphs, and van ''t Hof et al. on general graphs even when $|Z_1| = 2$ (not opened).'
+objects:
+  n: number of vertices
+  m: number of edges
+  N: total encoding length of the input
+parameters:
+  k:
+    meaning: the number of non-terminal vertices, $n - |Z_1 \cup Z_2|$
+constraints:
+- constraint: k \le n
+  because: $k$ counts vertices.
+- constraint: m \le n(n - 1)/2
+  because: A simple graph has at most $n(n-1)/2$ edges.
+versions:
+  decision:
+    kind: decision
+    input: A connected graph $G = (V, E)$ and two disjoint sets $Z_1, Z_2 \subseteq V$.
+    question: Is there a partition $(A_1, A_2)$ of $V$ with $Z_1 \subseteq A_1$ and $Z_2 \subseteq A_2$ such that $G[A_1]$ and $G[A_2]$ are both connected?
+default_version: decision
+related:
+- problem: vertex-disjoint-paths
+  relation: variant

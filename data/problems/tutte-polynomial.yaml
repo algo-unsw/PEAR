@@ -1,0 +1,29 @@
+id: tutte-polynomial
+name: Tutte Polynomial
+aliases:
+- Computing the Tutte Polynomial
+- Dichromatic Polynomial
+category: graphs
+complexity:
+  class: '#P-hard'
+  source:
+    paper: bjorklund-husfeldt-kaski-koivisto-2008
+    statements:
+      arxiv-v4:
+        statement: Section 2
+    note: 'Section 2 (arXiv version 4): "In general, the task of computing $t_{ij}$ is #P-complete", citing Jaeger, Vertigan and Welsh (1990), whose results classify the points of the Tutte plane where evaluation is #P-hard.'
+objects:
+  n: number of vertices
+  m: number of edges
+  N: total encoding length of the input
+parameters: {}
+constraints: []
+versions:
+  coefficients:
+    kind: counting
+    input: A graph $G = (V, E)$, possibly with loops and parallel edges.
+    goal: Find the coefficients $t_{ij}$ of the Tutte polynomial $T_G(x, y) = \sum_{F \subseteq E} (x - 1)^{c(F) - c(E)} (y - 1)^{c(F) + |F| - |V|} = \sum_{i, j} t_{ij} x^i y^j$, where $c(F)$ is the number of components of $(V, F)$.
+default_version: coefficients
+related:
+- problem: chromatic-number
+  relation: generalisation

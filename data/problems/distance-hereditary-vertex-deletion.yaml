@@ -1,0 +1,50 @@
+id: distance-hereditary-vertex-deletion
+name: Distance-Hereditary Vertex Deletion
+aliases:
+- DHVD
+- Distance Hereditary Vertex Deletion
+category: graphs
+complexity:
+  class: NP-complete
+  source:
+    folklore: true
+    note: Distance-hereditary graphs are closed under taking induced subgraphs, contain every edgeless graph and exclude $C_5$, and are recognised in linear time, so the theorem of Lewis and Yannakakis applies.
+    reference:
+      paper: philip-raman-villanger-2010
+      version: arxiv
+      statement: Theorem 1, which applies the theorem of Lewis and Yannakakis
+objects:
+  n: number of vertices
+  m: number of edges
+  N: total encoding length of the input
+parameters:
+  k:
+    meaning: 'the solution size: the integer $k$ in the input (decision, search), or the minimum number of vertices whose deletion leaves a distance-hereditary graph (optimisation)'
+constraints:
+- constraint: k \le n
+  because: Every instance with $k \ge n$ is a yes-instance ($S = V$), answered in polynomial time.
+- constraint: m \le n(n - 1)/2
+  because: A simple graph has at most $n(n-1)/2$ edges.
+versions:
+  decision:
+    kind: decision
+    input: A graph $G = (V, E)$ and an integer $k$.
+    question: Is there a set $S \subseteq V$ with $|S| \le k$ such that $G - S$ is distance-hereditary (distances in every connected induced subgraph equal those in $G - S$)?
+  optimisation:
+    kind: optimisation
+    input: A graph $G = (V, E)$.
+    goal: Find the minimum size of a set $S \subseteq V$ such that $G - S$ is distance-hereditary (distances in every connected induced subgraph equal those in $G - S$).
+  search:
+    kind: search
+    input: A graph $G = (V, E)$ and an integer $k$.
+    goal: Find a set $S \subseteq V$ with $|S| \le k$ such that $G - S$ is distance-hereditary (distances in every connected induced subgraph equal those in $G - S$), or report that none exists.
+default_version: decision
+shared_bounds:
+- versions:
+  - decision
+  - optimisation
+  - search
+  because: 'Binary search on $k$ and self-reducibility: a vertex $v$ is in some solution of size at most $k$ if and only if $(G - v, k - 1)$ is a yes-instance.'
+related:
+- problem: cograph-deletion
+  relation: variant

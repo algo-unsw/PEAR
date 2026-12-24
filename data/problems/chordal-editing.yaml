@@ -1,0 +1,51 @@
+id: chordal-editing
+name: Chordal Editing
+aliases:
+- Chordal Edge Editing
+- Chordal Graph Editing
+category: graphs
+complexity:
+  class: NP-complete
+  source:
+    paper: drange-dregi-lokshtanov-sullivan-2015
+    statements:
+      arxiv-v1:
+        statement: Theorem 5
+    note: 'Theorem 5 (arXiv version 1): "Chordal Editing is NP-hard"; the authors give the proof as they could not find one in the literature. Membership in NP: chordal graphs are recognised in linear time.'
+objects:
+  n: number of vertices
+  m: number of edges
+  N: total encoding length of the input
+parameters:
+  k:
+    meaning: 'the solution size: the integer $k$ in the input (decision, search), or the minimum number of edge additions and deletions that make $G$ chordal (optimisation)'
+constraints:
+- constraint: k \le n(n - 1)/2
+  because: There are at most $n(n-1)/2$ vertex pairs to edit.
+- constraint: m \le n(n - 1)/2
+  because: A simple graph has at most $n(n-1)/2$ edges.
+versions:
+  decision:
+    kind: decision
+    input: A graph $G = (V, E)$ and an integer $k$.
+    question: Is there a set $F \subseteq \binom{V}{2}$ with $|F| \le k$ such that $G \triangle F$ (adding the non-edges and deleting the edges in $F$) is chordal?
+  optimisation:
+    kind: optimisation
+    input: A graph $G = (V, E)$.
+    goal: Find the minimum size of a set $F \subseteq \binom{V}{2}$ such that $G \triangle F$ (adding the non-edges and deleting the edges in $F$) is chordal.
+  search:
+    kind: search
+    input: A graph $G = (V, E)$ and an integer $k$.
+    goal: Find a set $F \subseteq \binom{V}{2}$ with $|F| \le k$ such that $G \triangle F$ (adding the non-edges and deleting the edges in $F$) is chordal, or report that none exists.
+default_version: decision
+shared_bounds:
+- versions:
+  - decision
+  - optimisation
+  - search
+  because: 'Binary search on $k$ and self-reducibility: an edge or non-edge $e$ is in some solution of size at most $k$ if and only if the instance with $e$ toggled and budget $k - 1$ is a yes-instance.'
+related:
+- problem: minimum-fill-in
+  relation: variant
+- problem: chordal-vertex-deletion
+  relation: variant

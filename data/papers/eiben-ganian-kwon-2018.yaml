@@ -1,0 +1,18 @@
+id: eiben-ganian-kwon-2018
+title: A Single-Exponential Fixed-Parameter Algorithm for Distance-Hereditary Vertex Deletion
+authors:
+- Eduard Eiben
+- Robert Ganian
+- O-joung Kwon
+versions:
+  arxiv-v3:
+    kind: preprint
+    arxiv: 1604.06056v3
+    year: 2017
+    open_access: true
+  journal:
+    kind: journal
+    venue: Journal of Computer and System Sciences 97, pp. 121–146
+    year: 2018
+    doi: 10.1016/j.jcss.2018.05.005
+    open_access: false

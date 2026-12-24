@@ -1,0 +1,25 @@
+id: drange-dregi-lokshtanov-sullivan-2015
+title: On the Threshold of Intractability
+authors:
+- Pål Grønås Drange
+- Markus Sortland Dregi
+- Daniel Lokshtanov
+- Blair D. Sullivan
+versions:
+  arxiv-v1:
+    kind: preprint
+    arxiv: 1505.00612v1
+    year: 2015
+    open_access: true
+  esa:
+    kind: conference
+    venue: Algorithms – ESA 2015, LNCS, pp. 411–423
+    year: 2015
+    doi: 10.1007/978-3-662-48350-3_35
+    open_access: false
+  journal:
+    kind: journal
+    venue: Journal of Computer and System Sciences 124, pp. 1–25
+    year: 2022
+    doi: 10.1016/j.jcss.2021.09.003
+    open_access: false

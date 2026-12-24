@@ -1,0 +1,27 @@
+id: chordal-editing--k--cao-marx-2014
+problem: chordal-editing
+proved_for: decision
+bound:
+  as_stated: 2^{O(k \log k)} n^{O(1)}
+  notation: O
+  parameters:
+  - k
+  - n
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated; educated guess: polynomial. Iterative compression with branching on holes over a clique tree of $G - M$ (Section 1); no dynamic programming or tables found.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: cao-marx-2014
+  statements:
+    arxiv-v1:
+      statement: 'Theorem 1.1: "There is a $2^{O(k\log k)} \cdot n^{O(1)}$-time algorithm for deciding, given an $n$-vertex graph $G$, whether there are a set $V_-$ of at most $k_1$ vertices, a set $E_-$ of at most $k_2$ edges, and a set $E_+$ of at most $k_3$ non-edges, such that the deletion of $V_-$ and $E_-$ and the addition of $E_+$ make $G$ a chordal graph", with $k = k_1 + k_2 + k_3$.'
+  note: 'Section 1: "As a corollary, our algorithm implies the fixed-parameter tractability of Chordal Edge Editing, which allows both edge operations but not vertex deletions — we can try every combination of $k_2$ and $k_3$" (with $k_1 = 0$), which is this problem; at most $k + 1$ combinations.'
+formal:
+  status: informal
+status: valid

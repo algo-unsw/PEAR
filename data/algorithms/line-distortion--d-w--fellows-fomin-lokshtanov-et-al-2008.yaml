@@ -1,0 +1,28 @@
+id: line-distortion--d-w--fellows-fomin-lokshtanov-et-al-2008
+problem: line-distortion
+proved_for: weighted
+bound:
+  as_stated: O(n (d W)^{4} (2d + 1)^{2dW})
+  notation: O
+  parameters:
+  - n
+  - d
+  - W
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Not stated; educated guess: exponential. The dynamic programming of Theorem 1.1 adapted to weights.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: fellows-fomin-lokshtanov-et-al-2008
+  statements:
+    arxiv-v1:
+      statement: 'Theorem 2.12 and Section 1: "if the maximum weight of any edge is bounded by $W$, then we can modify the algorithm presented in Theorem 1.1 to give an algorithm to decide whether $M(G)$ can be embedded into the line with distortion at most $d$ in time $O(n(dW)^4(2d+1)^{2dW})$."'
+  note: Theorem 1.2 shows that no $(nW)^{h(d)}$ algorithm exists unless P = NP.
+formal:
+  status: informal
+status: valid

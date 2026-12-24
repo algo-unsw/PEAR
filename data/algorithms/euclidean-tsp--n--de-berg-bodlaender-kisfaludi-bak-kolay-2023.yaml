@@ -1,0 +1,26 @@
+id: euclidean-tsp--n--de-berg-bodlaender-kisfaludi-bak-kolay-2023
+problem: euclidean-tsp
+proved_for: plane
+bound:
+  as_stated: 2^{O(\sqrt{n})}
+  notation: O
+  parameters:
+  - n
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Not stated; educated guess: exponential. Divide and conquer over separators with the rank-based approach, keeping representative sets of partial solutions (Section 3).'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: de-berg-bodlaender-kisfaludi-bak-kolay-2023
+  statements:
+    arxiv-v3:
+      statement: 'Lemma 7: "For a suitable choice of $\gamma$ in Step 3 of TSP-Repr we have $T(n, 2) = 2^{O(n^{1-1/d})}$", with $d = 2$; abstract: "giving an algorithm with running time $2^{O(n^{1-1/d})}$".'
+  note: Real RAM with square roots (Section 1, "A word on the model of computation"); Section 4 extends the algorithm to rational coordinates with a distance matrix that preserves the order of the distances (word RAM). The abstract states the running time $2^{O(n^{1-1/d})}$ for points in $\mathbb{R}^d$; it matches the lower bound under ETH.
+formal:
+  status: informal
+status: valid

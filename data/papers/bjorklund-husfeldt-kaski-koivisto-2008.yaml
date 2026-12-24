@@ -1,0 +1,19 @@
+id: bjorklund-husfeldt-kaski-koivisto-2008
+title: Computing the Tutte Polynomial in Vertex-Exponential Time
+authors:
+- Andreas Björklund
+- Thore Husfeldt
+- Petteri Kaski
+- Mikko Koivisto
+versions:
+  arxiv-v4:
+    kind: preprint
+    arxiv: 0711.2585v4
+    year: 2008
+    open_access: true
+  focs:
+    kind: conference
+    venue: 2008 49th Annual IEEE Symposium on Foundations of Computer Science (FOCS 2008), pp. 677–686
+    year: 2008
+    doi: 10.1109/focs.2008.40
+    open_access: false

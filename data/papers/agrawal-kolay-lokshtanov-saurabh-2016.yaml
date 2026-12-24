@@ -1,0 +1,19 @@
+id: agrawal-kolay-lokshtanov-saurabh-2016
+title: A Faster FPT Algorithm and a Smaller Kernel for Block Graph Vertex Deletion
+authors:
+- Akanksha Agrawal
+- Sudeshna Kolay
+- Daniel Lokshtanov
+- Saket Saurabh
+versions:
+  arxiv-v1:
+    kind: preprint
+    arxiv: 1510.08154v1
+    year: 2015
+    open_access: true
+  latin:
+    kind: conference
+    venue: 'LATIN 2016: Theoretical Informatics, LNCS, pp. 1–13'
+    year: 2016
+    doi: 10.1007/978-3-662-49529-2_1
+    open_access: false

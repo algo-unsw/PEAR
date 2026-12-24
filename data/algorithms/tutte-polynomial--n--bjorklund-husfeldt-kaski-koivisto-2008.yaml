@@ -1,0 +1,26 @@
+id: tutte-polynomial--n--bjorklund-husfeldt-kaski-koivisto-2008
+problem: tutte-polynomial
+proved_for: coefficients
+bound:
+  as_stated: 2^{n} n^{O(1)}
+  notation: O
+  parameters:
+  - n
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Stated: time and space $\sigma(G) n^{O(1)}$ (Theorem 1(a)).'
+  algebraic: true
+  fast_matrix_multiplication: false
+  constructive: false
+  quantum: false
+source:
+  paper: bjorklund-husfeldt-kaski-koivisto-2008
+  statements:
+    arxiv-v4:
+      statement: 'Theorem 1: "The Tutte polynomial of an $n$-vertex graph $G$ can be computed (a) in time and space $\sigma(G)n^{O(1)}$; (b) in time $3^n n^{O(1)}$ and polynomial space; and (c) in time $3^{n-s}2^s n^{O(1)}$ and space $2^s n^{O(1)}$ for any integer $s$, $0 \le s \le n$."'
+  note: Part (a). $\sigma(G)$ is the number of vertex subsets that induce a connected subgraph, at most $2^n$. Corollary 2 gives $\xi_\Delta^n n^{O(1)}$ with $\xi_\Delta = (2^{\Delta+1} - 1)^{1/(\Delta+1)}$ for maximum degree $\Delta$. Uses the Fortuin–Kasteleyn identity and fast Möbius inversion.
+formal:
+  status: informal
+status: valid

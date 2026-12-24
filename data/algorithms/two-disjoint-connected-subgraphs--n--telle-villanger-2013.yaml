@@ -1,0 +1,26 @@
+id: two-disjoint-connected-subgraphs--n--telle-villanger-2013
+problem: two-disjoint-connected-subgraphs
+proved_for: decision
+bound:
+  as_stated: O^*(1.7804^{n})
+  notation: O*
+  parameters:
+  - n
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Stated: polynomial space (Theorem 3).'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: telle-villanger-2013
+  statements:
+    arxiv-v1:
+      statement: 'Theorem 3: "There exists a polynomial space algorithm that solves the 2-Disjoint Connected Subgraphs problem in $O^*(1.7804^n)$ time."'
+  note: Enumerates the minimal connecting sets of the smaller terminal set (Theorem 2) or the subsets of non-terminals, and checks each candidate. Improves the $O^*(1.933^n)$ of Cygan et al. (LATIN 2012, not opened), as stated in the abstract.
+formal:
+  status: informal
+status: valid

@@ -1,0 +1,28 @@
+id: proper-interval-vertex-deletion--k--cao-2015
+problem: proper-interval-vertex-deletion
+proved_for: decision
+bound:
+  as_stated: O(6^{k} (n + m))
+  notation: O
+  parameters:
+  - k
+  - n
+  - m
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated; educated guess: polynomial. Branching on small forbidden induced subgraphs, then a linear-time algorithm on proper Helly circular-arc graphs (Section 1); no dynamic programming or tables found.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: cao-2015-unit-interval
+  statements:
+    arxiv-v2:
+      statement: 'Theorem 1.1: "The problems unit interval vertex deletion and unit interval edge deletion can be solved in time $O(6^k \cdot (n+m))$ and $O(4^k \cdot (n+m))$ respectively."'
+  note: Improves the $O(6^k n^6)$ of van 't Hof and Villanger in the polynomial factor (Section 1).
+formal:
+  status: informal
+status: valid
