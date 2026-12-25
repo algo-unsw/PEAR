@@ -18,6 +18,6 @@ source:
   paper: hajiaghayi-mittal-2026-steiner
   statements:
     arxiv-v2: { statement: 'Section 6.5, after the proof of Theorem 6.6 (arXiv version 2): "With $t$ terminals, Steiner Forest can be solved in time $3^t \mathrm{poly}(n)$ by computing optimal Steiner trees for all sets of terminals [16] and combining them over partitions of the terminals; with $k$ nets, assigning every vertex to a net or to none takes $(k + 1)^n \mathrm{poly}(n)$ time."', page: 25 }
-  note: 'Stated as known (Dreyfus–Wagner for every set of terminals, then the best partition of the terminals into the vertex sets of the trees), not as a theorem; PEAR''s $ is their $. Unrefereed preprint, read in arXiv v2.'
+  note: 'Stated as known (Dreyfus–Wagner for every set of terminals, then the best partition of the terminals into the vertex sets of the trees), not as a theorem; PEAR''s $p$ (the number of terminals) is their $t$. Unrefereed preprint, read in arXiv v2.'
 formal: { status: informal }
 status: valid

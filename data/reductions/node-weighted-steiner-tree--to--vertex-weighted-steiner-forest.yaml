@@ -4,7 +4,7 @@ to: { problem: vertex-weighted-steiner-forest, version: optimisation }
 type: polytime-deterministic
 calls: 1
 time: "O(n + m)"
-parameter_map: { n: "n", m: "m", p: "t", d: "t", q: "1" }
+parameter_map: { n: "n", m: "m", p: "t", d: "t - 1", q: "1" }
 source:
   folklore: true
   note: "Same graph and weights; for terminals $t_1, \\dots, t_r$ take the demands $\\{t_1, t_i\\}$ ($2 \\le i \\le r$). A forest serves them if and only if one of its trees contains every terminal, and dropping the other trees does not increase the weight (weights are nonnegative). With at most one terminal the instance is solved directly."
