@@ -66,6 +66,12 @@ def domain_minima(problem: Problem) -> dict[str, int]:
     return out
 
 
+# Chen, Kanj and Xia (vertex-cover--k--chen-kanj-xia-2006): a minimum vertex cover in
+# O(1.2738^k + kn) time; with it, decompositions of width vc are computable (rulebook §7)
+VC_TIME = Bound("O*", parse_expr("1.2738^{vc}", ("vc",)), None)
+VC_DECOMPOSITIONS = frozenset({"given-tree-decomposition", "given-path-decomposition"})
+
+
 @dataclass(frozen=True)
 class Props:
     """The properties the site filters on (rulebook §8), plus hypotheses."""
@@ -758,17 +764,20 @@ class Engine:
             seen.add(expr)
             step = Step("projection", f"projection:{label}", f"{r.problem}:{r.node}", f"{r.problem}:{r.node}", counted=False)
             flags = r.flags
-            if label != "drop-subtractions" and not label.startswith("tw"):
-                # every constraint bounding a treewidth in PEAR is witnessed by a single bag
-                # holding all vertices, so the projected bound needs no given decomposition
-                # (rulebook §7, 20 November 2026)
-                flags = flags - {"given-tree-decomposition"}
             if label in ("n", "m", "N"):
-                # a path decomposition (one bag), a clique-width expression (one label per
-                # vertex), a linear arrangement (any order), an interval ordering (any order)
+                # a tree or path decomposition (one bag), a clique-width expression (one label
+                # per vertex), a linear arrangement (any order), an interval ordering (any order)
                 # and a deletion set (all vertices) of the trivial size are computable, so a
-                # bound projected to n, m or N needs none given (21 November 2026)
+                # bound projected to n, m or N needs none given (rulebook §7; 21 November 2026)
                 flags = frozenset(f for f in flags if not f.startswith("given-"))
+            elif label == "vc" and flags & VC_DECOMPOSITIONS and compare(
+                    analyse(VC_TIME), analyse(proj), ctx, witnesses=False) in (Relation.BETTER, Relation.EQUAL):
+                # a minimum vertex cover S, found in O(1.2738^{vc} + vc n) time, gives tree and
+                # path decompositions of width vc (bags S ∪ {v}); kept when finding S could take
+                # longer than the projected bound (rulebook §7; review of 24 December 2026)
+                flags = flags - VC_DECOMPOSITIONS
+            # any other projection keeps the flags: tw ≤ pw, tw ≤ ctw or tw ≤ fvs + 1 gives no
+            # way to compute a decomposition of that width within the bound
             projected = replace(r, bound=proj, chain=r.chain + (step,), flags=flags)
             out.append(self.with_space(projected, self.project_space(r, space_map, variables(expr))))
         return out

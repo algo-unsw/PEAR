@@ -1281,6 +1281,29 @@ def test_projection_to_n_needs_no_given_tree_decomposition():
     assert "given-tree-decomposition" not in flags[r"O^*(2^{n})"]
 
 
+def test_projection_to_another_width_keeps_the_given_decomposition():
+    # review of 24 December 2026: tw <= pw gives no way to compute a tree decomposition of
+    # width pw, so a bound projected from tw to pw still needs the decomposition given
+    a = alg("a-alg", "a", r"O^*(1.1^{tw})", params=("tw",))
+    a["given"] = ["tree-decomposition"]
+    data = dataset(problem("a", params=("tw", "pw"), constraints=[r"tw \le pw", r"pw \le n"]), a)
+    flags = {r["shown"]: r["flags"] for r in rows(data, "a")}
+    assert "given-tree-decomposition" in flags[r"O^*(1.1^{\mathit{pw}})"]
+    assert "given-tree-decomposition" not in flags[r"O^*(1.1^{n})"]
+
+
+def test_projection_to_vc_drops_the_decomposition_only_when_a_vertex_cover_is_found_in_time():
+    # a minimum vertex cover (O(1.2738^{vc} + vc n), Chen, Kanj and Xia) gives decompositions of
+    # width vc; a bound below 1.2738^{vc} keeps the flag
+    def flags(base: str) -> dict:
+        a = alg("a-alg", "a", rf"O^*({base}^{{tw}})", params=("tw",)) | {"given": ["tree-decomposition"]}
+        data = dataset(problem("a", params=("tw", "vc"), constraints=[r"tw \le vc", r"vc \le n"]), a)
+        return {r["shown"]: r["flags"] for r in rows(data, "a")}
+
+    assert "given-tree-decomposition" in flags("1.1")[r"O^*(1.1^{\mathit{vc}})"]
+    assert "given-tree-decomposition" not in flags("3")[r"O^*(3^{\mathit{vc}})"]
+
+
 def test_equal_ostar_forms_are_equal_whatever_the_polynomial_factors():
     # b's own O(2^n (n + m)) is not dropped for a's 2^n arriving through the complement map,
     # whose factor n + (n(n-1)/2 - m) has no lower estimate (20 November 2026)
