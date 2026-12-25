@@ -261,6 +261,7 @@ The agreed schema is `docs/specs/schema.md`. Decisions:
 ## Usability at scale
 
 - Search is the main entry point: alternative names, typos, shorthand like "vc k". Informal descriptions too ("fewest vertices touching every edge"): at build time a small open-source embedding model embeds each problem's definition and names (free, on Actions); in the browser the same model (about 20–30 MB, cached) embeds the query. No paid API, so bot traffic costs nothing. Google Programmable Search is only a fallback if this proves unfriendly; no Google link for now.
+  - Built so far (26 December 2026, after Serge noted that "cover edges by vertices" did not find Vertex Cover): suggestions as the reader types, ranked by words of the names, aliases and definitions (stemmed, a few synonyms such as fewest = minimum, rarer words weigh more; `site/src/assets/search-core.js`, index in `/assets/search.json`, loaded when the field is first used; tests in `site/test/`). The embedding model is not built yet; it would help with paraphrases the definitions do not share words with ("shortest tour visiting every city").
 - Every page stays the same length: best bounds up front; older results, full history and long reduction lists behind a click.
 - Consistent notation and tags, each with a short hover explanation.
 - Links never break: merged or renamed problems redirect.

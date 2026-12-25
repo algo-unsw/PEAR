@@ -196,27 +196,74 @@
     if (problem && title && problem.value.trim()) title.value = "Result for " + problem.value.trim();
   }));
 
-  // Search: names and aliases; "vc k" style shorthand picks the problem from the first words.
+  // Search (Serge, 26 December 2026): names, aliases and definition words, ranked as the reader
+  // types (assets/search-core.js); "vc k" style shorthand picks the problem from the first words.
+  // The index and the ranking code load when the search field is first used.
   const form = document.querySelector("[data-search]");
-  const indexEl = document.getElementById("search-index");
-  if (form && indexEl) {
-    const index = JSON.parse(indexEl.textContent);
+  if (form) {
     const base = form.getAttribute("action");
+    const input = form.querySelector("input");
+    const list = document.getElementById("search-results");
+    let loading = null, core = null, index = null, results = [], active = -1;
+    const load = () => loading || (loading = Promise.all([
+      import(base + "assets/search-core.js"),
+      fetch(base + "assets/search.json").then((r) => r.json()),
+    ]).then(([m, data]) => { core = m; index = data; }));
+    const go = (r) => { location.href = base + "problems/" + r.entry.id + "/"; };
+    const close = () => { list.hidden = true; input.setAttribute("aria-expanded", "false"); input.removeAttribute("aria-activedescendant"); active = -1; };
+    const highlight = (i) => {
+      active = i;
+      list.querySelectorAll("li[role=option]").forEach((li, j) => li.setAttribute("aria-selected", String(j === i)));
+      if (i >= 0) input.setAttribute("aria-activedescendant", "search-result-" + i);
+      else input.removeAttribute("aria-activedescendant");
+    };
+    const show = () => {
+      if (!core) return;
+      const q = input.value;
+      results = core.rank(index, q, 8);
+      list.replaceChildren();
+      if (!q.trim()) return close();
+      results.forEach((r, i) => {
+        const li = document.createElement("li");
+        li.id = "search-result-" + i;
+        li.setAttribute("role", "option");
+        li.textContent = r.entry.names[0];
+        if (r.name !== r.entry.names[0]) {
+          const aka = document.createElement("span");
+          aka.className = "alias";
+          aka.textContent = " (" + r.name + ")";
+          li.append(aka);
+        }
+        li.addEventListener("mousedown", (e) => { e.preventDefault(); go(r); });
+        list.append(li);
+      });
+      if (!results.length) {
+        const li = document.createElement("li");
+        li.className = "empty";
+        li.textContent = "No problem matches yet.";
+        list.append(li);
+      }
+      list.hidden = false;
+      input.setAttribute("aria-expanded", "true");
+      highlight(-1);
+    };
+    input.addEventListener("focus", () => load());
+    input.addEventListener("input", () => { input.setCustomValidity(""); load().then(show); });
+    input.addEventListener("blur", close);
+    input.addEventListener("keydown", (e) => {
+      if (list.hidden || !results.length) return;
+      if (e.key === "ArrowDown") { e.preventDefault(); highlight((active + 1) % results.length); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); highlight(active <= 0 ? results.length - 1 : active - 1); }
+      else if (e.key === "Escape") { close(); }
+    });
     form.addEventListener("submit", (ev) => {
       ev.preventDefault();
-      const q = form.querySelector("input").value.trim().toLowerCase();
-      if (!q) return;
-      const words = q.split(/\s+/);
-      let best = null;
-      for (let cut = words.length; cut > 0 && !best; cut--) {
-        const head = words.slice(0, cut).join(" ");
-        best = index.find((p) => p.names.some((n) => n.toLowerCase() === head)) ||
-          index.find((p) => p.names.some((n) => n.toLowerCase().startsWith(head)));
-      }
-      if (!best) best = index.find((p) => p.names.some((n) => n.toLowerCase().includes(q)));
-      if (best) location.href = base + "problems/" + best.id + "/";
-      else form.querySelector("input").setCustomValidity("No problem with that name yet."), form.reportValidity();
+      if (!input.value.trim()) return;
+      load().then(() => {
+        const r = active >= 0 ? results[active] : core.rank(index, input.value, 1)[0];
+        if (r) go(r);
+        else input.setCustomValidity("No problem matches yet."), form.reportValidity();
+      });
     });
-    form.querySelector("input").addEventListener("input", (e) => e.target.setCustomValidity(""));
   }
 })();

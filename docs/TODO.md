@@ -35,6 +35,10 @@ Added from Crossref and DataCite metadata for 28 papers (the review's list); the
 - Max Bisection also satisfies $m \le 2k$ (a uniformly random bisection cuts each edge with probability $n/(2(n-1)) > 1/2$); not yet added (review finding F31, not in the approved list).
 - Missing `given` flags the review found (low): `dominating-set--tw--alber-niedermeier-2002`, `cycle-packing--tw--folklore` (tree decomposition), `minimum-degree-spanning-tree--pw--bojikian-firbas-ganian-2025` (path decomposition), `test-cover--tw--chakraborty-foucaud-majumdar-2024-tight` (tree decomposition), and tree-cut decompositions, which `given` cannot record yet (`capacitated-dominating-set--tcw--ganian-kim-szeider-2015`).
 
+### Search (26 December 2026)
+
+- The search now ranks problems by words of their names, aliases and definitions. Paraphrases that share no word with the definition still fail, e.g. "shortest tour visiting every city" does not find Travelling Salesperson, and "delete vertices to make the graph acyclic" puts Feedback Vertex Set below the deletion problems. The embedding model of PLAN.md (Website) would fix these.
+
 ### Suggestions from the site (GitHub issues)
 
 - Issue #52 (7 December 2026): Subset Sum in $O(2^{(1/2 - 1/450000)n}) = O(2^{0.49999\overline{7}n})$ (Li and Ye, [arXiv:2610.10446v2](https://arxiv.org/abs/2610.10446), Theorem 4.1) and $O(2^{0.49n})$ (OpenAI, [4 October 2026 preprint](https://github.com/openai/math/blob/main/preprints/Subset-Sum-in-Time-2-power-0-49n-October-4-2026/subset-sum.pdf), Theorem 1.1), both randomized, entered as preprint results. Space: OpenAI bounds the allocated words by the running time (Section 6.2) and stores lists of about $2^{0.49n}$ records; Li and Ye state none, so exponential is guessed (sorted half-lists of up to $2^{(1/2-\xi/6)n}$ entries, counters implemented by sorting all circuit edges; see the result's note). TODO(verify): Serge to confirm the Li–Ye guess.

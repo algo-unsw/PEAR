@@ -30,6 +30,9 @@ permalink: /
 <input id="suggest-link" name="link" type="text" required placeholder="https://arxiv.org/abs/… or 10.xxxx/…">
 <label for="suggest-problem">Problem <span class="muted">(optional)</span></label>
 <input id="suggest-problem" name="problem" type="text" list="problem-names" autocomplete="off" placeholder="e.g. Dominating Set">
+<datalist id="problem-names">
+{%- for e in pear.index %}{% if e.id %}<option value="{{ e.name }}">{% endif %}{% endfor %}
+</datalist>
 <label for="suggest-bound">Running time <span class="muted">(optional)</span></label>
 <input id="suggest-bound" name="bound" type="text" placeholder="e.g. O(2^k · n)">
 </div>
