@@ -5,6 +5,7 @@ aliases:
 - Square Root Recognition
 - Maximum Square Root
 category: graphs
+subcategory: morphisms
 complexity:
   class: NP-complete
   source:

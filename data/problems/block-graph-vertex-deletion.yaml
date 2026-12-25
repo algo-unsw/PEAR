@@ -4,6 +4,7 @@ aliases:
 - BGVD
 - Block Graph Deletion
 category: graphs
+subcategory: subgraphs-and-supergraphs
 complexity:
   class: NP-complete
   source:

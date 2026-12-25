@@ -2,6 +2,7 @@ id: sharp-feedback-vertex-set
 name: "#Feedback Vertex Set"
 aliases: ["#FVS", "Counting Feedback Vertex Sets", "#Induced Forests"]
 category: graphs
+subcategory: covering-and-partitioning
 complexity:
   class: "#P-hard"
   source:

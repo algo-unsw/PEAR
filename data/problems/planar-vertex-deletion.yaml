@@ -2,6 +2,7 @@ id: planar-vertex-deletion
 name: Planar Vertex Deletion
 aliases: [Vertex Planarization, k-Vertex Planarization]
 category: graphs
+subcategory: subgraphs-and-supergraphs
 complexity:
   class: NP-complete
   source:

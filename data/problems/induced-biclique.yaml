@@ -2,6 +2,7 @@ id: induced-biclique
 name: Induced Biclique
 aliases: [Maximum Induced Biclique, Maximum Biclique, Maximum Cardinality Induced Biclique]
 category: graphs
+subcategory: subgraphs-and-supergraphs
 complexity:
   class: NP-complete
   source:

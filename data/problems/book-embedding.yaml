@@ -2,6 +2,7 @@ id: book-embedding
 name: Book Embedding
 aliases: [Book Thickness, Pagenumber, Page Number, Stack Number, Book Embedding Problem]
 category: graphs
+subcategory: vertex-ordering
 complexity:
   class: NP-complete
   source:

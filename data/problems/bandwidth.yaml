@@ -2,6 +2,7 @@ id: bandwidth
 name: Bandwidth
 aliases: [Graph Bandwidth, Bandwidth Minimization, Minimum Bandwidth]
 category: graphs
+subcategory: vertex-ordering
 complexity:
   class: NP-complete
   source:

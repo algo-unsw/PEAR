@@ -2,6 +2,7 @@ id: k-path-vertex-cover
 name: k-Path Vertex Cover
 aliases: [d-Path Vertex Cover, k-PVC, d-PVC, Path Vertex Cover]
 category: graphs
+subcategory: covering-and-partitioning
 complexity:
   class: NP-complete
   source:

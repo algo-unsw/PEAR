@@ -2,6 +2,7 @@ id: connected-feedback-vertex-set
 name: Connected Feedback Vertex Set
 aliases: [CFVS, Minimum Connected Feedback Vertex Set, Connected FVS]
 category: graphs
+subcategory: covering-and-partitioning
 complexity:
   class: NP-complete
   source:

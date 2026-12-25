@@ -2,6 +2,7 @@ id: planar-f-deletion
 name: Planar F-Deletion
 aliases: [F-Minor-Free Deletion with a planar graph in F, F-Deletion]
 category: graphs
+subcategory: subgraphs-and-supergraphs
 complexity:
   class: NP-complete
   source:

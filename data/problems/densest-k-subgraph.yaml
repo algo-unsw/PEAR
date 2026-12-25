@@ -2,6 +2,7 @@ id: densest-k-subgraph
 name: Densest k-Subgraph
 aliases: [DkS, DKS, Densest k-Subgraph Problem, Heaviest Unweighted Subgraph, k-Cluster]
 category: graphs
+subcategory: subgraphs-and-supergraphs
 complexity:
   class: NP-complete
   source:

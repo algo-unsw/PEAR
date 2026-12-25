@@ -4,6 +4,7 @@ aliases:
 - Subset-DFVS
 - Subset Directed Feedback Vertex Set
 category: graphs
+subcategory: covering-and-partitioning
 complexity:
   class: NP-complete
   source:

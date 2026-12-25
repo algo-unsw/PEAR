@@ -4,6 +4,7 @@ aliases:
 - STC
 - Minimum Weak Edges STC Labeling
 category: graphs
+subcategory: miscellaneous
 complexity:
   class: NP-complete
   source:

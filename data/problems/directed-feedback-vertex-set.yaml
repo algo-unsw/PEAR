@@ -2,6 +2,7 @@ id: directed-feedback-vertex-set
 name: Directed Feedback Vertex Set
 aliases: [DFVS, Directed FVS]
 category: graphs
+subcategory: covering-and-partitioning
 complexity:
   class: NP-complete
   source:

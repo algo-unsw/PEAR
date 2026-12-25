@@ -2,6 +2,7 @@ id: cograph-deletion
 name: Cograph Deletion
 aliases: [Cograph Edge Deletion, P4-free Edge Deletion, Cograph Completion]
 category: graphs
+subcategory: subgraphs-and-supergraphs
 complexity:
   class: NP-complete
   source:

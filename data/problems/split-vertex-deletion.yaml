@@ -2,6 +2,7 @@ id: split-vertex-deletion
 name: Split Vertex Deletion
 aliases: [Split Deletion, Split VD, Maximum Induced Split Subgraph]
 category: graphs
+subcategory: subgraphs-and-supergraphs
 complexity:
   class: NP-complete
   source:

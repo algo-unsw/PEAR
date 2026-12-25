@@ -2,6 +2,7 @@ id: feedback-vertex-set
 name: Feedback Vertex Set
 aliases: [Feedback Node Set, FVS, Decycling Set]
 category: graphs
+subcategory: covering-and-partitioning
 complexity:
   class: NP-complete
   source:

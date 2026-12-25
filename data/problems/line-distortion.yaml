@@ -5,6 +5,7 @@ aliases:
 - Low-Distortion Embedding into the Line
 - Graph Metric Embedding into the Line
 category: graphs
+subcategory: vertex-ordering
 complexity:
   class: NP-complete
   source:

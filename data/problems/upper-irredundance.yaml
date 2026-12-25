@@ -2,6 +2,7 @@ id: upper-irredundance
 name: Upper Irredundance
 aliases: [Maximum Irredundant Set, Irredundance Number IR]
 category: graphs
+subcategory: covering-and-partitioning
 complexity:
   class: NP-complete
   source:

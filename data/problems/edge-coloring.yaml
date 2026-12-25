@@ -2,6 +2,7 @@ id: edge-coloring
 name: Edge Coloring
 aliases: [Edge Colouring, Chromatic Index, Edge Chromatic Number]
 category: graphs
+subcategory: covering-and-partitioning
 complexity:
   class: NP-complete
   source:

@@ -2,6 +2,7 @@ id: metric-dimension
 name: Metric Dimension
 aliases: [Resolving Set, Minimum Resolving Set, Metric Basis, MD]
 category: graphs
+subcategory: miscellaneous
 complexity:
   class: NP-complete
   source:

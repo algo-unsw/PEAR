@@ -2,6 +2,7 @@ id: convex-recoloring
 name: Convex Recoloring of Trees
 aliases: [Convex Recoloring, Convex Recolouring, CR, Minimum Convex Recoloring]
 category: graphs
+subcategory: covering-and-partitioning
 complexity:
   class: NP-complete
   source:

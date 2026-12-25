@@ -2,6 +2,7 @@ id: geodetic-set
 name: Geodetic Set
 aliases: [Geodetic Number, Minimum Geodetic Set]
 category: graphs
+subcategory: miscellaneous
 complexity:
   class: NP-complete
   source:

@@ -2,6 +2,7 @@ id: sharp-directed-hamiltonian-cycle
 name: "#Directed Hamiltonian Cycle"
 aliases: ["#DHC", "Counting Directed Hamiltonian Cycles", "HamCycles"]
 category: graphs
+subcategory: vertex-ordering
 complexity:
   class: NP-hard
   source:

@@ -2,6 +2,7 @@ id: pathwidth-one-vertex-deletion
 name: Pathwidth-One Vertex Deletion
 aliases: [POVD, Pathwidth One Vertex Deletion, Caterpillar Forest Vertex Deletion]
 category: graphs
+subcategory: subgraphs-and-supergraphs
 complexity:
   class: NP-complete
   source:

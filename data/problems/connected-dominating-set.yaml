@@ -2,6 +2,7 @@ id: connected-dominating-set
 name: Connected Dominating Set
 aliases: [Minimum Connected Dominating Set, MCDS, CDS]
 category: graphs
+subcategory: covering-and-partitioning
 complexity:
   class: NP-complete
   source:

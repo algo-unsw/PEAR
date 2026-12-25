@@ -2,6 +2,7 @@ id: edge-bipartization
 name: Edge Bipartization
 aliases: [Edge Odd Cycle Transversal, Edge OCT]
 category: graphs
+subcategory: covering-and-partitioning
 complexity:
   class: NP-complete
   source:

@@ -2,6 +2,7 @@ id: total-dominating-set
 name: Total Dominating Set
 aliases: [Minimum Total Dominating Set, Total Domination, TDS]
 category: graphs
+subcategory: covering-and-partitioning
 complexity:
   class: NP-complete
   source:

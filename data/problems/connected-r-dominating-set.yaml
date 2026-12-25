@@ -4,6 +4,7 @@ aliases:
 - Connected Distance-r Dominating Set
 - d-Hop Connected Dominating Set
 category: graphs
+subcategory: covering-and-partitioning
 complexity:
   class: NP-complete
   source:

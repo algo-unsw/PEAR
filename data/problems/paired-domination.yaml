@@ -2,6 +2,7 @@ id: paired-domination
 name: Paired Domination
 aliases: [Paired Dominating Set, Minimum Paired Dominating Set, Paired-Domination, Min-PD, PDS]
 category: graphs
+subcategory: covering-and-partitioning
 complexity:
   class: NP-complete
   source:

@@ -173,6 +173,10 @@ class VersionRef(Model):
 # (Serge, 21 November 2026): GT, ND, SP, SR, SS, MP, AN, GP, LO, AL, PO, MS.
 Category = Literal["graphs", "networks", "sets", "storage", "scheduling", "mathematical-programming", "algebra",
                    "games", "logic", "automata", "programs", "miscellaneous"]
+# Second level for graph problems, shown only on the graph category page (Serge, 25 December
+# 2026): the five sections of Garey and Johnson's appendix A1 (GT).
+GraphSubcategory = Literal["covering-and-partitioning", "subgraphs-and-supergraphs", "vertex-ordering", "morphisms",
+                           "miscellaneous"]
 VersionKind = Literal["decision", "optimisation", "search", "counting", "enumeration"]
 Relation = Literal[
     "complement",
@@ -323,6 +327,7 @@ class Problem(Model):
     name: Text
     aliases: list[Text] = []
     category: Category
+    subcategory: GraphSubcategory | None = None  # graph problems only
     complexity: Complexity
     objects: Objects
     parameters: dict[Symbol, ParameterEntry] = {}
@@ -337,6 +342,8 @@ class Problem(Model):
 
     @model_validator(mode="after")
     def _versions_consistent(self) -> Problem:
+        if self.subcategory is not None and self.category != "graphs":
+            raise ValueError("subcategory is only for graph problems")
         clash = set(self.parameters) & set(SIZE_SYMBOLS)
         if clash:
             raise ValueError(f"parameters must not redefine {sorted(clash)}; use objects")

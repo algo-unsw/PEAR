@@ -2,6 +2,7 @@ id: target-set-selection
 name: Target Set Selection
 aliases: [TSS, Perfect Target Set Selection, Minimum Target Set, Monotone Dynamic Monopoly, Irreversible Conversion Set]
 category: graphs
+subcategory: miscellaneous
 complexity:
   class: NP-complete
   source:

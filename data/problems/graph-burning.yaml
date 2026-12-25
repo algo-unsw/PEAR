@@ -2,6 +2,7 @@ id: graph-burning
 name: Graph Burning
 aliases: [Burning Number, Burning Number Problem, Graph Burning Problem, BNP]
 category: graphs
+subcategory: miscellaneous
 complexity:
   class: NP-complete
   source:

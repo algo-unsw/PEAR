@@ -2,6 +2,7 @@ id: hamiltonian-cycle
 name: Hamiltonian Cycle
 aliases: [Hamiltonian Circuit, HAM-CYCLE, Undirected Hamiltonian Cycle]
 category: graphs
+subcategory: vertex-ordering
 complexity:
   class: NP-complete
   source:

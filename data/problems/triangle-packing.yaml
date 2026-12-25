@@ -2,6 +2,7 @@ id: triangle-packing
 name: Triangle Packing
 aliases: [Vertex-Disjoint Triangle Packing, K3-Packing, Maximum Triangle Packing, Disjoint Triangles]
 category: graphs
+subcategory: covering-and-partitioning
 complexity:
   class: NP-complete
   source:

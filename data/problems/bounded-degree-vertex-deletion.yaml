@@ -2,6 +2,7 @@ id: bounded-degree-vertex-deletion
 name: Bounded-Degree Vertex Deletion
 aliases: [BDD, d-Bounded-Degree Vertex Deletion, Bounded Degree Deletion]
 category: graphs
+subcategory: subgraphs-and-supergraphs
 complexity:
   class: NP-complete
   source:

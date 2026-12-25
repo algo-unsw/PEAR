@@ -2,6 +2,7 @@ id: bicluster-editing
 name: Bicluster Editing
 aliases: [Bicluster Graph Editing, Biclique Partition Editing, Bipartite Correlation Clustering]
 category: graphs
+subcategory: subgraphs-and-supergraphs
 complexity:
   class: NP-complete
   source:

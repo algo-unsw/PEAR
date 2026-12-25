@@ -2,6 +2,7 @@ id: graph-homomorphism
 name: Graph Homomorphism
 aliases: [H-Coloring, H-Colouring, Homomorphism, HOM]
 category: graphs
+subcategory: morphisms
 complexity:
   class: NP-complete
   source:

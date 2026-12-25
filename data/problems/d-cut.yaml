@@ -4,6 +4,7 @@ aliases:
 - Bounded-Degree Cut
 - (k, d)-Cut
 category: graphs
+subcategory: covering-and-partitioning
 complexity:
   class: NP-complete
   source:

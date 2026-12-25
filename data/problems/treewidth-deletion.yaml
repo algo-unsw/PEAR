@@ -5,6 +5,7 @@ aliases:
 - η-Transversal
 - Treewidth Modulator
 category: graphs
+subcategory: subgraphs-and-supergraphs
 complexity:
   class: NP-complete
   source:

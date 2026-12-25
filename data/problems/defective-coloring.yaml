@@ -2,6 +2,7 @@ id: defective-coloring
 name: Defective Coloring
 aliases: [Defective Colouring, Improper Coloring, "(k,d)-Coloring"]
 category: graphs
+subcategory: covering-and-partitioning
 complexity:
   class: NP-complete
   source:

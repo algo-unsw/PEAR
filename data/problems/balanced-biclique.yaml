@@ -2,6 +2,7 @@ id: balanced-biclique
 name: Balanced Biclique
 aliases: [k-Biclique, Balanced Complete Bipartite Subgraph, Maximum Balanced Biclique, Non-Induced Biclique, Bipartite Clique]
 category: graphs
+subcategory: subgraphs-and-supergraphs
 complexity:
   class: NP-complete
   source:

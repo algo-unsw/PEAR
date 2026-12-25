@@ -2,6 +2,7 @@ id: red-blue-dominating-set
 name: Red-Blue Dominating Set
 aliases: [RBDS]
 category: graphs
+subcategory: covering-and-partitioning
 complexity:
   class: NP-complete
   source:
