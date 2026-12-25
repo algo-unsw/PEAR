@@ -306,3 +306,7 @@ treewidth-deletion:
   phrases: ["treewidth-eta deletion", "treewidth modulator", "treewidth deletion"]
   wikipedia: false
   why: "The name contains a Greek letter; no Wikipedia article of its own."
+vertex-weighted-steiner-forest:
+  phrases: ["vertex-weighted Steiner forest", "node-weighted Steiner forest"]
+  wikipedia: false
+  why: "No Wikipedia article; the literature mostly says node-weighted."

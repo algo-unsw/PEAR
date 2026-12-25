@@ -1,0 +1,23 @@
+id: vertex-weighted-steiner-forest--n--folklore
+problem: vertex-weighted-steiner-forest
+proved_for: optimisation
+bound:
+  as_stated: O^*(2^{n - p})
+  notation: O*
+  parameters:
+  - n
+  - p
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: Enumerates the sets of non-terminals one at a time.
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  folklore: true
+  note: 'Brute force: for every set $S$ of non-terminals, with $P$ the set of terminals, check whether every demand pair lies in one connected component of $G[P \cup S]$; a spanning forest of $G[P \cup S]$ then has weight $w(P \cup S)$, and the vertex set of an optimal forest is such a set $P \cup S$.'
+formal: { status: informal }
+status: valid

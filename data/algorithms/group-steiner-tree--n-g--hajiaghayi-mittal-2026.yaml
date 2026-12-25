@@ -1,0 +1,25 @@
+id: group-steiner-tree--n-g--hajiaghayi-mittal-2026
+problem: group-steiner-tree
+proved_for: optimisation
+bound:
+  as_stated: '2^{O(n (\log\log n)^{3/2} / (\log n)^{1/8} + g (\log\log n)^{3} / \sqrt{\log n})}'
+  notation: O
+  parameters: [n, g]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Stated: "in polynomial space" (Corollary 6.4).'
+  algebraic: true
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+uses:
+- sharp-3-sat--n--anthropic-2026
+source:
+  paper: hajiaghayi-mittal-2026-steiner
+  statements:
+    arxiv-v2: { statement: 'Corollary 6.4: "Group Steiner Tree with $\ell \le n^{O(1)}$ groups can be solved in polynomial space and time $2^{O(n(\log\log n)^{3/2}/(\log n)^{1/8} + \ell(\log\log n)^3/\sqrt{\log n})}$, which is $\tau_{ps}(n)$ when $\ell = O(n)$", for costs of length $n^{1-\delta}$; polynomial factors in the input length suppressed (Section 6).', page: 22 }
+  note: 'Entered for unit edge costs (unweighted optimisation); each group is one clause of Theorem 5.8. Corollary 6.4 assumes $g \le n^{O(1)}$; the bound holds for every $g$, since for $g > n^2$ its exponent exceeds $n$ for large $n$ and enumerating the $2^n$ vertex sets (Section 2) is within it (a remark by the site; TODO(verify) by Serge). PEAR''s weighted version allows costs of any length, so the weighted case is not entered. Uses the clique contraction algorithm of the Anthropic #3-SAT preprint (Section 5.1), hence `uses`. Unrefereed preprint, read in arXiv v2.'
+formal: { status: informal }
+status: valid

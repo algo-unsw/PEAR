@@ -1,0 +1,23 @@
+id: correlation-clustering--n--folklore-subset-dp
+problem: correlation-clustering
+proved_for: weighted
+bound:
+  as_stated: '3^{n} N^{O(1)}'
+  notation: O
+  parameters:
+  - n
+  - N
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'A table indexed by the subsets of $V$.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  folklore: true
+  note: 'The cost of a partition is $w(E^{+}) - \sum_{C} g(C)$, where $g(C)$ is the weight of the $+$ edges inside the cluster $C$ minus the weight of the $-$ edges inside $C$. Dynamic programming over subsets: $\mathrm{opt}(S) = \max_{T} \bigl(g(T) + \mathrm{opt}(S \setminus T)\bigr)$ over the sets $T \subseteq S$ that contain the smallest vertex of $S$, with $\mathrm{opt}(\emptyset) = 0$; the pairs $T \subseteq S \subseteq V$ number $3^n$. Written by the site from the standard argument; TODO(verify) by Serge.'
+formal: { status: informal }
+status: valid

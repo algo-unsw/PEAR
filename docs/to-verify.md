@@ -60,7 +60,7 @@ Shown in Details only, never in the Overview.
 - paper `yamano-shibuya-2026`: Faster Exact Algorithms for 3- and 4-Coloring: Deterministic Improvements and Further Randomized Speedups
 - paper `zamir-2026`: k-Coloring is Faster than Computing the Chromatic Number
 
-## 4. `TODO(verify)` markers (122)
+## 4. `TODO(verify)` markers (125)
 
 | Record | Field | Text |
 | --- | --- | --- |
@@ -76,6 +76,8 @@ Shown in Details only, never in the Overview.
 | `cluster-deletion--nd--italiano-konstantinidis-papadopoulos-2025` | `properties.space.note` | Not stated; educated guess: polynomial. It solves integer linear programs with a number of variables bounded by a function of nd (Lenstra-type algorithms run in polynomial space); no dynamic programming over subsets found. TODO(verify) |
 | `cluster-vertex-deletion--n--tsur-2019-cvd` | `source.note` | …ithm gives $O(1.477^n)$ this way, improving the previously fastest exact algorithm (Fomin et al. 2010, as cited there). TODO(verify): Serge to say whether this monotone-local-search application should instead come from the technique (add Cl… |
 | `cluster-vertex-deletion--tw--sau-souza-2020` | `source.note` | … is not shown), and the statement and proof were read in the LaTeX of the current arXiv version (v2, 8 September 2022). TODO(verify): the hidden constant in $O(tw)$ is not explicit. |
+| `correlation-clustering--n--folklore-inclusion-exclusion` | `source.note` | …n its proof. The same reduction as their Proposition 6 for Max $k$-Cut. Written by the site from the standard argument; TODO(verify) by Serge. |
+| `correlation-clustering--n--folklore-subset-dp` | `source.note` | …t}(\emptyset) = 0$; the pairs $T \subseteq S \subseteq V$ number $3^n$. Written by the site from the standard argument; TODO(verify) by Serge. |
 | `crossing-number--k--lokshtanov-panolan-saurabh-2025` | `source.note` | … is mentioned. Read in the accepted manuscript (White Rose); the SODA 2025 version (extended abstract) was not checked. TODO(verify): deterministic. |
 | `densest-k-subgraph--nd--hanaka-2022` | `properties.space.note` | …nov's FPT algorithm for Integer Quadratic Programming; no memoization or dynamic programming found in the paper's part. TODO(verify): the space of the IQP algorithm. |
 | `domatic-number--n--nederlof-van-rooij-van-dijk-2014-polyspace` | `source.note` | … of each size (Algorithm 1, reanalysed with new weights, $\alpha = 1.099437$). It computes the number, not a partition. TODO(verify): first published at CIAC 2010 (van Rooij, LNCS 6078); that version was not read. Beats the $O(2.8718^n)$ po… |
@@ -85,6 +87,7 @@ Shown in Details only, never in the Overview.
 | `graph-homomorphism--n-tw-h--fomin-heggernes-kratsch-2005` | `source.note` | …s this paper as $O^*((2\mathrm{tw}(H)+1)^n)$; the journal version states $(\mathrm{tw}(H)+3)^n$ (also in its abstract). TODO(verify): compare with the FCT 2005 version. |
 | `graph-motif--vc--bonnet-sikora-2015` | `source.note` | …esents it as an improvement of Ganian's double-exponential algorithm. Read in arXiv v3 of 1503.05110 (12 January 2017). TODO(verify): whether the DAM 2017 version, or Das, Enduri, Misra and Reddy (CALDAM 2017), improves the bound. |
 | `group-steiner-tree--g--misra-philip-raman-saurabh-sikdar-2009` | `source.note` | …tion to Directed Steiner Out-Tree. Stated for pairwise vertex-disjoint groups; the reduction does not use disjointness (TODO(verify)). Also Lemma 3 in the authors' manuscript copy. |
+| `group-steiner-tree--n-g--hajiaghayi-mittal-2026` | `source.note` | …xponent exceeds $n$ for large $n$ and enumerating the $2^n$ vertex sets (Section 2) is within it (a remark by the site; TODO(verify) by Serge). PEAR's weighted version allows costs of any length, so the weighted case is not entered. Uses th… |
 | `hamiltonian-cycle--n--cygan-kratsch-nederlof-2013-max-degree-3` | `source.note` | …{n/6}$, which does not match $1.1583^n$; the corollary's $(1+\sqrt{2})^{n/6}$ does. Read in arXiv v1, 27 November 2026. TODO(verify): the numbering in the STOC 2013 and JACM 2018 versions. |
 | `hamiltonian-cycle--n--xiao-nagamochi-2016-max-degree-3` | `source.note` | …aximum degree 3 or reports that none exists (simple step). Deterministic branching. Read in arXiv v1, 27 November 2026. TODO(verify): the theorem number in the Algorithmica 2016 version. |
 | `independent-dominating-set--n--bourgeois-escoffier-paschos-2009` | `source.note` | …edloff (arXiv 2010, DMTCS 2012); the paper itself compares with the $O^*(2^{0.441n})$ claimed in their WG 2006 version. TODO(verify): the statement in the journal version (DAM 2013), not opened. |

@@ -1,0 +1,34 @@
+id: vertex-weighted-steiner-forest
+name: Vertex-Weighted Steiner Forest
+aliases: [Node-Weighted Steiner Forest]
+category: graphs
+complexity:
+  class: NP-complete
+  source:
+    folklore: true
+    note: "Node-Weighted Steiner Tree, which is NP-complete (it contains Steiner Tree with unit weights), is the special case in which the demands are the pairs $\\{t_1, t_i\\}$ for the terminals $t_1, \\dots, t_r$ (reduction node-weighted-steiner-tree--to--vertex-weighted-steiner-forest)."
+objects:
+  n: number of vertices
+  m: number of edges
+  N: total encoding length of the input
+parameters:
+  d: { meaning: "the number of demand pairs $|D|$" }
+  p: { meaning: "the number of terminals: the vertices that lie in at least one demand pair" }
+  q: { meaning: "the number of nets: the connected components of the graph $(V, D)$ with at least two vertices (every optimal forest can be taken to have at most $q$ trees)" }
+  W: { meaning: "the largest vertex weight", poly_bounded: false }
+constraints:
+  - { constraint: "p \\le 2d", because: "Every demand pair has two vertices." }
+  - { constraint: "p \\le n", because: "The terminals are vertices." }
+  - { constraint: "q \\le d", because: "Every net contains a demand pair, and different nets contain different pairs." }
+  - { constraint: "2q \\le p", because: "The nets are disjoint sets of at least two terminals each." }
+  - { constraint: "m \\le n(n - 1)/2", because: "A simple graph has at most $n(n-1)/2$ edges." }
+versions:
+  optimisation:
+    kind: optimisation
+    input: "A graph $G = (V, E)$, a set $D$ of pairs $\\{s, t\\}$ of vertices (demands), and vertex weights $w \\colon V \\to \\mathbb{Z}_{\\ge 0}$."
+    goal: "Find the minimum weight $\\sum_{v \\in V(H)} w(v)$ of a forest $H \\subseteq G$ such that for every pair $\\{s, t\\} \\in D$, the vertices $s$ and $t$ are in the same connected component of $H$, or report that none exists."
+    weights: nonnegative-integers
+default_version: optimisation
+related:
+  - { problem: steiner-forest, relation: variant }
+  - { problem: node-weighted-steiner-tree, relation: special-case }

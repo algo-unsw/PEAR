@@ -1,0 +1,13 @@
+id: cluster-editing--to--correlation-clustering
+from: { problem: cluster-editing, version: decision }
+to: { problem: correlation-clustering, version: decision }
+type: polytime-deterministic
+calls: 1
+time: "O(n^{2})"
+parameter_map: { n: "n", m: "n(n - 1)/2", k: "k" }
+source:
+  folklore: true
+  note: "Label every edge of $G$ with $+$ and every non-adjacent pair with $-$, giving a complete labelled graph. A partition has exactly $k$ disagreements if and only if editing those $k$ pairs turns $G$ into the cluster graph whose cliques are the clusters."
+  reference: { paper: bansal-blum-chawla-2002, version: journal, statement: "Section 1 (the problem on complete graphs with $+$/$-$ labels)" }
+formal: { status: informal }
+status: valid

@@ -40,3 +40,4 @@ shared_bounds:
 related:
   - { problem: cluster-deletion, relation: variant }
   - { problem: cluster-vertex-deletion, relation: variant }
+  - { problem: correlation-clustering, relation: generalisation }
