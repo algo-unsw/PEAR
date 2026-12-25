@@ -23,8 +23,9 @@ from typing import Any, get_args
 from .bounds import display, ostar, parse_bound, parse_expr, render
 from .bounds.expr import Add, Const, Div, Mul, Node, Num, Pow, Sqrt, Var, variables
 from .bounds.display import at_constants
-from .derive import Derivation, claimed_values, node_key, to_json
+from .derive import Derivation, claimed_values, is_preprint, node_key, to_json
 from .prominence import load_signals, scores
+from .public import public
 from .schema import (
     Category,
     Algorithm,
@@ -196,6 +197,9 @@ def paper_reference(paper: Paper) -> dict[str, Any]:
         "versions": versions,
         "links": paper_links(paper),
         "unverified": paper.unverified,
+        # one tag, "not peer reviewed", with the reason on hover (Serge, 26 December 2026)
+        "not_reviewed": ("A preprint: no peer-reviewed version yet." if is_preprint(paper)
+                         else "Not peer reviewed, such as an unrefereed technical report." if paper.unverified else None),
         "year": min(v.year for v in paper.versions.values()),
     }
 
@@ -350,8 +354,8 @@ def property_words(row: dict[str, Any], alg: Algorithm, chain_randomized: bool) 
 
 
 FLAG_TEXT = {
-    "unverified": "from an unrefereed source; in the Overview only when the reader includes it",
-    "preprint": "from a preprint; in the Overview only when the reader includes preprints and unverified results",
+    "unverified": "unverified; in the Overview only when the reader includes it",
+    "preprint": "not peer reviewed (from a preprint); in the Overview only when the reader includes such results",
     "given-tree-decomposition": "a tree decomposition of width $tw$ is given with the input",
     "given-path-decomposition": "a path decomposition of width $pw$ is given with the input",
     "given-clique-width-expression": "a clique-width expression with the stated number of labels is given with the input",
@@ -364,6 +368,36 @@ FLAG_TEXT = {
     "site-written-variant": "uses a reduction variant written by the site",
     "site-written-fix": "relies on a fix of the paper written by the site and approved by a human (see the result's status note)",
 }
+
+
+GALACTIC_TEXT = ("Galactic: no better than brute force on any instance of practical size, "
+                 "or relies on such an algorithm.")
+
+
+def _marked_unverified(data: Dataset, alg: Algorithm) -> bool:
+    """The result itself, or a result it uses, is marked unverified (not only its paper)."""
+    def marked(a: Algorithm) -> bool:
+        return a.unverified and not (a.formal.status == "proved" and a.formal.statement_checked is not None)
+    return marked(alg) or any(marked(u) for u in used_results(data, alg))
+
+
+def review_tags(data: Dataset, alg: Algorithm, flags: list[str]) -> list[dict[str, str]]:
+    """Tags on how far a result is checked (Serge, 26 December 2026): one tag, "not peer
+    reviewed", with the reason on hover, for results that rely on a preprint or on a paper
+    marked unverified; "unverified" only for results marked one by one (or relying on one)."""
+    marked = "unverified" in flags and _marked_unverified(data, alg)
+    tags = []
+    if "preprint" in flags:
+        tags.append({"text": "not peer reviewed",
+                     "title": "Relies on a preprint: a paper with no peer-reviewed version yet."})
+    elif "unverified" in flags and not marked:
+        tags.append({"text": "not peer reviewed",
+                     "title": "Relies on a paper that is not peer reviewed, such as an unrefereed technical report."})
+    if marked:
+        tags.append({"text": "unverified",
+                     "title": "This result, or a result it uses, is marked unverified, for example because its "
+                              "statement is in no peer-reviewed version of its paper; the source note says why."})
+    return tags
 
 
 # --- history ------------------------------------------------------------------------------------
@@ -514,6 +548,35 @@ def merged_lines(cited: list[dict[str, Any]]) -> list[dict[str, Any]]:
         ln["refs"].sort()
         del ln["key"]
     return lines
+
+
+def nongalactic_entries(groups: dict[tuple[str, ...], list[dict[str, Any]]], off: list[dict[str, Any]],
+                        on: list[dict[str, Any]], rows: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
+    """Overview entries for the best non-galactic bounds (Serge, 26 December 2026): for the view
+    with the switch off (`off`) and on (`on`), the entries of the non-galactic Overview that the
+    view does not show already, in the parameter groups where it shows a galactic bound. An
+    entry in both views is one entry; one in a single view shows only there (in_all, only_all
+    as for other entries)."""
+    entries = [e for es in groups.values() for e in es]
+    in_off = [e for e in entries if not e.get("optional") and not e.get("only_all")]
+    in_on = [e for e in entries if e.get("in_all")]
+    out: dict[tuple[str, ...], dict[str, Any]] = {}
+    for view, shown, all_view in ((off, in_off, False), (on, in_on, True)):
+        galactic = {tuple(e["cite"][0]["parameters"]) for e in shown if any(r["properties"]["galactic"] for r in e["cite"])}
+        members = {m for e in shown for m in e["members"]}
+        for g in view:
+            if set(g["members"]) & members or tuple(rows[g["cite"][0]]["parameters"]) not in galactic:
+                continue
+            key = tuple(sorted(g["members"]))
+            e = out.get(key)
+            if e is None:
+                e = out[key] = {"cite": [rows[rid] for rid in g["cite"]], "year": g["year"], "members": g["members"],
+                                "beaten_by": [], "nongalactic": True, "in_all": False, "only_all": True}
+            if all_view:
+                e["in_all"] = True
+            else:
+                e["only_all"] = False
+    return list(out.values())
 
 
 # --- one problem page ---------------------------------------------------------------------------
@@ -806,6 +869,7 @@ def problem_page(data: Dataset, d: Derivation, derived: dict[str, Any], pid: str
         out["proved_for_problem"] = None if alg.problem == pid else data.problems[alg.problem].name
         out["from_problem"] = None if alg.problem == pid else {"id": alg.problem, "name": data.problems[alg.problem].name}
         out["flag_text"] = [FLAG_TEXT.get(f, f) for f in row["flags"]]
+        out["review_tags"] = review_tags(data, alg, row["flags"])
         # a composite parameter is keyed by its TeX ("m - k"; rulebook §7)
         out["param_tex"] = ", ".join(by_symbol[p]["tex"] if p in by_symbol else p for p in row["parameters"])
         out["param_order"] = [order.get(p, 99) for p in row["parameters"]]
@@ -886,6 +950,19 @@ def problem_page(data: Dataset, d: Derivation, derived: dict[str, Any], pid: str
             groups[key] = merged_entries(groups[key])
             for e in groups[key]:
                 e["lines"] = merged_lines(e["cite"])
+        # the best non-galactic bounds below galactic ones (Serge, 26 December 2026), in each
+        # view (switch off and on) that shows a galactic bound, unless that view shows them already
+        nongalactic = nongalactic_entries(
+            groups,
+            derived.get("overview_nongalactic", {}).get(pid, {}).get(node, []),
+            derived.get("overview_nongalactic_all", {}).get(pid, {}).get(node, []),
+            enriched_by_id)
+        for e in nongalactic:
+            e["lines"] = merged_lines(e["cite"])
+            # on the line below the group's last galactic bound
+            entries = groups[tuple(e["cite"][0]["parameters"])]
+            last = max(i for i, x in enumerate(entries) if any(r["properties"]["galactic"] for r in x["cite"]))
+            entries.insert(last + 1 + sum(1 for x in entries[last + 1:] if x.get("nongalactic")), e)
         detail_rows = grouped_rows(sorted(enriched_by_id.values(), key=sort_key))
         tradeoffs = frontier_tables(derived.get("frontier", {}).get(pid, {}).get(node, []), enriched_by_id, by_symbol)
         ordered_groups = sorted(groups.items(), key=lambda kv: [order.get(p, 99) for p in kv[0]])
@@ -1144,7 +1221,11 @@ def build(data: Dataset, d: Derivation, out_dir: Path, signals_path: Path | None
         for group in page["nodes"].get(default_node, {}).get("overview", []):
             for entry in group["entries"]:
                 r = entry["cite"][0]
-                bounds.append({"shown": r["shown"], "shown_all": r.get("shown_all"), "params": group["symbols_tex"], "derived": r["origin"] == "derived",
+                nongal = bool(entry.get("nongalactic"))
+                bounds.append({"shown": r.get("shown_practical", r["shown"]) if nongal else r["shown"],
+                               "shown_all": None if nongal else r.get("shown_all"), "params": group["symbols_tex"],
+                               "derived": r["origin"] == "derived", "galactic": r["properties"]["galactic"],
+                               "nongalactic": nongal, "review_tags": r["review_tags"],
                                "deterministic": r["properties"]["deterministic"], "year": entry["year"],
                                "optional": bool(entry.get("optional")),
                                "id": " ".join(entry["members"]) if entry.get("optional") else r["id"],
@@ -1176,10 +1257,13 @@ def build(data: Dataset, d: Derivation, out_dir: Path, signals_path: Path | None
         "index": index,
         "categories": categories,
         "front_page_top": FRONT_PAGE_TOP,
+        "galactic_text": GALACTIC_TEXT,
         "pages": pages,
         "problem_names": {pid: p.name for pid, p in data.problems.items()},
     }
     out_dir.mkdir(parents=True, exist_ok=True)
+    # the pages leave out who decided what and the working notes; the data keeps them (26 December 2026)
+    site = public(site)
     (out_dir / "site.json").write_text(json.dumps(site, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     write_entries(data, derived, out_dir / "entries")
     return site

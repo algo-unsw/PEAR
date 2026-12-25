@@ -166,10 +166,16 @@ class Derivation:
     contexts: dict[str, Context] = field(default_factory=dict)
     published: dict[str, Context] = field(default_factory=dict)
     claimed: dict[str, Context] = field(default_factory=dict)
+    practical: dict[str, Context] = field(default_factory=dict)  # ω at its practical value
     beaten_by: dict[str, list[str]] = field(default_factory=dict)  # result id -> ids of strictly better bounds
     overview: dict[tuple[str, str], list[dict]] = field(default_factory=dict)  # (problem, node) -> groups
     # the Overview with preprints and unverified results included (claimed constants)
     overview_all: dict[tuple[str, str], list[dict]] = field(default_factory=dict)
+    # the best non-galactic bounds, shown below galactic ones (26 December 2026), without and
+    # with preprints and unverified results; named constants at their practical value; only
+    # where some kept result is galactic
+    overview_nongalactic: dict[tuple[str, str], list[dict]] = field(default_factory=dict)
+    overview_nongalactic_all: dict[tuple[str, str], list[dict]] = field(default_factory=dict)
     # unverified results a reader may add to the Overview (decided 12 November 2026), with the
     # Overview members each one beats in O* form
     optional: dict[tuple[str, str], list[dict]] = field(default_factory=dict)
@@ -219,6 +225,7 @@ class Engine:
             self.out.contexts[pid] = problem_context(data, problem, "between")
             self.out.published[pid] = problem_context(data, problem, "published")
             self.out.claimed[pid] = problem_context(data, problem, "claimed")
+            self.out.practical[pid] = problem_context(data, problem, "practical")
         self._logged: set[str] = set()
         self._narrowed: dict[tuple[int, frozenset[str]], Context] = {}
         self.variant_of: dict[str, Variant] = {}  # effective reduction id -> its variant
@@ -414,7 +421,8 @@ class Engine:
         if got is None:
             problem = self.data.problems[r.problem]
             mode = next((m for m, table in (("between", self.out.contexts), ("published", self.out.published),
-                                              ("claimed", self.out.claimed)) if table.get(r.problem) is ctx), "between")
+                                              ("claimed", self.out.claimed), ("practical", self.out.practical))
+                         if table.get(r.problem) is ctx), "between")
             extra = sorted(c for c in r.conditions if usable_condition(problem, c))
             got = self._narrowed[key] = problem_context(self.data, problem, mode, extra) if extra else ctx
         return got
@@ -1022,6 +1030,8 @@ class Engine:
         self.out.beaten_by = self.beaten_by()
         self.out.overview = self.overview()
         self.out.overview_all = self.overview(include_all=True)
+        self.out.overview_nongalactic = self.overview(nongalactic=True)
+        self.out.overview_nongalactic_all = self.overview(include_all=True, nongalactic=True)
         self.out.optional = self.optional_overview()
         self.out.undecided = self.undecided()
         self.out.open = self.open_comparisons()
@@ -1197,19 +1207,25 @@ class Engine:
         rel = compare_ostar(self.analyse_ostar(s), self.analyse_ostar(r), self.narrow(ctx, r), witnesses=False)
         return rel == Relation.BETTER or (rel in (Relation.EQUAL, Relation.TIE) and stronger(s.props, r.props))
 
-    def overview(self, include_all: bool = False) -> dict[tuple[str, str], list[dict]]:
+    def overview(self, include_all: bool = False, nongalactic: bool = False) -> dict[tuple[str, str], list[dict]]:
         """What the Overview tab (the default view) shows: the best non-quantum bounds
         obtained by any means, compared in O* form. Bounds equal in O* form are grouped;
         the earliest by year are cited, all of them on a tie (decided 7 November 2026).
         The Details tab lists every kept result, with filters. With include_all, results
         from preprints and unverified papers count too, and named constants take their best
-        claimed value instead of the best published one (18 November 2026)."""
+        claimed value instead of the best published one (18 November 2026). With nongalactic,
+        the best bounds of non-galactic results, with named constants at their practical
+        value, for the cells where some kept result is galactic (26 December 2026)."""
         out: dict[tuple[str, str], list[dict]] = {}
         for key, kept in sorted(self.out.results.items()):
-            ctx = (self.out.claimed if include_all else self.out.published)[key[0]]
+            if nongalactic and not any(r.props.galactic for r in kept):
+                continue
+            table = self.out.practical if nongalactic else self.out.claimed if include_all else self.out.published
+            ctx = table[key[0]]
             # the Overview leaves out quantum results and results from unverified papers or
             # preprints; readers can include those (optional_overview, overview_all)
-            cands = [r for r in kept if not r.props.quantum and (include_all or (r.props.verified and r.props.reviewed))]
+            cands = [r for r in kept if not r.props.quantum and (include_all or (r.props.verified and r.props.reviewed))
+                     and not (nongalactic and r.props.galactic)]
             best = [
                 r for r in cands
                 if not any(
@@ -1437,6 +1453,8 @@ def to_json(data: Dataset, d: Derivation) -> dict:
         "problems": nodes,
         "overview": overview,
         "overview_all": overview_all,
+        "overview_nongalactic": _by_problem(d.overview_nongalactic),
+        "overview_nongalactic_all": _by_problem(d.overview_nongalactic_all),
         "overview_optional": {
             pid: {node: e for (p2, node), e in sorted(d.optional.items()) if p2 == pid}
             for pid in sorted({p for p, _ in d.optional})
@@ -1455,6 +1473,13 @@ def to_json(data: Dataset, d: Derivation) -> dict:
         },
         "log": d.log,
     }
+
+
+def _by_problem(table: dict[tuple[str, str], list[dict]]) -> dict[str, dict[str, list[dict]]]:
+    out: dict[str, dict[str, list[dict]]] = {}
+    for (pid, node), groups in sorted(table.items()):
+        out.setdefault(pid, {})[node] = groups
+    return out
 
 
 def claimed_values(ctx: Context | None) -> dict[str, Fraction]:

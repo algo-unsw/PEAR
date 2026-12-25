@@ -272,7 +272,7 @@ The agreed schema is `docs/specs/schema.md`. Decisions:
 Encyclopedia look, for desktop and mobile. See `DESIGN.md` and `../design/`.
 
 - Best bounds first, right under the title; definition after, compact and collapsible.
-- Overview view by default (prose-style results); Details view one click away (filters, tables with "proved for", origin, formal status).
+- Overview view by default (prose-style results); Details view one click away (filters, tables with "proved for" and origin).
 - Version switcher tabs; the bound history is in the Details view; derived bounds expand to their chain.
 - Dropped: Lean-first layout (too technical) and the reduction-map diagram (too busy).
 
@@ -321,6 +321,8 @@ Garey and Johnson's *Computers and Intractability* (1979) is the natural seed fo
 ## Decisions log
 
 Open items and facts still to verify against sources: `docs/TODO.md`.
+
+- 26 December 2026 (Serge, on the review of 24 December 2026): a "galactic" tag in the Overview and on the front page, with the best non-galactic bound on the line below ("yes"); one tag, "not peer reviewed", with the reason on hover, and "unverified" only for results marked one by one ("yes"); no "derived" tag in the Overview ("does not seem useful"); in the Details reductions table one line per parameter in the map, a wider Reduction column and no formal status column for now (the data keeps it); decisions of Serge, sentences on unmapped parameters and other working notes off the public pages (the data keeps them); inline Markdown in notes rendered.
 
 - 24 December 2026 (Serge, PR 62): approved the best-bound changes from Angelsmark–Thapper (Odd Cycle Transversal by $n$, $1.2025^{2n}$) and Scott–Sorkin (Max 2-CSP by $m$, exponential space $r^{(13/75+o(1))m}$).
 - 24 December 2026 (Serge, PR 62): "approve all new bound in this PR": approved every best-bound change of the deeper search (Hybridization Number, Equal Subset Sum, Closest String, SAT, Min-Ones 3-SAT, Geodetic Set by $vc$, polynomial systems over GF(2), Maximum Agreement Forest, Metric Dimension by $kd$, Bin Packing by $n$ and $k$, Odd Cycle Transversal, Max Cut, Edge Bipartization and Chromatic Number by treewidth, Edge-Disjoint Paths by $k$, Kemeny by $n$).

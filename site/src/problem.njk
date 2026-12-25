@@ -26,10 +26,24 @@ eleventyComputed:
 {%- else -%}{{ shownBound(r.shown, r.hover) }}{%- endif -%}
 {%- if r.conditions and r.conditions.length %}<span class="cellnote" title="The result holds only for these instances.">{% for c in r.conditions %}{{ ("when $" + c + "$") | mathtext | safe }}{% if not loop.last %}, {% endif %}{% endfor %}</span>{% endif -%}
 {%- endmacro -%}
+{#- review status: one tag, "not peer reviewed", with the reason on hover; "unverified" only for results marked one by one (Serge, 26 December 2026) #}
+{%- macro reviewTags(r) -%}
+{%- for t in r.review_tags %} <span class="tag warn" title="{{ t.title }}">{{ t.text }}</span>{% endfor -%}
+{%- endmacro -%}
+{#- Overview tags; "derived" is left out here, since "Where this bound comes from" shows it (Serge, 26 December 2026) #}
 {%- macro tags(r) -%}
-{%- if r.origin == "derived" %} <span class="tag" title="Obtained by combining an algorithm with reductions or other derivation steps; expand “Where this bound comes from”.">derived</span>{% endif -%}
-{%- for f in r.flags %}{% if f == "given-tree-decomposition" %} <span class="tag" title="A tree decomposition of width tw is given with the input.">tree decomposition given</span>{% elif f == "unverified" %} <span class="tag warn" title="From an unrefereed source; in the Overview while preprints and unverified results are included (the default), or when this result is included in Details (Origin column).">unverified</span>{% elif f == "preprint" %}{% if "unverified" not in r.flags %} <span class="tag warn" title="From a preprint (no peer-reviewed version yet); in the Overview while preprints and unverified results are included (the default).">preprint</span>{% endif %}{% elif f == "long-chain" %} <span class="tag warn" title="The derivation chain is long; check each step.">long chain</span>{% else %} <span class="tag warn" title="{{ f }}">{{ f }}</span>{% endif %}{% endfor -%}
+{%- if r.properties.galactic %} <span class="tag warn" title="{{ pear.galactic_text }}">galactic</span>{% endif -%}
+{{ reviewTags(r) }}
+{%- for f in r.flags %}{% if f == "given-tree-decomposition" %} <span class="tag" title="A tree decomposition of width tw is given with the input.">tree decomposition given</span>{% elif f == "unverified" or f == "preprint" %}{% elif f == "long-chain" %} <span class="tag warn" title="The derivation chain is long; check each step.">long chain</span>{% else %} <span class="tag warn" title="{{ f }}">{{ f }}</span>{% endif %}{% endfor -%}
 {%- if not r.properties.constructive %} <span class="tag" title="The paper proves that an algorithm exists but gives no way to write it down.">non-constructive</span>{% endif -%}
+{%- endmacro -%}
+{#- the best non-galactic bound below galactic ones (Serge, 26 December 2026): named constants such as ω at their practical value #}
+{%- macro practicalBound(r) -%}
+{%- if r.shown_practical %}{{ shownBound(r.shown_practical, r.hover_practical) }}{% else %}{{ shownBound(r.shown, r.hover) }}{% endif -%}
+{%- if r.conditions and r.conditions.length %}<span class="cellnote" title="The result holds only for these instances.">{% for c in r.conditions %}{{ ("when $" + c + "$") | mathtext | safe }}{% if not loop.last %}, {% endif %}{% endfor %}</span>{% endif -%}
+{%- endmacro -%}
+{%- macro entryBound(e, r) -%}
+{%- if e.nongalactic %}<span class="lead-in" title="The best bound of an algorithm that is not galactic, with ω at the value such algorithms reach.">Best non-galactic:</span> {{ practicalBound(r) }}{% else %}{{ bound(r) }}{% endif -%}
 {%- endmacro -%}
 {%- macro tradeoffTable(tb) -%}
 {#- time–space frontier (decided 23 November 2026): slowest first; space up to polynomial factors #}
@@ -38,7 +52,7 @@ eleventyComputed:
 <thead><tr><th>Time</th><th>Space</th><th>Source</th></tr></thead>
 <tbody>
 {%- for pt in tb.points %}
-<tr><td class="nowrap">{{ bound(pt.row) }}</td><td class="nowrap">{% if pt.space == "poly" %}polynomial{% elif pt.space == "time" %}exp{% else %}{{ pt.space_tex | tex | safe }}{% endif %}</td><td>{{ pt.refs | refs | safe }}{% if pt.derived %} <span class="tag" title="Obtained by combining an algorithm with reductions or other derivation steps.">derived</span>{% endif %}</td></tr>
+<tr><td class="nowrap">{{ bound(pt.row) }}</td><td class="nowrap">{% if pt.space == "poly" %}polynomial{% elif pt.space == "time" %}exp{% else %}{{ pt.space_tex | tex | safe }}{% endif %}</td><td>{{ pt.refs | refs | safe }}</td></tr>
 {%- endfor %}
 </tbody>
 </table>
@@ -115,7 +129,7 @@ eleventyComputed:
 
 <div class="overview-only">
 {%- if node.has_optional %}
-<label class="include-all"><input type="checkbox" data-include-all> Include preprints and unverified results</label>
+<label class="include-all"><input type="checkbox" data-include-all> Include results not peer reviewed and unverified results</label>
 {%- endif %}
 {%- for g in node.overview %}
 <div class="ov-group"{% if g.only_optional %} data-only-optional hidden{% endif %}>
@@ -123,10 +137,10 @@ eleventyComputed:
 {%- for e in g.entries %}
 <div class="ov-entry" data-all="{{ '1' if e.in_all else '0' }}"{% if e.optional %} data-optional="{{ e.members | join(' ') }}" hidden{% endif %}{% if e.only_all %} data-only-all hidden{% endif %}{% if e.beaten_by.length %} data-beaten-by="{{ e.beaten_by | join(' ') }}"{% endif %}>
 {%- if e.lines.length == 1 %}{% set l = e.lines[0] %}{% set r = l.row %}
-<p class="bound">{{ bound(r) }}, {{ r.props.sentence }}{% if r.from_problem %}, from the algorithm for <a href="{{ ('/problems/' + r.from_problem.id + '/') | url }}">{{ r.from_problem.name }}</a>{% endif %} {{ l.refs | refs | safe }}.{{ tags(r) }}{% if r.origin == "direct" %} Proved for the {{ r.proved_for }} version.{% endif %}</p>
+<p class="bound">{{ entryBound(e, r) }}, {{ r.props.sentence }}{% if r.from_problem %}, from the algorithm for <a href="{{ ('/problems/' + r.from_problem.id + '/') | url }}">{{ r.from_problem.name }}</a>{% endif %} {{ l.refs | refs | safe }}.{{ tags(r) }}{% if r.origin == "direct" %} Proved for the {{ r.proved_for }} version.{% endif %}</p>
 {%- else %}
 {#- one bound, several results with different properties: the bound is stated once (20 November 2026) #}
-<p class="bound">{{ bound(e.lines[0].row) }}:{% for l in e.lines %}{% set r = l.row %} {{ r.props.sentence }}{% if r.from_problem %}, from the algorithm for <a href="{{ ('/problems/' + r.from_problem.id + '/') | url }}">{{ r.from_problem.name }}</a>{% endif %} {{ l.refs | refs | safe }}{{ tags(r) }}{% if r.origin == "direct" %}, proved for the {{ r.proved_for }} version{% endif %}{{ ";" if not loop.last else "." }}{% endfor %}</p>
+<p class="bound">{{ entryBound(e, e.lines[0].row) }}:{% for l in e.lines %}{% set r = l.row %} {{ r.props.sentence }}{% if r.from_problem %}, from the algorithm for <a href="{{ ('/problems/' + r.from_problem.id + '/') | url }}">{{ r.from_problem.name }}</a>{% endif %} {{ l.refs | refs | safe }}{{ tags(r) }}{% if r.origin == "direct" %}, proved for the {{ r.proved_for }} version{% endif %}{{ ";" if not loop.last else "." }}{% endfor %}</p>
 {%- endif %}
 {%- for l in e.lines %}{% for c in l.rows %}{% if c.chain_items.length %}{{ chain(c, "chain-" + v.id + "-" + c.id) }}{% endif %}{% endfor %}{% endfor %}
 </div>
@@ -175,7 +189,7 @@ eleventyComputed:
 <td>{{ r.props.short }}</td>
 <td>{{ r.proved_for }}{% if r.proved_for_problem %} ({{ r.proved_for_problem }}){% endif %}</td>
 <td>{{ r.refs | refs | safe }}{% if r.statements.length %}, {{ r.statements | join("; ") | mathtext | safe }}{% endif %}{% for u in r.uses %}<span class="cellnote">uses the {% if not u.same %}<a href="{{ ('/problems/' + u.problem_id + '/') | url }}">{{ u.problem }}</a> {% endif %}result {{ u.refs | refs | safe }}{% if u.statements.length %}, {{ u.statements | join("; ") | mathtext | safe }}{% endif %}</span>{% endfor %}{% if r.source_note %}<br><button type="button" class="disclose small" aria-expanded="false" aria-controls="note-{{ rid }}">{{ tri | safe }}Note</button>{% endif %}</td>
-<td>{% if r.origin == "derived" %}<span class="tag" title="Obtained by combining an algorithm with reductions or other derivation steps.">derived</span>, {{ r.steps }} step{% if r.steps != 1 %}s{% endif %}{% else %}direct{% endif %}{% for f in r.flags %}{% if f == "given-tree-decomposition" %}<span class="cellnote">tree decomposition given</span>{% elif f == "unverified" %} <span class="tag warn" title="From an unrefereed source; in the Overview while preprints and unverified results are included (the default), or when you include it here.">unverified</span><label class="cellnote include"><input type="checkbox" data-include-unverified="{{ r.id }}"> include in Overview</label>{% elif f == "preprint" %}{% else %}<span class="cellnote">{{ f }}</span>{% endif %}{% endfor %}
+<td>{% if r.origin == "derived" %}<span class="tag" title="Obtained by combining an algorithm with reductions or other derivation steps.">derived</span>, {{ r.steps }} step{% if r.steps != 1 %}s{% endif %}{% else %}direct{% endif %}{{ reviewTags(r) }}{% for f in r.flags %}{% if f == "given-tree-decomposition" %}<span class="cellnote">tree decomposition given</span>{% elif f == "unverified" %}<label class="cellnote include"><input type="checkbox" data-include-unverified="{{ r.id }}"> include in Overview</label>{% elif f == "preprint" %}{% else %}<span class="cellnote">{{ f }}</span>{% endif %}{% endfor %}
 {%- if r.chain_items.length %}<br><button type="button" class="disclose small" aria-expanded="false" aria-controls="chainrow-{{ rid }}">{{ tri | safe }}Chain</button>{% endif %}
 {%- if r.certificates.length %}<br><button type="button" class="disclose small" aria-expanded="false" aria-controls="certrow-{{ rid }}">{{ tri | safe }}Why beaten</button>{% endif %}</td>
 </tr>
@@ -220,7 +234,7 @@ eleventyComputed:
 <h3>History</h3>
 {%- for view, hs in [["default", node.history], ["all", node.history_all]] %}
 <div data-history="{{ view }}"{% if view == "all" %} hidden{% endif %}>
-{%- if view == "all" %}<p class="small muted">{{ "With preprints and unverified results, and $\\omega$ at its best claimed value." | mathtext | safe }}</p>{% endif %}
+{%- if view == "all" %}<p class="small muted">{{ "With results not peer reviewed and unverified results, and $\\omega$ at its best claimed value." | mathtext | safe }}</p>{% endif %}
 {%- for param, h in hs %}
 <div class="history" role="region" id="hist-{{ view }}-{{ v.id }}-{{ param }}" aria-label="History of the best bound in {{ param }}">
 <p><b>Best base {{ "c" | tex | safe }} in {{ ("O^*(c^{" + h.param_tex + "})") | tex | safe }} over time</b></p>
@@ -271,14 +285,14 @@ eleventyComputed:
 {%- if p.reductions.from.length or p.reductions.to.length %}
 <div class="tablewrap details-only">
 <table class="reductions">
-<thead><tr><th>Reduction</th><th>Type</th><th>Parameter map</th><th>Variants</th><th>Formal status</th></tr></thead>
+{#- no formal status column for now; the data keeps it (Serge, 26 December 2026) #}
+<thead><tr><th>Reduction</th><th>Type</th><th>Parameter map</th><th>Variants</th></tr></thead>
 <tbody>
 {%- for r in p.reductions.from.concat(p.reductions.to) %}
 <tr><td><a href="{{ ('/problems/' + r.from.id + '/') | url }}">{{ r.from.name }}</a> ({{ r.from.version }}) → <a href="{{ ('/problems/' + r.to.id + '/') | url }}">{{ r.to.name }}</a> ({{ r.to.version }}){% if r.folklore %}, folklore{% endif %} {{ r.refs | refs | safe }}{% if r.note %}<span class="cellnote">{{ r.note | mathtext | safe }}</span>{% endif %}</td>
 <td>{{ r.type }}, {{ r.calls }} call{% if r.calls != 1 %}s{% endif %}, time {{ r.time | tex | safe }}</td>
-<td class="nowrap">{{ r.map_tex | tex | safe }}</td>
-<td>{% if r.variants.length %}{% for n in r.variants %}{{ n | mathtext | safe }}{% if not loop.last %}<br>{% endif %}{% endfor %}{% else %}none{% endif %}</td>
-<td>{{ r.formal }}</td></tr>
+<td class="nowrap">{% for m in r.map %}{{ (m.from + " \\mapsto " + m.to) | tex | safe }}{% if not loop.last %}<br>{% endif %}{% endfor %}</td>
+<td>{% if r.variants.length %}{% for n in r.variants %}{{ n | mathtext | safe }}{% if not loop.last %}<br>{% endif %}{% endfor %}{% else %}none{% endif %}</td></tr>
 {%- endfor %}
 </tbody>
 </table>
@@ -324,7 +338,7 @@ eleventyComputed:
 <div class="body">
 <ol class="refs">
 {%- for r in p.references %}
-<li id="ref-{{ r.n }}">{{ r.authors }}. {{ r.title | mathtext | safe }}. {{ r.primary | mathtext | safe }}.{% if r.cited.length %} Cited: {{ r.cited | join("; ") | mathtext | safe }}.{% endif %}{% if r.others.length %} <span class="small">Also: {{ r.others | join("; ") | mathtext | safe }}.</span>{% endif %}{% for l in r.links %} <a href="{{ l.url }}">{{ "Open access" if l.label == "open access" else l.label }}</a>{% endfor %}{% if r.unverified %} <span class="tag warn" title="Not peer reviewed; its results appear in the Overview while preprints and unverified results are included (the default).">unverified</span>{% endif %}</li>
+<li id="ref-{{ r.n }}">{{ r.authors }}. {{ r.title | mathtext | safe }}. {{ r.primary | mathtext | safe }}.{% if r.cited.length %} Cited: {{ r.cited | join("; ") | mathtext | safe }}.{% endif %}{% if r.others.length %} <span class="small">Also: {{ r.others | join("; ") | mathtext | safe }}.</span>{% endif %}{% for l in r.links %} <a href="{{ l.url }}">{{ "Open access" if l.label == "open access" else l.label }}</a>{% endfor %}{% if r.not_reviewed %} <span class="tag warn" title="{{ r.not_reviewed }}">not peer reviewed</span>{% endif %}</li>
 {%- endfor %}
 </ol>
 </div>

@@ -11,12 +11,21 @@ function tex(source, display = false) {
   return katex.renderToString(String(source), { throwOnError: true, output: "html", strict: "error", displayMode: !!display });
 }
 
+// Inline Markdown in notes (Serge, 26 December 2026): **bold**, `code` and [text](https://…),
+// applied to prose that is already escaped.
+function inlineMarkdown(html) {
+  return html
+    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+    .replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2">$1</a>');
+}
+
 // Text with inline $...$ maths: escape the prose, typeset the maths.
 function mathText(source) {
   if (source === null || source === undefined) return "";
   const parts = String(source).split(/(\$[^$]+\$)/g);
   return parts
-    .map((p) => (p.length > 1 && p.startsWith("$") && p.endsWith("$") ? tex(p.slice(1, -1)) : escapeHtml(p)))
+    .map((p) => (p.length > 1 && p.startsWith("$") && p.endsWith("$") ? tex(p.slice(1, -1)) : inlineMarkdown(escapeHtml(p))))
     .join("");
 }
 
