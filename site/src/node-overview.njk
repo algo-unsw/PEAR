@@ -1,0 +1,10 @@
+---
+pagination:
+  data: nodePages
+  size: 1
+  alias: e
+permalink: "/problems/{{ e.p.id }}/{{ e.nid }}.html"
+eleventyExcludeFromCollections: true
+---
+{%- set p = e.p %}{% set node = p.nodes[e.key] %}{% set nid = e.nid %}{% set nv = p.node_version[e.key] %}{% set part = "overview" %}
+{%- include "node-results.njk" %}

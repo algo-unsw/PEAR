@@ -41,10 +41,16 @@
   });
 
   // Version tabs and views; the hash keeps the state (#weighted, #details, #weighted/details).
+  // One panel per result set (node): versions that share their bounds share it. The default
+  // version's Overview is in the page; other result sets and every Details part are fetched
+  // when the reader opens them (Serge, 26 December 2026).
   const page = document.querySelector("main[data-default-version]");
   if (page) {
     const tabs = $$("[role=tab][data-version]");
-    const versions = $$(".version-panel").map((p) => p.dataset.version);
+    const panels = $$(".version-panel");
+    const versions = panels.map((p) => p.dataset.version);
+    const nodeOf = {};
+    panels.forEach((p) => { nodeOf[p.dataset.version] = p.dataset.node; });
     // Bounded-degree versions (<base>-max-degree-<d>) are picked with the "Maximum degree"
     // menu next to the tab of their general version (21 November 2026).
     const degree = document.querySelector("select[data-degree]");
@@ -54,6 +60,22 @@
     };
     const join = (base, d) => (d ? base + "-max-degree-" + d : base);
     const state = { version: page.dataset.defaultVersion, view: "overview" };
+    // fetch a fragment into its placeholder once; scripts never run from it
+    const loads = new Map();
+    function load(el) {
+      const src = el && el.dataset.src;
+      if (!src) return Promise.resolve();
+      if (!loads.has(el)) {
+        loads.set(el, fetch(src)
+          .then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); })
+          .then((html) => { el.innerHTML = html; delete el.dataset.src; applyUnverified(); })
+          .catch(() => {
+            loads.delete(el);
+            el.innerHTML = '<p class="muted loading">Could not load this part. Check your connection and choose the version again.</p>';
+          }));
+      }
+      return loads.get(el);
+    }
     function apply() {
       const [base, d] = split(state.version);
       tabs.forEach((t) => {
@@ -65,7 +87,15 @@
         degree.value = d;
         $$("option", degree).forEach((o) => { o.disabled = o.value !== "" && !versions.includes(join(base, o.value)); });
       }
-      $$(".version-panel").forEach((p) => { p.hidden = p.dataset.version !== state.version; });
+      panels.forEach((p) => { p.hidden = p.dataset.version !== state.version; });
+      const node = nodeOf[state.version];
+      $$(".node-panel").forEach((p) => {
+        p.hidden = p.dataset.node !== node;
+        if (!p.hidden) {
+          load(p.querySelector(".node-overview"));
+          if (state.view === "details") load(p.querySelector(".details-only"));
+        }
+      });
       document.body.dataset.view = state.view;
       $$("[data-view-button]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.viewButton === state.view)));
     }
@@ -104,9 +134,16 @@
       });
     }
     readHash();
-    apply();
+    // a citation link opens References when it is collapsed (phones)
+    document.addEventListener("click", (ev) => {
+      const a = ev.target.closest('a[href^="#ref-"]');
+      const li = a && document.getElementById(a.getAttribute("href").slice(1));
+      const section = li && li.closest("section.collapsible");
+      const toggle = section && section.querySelector(".phone-toggle");
+      if (toggle && toggle.getAttribute("aria-expanded") !== "true") toggle.setAttribute("aria-expanded", "true");
+    });
 
-    // Details filters ("Show only"), per version panel.
+    // Details filters ("Show only"), per result set.
     function filter(panel) {
       const on = {};
       $$("[data-filter]", panel).forEach((c) => { on[c.dataset.filter] = c.checked; });
@@ -140,9 +177,11 @@
       const empty = panel.querySelector("[data-filter-empty]");
       if (empty) empty.hidden = shown > 0;
     }
-    $$(".version-panel").forEach((panel) => {
-      $$("[data-filter]", panel).forEach((c) => c.addEventListener("change", () => filter(panel)));
+    document.addEventListener("change", (ev) => {
+      if (ev.target.matches("[data-filter]")) filter(ev.target.closest(".node-panel"));
     });
+    // after applyUnverified exists
+    setTimeout(apply, 0);
   }
 
   // Results from preprints and unverified papers are included in the Overview and on the front
@@ -177,16 +216,19 @@
     $$("[data-claimed]").forEach((el) => { el.hidden = (el.dataset.claimed === "1") !== all; });
     $$(".ov-group").forEach((g) => { g.hidden = !$$(".ov-entry", g).some((el) => !el.hidden); });
   }
-  $$("[data-include-all]").forEach((c) => c.addEventListener("change", () => {
-    all = c.checked;
-    try { localStorage.setItem(ALL, all ? "1" : "0"); } catch (e) { /* private mode */ }
-    applyUnverified();
-  }));
-  $$("[data-include-unverified]").forEach((c) => c.addEventListener("change", () => {
-    if (c.checked) included.add(c.dataset.includeUnverified); else included.delete(c.dataset.includeUnverified);
-    try { localStorage.setItem(KEY, JSON.stringify(Array.from(included))); } catch (e) { /* private mode */ }
-    applyUnverified();
-  }));
+  // delegated, so the parts fetched later work too
+  document.addEventListener("change", (ev) => {
+    const c = ev.target;
+    if (c.matches("[data-include-all]")) {
+      all = c.checked;
+      try { localStorage.setItem(ALL, all ? "1" : "0"); } catch (e) { /* private mode */ }
+      applyUnverified();
+    } else if (c.matches("[data-include-unverified]")) {
+      if (c.checked) included.add(c.dataset.includeUnverified); else included.delete(c.dataset.includeUnverified);
+      try { localStorage.setItem(KEY, JSON.stringify(Array.from(included))); } catch (e) { /* private mode */ }
+      applyUnverified();
+    }
+  });
   applyUnverified();
 
   // Suggestion box: name the issue after the problem when one is given.

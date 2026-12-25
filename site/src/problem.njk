@@ -12,75 +12,6 @@ eleventyComputed:
 {%- set tri -%}<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5 L10 6 L3 10.5 Z"></path></svg>{%- endset -%}
 {%- set tri14 -%}<svg width="14" height="14" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5 L10 6 L3 10.5 Z"></path></svg>{%- endset -%}
 {%- set pageUrl = ("/problems/" + p.id + "/") | url -%}
-{%- macro shownBound(shown, hover) -%}
-{%- if hover -%}<span class="hover" tabindex="0">{{ shown | tex | safe }}<span class="tip" role="tooltip">{{ hover | tex | safe }}</span></span>{%- else -%}{{ shown | tex | safe }}{%- endif -%}
-{%- endmacro -%}
-{#- a bound and, if it has ω, the same bound with ω at its best claimed value (8 December 2026) #}
-{%- macro texAll(shown, shownAll) -%}
-{%- if shownAll -%}<span data-claimed="0">{{ shown | tex | safe }}</span><span data-claimed="1" hidden>{{ shownAll | tex | safe }}</span>
-{%- else -%}{{ shown | tex | safe }}{%- endif -%}
-{%- endmacro -%}
-{%- macro bound(r) -%}
-{#- with preprints and unverified results included, named constants such as ω take their best claimed value (8 December 2026) #}
-{%- if r.shown_all -%}<span data-claimed="0">{{ shownBound(r.shown, r.hover) }}</span><span data-claimed="1" hidden>{{ shownBound(r.shown_all, r.hover_all) }}</span>
-{%- else -%}{{ shownBound(r.shown, r.hover) }}{%- endif -%}
-{%- if r.conditions and r.conditions.length %}<span class="cellnote" title="The result holds only for these instances.">{% for c in r.conditions %}{{ ("when $" + c + "$") | mathtext | safe }}{% if not loop.last %}, {% endif %}{% endfor %}</span>{% endif -%}
-{%- endmacro -%}
-{#- review status: one tag, "not peer reviewed", with the reason on hover; "unverified" only for results marked one by one (Serge, 26 December 2026) #}
-{%- macro reviewTags(r) -%}
-{%- for t in r.review_tags %} <span class="tag warn" title="{{ t.title }}">{{ t.text }}</span>{% endfor -%}
-{%- endmacro -%}
-{#- Overview tags; "derived" is left out here, since "Where this bound comes from" shows it (Serge, 26 December 2026) #}
-{%- macro tags(r) -%}
-{%- if r.properties.galactic %} <span class="tag warn" title="{{ pear.galactic_text }}">galactic</span>{% endif -%}
-{{ reviewTags(r) }}
-{%- for f in r.flags %}{% if f == "given-tree-decomposition" %} <span class="tag" title="A tree decomposition of width tw is given with the input.">tree decomposition given</span>{% elif f == "unverified" or f == "preprint" %}{% elif f == "long-chain" %} <span class="tag warn" title="The derivation chain is long; check each step.">long chain</span>{% else %} <span class="tag warn" title="{{ f }}">{{ f }}</span>{% endif %}{% endfor -%}
-{%- if not r.properties.constructive %} <span class="tag" title="The paper proves that an algorithm exists but gives no way to write it down.">non-constructive</span>{% endif -%}
-{%- endmacro -%}
-{#- the best non-galactic bound below galactic ones (Serge, 26 December 2026): named constants such as ω at their practical value #}
-{%- macro practicalBound(r) -%}
-{%- if r.shown_practical %}{{ shownBound(r.shown_practical, r.hover_practical) }}{% else %}{{ shownBound(r.shown, r.hover) }}{% endif -%}
-{%- if r.conditions and r.conditions.length %}<span class="cellnote" title="The result holds only for these instances.">{% for c in r.conditions %}{{ ("when $" + c + "$") | mathtext | safe }}{% if not loop.last %}, {% endif %}{% endfor %}</span>{% endif -%}
-{%- endmacro -%}
-{%- macro entryBound(e, r) -%}
-{%- if e.nongalactic %}<span class="lead-in" title="The best bound of an algorithm that is not galactic, with ω at the value such algorithms reach.">Best non-galactic:</span> {{ practicalBound(r) }}{% else %}{{ bound(r) }}{% endif -%}
-{%- endmacro -%}
-{%- macro tradeoffTable(tb) -%}
-{#- time–space frontier (decided 23 November 2026): slowest first; space up to polynomial factors #}
-<div class="tablewrap">
-<table class="results tradeoffs">
-<thead><tr><th>Time</th><th>Space</th><th>Source</th></tr></thead>
-<tbody>
-{%- for pt in tb.points %}
-<tr><td class="nowrap">{{ bound(pt.row) }}</td><td class="nowrap">{% if pt.space == "poly" %}polynomial{% elif pt.space == "time" %}exp{% else %}{{ pt.space_tex | tex | safe }}{% endif %}</td><td>{{ pt.refs | refs | safe }}</td></tr>
-{%- endfor %}
-</tbody>
-</table>
-</div>
-{%- endmacro -%}
-{%- macro chain(r, cid) -%}
-<button type="button" class="disclose chain" aria-expanded="false" aria-controls="{{ cid }}">{{ tri | safe }}Where this bound comes from</button>
-{{ chainList(r, cid, true) }}
-{%- endmacro -%}
-{%- macro chainList(r, cid, hide) -%}
-<ol class="chain"{% if cid %} id="{{ cid }}"{% endif %}{% if hide %} hidden{% endif %}>
-{%- for i in r.chain_items %}
-{%- if i.kind == "start" %}
-<li><a href="{{ ('/problems/' + i.problem_id + '/') | url }}">{{ i.problem }}</a> in {{ texAll(i.shown, i.shown_all) }} {{ i.refs | refs | safe }}{% if i.statements.length %} ({{ i.statements | join("; ") | mathtext | safe }}){% endif %}, proved for the {{ i.proved_for }} version</li>
-{%- elif i.kind == "reduction" %}
-<li>Reduction from <a href="{{ ('/problems/' + i.from_id + '/') | url }}">{{ i.from }}</a> to <a href="{{ ('/problems/' + i.to_id + '/') | url }}">{{ i.to }}</a>, {{ i.type }}, {{ i.calls }}: {{ i.map | tex | safe }}{% if i.folklore %} (folklore){% endif %}{% if i.refs.length %} {{ i.refs | refs | safe }}{% endif %}{% if i.note %}<span class="cellnote">{{ i.note | mathtext | safe }}</span>{% endif %}</li>
-{%- elif i.kind == "technique" %}
-<li>{{ i.name }} {{ i.refs | refs | safe }} ({{ i.statement | mathtext | safe }}): {{ i.text | mathtext | safe }}{% if i.because %}<span class="cellnote">{{ i.because | mathtext | safe }}</span>{% endif %}</li>
-{%- elif i.kind == "special-case" %}
-<li>The bound for the {{ i.general }} version also holds for the {{ i.special }} version, a special case{% if i.map %}, in which {{ i.map | tex | safe }}{% endif %}</li>
-{%- elif i.kind == "projection" %}
-<li>{% if i.text %}{{ i.text }}{% else %}Expressed in {{ i.onto | tex | safe }} alone{% if i.constraints | length %}, using {% for c in i.constraints %}{{ c | tex | safe }}{% if not loop.last %} and {% endif %}{% endfor %}{% endif %}.{% endif %}</li>
-{%- elif i.kind == "end" %}
-<li>{{ i.problem }} in {{ texAll(i.shown, i.shown_all) }}</li>
-{%- endif %}
-{%- endfor %}
-</ol>
-{%- endmacro -%}
 <main class="page" data-problem="{{ p.id }}" data-default-version="{{ p.default_version }}">
 <div class="titlerow">
 <div>
@@ -117,148 +48,18 @@ eleventyComputed:
 
 <div class="columns">
 <article>
+{#- one panel per result set; the default one is in the page, the others and every Details
+    part are fetched when the reader opens them (Serge, 26 December 2026) -#}
+{%- for key in p.node_order %}{% set node = p.nodes[key] %}{% set nid = "n" + loop.index0 %}{% set nv = p.node_version[key] %}{% set here = (key == p.default_node) %}
+<div class="node-panel" data-node="{{ nid }}"{% if not here %} hidden{% endif %}>
+<div class="node-overview"{% if not here %} data-src="{{ (pageUrl + nid + '.html') }}"{% endif %}>
+{%- if here %}{% set part = "overview" %}{% include "node-results.njk" %}{% else %}<p class="muted loading">Loading…</p>{% endif %}
+</div>
+<div class="details-only" data-src="{{ (pageUrl + nid + '-details.html') }}"><p class="muted loading">Loading…</p></div>
+</div>
+{%- endfor %}
 {%- for v in p.versions %}
-{%- set node = p.nodes[v.node] %}
-<div class="version-panel" role="tabpanel" id="panel-{{ v.id }}" aria-labelledby="tab-{{ v.base }}" data-version="{{ v.id }}"{% if not v.default %} hidden{% endif %}>
-{% if node.note %}<p class="note">{{ node.note | mathtext | safe }}</p>{% endif %}
-
-<h2 class="first">Fastest known algorithms</h2>
-{%- if not node.rows.length %}
-<p>No results recorded for this version yet. <a href="{{ repo }}/issues/new?template=suggest-result.yml&amp;title={{ ('Result for ' + p.name + ' (' + v.label + ')') | urlencode }}">Suggest one</a>.</p>
-{%- endif %}
-
-<div class="overview-only">
-{%- if node.has_optional %}
-<label class="include-all"><input type="checkbox" data-include-all> Include results not peer reviewed and unverified results</label>
-{%- endif %}
-{%- for g in node.overview %}
-{%- if not g.main and (loop.first or node.overview[loop.index0 - 1].main) %}{% set fid = "more-params-" + v.id %}
-<button type="button" class="disclose more-params" aria-expanded="false" aria-controls="{{ fid }}">{{ tri | safe }}More parameters: {{ node.folded_label | mathtext | safe }}</button>
-<div id="{{ fid }}" class="folded-groups" hidden>
-{%- endif %}
-<div class="ov-group"{% if g.only_optional %} data-only-optional hidden{% endif %}>
-<h3>{{ g.heading | mathtext | safe }}</h3>
-{%- for e in g.entries %}
-<div class="ov-entry" data-all="{{ '1' if e.in_all else '0' }}"{% if e.optional %} data-optional="{{ e.members | join(' ') }}" hidden{% endif %}{% if e.only_all %} data-only-all hidden{% endif %}{% if e.beaten_by.length %} data-beaten-by="{{ e.beaten_by | join(' ') }}"{% endif %}>
-{%- if e.lines.length == 1 %}{% set l = e.lines[0] %}{% set r = l.row %}
-<p class="bound">{{ entryBound(e, r) }}, {{ r.props.sentence }}{% if r.from_problem %}, from the algorithm for <a href="{{ ('/problems/' + r.from_problem.id + '/') | url }}">{{ r.from_problem.name }}</a>{% endif %}{% if l.refs.length %} {{ l.refs | refs | safe }}{% endif %}.{{ tags(r) }}{% if r.origin == "direct" %} Proved for the {{ r.proved_for }} version.{% endif %}</p>
-{%- else %}
-{#- one bound, several results with different properties: the bound is stated once (20 November 2026) #}
-<p class="bound">{{ entryBound(e, e.lines[0].row) }}:{% for l in e.lines %}{% set r = l.row %} {{ r.props.sentence }}{% if r.from_problem %}, from the algorithm for <a href="{{ ('/problems/' + r.from_problem.id + '/') | url }}">{{ r.from_problem.name }}</a>{% endif %}{% if l.refs.length %} {{ l.refs | refs | safe }}{% endif %}{{ tags(r) }}{% if r.origin == "direct" %}, proved for the {{ r.proved_for }} version{% endif %}{{ ";" if not loop.last else "." }}{% endfor %}</p>
-{%- endif %}
-{%- for l in e.lines %}{% for c in l.rows %}{% if c.chain_items.length %}{{ chain(c, "chain-" + v.id + "-" + c.id) }}{% endif %}{% endfor %}{% endfor %}
-</div>
-{%- endfor %}
-{%- if g.tradeoffs %}{% set tid = "tradeoffs-" + v.id + "-" + (g.parameters | join("-")) %}
-<button type="button" class="disclose small" aria-expanded="false" aria-controls="{{ tid }}">{{ tri | safe }}Time–space trade-offs ({{ g.tradeoffs.points.length }})</button>
-<div id="{{ tid }}" hidden>
-{{ tradeoffTable(g.tradeoffs) }}
-<p class="small muted">Algorithms that no other one beats in both time and space, up to polynomial factors. “exp”: exponential space with no stated bound, compared as equal to the running time.</p>
-</div>
-{%- endif %}
-</div>
-{%- if not g.main and loop.last %}
-</div>
-{%- endif %}
-{%- endfor %}
-{%- if node.witnesses.length %}{% set wid = "witnesses-" + v.id %}
-<button type="button" class="disclose small" aria-expanded="false" aria-controls="{{ wid }}">{{ tri | safe }}Why these bounds are all kept ({{ node.witnesses.length }})</button>
-<div id="{{ wid }}" hidden><ul class="certs">
-{%- for w in node.witnesses %}
-<li>{{ texAll(w.a, w.a_all) }} and {{ texAll(w.b, w.b_all) }}:{% if w.ab %} the first is not at most the second {{ w.ab | mathtext | safe }}{% endif %}{% if w.ab and w.ba %};{% endif %}{% if w.ba %} the second is not at most the first {{ w.ba | mathtext | safe }}{% endif %}.</li>
-{%- endfor %}
-</ul>
-<p class="small muted">A witness is a family of inputs along which one running time outgrows the other by more than any polynomial factor; the comparator checks that every constraint of the problem holds along it.</p></div>
-{%- endif %}
-</div>
-
-<div class="details-only">
-{%- if node.rows.length %}
-<div class="filters" role="group" aria-label="Show only">
-<span style="font-weight: 600">Show only:</span>
-<label><input type="checkbox" data-filter="det"> deterministic</label>
-<label><input type="checkbox" data-filter="poly"> polynomial space</label>
-<label><input type="checkbox" data-filter="constr"> constructive</label>
-<label><input type="checkbox" data-filter="nonalg"> non-algebraic</label>
-<label><input type="checkbox" data-filter="lean"> Lean-verified</label>
-<label title="Leaves out galactic algorithms, which are no better than brute force on any instance of practical size, and the bounds that rely on them."><input type="checkbox" data-filter="nongal"> non-galactic</label>
-<label><input type="checkbox" data-filter="derived" checked> include derived</label>
-</div>
-<div class="tablewrap">
-<table class="results">
-<thead><tr><th>Param</th><th>Bound</th><th>Properties</th><th>Proved for</th><th>Source</th><th>Origin</th></tr></thead>
-<tbody>
-{%- for r in node.rows %}
-{%- set rid = v.id + "-" + r.id %}
-<tr data-row="{{ rid }}" data-group="{{ r.group }}"{% if not r.group_first %} class="cont"{% endif %} data-det="{{ r.properties.deterministic }}" data-poly="{{ r.properties.polynomial_space }}" data-constr="{{ r.properties.constructive }}" data-nonalg="{{ not r.properties.algebraic }}" data-lean="{{ r.properties.lean_verified }}" data-nongal="{{ not r.properties.galactic }}" data-derived="{{ r.origin == 'derived' }}">
-<td><span class="gb">{{ r.param_tex | tex | safe }}</span></td>
-<td class="nowrap"><span class="gb">{% if r.shown_practical %}<span data-practical="0">{{ bound(r) }}</span><span data-practical="1" hidden>{{ shownBound(r.shown_practical, r.hover_practical) }}</span>{% else %}{{ bound(r) }}{% endif %}</span></td>
-<td>{{ r.props.short }}</td>
-<td>{{ r.proved_for }}{% if r.proved_for_problem %} ({{ r.proved_for_problem }}){% endif %}</td>
-<td>{{ r.refs | refs | safe }}{% if r.statements.length %}, {{ r.statements | join("; ") | mathtext | safe }}{% endif %}{% for u in r.uses %}<span class="cellnote">uses the {% if not u.same %}<a href="{{ ('/problems/' + u.problem_id + '/') | url }}">{{ u.problem }}</a> {% endif %}result {{ u.refs | refs | safe }}{% if u.statements.length %}, {{ u.statements | join("; ") | mathtext | safe }}{% endif %}</span>{% endfor %}{% if r.source_note %}<br><button type="button" class="disclose small" aria-expanded="false" aria-controls="note-{{ rid }}">{{ tri | safe }}Note</button>{% endif %}</td>
-<td>{% if r.origin == "derived" %}<span class="tag" title="Obtained by combining an algorithm with reductions or other derivation steps.">derived</span>, {{ r.steps }} step{% if r.steps != 1 %}s{% endif %}{% else %}direct{% endif %}{{ reviewTags(r) }}{% for f in r.flags %}{% if f == "given-tree-decomposition" %}<span class="cellnote">tree decomposition given</span>{% elif f == "unverified" %}<label class="cellnote include"><input type="checkbox" data-include-unverified="{{ r.id }}"> include in Overview</label>{% elif f == "preprint" %}{% else %}<span class="cellnote">{{ f }}</span>{% endif %}{% endfor %}
-{%- if r.chain_items.length %}<br><button type="button" class="disclose small" aria-expanded="false" aria-controls="chainrow-{{ rid }}">{{ tri | safe }}Chain</button>{% endif %}
-{%- if r.certificates.length %}<br><button type="button" class="disclose small" aria-expanded="false" aria-controls="certrow-{{ rid }}">{{ tri | safe }}Why beaten</button>{% endif %}</td>
-</tr>
-{%- if r.source_note %}
-<tr class="extra" id="note-{{ rid }}" data-parent="{{ rid }}" hidden><td colspan="6"><b>Note:</b> {{ r.source_note | mathtext | safe }}</td></tr>
-{%- endif %}
-{%- if r.chain_items.length %}
-<tr class="extra" id="chainrow-{{ rid }}" data-parent="{{ rid }}" hidden><td colspan="6">{{ chainList(r, null, false) }}</td></tr>
-{%- endif %}
-{%- if r.certificates.length %}
-<tr class="extra" id="certrow-{{ rid }}" data-parent="{{ rid }}" hidden><td colspan="6"><ul class="certs">
-{%- for c in r.certificates %}
-<li>Beaten by {{ texAll(c.by_shown, c.by_shown_all) }}: {{ c.rule }}{% if c.raised %}, after raising to {{ c.raised | tex | safe }}{% endif %}.
-{%- if c.steps.length %}<ul>{% for s in c.steps %}<li>{{ ("the term with $\\log_2$ equal to $" + s.term + "$ is covered by the term with $\\log_2$ equal to $" + s.covered_by + "$") | mathtext | safe }}{% for k in s.certificates %}; {% if k.method == "trivial" %}nothing to pay for{% elif k.method == "lp" %}checked linear-programming certificate{% if k.constraints_used %}, using {% for u in k.constraints_used %}{{ ("$" + u.nonnegative + " \\ge 0$") | mathtext | safe }}{% if u.times != "1" %} times {{ u.times }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}{% endif %}{% else %}{{ k.method }}{% endif %}{% if k.constants %} ({% for c in k.constants %}{{ ("$" + c.tex + " = " + c.value + "$") | mathtext | safe }}{% if not loop.last %}, {% endif %}{% endfor %}){% endif %}{% endfor %}{% if s.rule %}; {{ s.rule }}{% endif %}</li>{% endfor %}</ul>{% endif %}</li>
-{%- endfor %}
-</ul></td></tr>
-{%- endif %}
-{%- endfor %}
-</tbody>
-</table>
-</div>
-<p class="small muted" style="margin-top: 6px" data-filter-empty hidden>No result matches these filters.</p>
-{%- endif %}
-{%- if node.tradeoffs.length %}
-<h3>Time–space trade-offs</h3>
-<p class="note">Algorithms that no other one beats in both time and space, up to polynomial factors. Polynomial space is one class; “exp” is exponential space with no stated bound, compared as equal to the running time.</p>
-{%- for tb in node.tradeoffs %}
-<p class="small" style="margin-bottom: 2px">By {{ tb.param_tex | tex | safe }}</p>
-{{ tradeoffTable(tb) }}
-{%- endfor %}
-{%- endif %}
-{%- if node.flagged.length %}
-<h3>Flagged results</h3>
-<p class="note">Not used for any bound on this site, shown for reference.</p>
-<ul class="plain">
-{%- for f in node.flagged %}
-<li>{{ f.shown | tex | safe }} <span class="tag warn" title="{{ f.status_label }}">{{ f.status_label }}</span> {{ f.refs | refs | safe }}{% if f.statements.length %}, {{ f.statements | join("; ") | mathtext | safe }}{% endif %}; proved for the {{ f.proved_for }} version.{% if f.status_note %} {{ f.status_note | mathtext | safe }}{% endif %}</li>
-{%- endfor %}
-</ul>
-{%- endif %}
-{%- if node.history | length or node.history_all | length %}
-<h3>History</h3>
-{%- for view, hs in [["default", node.history], ["all", node.history_all]] %}
-<div data-history="{{ view }}"{% if view == "all" %} hidden{% endif %}>
-{%- if view == "all" %}<p class="small muted">{{ "With results not peer reviewed and unverified results, and $\\omega$ at its best claimed value." | mathtext | safe }}</p>{% endif %}
-{%- for param, h in hs %}
-<div class="history" role="region" id="hist-{{ view }}-{{ v.id }}-{{ param }}" aria-label="History of the best bound in {{ param }}">
-<p><b>Best base {{ "c" | tex | safe }} in {{ ("O^*(c^{" + h.param_tex + "})") | tex | safe }} over time</b></p>
-{% historyChart h.steps, h.param_tex, h.name %}
-<ol reversed>
-{%- for s in h.steps | reverse %}
-<li>{{ s.shown | tex | safe }} · {% for n in s.refs %}{{ p.references[n - 1].authors }}{% endfor %} · {{ s.year }} {{ s.refs | refs | safe }}{% if s.deterministic === false %} <span class="tag" title="Randomized: a record only because it beats every earlier result at least as strong, deterministic ones included.">randomized</span>{% endif %}{% if s.polynomial_space === false %} <span class="tag" title="Exponential space: a record only because it beats every earlier result at least as strong, polynomial-space ones included.">exponential space</span>{% endif %}{% if s.derived %} <span class="tag">derived</span>{% endif %}</li>
-{%- endfor %}
-</ol>
-<p class="small muted" style="margin-top: 8px">Polynomial factors ignored. Only results entered in PEAR so far. A result is a record only if it is faster than every earlier result at least as strong: deterministic beats randomized and polynomial space beats exponential space.</p>
-</div>
-{%- endfor %}
-</div>
-{%- endfor %}
-{%- endif %}
-</div>
-
+<div class="version-panel" role="tabpanel" id="panel-{{ v.id }}" aria-labelledby="tab-{{ v.base }}" data-version="{{ v.id }}" data-node="n{{ p.node_order.indexOf(v.node) }}"{% if not v.default %} hidden{% endif %}>
 <h2>
 <button type="button" class="disclose" aria-expanded="false" aria-controls="def-{{ v.id }}">{{ tri14 | safe }}Definition</button>
 </h2>

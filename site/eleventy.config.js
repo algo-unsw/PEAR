@@ -1,5 +1,6 @@
 // Eleventy renders the pipeline's JSON (build/site, from `python -m pear site`).
 // Mathematics is typeset with KaTeX at build time (DESIGN.md); a TeX error fails the build.
+// MathML goes with the HTML so that screen readers read the maths (Serge, 26 December 2026).
 import katex from "katex";
 
 const REPO = "https://github.com/algo-unsw/PEAR";
@@ -8,7 +9,7 @@ const escapeHtml = (s) =>
   String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 function tex(source, display = false) {
-  return katex.renderToString(String(source), { throwOnError: true, output: "html", strict: "error", displayMode: !!display });
+  return katex.renderToString(String(source), { throwOnError: true, output: "htmlAndMathml", strict: "error", displayMode: !!display });
 }
 
 // Inline Markdown in notes (Serge, 26 December 2026): **bold**, `code` and [text](https://…),
