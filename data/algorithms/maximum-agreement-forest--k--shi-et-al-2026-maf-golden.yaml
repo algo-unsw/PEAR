@@ -2,7 +2,7 @@ id: maximum-agreement-forest--k--shi-et-al-2026-maf-golden
 problem: maximum-agreement-forest
 proved_for: optimisation
 bound:
-  as_stated: "O^*(((1 + \\sqrt{5})/2 + \\varepsilon)^{k})"
+  as_stated: "O^*(((1 + \\sqrt{5})/2 + \\delta)^{k}) \\text{ for every } \\delta > 0"
   notation: O*
   parameters: [k]
 properties:

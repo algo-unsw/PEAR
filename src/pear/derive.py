@@ -1145,20 +1145,31 @@ class Engine:
         return out
 
     def open_comparisons(self) -> list[dict]:
-        """Pairs of Overview bounds (published constants) that the comparator leaves undecided:
-        no proof either way and no witness of incomparability (bounds §5)."""
-        out: list[dict] = []
-        for (pid, node), entries in sorted(self.out.overview.items()):
-            ctx = self.out.published[pid]
-            kept = {r.id: r for r in self.out.results.get((pid, node), [])}
-            rs = [kept[m] for e in entries for m in e["members"] if m in kept and not kept[m].props.quantum]
+        """Pairs of Overview bounds that the comparator leaves undecided: no proof either way and
+        no witness of incomparability (bounds §5). Every view is checked (review of 24 December
+        2026, approved 26 December): the verified results with the optional ones (published
+        constants), and the view with all results (claimed constants), the site's default.
+        Each pair is listed once, with the views it occurs in."""
+        found: dict[tuple[str, str, str, str], list[str]] = {}
+        views = [("verified", key, entries, False) for key, entries in sorted(self.out.overview.items())]
+        views += [("all", key, entries, True) for key, entries in sorted(self.out.overview_all.items())]
+        for view, key, entries, include_all in views:
+            pid, node = key
+            ctx = (self.out.claimed if include_all else self.out.published)[pid]
+            kept = {r.id: r for r in self.out.results.get(key, [])}
+            ids = [m for e in entries for m in e["members"]]
+            if not include_all:
+                ids += [e["id"] for e in self.out.optional.get(key, [])]
+            rs = [kept[i] for i in dict.fromkeys(ids) if i in kept and not kept[i].props.quantum]
             for a, b in itertools.combinations(rs, 2):
                 if a.conditions != b.conditions:
                     continue  # results on different instances do not compete
                 rel = compare_ostar(self.analyse_ostar(a), self.analyse_ostar(b), ctx)
                 if rel == Relation.UNDECIDED:
-                    out.append({"problem": pid, "node": node, "a": a.id, "b": b.id})
-        return out
+                    pair = (pid, node, *sorted((a.id, b.id)))
+                    found.setdefault(pair, []).append(view)
+        return [{"problem": pid, "node": node, "a": a, "b": b, "views": views}
+                for (pid, node, a, b), views in sorted(found.items())]
 
     def undecided(self) -> list[dict]:
         """Pairs among the Overview bounds (with the optional ones) that the comparator cannot
@@ -1191,6 +1202,11 @@ class Engine:
                         both = dominates(exprs[b.id], exprs[a.id], points)
                         if both and a.id > b.id:
                             continue  # report an apparent equality once
+                        if compare_ostar(self.analyse_ostar(a), self.analyse_ostar(b), ctx) == Relation.INCOMPARABLE:
+                            # a witness proves that neither is at most the other; the samples only
+                            # missed where the order turns (2^{O(tw)} against 2^{O(n/\sqrt{\log n})}
+                            # turns far beyond 10^18, where the samples end)
+                            continue
                         item = {"problem": pid, "node": node, "smaller": a.id, "larger": b.id,
                                 "equal": bool(both), "samples": len(points)}
                         if item not in out:

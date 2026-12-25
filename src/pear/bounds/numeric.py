@@ -14,7 +14,7 @@ import math
 import random
 from typing import Iterable
 
-from .expr import Add, Asym, Bell, Binom, Const, Div, Fact, Func, Log, LogStar, Mul, Node, Num, Poly, Pow, Sqrt, Var, parse_expr
+from .expr import Add, Asym, Bell, Binom, Const, Div, Fact, Func, Log, LogStar, Mul, Node, Num, Poly, Pow, Sqrt, Var, children, parse_expr
 
 
 def value(node: Node, env: dict[str, float]) -> float | None:
@@ -61,9 +61,13 @@ def value(node: Node, env: dict[str, float]) -> float | None:
         if isinstance(node, Binom):
             lv = _log_binom(node, env)
             return None if lv is None else math.exp(lv)
+        if isinstance(node, Asym) and node.kind in ("O", "o", "Theta") and ASYM in env:
+            # O(g) and o(g) read as c·g for the sample's c (review of 24 December 2026)
+            a = value(node.arg, env)
+            return None if a is None else env[ASYM] * a
     except (OverflowError, ZeroDivisionError, ValueError):
         return None
-    return None  # Asym, Func, Poly: unknown functions
+    return None  # Func, Poly and other Asym: unknown functions
 
 
 def _bell_numbers(limit: int) -> list[int]:
@@ -261,17 +265,33 @@ def _samples(symbols: Iterable[str], constraints: Iterable[str], constants: dict
     return out
 
 
+ASYM = "\\asym"  # the constant c read for O(g) and o(g) at a sample point
+ASYM_VALUES = (1e-3, 1.0, 1e3)
+EPSILON = 1e-3  # a plain ε, as in 2^{(1 - ε) n}
+
+
+def _has_asym(node: Node) -> bool:
+    return isinstance(node, Asym) or any(_has_asym(c) for c in children(node))
+
+
 def dominates(a: Node, b: Node, points: list[dict[str, float]], margin: float = 1e-9) -> bool | None:
     """True if a ≤ b at every point (in logarithms, up to a relative margin), False if not,
-    None if a value is unknown at some point or there are no points."""
+    None if a value is unknown at some point or there are no points. O(g) and o(g) are read
+    as c·g, and a ≤ b must hold for each c in ASYM_VALUES (the same c on both sides); a plain
+    ε is read as EPSILON (review of 24 December 2026, approved 26 December)."""
     if not points:
         return None
-    for env in points:
-        la, lb = log_value(a, env), log_value(b, env)
-        if la is None or lb is None:
-            return None
-        if la > lb + margin * max(1.0, abs(lb)):
-            return False
+    cs = ASYM_VALUES if _has_asym(a) or _has_asym(b) else (None,)
+    for c in cs:
+        for point in points:
+            env = {**point, "\\varepsilon": point.get("\\varepsilon", EPSILON)}
+            if c is not None:
+                env[ASYM] = c
+            la, lb = log_value(a, env), log_value(b, env)
+            if la is None or lb is None:
+                return None
+            if la > lb + margin * max(1.0, abs(lb)):
+                return False
     return True
 
 
