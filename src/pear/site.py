@@ -294,6 +294,18 @@ def parameter_info(data: Dataset, problem: Problem) -> list[dict[str, Any]]:
     return out
 
 
+def main_parameters(problem: Problem) -> list[str]:
+    """The parameters the Overview shows first, in this order (Serge, 26 December 2026: "2-3
+    main parameters first (typically n and k), fold the rest"): n, the first parameter the
+    problem lists (k for most problems; t for Steiner Tree), and m. Groups by other parameters
+    are folded."""
+    first = next((s for s in problem.parameters if s not in ("n", "m", "N")), None)
+    main = ["n"] + ([first] if first else [])
+    if problem.objects.m is not None:
+        main.append("m")
+    return main
+
+
 def uses_symbol(tex: str, symbol_tex: str) -> bool:
     """Whether TeX source uses a parameter: 'k' in 'O^*(N + m^{k})' but not in '\\log' or
     '\\mathrm{tw}'."""
@@ -856,6 +868,9 @@ def problem_page(data: Dataset, d: Derivation, derived: dict[str, Any], pid: str
                 (key,) = row["parameters"]
                 order[key] = max((order.get(v, 98) for v in row["parameter_variables"]), default=98) + 0.5
     overview: dict[str, list[dict]] = derived["overview"].get(pid, {})
+    main = main_parameters(problem)
+    variables_of = {row["parameters"][0]: row["parameter_variables"]
+                    for rs in nodes_rows.values() for row in rs if row.get("composite")}
     shown_of = {row["id"]: row["shown"] for rs in nodes_rows.values() for row in rs}
     shown_all_of = {row["id"]: row["shown_all"] for rs in nodes_rows.values() for row in rs if row.get("shown_all")}
 
@@ -969,7 +984,26 @@ def problem_page(data: Dataset, d: Derivation, derived: dict[str, Any], pid: str
             entries.insert(last + 1 + sum(1 for x in entries[last + 1:] if x.get("nongalactic")), e)
         detail_rows = grouped_rows(sorted(enriched_by_id.values(), key=sort_key))
         tradeoffs = frontier_tables(derived.get("frontier", {}).get(pid, {}).get(node, []), enriched_by_id, by_symbol)
-        ordered_groups = sorted(groups.items(), key=lambda kv: [order.get(p, 99) for p in kv[0]])
+        # main parameters first: single ones in main order, then their combinations; the other
+        # groups after them, folded on the page (26 December 2026)
+        def group_vars(key: tuple[str, ...]) -> list[str]:
+            return [v for p in key for v in variables_of.get(p, [p])]
+
+        def is_main(key: tuple[str, ...]) -> bool:
+            return all(v in main for v in group_vars(key))
+
+        def group_order(kv: tuple) -> tuple:
+            key = kv[0]
+            if is_main(key):
+                vs = group_vars(key)
+                return (0, len(vs) > 1, sorted(main.index(v) for v in vs), [order.get(p, 99) for p in key])
+            return (1, False, [], [order.get(p, 99) for p in key])
+
+        ordered_groups = sorted(groups.items(), key=group_order)
+        if ordered_groups and not is_main(ordered_groups[0][0]):
+            unfolded = {ordered_groups[0][0]}  # no group by a main parameter: the first one shows
+        else:
+            unfolded = {key for key, _ in ordered_groups if is_main(key)}
         overview_out = []
         for key, entries in ordered_groups:
             symbols_tex = [by_symbol[p]["tex"] if p in by_symbol else p for p in key]
@@ -982,6 +1016,7 @@ def problem_page(data: Dataset, d: Derivation, derived: dict[str, Any], pid: str
             overview_out.append({
                 "only_optional": all(e.get("optional") or e.get("only_all") for e in entries),
                 "parameters": list(key),
+                "main": key in unfolded,
                 "heading": heading,
                 "symbols_tex": symbols_tex,
                 "entries": entries,
@@ -1046,6 +1081,10 @@ def problem_page(data: Dataset, d: Derivation, derived: dict[str, Any], pid: str
         nodes[node] = {
             "used": [p["symbol"] for p in params if any(uses_symbol(t, p["tex"]) for t in shown_tex)],
             "overview": overview_out,
+            # the folded groups' parameters, for the disclosure's label
+            "folded": [_join([f"${t}$" for t in g["symbols_tex"]]) for g in overview_out if not g["main"]],
+            "folded_label": ("; " if any(len(g["symbols_tex"]) > 1 for g in overview_out if not g["main"]) else ", ").join(
+                _join([f"${t}$" for t in g["symbols_tex"]]) for g in overview_out if not g["main"]),
             "has_optional": any(e.get("optional") or e.get("only_all") or not e.get("in_all")
                                 for g in overview_out for e in g["entries"]),
             "rows": detail_rows,
@@ -1223,6 +1262,8 @@ def build(data: Dataset, d: Derivation, out_dir: Path, signals_path: Path | None
         default_node = node_key(data.problems[pid], data.problems[pid].default_version)[1]
         bounds = []
         for group in page["nodes"].get(default_node, {}).get("overview", []):
+            if not group["main"]:
+                continue  # folded on the problem page, left out here (26 December 2026)
             for entry in group["entries"]:
                 r = entry["cite"][0]
                 nongal = bool(entry.get("nongalactic"))
@@ -1243,8 +1284,12 @@ def build(data: Dataset, d: Derivation, out_dir: Path, signals_path: Path | None
     signals = load_signals(signals_path) if signals_path else None
     prom = scores(data, signals)
     order = sorted(pages, key=lambda pid: (-prom[pid]["score"], data.problems[pid].name.lower()))
+    def folded(pid: str) -> int:
+        node = node_key(data.problems[pid], data.problems[pid].default_version)[1]
+        return len(pages[pid]["nodes"].get(node, {}).get("folded", []))
+
     entry = {pid: {"name": data.problems[pid].name, "id": pid, "slug": pid, "category": data.problems[pid].category,
-                   "bounds": front_bounds(pid)} for pid in order}
+                   "bounds": front_bounds(pid), "more_params": folded(pid)} for pid in order}
     index = sorted(entry.values(), key=lambda e: e["name"].lower())
     categories = []
     for cat in get_args(Category):

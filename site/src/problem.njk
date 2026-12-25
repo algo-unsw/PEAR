@@ -132,15 +132,19 @@ eleventyComputed:
 <label class="include-all"><input type="checkbox" data-include-all> Include results not peer reviewed and unverified results</label>
 {%- endif %}
 {%- for g in node.overview %}
+{%- if not g.main and (loop.first or node.overview[loop.index0 - 1].main) %}{% set fid = "more-params-" + v.id %}
+<button type="button" class="disclose more-params" aria-expanded="false" aria-controls="{{ fid }}">{{ tri | safe }}More parameters: {{ node.folded_label | mathtext | safe }}</button>
+<div id="{{ fid }}" class="folded-groups" hidden>
+{%- endif %}
 <div class="ov-group"{% if g.only_optional %} data-only-optional hidden{% endif %}>
 <h3>{{ g.heading | mathtext | safe }}</h3>
 {%- for e in g.entries %}
 <div class="ov-entry" data-all="{{ '1' if e.in_all else '0' }}"{% if e.optional %} data-optional="{{ e.members | join(' ') }}" hidden{% endif %}{% if e.only_all %} data-only-all hidden{% endif %}{% if e.beaten_by.length %} data-beaten-by="{{ e.beaten_by | join(' ') }}"{% endif %}>
 {%- if e.lines.length == 1 %}{% set l = e.lines[0] %}{% set r = l.row %}
-<p class="bound">{{ entryBound(e, r) }}, {{ r.props.sentence }}{% if r.from_problem %}, from the algorithm for <a href="{{ ('/problems/' + r.from_problem.id + '/') | url }}">{{ r.from_problem.name }}</a>{% endif %} {{ l.refs | refs | safe }}.{{ tags(r) }}{% if r.origin == "direct" %} Proved for the {{ r.proved_for }} version.{% endif %}</p>
+<p class="bound">{{ entryBound(e, r) }}, {{ r.props.sentence }}{% if r.from_problem %}, from the algorithm for <a href="{{ ('/problems/' + r.from_problem.id + '/') | url }}">{{ r.from_problem.name }}</a>{% endif %}{% if l.refs.length %} {{ l.refs | refs | safe }}{% endif %}.{{ tags(r) }}{% if r.origin == "direct" %} Proved for the {{ r.proved_for }} version.{% endif %}</p>
 {%- else %}
 {#- one bound, several results with different properties: the bound is stated once (20 November 2026) #}
-<p class="bound">{{ entryBound(e, e.lines[0].row) }}:{% for l in e.lines %}{% set r = l.row %} {{ r.props.sentence }}{% if r.from_problem %}, from the algorithm for <a href="{{ ('/problems/' + r.from_problem.id + '/') | url }}">{{ r.from_problem.name }}</a>{% endif %} {{ l.refs | refs | safe }}{{ tags(r) }}{% if r.origin == "direct" %}, proved for the {{ r.proved_for }} version{% endif %}{{ ";" if not loop.last else "." }}{% endfor %}</p>
+<p class="bound">{{ entryBound(e, e.lines[0].row) }}:{% for l in e.lines %}{% set r = l.row %} {{ r.props.sentence }}{% if r.from_problem %}, from the algorithm for <a href="{{ ('/problems/' + r.from_problem.id + '/') | url }}">{{ r.from_problem.name }}</a>{% endif %}{% if l.refs.length %} {{ l.refs | refs | safe }}{% endif %}{{ tags(r) }}{% if r.origin == "direct" %}, proved for the {{ r.proved_for }} version{% endif %}{{ ";" if not loop.last else "." }}{% endfor %}</p>
 {%- endif %}
 {%- for l in e.lines %}{% for c in l.rows %}{% if c.chain_items.length %}{{ chain(c, "chain-" + v.id + "-" + c.id) }}{% endif %}{% endfor %}{% endfor %}
 </div>
@@ -153,6 +157,9 @@ eleventyComputed:
 </div>
 {%- endif %}
 </div>
+{%- if not g.main and loop.last %}
+</div>
+{%- endif %}
 {%- endfor %}
 {%- if node.witnesses.length %}{% set wid = "witnesses-" + v.id %}
 <button type="button" class="disclose small" aria-expanded="false" aria-controls="{{ wid }}">{{ tri | safe }}Why these bounds are all kept ({{ node.witnesses.length }})</button>

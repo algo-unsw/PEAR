@@ -103,8 +103,9 @@ def test_vertex_cover_page(real):
     page = site["pages"]["vertex-cover"]
     node = page["nodes"]["decision+optimisation+search"]
     headings = [g["heading"] for g in node["overview"]]
-    assert headings[0] == "By $k$, solution size" and headings[-1] == r"By $\mathit{tw}$, treewidth"
-    assert "By $n$, number of vertices" in headings
+    # main parameters first (26 December 2026): n, then k
+    assert headings[:2] == ["By $n$, number of vertices", "By $k$, solution size"]
+    assert headings[-1] == r"By $\mathit{tw}$, treewidth"
     # parameters the definition leaves undefined are stated below it (1 December 2026)
     versions = {v["id"]: v for v in page["versions"]}
     below = {vid: [q["tex"] for q in versions[vid]["undefined_parameters"]] for vid in ("decision", "optimisation")}
@@ -593,3 +594,25 @@ def test_pages_leave_out_decisions_and_open_work(real):
     decisions = re.findall(r"[^\"]{0,40}\bSerge(?: Gaspers)?(?:'s)?,? (?:on )?\d{1,2} [A-Z][a-z]+ 20\d\d", text)
     decisions += re.findall(r"[^\"]{0,40}\b(?:by|at) Serge(?: Gaspers)?(?:'s|’s)?(?! Gaspers)(?: request)?\b(?! and)", text)
     assert decisions == []
+
+
+def test_main_parameters_first_and_the_rest_folded(real):
+    """Serge, 26 December 2026: "2-3 main parameters first (typically n and k), fold the rest":
+    n, the problem's first listed parameter and m, single ones before combinations."""
+    _, site, _ = real
+    ds = site["pages"]["dominating-set"]["nodes"]["decision+optimisation+search"]
+    assert [(g["parameters"], g["main"]) for g in ds["overview"]] == [
+        (["n"], True), (["k", "n"], True), (["kd"], False), (["tw"], False)]
+    assert ds["folded_label"] == "$\\mathit{kd}$, $\\mathit{tw}$"
+    sat = site["pages"]["sat"]["nodes"]["decision+search"]["overview"]
+    main = [g["parameters"] for g in sat if g["main"]]
+    assert main == [["L"], ["m"], ["m", "n"]]
+    assert sat[: len(main)] == [g for g in sat if g["main"]]  # the folded groups come after
+    assert not any(g["main"] for g in sat if g["parameters"][0].startswith(("sb_", "db_", "tw_")))
+    # the front page and category tables show the main groups, and link to the rest
+    entry = next(e for e in site["index"] if e["id"] == "sat")
+    assert entry["more_params"] == len(sat) - len(main)
+    knapsack = site["pages"]["knapsack"]["nodes"]
+    for node in knapsack.values():
+        if node["overview"]:
+            assert node["overview"][0]["parameters"] == ["n"]
