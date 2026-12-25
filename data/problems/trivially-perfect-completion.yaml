@@ -2,6 +2,7 @@ id: trivially-perfect-completion
 name: Trivially Perfect Completion
 aliases: [Quasi-Threshold Completion, Trivially Perfect Graph Completion, "{C4, P4}-Free Completion"]
 category: graphs
+subcategory: subgraphs-and-supergraphs
 complexity:
   class: NP-complete
   source:

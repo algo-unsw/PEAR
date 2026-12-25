@@ -2,6 +2,7 @@ id: minimum-linear-arrangement
 name: Minimum Linear Arrangement
 aliases: [Optimal Linear Arrangement, Linear Arrangement, MinLA, OLA]
 category: graphs
+subcategory: vertex-ordering
 complexity:
   class: NP-complete
   source:

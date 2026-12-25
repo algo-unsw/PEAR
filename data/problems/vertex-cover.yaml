@@ -2,6 +2,7 @@ id: vertex-cover
 name: Vertex Cover
 aliases: [Node Cover, VC, Minimum Vertex Cover]
 category: graphs
+subcategory: covering-and-partitioning
 complexity:
   class: NP-complete
   source:

@@ -3,6 +3,7 @@ name: Proper Interval Edge Deletion
 aliases:
 - Unit Interval Edge Deletion
 category: graphs
+subcategory: subgraphs-and-supergraphs
 complexity:
   class: NP-complete
   source:

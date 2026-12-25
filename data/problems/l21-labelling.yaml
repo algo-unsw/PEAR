@@ -2,6 +2,7 @@ id: l21-labelling
 name: L(2,1)-Labelling
 aliases: [L(2,1)-Labeling, L(2,1)-Span, Radio Labelling with distance two]
 category: graphs
+subcategory: covering-and-partitioning
 complexity:
   class: NP-complete
   source:

@@ -35,6 +35,7 @@ id: vertex-cover
 name: Vertex Cover
 aliases: [Node Cover]                 # for search and OpenAlex matching
 category: graphs                      # controlled list: the twelve categories of Garey and Johnson's appendix, lightly reworded (21 Nov 2026): graphs (GT), networks (ND), sets (SP), storage (SR), scheduling (SS), mathematical-programming (MP), algebra (AN), games (GP), logic (LO), automata (AL), programs (PO), miscellaneous (MS)
+subcategory: covering-and-partitioning  # graph problems only (25 Dec 2026): the five sections of Garey and Johnson's A1: covering-and-partitioning, subgraphs-and-supergraphs, vertex-ordering, morphisms, miscellaneous; shown only on the graph category page
 complexity:
   class: NP-complete
   source: { paper: karp-YYYY, statements: { conference: { statement: "TODO(verify)" } } }   # §4

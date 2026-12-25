@@ -2,6 +2,7 @@ id: cluster-deletion
 name: Cluster Deletion
 aliases: []
 category: graphs
+subcategory: subgraphs-and-supergraphs
 complexity:
   class: NP-complete
   source:

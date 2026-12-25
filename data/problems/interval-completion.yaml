@@ -2,6 +2,7 @@ id: interval-completion
 name: Interval Completion
 aliases: [Minimum Interval Graph Completion, Interval Graph Completion, Profile, Sum Cut]
 category: graphs
+subcategory: subgraphs-and-supergraphs
 complexity:
   class: NP-complete
   source:

@@ -2,6 +2,7 @@ id: sharp-3-coloring
 name: "#3-Coloring"
 aliases: ["#3-Colouring", "#3-COL", "Counting 3-Colorings", "Counting 3-Colourings"]
 category: graphs
+subcategory: covering-and-partitioning
 complexity:
   class: "#P-complete"
   source:

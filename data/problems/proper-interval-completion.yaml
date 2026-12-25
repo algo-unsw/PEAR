@@ -2,6 +2,7 @@ id: proper-interval-completion
 name: Proper Interval Completion
 aliases: [Unit Interval Completion, Proper Interval Graph Completion, Minimum Proper Interval Graph Completion]
 category: graphs
+subcategory: subgraphs-and-supergraphs
 complexity:
   class: NP-complete
   source:

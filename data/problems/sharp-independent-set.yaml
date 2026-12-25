@@ -2,6 +2,7 @@ id: sharp-independent-set
 name: "#Independent Set"
 aliases: ["#IS", "Counting Independent Sets", "#Independent Sets"]
 category: graphs
+subcategory: subgraphs-and-supergraphs
 complexity:
   class: "#P-complete"
   source:

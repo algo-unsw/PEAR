@@ -2,6 +2,7 @@ id: cluster-editing
 name: Cluster Editing
 aliases: [Correlation Clustering on complete graphs]
 category: graphs
+subcategory: subgraphs-and-supergraphs
 complexity:
   class: NP-complete
   source:

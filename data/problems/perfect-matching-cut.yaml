@@ -3,6 +3,7 @@ name: Perfect Matching Cut
 aliases:
 - PMC
 category: graphs
+subcategory: covering-and-partitioning
 complexity:
   class: NP-complete
   source:

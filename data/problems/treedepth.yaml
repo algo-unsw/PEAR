@@ -2,6 +2,7 @@ id: treedepth
 name: Treedepth
 aliases: [Tree-Depth, Vertex Ranking, Elimination Tree Height, Centered Coloring]
 category: graphs
+subcategory: miscellaneous
 complexity:
   class: NP-complete
   source:

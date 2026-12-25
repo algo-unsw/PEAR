@@ -2,6 +2,7 @@ id: cograph-editing
 name: Cograph Editing
 aliases: [Cograph Edge Editing, P4-free Editing, Cograph Edge Modification]
 category: graphs
+subcategory: subgraphs-and-supergraphs
 complexity:
   class: NP-complete
   source:

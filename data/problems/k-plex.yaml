@@ -2,6 +2,7 @@ id: k-plex
 name: Maximum k-Plex
 aliases: [k-Plex, Maximum s-Plex, s-Plex, MKP]
 category: graphs
+subcategory: subgraphs-and-supergraphs
 complexity:
   class: NP-complete
   source:

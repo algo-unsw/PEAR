@@ -2,6 +2,7 @@ id: feedback-arc-set
 name: Feedback Arc Set
 aliases: [Directed Feedback Arc Set, DFAS, FAS, Minimum Feedback Arc Set]
 category: graphs
+subcategory: covering-and-partitioning
 complexity:
   class: NP-complete
   source:

@@ -2,6 +2,7 @@ id: maximum-common-subgraph
 name: Maximum Common Induced Subgraph
 aliases: [Maximum Common Subgraph, MCIS, MCS, Common Induced Subgraph Isomorphism]
 category: graphs
+subcategory: morphisms
 complexity:
   class: NP-complete
   source:

@@ -2,6 +2,7 @@ id: sharp-perfect-matching
 name: "#Perfect Matching"
 aliases: ["#PM", "Counting Perfect Matchings", "Hafnian", "Permanent of a 0-1 matrix"]
 category: graphs
+subcategory: subgraphs-and-supergraphs
 complexity:
   class: "#P-complete"
   source:

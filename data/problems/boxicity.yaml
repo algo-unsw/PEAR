@@ -2,6 +2,7 @@ id: boxicity
 name: Boxicity
 aliases: [Boxicity Problem, Box Representation, Box Dimension]
 category: graphs
+subcategory: miscellaneous
 complexity:
   class: NP-complete
   source:

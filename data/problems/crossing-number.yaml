@@ -2,6 +2,7 @@ id: crossing-number
 name: Crossing Number
 aliases: [Graph Crossing Number, Crossing Minimization, Crossing Number Problem]
 category: graphs
+subcategory: miscellaneous
 complexity:
   class: NP-complete
   source:

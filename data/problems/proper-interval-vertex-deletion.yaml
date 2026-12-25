@@ -2,6 +2,7 @@ id: proper-interval-vertex-deletion
 name: Proper Interval Vertex Deletion
 aliases: [Unit Interval Vertex Deletion, Proper Interval Deletion, PIVD]
 category: graphs
+subcategory: subgraphs-and-supergraphs
 complexity:
   class: NP-complete
   source:

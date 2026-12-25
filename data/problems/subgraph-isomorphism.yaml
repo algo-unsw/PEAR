@@ -2,6 +2,7 @@ id: subgraph-isomorphism
 name: Subgraph Isomorphism
 aliases: [Subgraph Isomorphism Problem, Subgraph Problem, SI]
 category: graphs
+subcategory: morphisms
 complexity:
   class: NP-complete
   source:

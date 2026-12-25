@@ -5,6 +5,7 @@ aliases:
 - Upper Domination Number
 - Co-Upper Domination
 category: graphs
+subcategory: covering-and-partitioning
 complexity:
   class: NP-complete
   source:

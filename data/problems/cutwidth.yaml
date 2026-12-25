@@ -2,6 +2,7 @@ id: cutwidth
 name: Cutwidth
 aliases: [Minimum Cut Linear Arrangement, Min Cut Linear Arrangement, Cutwidth Minimization]
 category: graphs
+subcategory: vertex-ordering
 complexity:
   class: NP-complete
   source:

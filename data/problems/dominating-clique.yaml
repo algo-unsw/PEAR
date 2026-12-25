@@ -2,6 +2,7 @@ id: dominating-clique
 name: Dominating Clique
 aliases: [Minimum Dominating Clique, Maximum Dominating Clique, Existing Dominating Clique]
 category: graphs
+subcategory: covering-and-partitioning
 complexity:
   class: NP-complete
   source:

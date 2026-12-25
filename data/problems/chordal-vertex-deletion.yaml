@@ -2,6 +2,7 @@ id: chordal-vertex-deletion
 name: Chordal Vertex Deletion
 aliases: [Chordal Deletion, ChVD]
 category: graphs
+subcategory: subgraphs-and-supergraphs
 complexity:
   class: NP-complete
   source:

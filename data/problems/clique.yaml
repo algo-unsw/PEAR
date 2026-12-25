@@ -2,6 +2,7 @@ id: clique
 name: Clique
 aliases: [Maximum Clique, Max Clique, k-Clique]
 category: graphs
+subcategory: subgraphs-and-supergraphs
 complexity:
   class: NP-complete
   source:

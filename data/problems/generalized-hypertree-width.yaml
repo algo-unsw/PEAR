@@ -5,6 +5,7 @@ aliases:
 - Generalised Hypertree Width
 - ghw
 category: graphs
+subcategory: miscellaneous
 complexity:
   class: NP-complete
   source:

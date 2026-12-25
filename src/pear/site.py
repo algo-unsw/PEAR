@@ -27,6 +27,7 @@ from .derive import Derivation, claimed_values, node_key, to_json
 from .prominence import load_signals, scores
 from .schema import (
     Category,
+    GraphSubcategory,
     Algorithm,
     FolkloreSource,
     Implementation,
@@ -54,6 +55,15 @@ CATEGORY_NAMES = {
     "programs": ("Program optimization", "More program optimization problems"),
     "miscellaneous": ("Miscellaneous", "More miscellaneous problems"),
 }
+# Subsections of the graph category page, in Garey and Johnson's order (appendix A1). The front
+# page doesn't show them (Serge, 25 December 2026).
+SUBCATEGORY_NAMES = {
+    "covering-and-partitioning": "Covering and partitioning",
+    "subgraphs-and-supergraphs": "Subgraphs and supergraphs",
+    "vertex-ordering": "Vertex ordering",
+    "morphisms": "Isomorphisms and other morphisms",
+    "miscellaneous": "Miscellaneous",
+}
 FRONT_PAGE_TOP = 6  # problems per category on the front page
 
 VERSION_LABELS = {"decision": "Decision", "optimisation": "Optimisation", "search": "Search", "weighted": "Weighted"}
@@ -64,6 +74,20 @@ REDUCTION_TYPES = {
     "polytime-counting": "counting reduction (polynomial time; the counts of the source are computed from those of the target)",
 }
 NUMBER_WORDS = {1: "one call", 2: "two calls", 3: "three calls"}
+
+
+def _subcategories(members: list[dict]) -> list[dict]:
+    """The category page's sections, each in prominence order; empty ones left out, and
+    problems with no subcategory last, under "Other problems". Empty when the category has none."""
+    if not any(e["subcategory"] for e in members):
+        return []
+    groups = []
+    for sub in [*get_args(GraphSubcategory), None]:
+        rows = [e for e in members if e["subcategory"] == sub]
+        if rows:
+            groups.append({"id": sub or "other", "name": SUBCATEGORY_NAMES[sub] if sub else "Other problems",
+                           "count": len(rows), "problems": rows})
+    return groups
 
 
 # --- small helpers -------------------------------------------------------------------------
@@ -1159,7 +1183,7 @@ def build(data: Dataset, d: Derivation, out_dir: Path, signals_path: Path | None
     prom = scores(data, signals)
     order = sorted(pages, key=lambda pid: (-prom[pid]["score"], data.problems[pid].name.lower()))
     entry = {pid: {"name": data.problems[pid].name, "id": pid, "slug": pid, "category": data.problems[pid].category,
-                   "bounds": front_bounds(pid)} for pid in order}
+                   "subcategory": data.problems[pid].subcategory, "bounds": front_bounds(pid)} for pid in order}
     index = sorted(entry.values(), key=lambda e: e["name"].lower())
     categories = []
     for cat in get_args(Category):
@@ -1167,7 +1191,8 @@ def build(data: Dataset, d: Derivation, out_dir: Path, signals_path: Path | None
         if members:
             plural, more = CATEGORY_NAMES[cat]
             categories.append({"id": cat, "plural": plural, "more": more, "count": len(members),
-                               "top": members[:FRONT_PAGE_TOP], "problems": members})
+                               "top": members[:FRONT_PAGE_TOP], "problems": members,
+                               "subcategories": _subcategories(members)})
     for c in categories:
         c["others"] = [{"id": o["id"], "plural": o["plural"], "count": o["count"]} for o in categories if o["id"] != c["id"]]
     site = {

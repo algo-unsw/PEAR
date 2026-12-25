@@ -2,6 +2,7 @@ id: partition-into-triangles
 name: Partition into Triangles
 aliases: [Triangle Partition, Partition Into Triangles, K3-Factor, Triangle Factor, Perfect Triangle Packing, PIT]
 category: graphs
+subcategory: covering-and-partitioning
 complexity:
   class: NP-complete
   source:

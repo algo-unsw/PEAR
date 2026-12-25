@@ -2,6 +2,7 @@ id: edge-clique-partition
 name: Edge Clique Partition
 aliases: [Clique Partition, ECP, Edge Clique Decomposition, Clique Partition of Edges]
 category: graphs
+subcategory: covering-and-partitioning
 complexity:
   class: NP-complete
   source:

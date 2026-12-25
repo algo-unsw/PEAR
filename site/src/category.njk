@@ -15,7 +15,17 @@ eleventyComputed:
 <h1>{{ c.plural }}</h1>
 <p class="note" style="margin-top: 12px">{{ "All " + c.count + " problems" if c.count != 1 else "The one problem" }} in this category, with their best classical bounds for the default version: randomized and non-constructive algorithms allowed, quantum algorithms left out, and results from preprints and unverified papers included unless you switch them off.</p>
 <label class="include-all"><input type="checkbox" data-include-all> Include preprints and unverified results</label>
+{%- if c.subcategories.length %}
+<p class="more">Sections: {% for s in c.subcategories %}<a href="#{{ s.id }}">{{ s.name }}</a> <span class="muted">({{ s.count }})</span>{% if not loop.last %} · {% endif %}{% endfor %}</p>
+{%- for s in c.subcategories %}
+<section class="category" aria-labelledby="{{ s.id }}">
+<h2 id="{{ s.id }}">{{ s.name }}</h2>
+{{ problemsTable(s.problems) }}
+</section>
+{%- endfor %}
+{%- else %}
 {{ problemsTable(c.problems) }}
+{%- endif %}
 {%- if c.others.length %}
 <p class="more">Other categories: {% for o in c.others %}<a href="{{ ('/categories/' + o.id + '/') | url }}">{{ o.plural }}</a> <span class="muted">({{ o.count }})</span>{% if not loop.last %} · {% endif %}{% endfor %}</p>
 {%- endif %}

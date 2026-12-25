@@ -2,6 +2,7 @@ id: precoloring-extension
 name: Precoloring Extension
 aliases: [Precolouring Extension, Pre-coloring Extension, PrExt]
 category: graphs
+subcategory: covering-and-partitioning
 complexity:
   class: NP-complete
   source:

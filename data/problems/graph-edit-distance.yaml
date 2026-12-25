@@ -2,6 +2,7 @@ id: graph-edit-distance
 name: Graph Edit Distance
 aliases: [GED, Graph Edit Distance Computation]
 category: graphs
+subcategory: morphisms
 complexity:
   class: NP-complete
   source:

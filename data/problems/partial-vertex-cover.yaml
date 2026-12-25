@@ -2,6 +2,7 @@ id: partial-vertex-cover
 name: Partial Vertex Cover
 aliases: [Max k-Vertex Cover, PVC, Maximum Coverage on graphs]
 category: graphs
+subcategory: covering-and-partitioning
 complexity:
   class: NP-complete
   source:

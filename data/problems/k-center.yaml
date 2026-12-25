@@ -6,6 +6,7 @@ aliases:
 - Distance Dominating Set
 - Graph k-Center
 category: graphs
+subcategory: covering-and-partitioning
 complexity:
   class: NP-complete
   source:

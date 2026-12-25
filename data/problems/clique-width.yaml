@@ -2,6 +2,7 @@ id: clique-width
 name: Clique-Width
 aliases: [Computing Clique-Width, Clique-Width Recognition, Cliquewidth]
 category: graphs
+subcategory: miscellaneous
 complexity:
   class: NP-complete
   source:

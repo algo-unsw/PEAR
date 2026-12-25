@@ -2,6 +2,7 @@ id: cycle-packing
 name: Cycle Packing
 aliases: [Vertex-Disjoint Cycle Packing, Disjoint Cycles, k-Disjoint Cycles, Vertex-Disjoint Cycles]
 category: graphs
+subcategory: covering-and-partitioning
 complexity:
   class: NP-complete
   source:

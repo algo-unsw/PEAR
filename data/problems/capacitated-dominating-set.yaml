@@ -2,6 +2,7 @@ id: capacitated-dominating-set
 name: Capacitated Dominating Set
 aliases: [Capacitated Domination, CDS, Minimum Capacitated Dominating Set]
 category: graphs
+subcategory: covering-and-partitioning
 complexity:
   class: NP-complete
   source:

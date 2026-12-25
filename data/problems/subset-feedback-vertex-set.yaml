@@ -2,6 +2,7 @@ id: subset-feedback-vertex-set
 name: Subset Feedback Vertex Set
 aliases: [Subset FVS, SFVS, Subset-FVS]
 category: graphs
+subcategory: covering-and-partitioning
 complexity:
   class: NP-complete
   source:

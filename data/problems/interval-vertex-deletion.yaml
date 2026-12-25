@@ -2,6 +2,7 @@ id: interval-vertex-deletion
 name: Interval Vertex Deletion
 aliases: [Interval Deletion, Maximum Induced Interval Subgraph, Interval Vertex Deletion Problem]
 category: graphs
+subcategory: subgraphs-and-supergraphs
 complexity:
   class: NP-complete
   source:
