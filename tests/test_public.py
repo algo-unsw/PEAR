@@ -60,3 +60,7 @@ def test_authors_and_copies_stay(text):
 def test_public_skips_authors():
     obj = {"authors": "Serge Gaspers, 21 November 2026", "note": ["Confirmed by Serge, 17 December 2026."]}
     assert public(obj) == {"authors": "Serge Gaspers, 21 November 2026", "note": [""]}
+
+
+def test_public_leaves_out_editor_notes():
+    assert public({"note": "Read in v2.", "editor_note": "TODO(verify): the journal version."}) == {"note": "Read in v2."}

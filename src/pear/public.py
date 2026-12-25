@@ -4,7 +4,7 @@ the working notes; the pages leave them out.
 `public_text` removes from a note
 - attributions of decisions to Serge ("(Serge Gaspers, 21 November 2026: …)", "approved by
   Serge on …", "at Serge's request"), and sentences that are only such an attribution;
-- open work marked TODO(verify) (listed in docs/to-verify.md);
+- open work marked TODO(verify), which belongs in `editor_note` fields (left out whole);
 - sentences saying that a parameter is not mapped by a reduction.
 
 Mentions of Serge Gaspers as an author, or of his web page, stay.
@@ -167,11 +167,12 @@ def public_text(text: str) -> str:
 
 
 def public(obj: Any, skip: frozenset[str] = frozenset({"authors"})) -> Any:
-    """public_text applied to every string in a JSON-like object, except under the keys in skip."""
+    """public_text applied to every string in a JSON-like object, except under the keys in skip;
+    editor notes are left out."""
     if isinstance(obj, str):
         return public_text(obj)
     if isinstance(obj, list):
         return [public(x, skip) for x in obj]
     if isinstance(obj, dict):
-        return {k: v if k in skip else public(v, skip) for k, v in obj.items()}
+        return {k: v if k in skip else public(v, skip) for k, v in obj.items() if k != "editor_note"}
     return obj

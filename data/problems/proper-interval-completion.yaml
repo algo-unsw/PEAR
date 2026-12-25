@@ -8,7 +8,8 @@ complexity:
     paper: bliznets-fomin-pilipczuk-pilipczuk-2014
     statements:
       arxiv-v1: { statement: "Section 1" }
-    note: "Section 1 (arXiv version 1): Interval Completion and Proper Interval Completion \"are known to be NP-hard\", citing Yannakakis (SIAM J. Alg. Disc. Meth. 1981). TODO(verify): Yannakakis's paper not read for this problem."
+    note: 'Section 1 (arXiv version 1): Interval Completion and Proper Interval Completion "are known to be NP-hard", citing Yannakakis (SIAM J. Alg. Disc. Meth. 1981).'
+    editor_note: 'TODO(verify): Yannakakis''s paper not read for this problem.'
 objects:
   n: number of vertices
   m: number of edges

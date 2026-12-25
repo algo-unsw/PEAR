@@ -18,4 +18,5 @@ source:
   paper: cygan-komosa-lokshtanov-2018
   statements:
     arxiv: { statement: "Theorem on Steiner Cut in Section 1, Our results (LaTeX label thm:steinercut)" }
-  note: "Stated as \"Steiner Cut can be solved in time $2^{O(k \\log k)} n^{O(1)}$\": delete at most $k$ edges so that at least $p$ components contain a terminal. The paper notes that Steiner Cut generalizes $p$-Way Cut ($T = V(G)$); its $k$ and $p$ are $s$ and $k$ here. Improves $2^{O(k^2 \\log k)}$ of Chitnis et al. Determinism: the Minimum Bisection algorithm of the same paper is derandomized (Section 4); TODO(verify) the same for Steiner Cut. Read in the current arXiv version of 1810.06864 (20 November 2026)."
+  note: 'Stated as "Steiner Cut can be solved in time $2^{O(k \log k)} n^{O(1)}$": delete at most $k$ edges so that at least $p$ components contain a terminal. The paper notes that Steiner Cut generalizes $p$-Way Cut ($T = V(G)$); its $k$ and $p$ are $s$ and $k$ here. Improves $2^{O(k^2 \log k)}$ of Chitnis et al. Determinism: the Minimum Bisection algorithm of the same paper is derandomized (Section 4). Read in the current arXiv version of 1810.06864 (20 November 2026).'
+  editor_note: 'Improves $2^{O(k^2 \log k)}$ of Chitnis et al. Determinism: the Minimum Bisection algorithm of the same paper is derandomized (Section 4); TODO(verify) the same for Steiner Cut.'

@@ -717,6 +717,10 @@ def chain_items(data: Dataset, d: Derivation, row: dict[str, Any], refs: Referen
             label = step["id"].split(":", 1)[1]
             if label == "drop-subtractions":
                 items.append({"kind": "projection", "text": "Subtracted terms dropped (each is at most the term it is subtracted from)."})
+            elif label == "composite":
+                items.append({"kind": "projection", "text": (
+                    "Subtracted parameters dropped: the bound depends only on a difference of parameters and grows "
+                    "with it, and each subtracted parameter is nonnegative.")})
             else:
                 mentions = lambda c, v: re.search(rf"(?<![A-Za-z]){re.escape(v)}(?![A-Za-z])", c) is not None  # noqa: E731
                 used = [

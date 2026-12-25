@@ -10,7 +10,8 @@ complexity:
       - "https://www.wisdom.weizmann.ac.il/~feige/TechnicalReports/FeigeKogan.pdf"
       - "https://arxiv.org/pdf/1705.07339.pdf"
       - "https://cgi.cse.unsw.edu.au/~sergeg/papers/Ctw2009.pdf"
-    note: "Problem GT24 (Balanced Complete Bipartite Subgraph) in Garey and Johnson, stated for bipartite input graphs; NP-hardness for general graphs follows, since bipartite graphs are a special case. Feige and Kogan (2004): \"The maximum BCBS problem already appears in the book of Gary and Johnson [GJ79] (problem GT24) where it is stated that this problem is NP-hard\"; Zhou and Hao (arXiv 1705.07339): the decision version of the maximum balanced biclique problem is NP-complete (Garey & Johnson, 1979); Fernau et al. (CTW 2009) cite [GT24] in Garey and Johnson. Wikipedia could not be fetched."
+    note: 'Problem GT24 (Balanced Complete Bipartite Subgraph) in Garey and Johnson, stated for bipartite input graphs; NP-hardness for general graphs follows, since bipartite graphs are a special case. Feige and Kogan (2004): "The maximum BCBS problem already appears in the book of Gary and Johnson [GJ79] (problem GT24) where it is stated that this problem is NP-hard"; Zhou and Hao (arXiv 1705.07339): the decision version of the maximum balanced biclique problem is NP-complete (Garey & Johnson, 1979); Fernau et al. (CTW 2009) cite [GT24] in Garey and Johnson.'
+    editor_note: 'Wikipedia could not be fetched.'
 objects:
   n: number of vertices
   m: number of edges

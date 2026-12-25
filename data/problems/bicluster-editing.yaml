@@ -8,7 +8,8 @@ complexity:
     paper: lafond-2024
     statements:
       arxiv-v2: { statement: "Section 1" }
-    note: "Section 1 (arXiv version 2): if the input graph is not required to be bipartite, Bicluster Editing is NP-hard even on graphs of maximum degree 3 (citing Drange et al.), and on bipartite input with edges only allowed between the two sides it is still NP-hard (citing Amit). Membership in NP is immediate. TODO(verify): the cited hardness papers not read."
+    note: 'Section 1 (arXiv version 2): if the input graph is not required to be bipartite, Bicluster Editing is NP-hard even on graphs of maximum degree 3 (citing Drange et al.), and on bipartite input with edges only allowed between the two sides it is still NP-hard (citing Amit). Membership in NP is immediate.'
+    editor_note: 'TODO(verify): the cited hardness papers not read.'
 objects:
   n: number of vertices
   m: number of edges

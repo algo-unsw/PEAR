@@ -8,7 +8,8 @@ complexity:
     paper: cao-marx-2014
     statements:
       arxiv-v1: { statement: "Section 1 (Introduction)" }
-    note: "Section 1 states that chordal completion, chordal edge deletion and chordal vertex deletion are NP-hard, citing Yannakakis (1981), Natanzon et al. (2001), Krishnamoorthy and Deo (1979) and Lewis and Yannakakis (1980). Membership in NP: chordality is testable in polynomial time. TODO(verify): Serge to choose whether to cite Krishnamoorthy–Deo or Lewis–Yannakakis directly (no open copy checked; Wikipedia's choice not checked)."
+    note: 'Section 1 states that chordal completion, chordal edge deletion and chordal vertex deletion are NP-hard, citing Yannakakis (1981), Natanzon et al. (2001), Krishnamoorthy and Deo (1979) and Lewis and Yannakakis (1980). Membership in NP: chordality is testable in polynomial time.'
+    editor_note: 'TODO(verify): Serge to choose whether to cite Krishnamoorthy–Deo or Lewis–Yannakakis directly (no open copy checked; Wikipedia''s choice not checked).'
 objects:
   n: number of vertices
   m: number of edges

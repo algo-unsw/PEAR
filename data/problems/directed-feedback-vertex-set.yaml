@@ -10,7 +10,8 @@ complexity:
       - "https://arxiv.org/abs/2410.15411"
       - "https://en.wikipedia.org/wiki/Karp%27s_21_NP-complete_problems"
       - "https://www.iitg.ac.in/rinkulu/note/npprobs-note.pdf"
-    note: "Karp's Feedback Node Set asks for a set of vertices meeting every directed cycle of a digraph, so it is this problem. Xiong and Xiao (arXiv:2410.15411v1, Section 1, opened) state that it is among Karp's first 21 NP-complete problems; the abstracts of arXiv:2003.02483 (Göke, Marx, Mnich) and arXiv:1112.5359 (Kelk et al.) say the same. TODO(verify): the Wikipedia page and the IIT Guwahati note were returned by a web search on 20 November 2026 (and the note is cited for Feedback Node Set in feedback-vertex-set.yaml) but could not be opened in this session."
+    note: 'Karp''s Feedback Node Set asks for a set of vertices meeting every directed cycle of a digraph, so it is this problem. Xiong and Xiao (arXiv:2410.15411v1, Section 1, opened) state that it is among Karp''s first 21 NP-complete problems; the abstracts of arXiv:2003.02483 (Göke, Marx, Mnich) and arXiv:1112.5359 (Kelk et al.) say the same.'
+    editor_note: 'TODO(verify): the Wikipedia page and the IIT Guwahati note were returned by a web search on 20 November 2026 (and the note is cited for Feedback Node Set in feedback-vertex-set.yaml) but could not be opened in this session.'
 objects:
   n: number of vertices
   m: number of arcs

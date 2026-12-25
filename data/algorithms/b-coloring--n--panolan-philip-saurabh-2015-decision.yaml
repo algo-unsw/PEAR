@@ -18,4 +18,5 @@ source:
   paper: panolan-philip-saurabh-2015
   statements:
     conference: { statement: "Theorem 8" }
-  note: "Stated as $O(\\binom{n}{k} 2^{n-k} n^4 \\log n)$ for deciding whether $G$ has a b-colouring with exactly $k$ colours; the bound language has no binomial coefficients, so the implied $O(3^n n^4 \\log n)$ is stored ($\\binom{n}{k} 2^{n-k}$ is one term of $(1+2)^n$). TODO(verify): store the stated form once the bound language has binomial coefficients. Read in the LIPIcs PDF."
+  note: 'Stated as $O(\binom{n}{k} 2^{n-k} n^4 \log n)$ for deciding whether $G$ has a b-colouring with exactly $k$ colours; the bound language has no binomial coefficients, so the implied $O(3^n n^4 \log n)$ is stored ($\binom{n}{k} 2^{n-k}$ is one term of $(1+2)^n$). Read in the LIPIcs PDF.'
+  editor_note: 'TODO(verify): store the stated form once the bound language has binomial coefficients.'

@@ -10,7 +10,8 @@ properties:
   randomized: false
   space:
     class: polynomial
-    note: 'Not stated. Educated guess: the algorithm is a branching algorithm (reduction and branching rules, Sections 3 and 4) that outputs each minimal subset feedback vertex set at a leaf of the branching tree; Corollary 5.1 keeps the lightest one. No memoization, dynamic programming or exponential tables were found. TODO(verify) by Serge.'
+    note: 'Not stated. Educated guess: the algorithm is a branching algorithm (reduction and branching rules, Sections 3 and 4) that outputs each minimal subset feedback vertex set at a leaf of the branching tree; Corollary 5.1 keeps the lightest one. No memoization, dynamic programming or exponential tables were found.'
+    editor_note: 'TODO(verify) by Serge.'
   algebraic: false
   fast_matrix_multiplication: false
   constructive: true

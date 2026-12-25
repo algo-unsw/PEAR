@@ -9,7 +9,8 @@ complexity:
     statements:
       journal: { statement: "Section 1 (Introduction)" }
       arxiv: { statement: "Section 1 (Introduction)" }
-    note: "The introduction states that Book Thickness is NP-complete in general, citing Chung, Leighton and Rosenberg (\"Embedding graphs in books: a layout problem with applications to VLSI design\", SIAM J. Algebraic Discrete Methods 8(1):33–58, 1987, doi:10.1137/0608002): by Bernhart and Kainen, book thickness at most 2 means subhamiltonian, and deciding subhamiltonicity is NP-complete. TODO(verify): Serge to choose whether to cite Chung–Leighton–Rosenberg directly (no open copy checked; it would need three attestations); Wikipedia's choice of source was not checked."
+    note: 'The introduction states that Book Thickness is NP-complete in general, citing Chung, Leighton and Rosenberg ("Embedding graphs in books: a layout problem with applications to VLSI design", SIAM J. Algebraic Discrete Methods 8(1):33–58, 1987, doi:10.1137/0608002): by Bernhart and Kainen, book thickness at most 2 means subhamiltonian, and deciding subhamiltonicity is NP-complete.'
+    editor_note: 'TODO(verify): Serge to choose whether to cite Chung–Leighton–Rosenberg directly (no open copy checked; it would need three attestations); Wikipedia''s choice of source was not checked.'
 objects:
   n: number of vertices
   m: number of edges

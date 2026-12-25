@@ -154,7 +154,10 @@ source:
     journal: { statement: "Theorem X.Y" }
     arxiv-v2: { statement: "Theorem X.Y", page: 12 }
   note: null                          # e.g. "space bound from Lemma X.Y"
+  editor_note: null                   # internal: open work (TODO(verify)), questions for Serge
 ```
+
+`editor_note` (on sources, space properties, `shared_bounds` entries and paper versions) holds what is for the editors only: open work marked `TODO(verify)` and questions for Serge. The site never shows it, and the other text fields hold no `TODO(verify)` (a test checks this; 26 December 2026). `docs/to-verify.md` lists the markers wherever they are.
 
 Statements may cite any version we have read, open or closed (21 November 2026). A bound stated only in the abstract of a closed version (from the publisher's page or an index) may be cited as `{ statement: "Abstract" }` for that version; the note says the full text was not read, and the properties the abstract does not settle are conservative guesses marked `TODO(verify)` (decided 21 November 2026). A bound stated only in the title is cited as `{ statement: "Title" }` in the same way (titles are metadata; 22 November 2026). A closed-source result that Serge confirms without our reading it:
 

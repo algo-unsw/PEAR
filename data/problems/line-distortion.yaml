@@ -12,7 +12,8 @@ complexity:
     statements:
       arxiv-v1:
         statement: Theorem 1.2
-    note: 'Theorem 1.2 (arXiv version 1): deciding whether a weighted graph metric with maximum weight $W < |V(G)|$ embeds into the line with distortion at most $d$ "is NP-Complete for every fixed rational $d \ge 2$". TODO(verify): NP-hardness of the unweighted version (Bădoiu et al.) not read.'
+    note: 'Theorem 1.2 (arXiv version 1): deciding whether a weighted graph metric with maximum weight $W < |V(G)|$ embeds into the line with distortion at most $d$ "is NP-Complete for every fixed rational $d \ge 2$".'
+    editor_note: 'TODO(verify): NP-hardness of the unweighted version (Bădoiu et al.) not read.'
 objects:
   n: number of vertices
   m: number of edges

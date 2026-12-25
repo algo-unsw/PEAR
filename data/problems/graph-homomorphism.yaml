@@ -6,7 +6,8 @@ complexity:
   class: NP-complete
   source:
     folklore: true
-    note: "In NP (guess the map). NP-hard because 3-Coloring is the special case $H = K_3$: a $k$-colouring of $G$ is a homomorphism from $G$ to $K_k$. Rzążewski's introduction states the theorem of Hell and Nešetřil: deciding whether $G$ has a homomorphism to a fixed $H$ is polynomial if $H$ is bipartite and NP-complete otherwise. Wikipedia cites Bodirsky's course notes (2007, Section 1.3) for NP-completeness of the general problem and Hell and Nešetřil (1990) for the dichotomy. TODO(verify): which source to cite."
+    note: 'In NP (guess the map). NP-hard because 3-Coloring is the special case $H = K_3$: a $k$-colouring of $G$ is a homomorphism from $G$ to $K_k$. Rzążewski''s introduction states the theorem of Hell and Nešetřil: deciding whether $G$ has a homomorphism to a fixed $H$ is polynomial if $H$ is bipartite and NP-complete otherwise. Wikipedia cites Bodirsky''s course notes (2007, Section 1.3) for NP-completeness of the general problem and Hell and Nešetřil (1990) for the dichotomy.'
+    editor_note: 'TODO(verify): which source to cite.'
     reference: { paper: rzazewski-2013, version: arxiv-v1, statement: "Section 1" }
 objects:
   n: number of vertices of $G$

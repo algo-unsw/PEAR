@@ -10,7 +10,8 @@ complexity:
       - "https://en.wikipedia.org/wiki/Karp%27s_21_NP-complete_problems"
       - "https://mathworld.wolfram.com/FeedbackArcSetProblem.html"
       - "https://arxiv.org/abs/0907.2165"
-    note: "Feedback Arc Set (on directed graphs) is one of Karp's 21 NP-complete problems. TODO(verify): the Wikipedia and MathWorld pages were returned by a web search for Karp's 21 problems and feedback arc set on 20 November 2026 but could not be opened (page fetches were blocked); the third source (Bessy et al., arXiv:0907.2165, Section 1) was opened and defines Feedback Arc Set on digraphs but cites Alon and Charbit et al. only for tournaments. Serge to confirm the citation and the attestations."
+    note: 'Feedback Arc Set (on directed graphs) is one of Karp''s 21 NP-complete problems. Serge to confirm the citation and the attestations.'
+    editor_note: 'TODO(verify): the Wikipedia and MathWorld pages were returned by a web search for Karp''s 21 problems and feedback arc set on 20 November 2026 but could not be opened (page fetches were blocked); the third source (Bessy et al., arXiv:0907.2165, Section 1) was opened and defines Feedback Arc Set on digraphs but cites Alon and Charbit et al. only for tournaments.'
 objects:
   n: number of vertices
   m: number of arcs

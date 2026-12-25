@@ -6,7 +6,8 @@ complexity:
   class: NP-complete
   source:
     folklore: true
-    note: "Membership in NP is clear, and the case $d = 0$ is Chromatic Number (Karp 1972); Belmonte, Lampis and Mitsou note that the problem is NP-hard even for small values of $k$ and $d$ as it generalises Coloring. Cowen and Jesurum (DIMACS TR 95-25, abstract) show that $(2, d)$-colouring is NP-complete for every $d \\ge 1$, even for planar graphs, and that $(3, 1)$-colouring is NP-complete for planar graphs. Wikipedia's article states NP-completeness of $(3,1)$-colouring for graphs of maximum degree 6 and planar graphs of maximum degree 7, citing a reference that was not identified (en.wikipedia.org could not be fetched; read through a mirror). TODO(verify) which source to cite."
+    note: 'Membership in NP is clear, and the case $d = 0$ is Chromatic Number (Karp 1972); Belmonte, Lampis and Mitsou note that the problem is NP-hard even for small values of $k$ and $d$ as it generalises Coloring. Cowen and Jesurum (DIMACS TR 95-25, abstract) show that $(2, d)$-colouring is NP-complete for every $d \ge 1$, even for planar graphs, and that $(3, 1)$-colouring is NP-complete for planar graphs. Wikipedia''s article states NP-completeness of $(3,1)$-colouring for graphs of maximum degree 6 and planar graphs of maximum degree 7, citing a reference that was not identified (en.wikipedia.org could not be fetched; read through a mirror).'
+    editor_note: 'TODO(verify) which source to cite.'
     reference: { paper: belmonte-lampis-mitsou-2018, version: arxiv, statement: "Section 1 (Introduction)" }
 objects:
   n: number of vertices

@@ -10,7 +10,8 @@ complexity:
       - "https://www.cs.bme.hu/~dmarx/papers/chitnis-directedmway-soda2012.pdf"
       - "https://arxiv.org/abs/1507.04674"
       - "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ESA.2024.104"
-    note: "NP-hard already for two terminals (Garg, Vazirani and Yannakakis, J. Algorithms 2004; ICALP 1994). Credited to that paper by Chitnis, Hajiaghayi and Marx (SODA 2012 version, page 1, and arXiv 1110.0259v2, page 1: NP-hard \"already for k = 2\"; they note that the vertex and edge versions are equivalent), Chekuri and Madan (arXiv 1507.04674v1, Remark 1.1, for the edge version) and Xiao (ESA 2024, page 104:1: \"NP-complete with only two terminals\"). TODO(verify): whether the original states it for vertex or edge deletion. Wikipedia has no article on the problem. Membership in NP is immediate."
+    note: 'NP-hard already for two terminals (Garg, Vazirani and Yannakakis, J. Algorithms 2004; ICALP 1994). Credited to that paper by Chitnis, Hajiaghayi and Marx (SODA 2012 version, page 1, and arXiv 1110.0259v2, page 1: NP-hard "already for k = 2"; they note that the vertex and edge versions are equivalent), Chekuri and Madan (arXiv 1507.04674v1, Remark 1.1, for the edge version) and Xiao (ESA 2024, page 104:1: "NP-complete with only two terminals"). Wikipedia has no article on the problem. Membership in NP is immediate.'
+    editor_note: 'TODO(verify): whether the original states it for vertex or edge deletion.'
 objects:
   n: number of vertices
   m: number of arcs

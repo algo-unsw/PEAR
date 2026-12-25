@@ -19,6 +19,7 @@ source:
   statements:
     arxiv: { statement: 'Theorem 9 (page 7, Section 3.2)' }
     ipec: { statement: 'Theorem 5 (page 324), same bound' }
-  note: "Stated as \"Graph Motif can be solved in $O^*(2^{2k \\log k})$ on graphs with a vertex cover of size $k$\"; the proof bounds the running time by $O^*(2^k + 2^k k! B_k) = O^*(k^k k^k)$ ($B_k$ the Bell number). The paper presents it as an improvement of Ganian's double-exponential algorithm. Read in arXiv v3 of 1503.05110 (12 January 2017). TODO(verify): whether the DAM 2017 version, or Das, Enduri, Misra and Reddy (CALDAM 2017), improves the bound."
+  note: 'Stated as "Graph Motif can be solved in $O^*(2^{2k \log k})$ on graphs with a vertex cover of size $k$"; the proof bounds the running time by $O^*(2^k + 2^k k! B_k) = O^*(k^k k^k)$ ($B_k$ the Bell number). The paper presents it as an improvement of Ganian''s double-exponential algorithm. Read in arXiv v3 of 1503.05110 (12 January 2017).'
+  editor_note: 'TODO(verify): whether the DAM 2017 version, or Das, Enduri, Misra and Reddy (CALDAM 2017), improves the bound.'
 formal: { status: informal }
 status: valid

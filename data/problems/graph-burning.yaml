@@ -8,7 +8,8 @@ complexity:
     paper: bonato-janssen-roshanbin-2015
     statements:
       arxiv-v1: { statement: "Theorem 6" }
-    note: "Theorem 6: \"The burning problem is NP-complete for trees of maximum degree three\" (also Theorem 13, spider graphs, and Corollary 14, path-forests). The journal version (Bessy, Bonato, Janssen, Rautenbach and Roshanbin, Discrete Appl. Math. 2017) is the reference cited for NP-completeness by Kobayashi and Otachi (arXiv 2007.08811, Section 1.1). No Wikipedia article on the problem was found (TODO(verify))."
+    note: 'Theorem 6: "The burning problem is NP-complete for trees of maximum degree three" (also Theorem 13, spider graphs, and Corollary 14, path-forests). The journal version (Bessy, Bonato, Janssen, Rautenbach and Roshanbin, Discrete Appl. Math. 2017) is the reference cited for NP-completeness by Kobayashi and Otachi (arXiv 2007.08811, Section 1.1). No Wikipedia article on the problem was found.'
+    editor_note: 'No Wikipedia article on the problem was found (TODO(verify)).'
 objects:
   n: number of vertices
   m: number of edges

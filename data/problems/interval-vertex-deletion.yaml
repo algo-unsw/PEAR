@@ -8,7 +8,8 @@ complexity:
     paper: cao-marx-2012
     statements:
       arxiv-v3: { statement: "Section 1" }
-    note: "Section 1 (arXiv version 3): \"a classical result of Lewis and Yannakakis shows that the vertex deletion problem is NP-hard for every nontrivial and hereditary class\"; interval graphs form such a class. Membership in NP: interval graphs are recognised in linear time. TODO(verify): Lewis and Yannakakis (J. Comput. Syst. Sci. 20(2), 1980) not read."
+    note: 'Section 1 (arXiv version 3): "a classical result of Lewis and Yannakakis shows that the vertex deletion problem is NP-hard for every nontrivial and hereditary class"; interval graphs form such a class. Membership in NP: interval graphs are recognised in linear time.'
+    editor_note: 'TODO(verify): Lewis and Yannakakis (J. Comput. Syst. Sci. 20(2), 1980) not read.'
 objects:
   n: number of vertices
   m: number of edges

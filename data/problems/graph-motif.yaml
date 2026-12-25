@@ -8,7 +8,8 @@ complexity:
     paper: fellows-fertin-hermelin-2007
     statements:
       journal-preprint: { statement: "Theorem 1" }
-    note: "Theorem 1: \"Graph Motif is NP-complete, even if M is colorful and G is a tree of maximum degree three.\" (Theorem 3: NP-complete even if $M$ consists of two colors and $G$ is bipartite with maximum degree four.) Björklund, Kaski and Kowalik (arXiv v3, Section 1.4) cite this paper for NP-hardness on trees of maximum degree 3 with each colour occurring at most once, and credit the introduction of graph motif problems to Lacroix, Fernandes and Sagot (IEEE/ACM TCBB 2006). A web search found no Wikipedia article on the problem (only \"Network motif\", a different notion). TODO(verify): Serge to say whether Lacroix et al. (not opened) should be cited instead."
+    note: 'Theorem 1: "Graph Motif is NP-complete, even if M is colorful and G is a tree of maximum degree three." (Theorem 3: NP-complete even if $M$ consists of two colors and $G$ is bipartite with maximum degree four.) Björklund, Kaski and Kowalik (arXiv v3, Section 1.4) cite this paper for NP-hardness on trees of maximum degree 3 with each colour occurring at most once, and credit the introduction of graph motif problems to Lacroix, Fernandes and Sagot (IEEE/ACM TCBB 2006). A web search found no Wikipedia article on the problem (only "Network motif", a different notion).'
+    editor_note: 'TODO(verify): Serge to say whether Lacroix et al. (not opened) should be cited instead.'
 objects:
   n: number of vertices
   m: number of edges

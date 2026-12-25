@@ -18,6 +18,7 @@ source:
   paper: binkele-raible-fernau-gaspers-2010
   statements:
     journal: { statement: "Corollary 3", page: 5 }
-  note: '"Non-Induced (k1, k2) Biclique can be solved in time O(1.6914^n), using polynomial space." Proof: copy the vertex set to get a bipartite graph on $2n$ vertices and apply Theorem 2 (Bipartite $(k_1, k_2)$ Biclique and Constraint Bipartite Vertex Cover in $O(1.30052^n)$ time and polynomial space, via the $1.3999^{k_1 + k_2}$ search tree for Constraint Bipartite Vertex Cover). Statement and page numbers from the authors'' preprint (submitted to Elsevier, 25 October 2010) at the URL; TODO(verify) that they match the published version.'
+  note: '"Non-Induced (k1, k2) Biclique can be solved in time O(1.6914^n), using polynomial space." Proof: copy the vertex set to get a bipartite graph on $2n$ vertices and apply Theorem 2 (Bipartite $(k_1, k_2)$ Biclique and Constraint Bipartite Vertex Cover in $O(1.30052^n)$ time and polynomial space, via the $1.3999^{k_1 + k_2}$ search tree for Constraint Bipartite Vertex Cover). Statement and page numbers from the authors'' preprint (submitted to Elsevier, 25 October 2010) at the URL.'
+  editor_note: 'Statement and page numbers from the authors'' preprint (submitted to Elsevier, 25 October 2010) at the URL; TODO(verify) that they match the published version.'
 formal: { status: informal }
 status: valid

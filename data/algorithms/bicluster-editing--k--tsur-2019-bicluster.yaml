@@ -16,6 +16,7 @@ source:
   paper: tsur-2019-bicluster
   statements:
     arxiv-v1: { statement: "Theorem 3" }
-  note: "Theorem 3: \"There is an $O^*(3.116^k)$-time algorithm for Bicluster Editing\", on general input graphs. Deterministic branching algorithm based on the Cograph Editing algorithm; polynomial space. Read in arXiv version 1. TODO(verify): the IPL 2021 version (reported elsewhere as $O^*(2.636^k)$) and Tsur's later $O^*(2.22^k)$ (Theoretical Computer Science 953, 2023, doi 10.1016/j.tcs.2023.113796) were not read."
+  note: 'Theorem 3: "There is an $O^*(3.116^k)$-time algorithm for Bicluster Editing", on general input graphs. Deterministic branching algorithm based on the Cograph Editing algorithm; polynomial space. Read in arXiv version 1.'
+  editor_note: 'TODO(verify): the IPL 2021 version (reported elsewhere as $O^*(2.636^k)$) and Tsur''s later $O^*(2.22^k)$ (Theoretical Computer Science 953, 2023, doi 10.1016/j.tcs.2023.113796) were not read.'
 formal: { status: informal }
 status: valid
