@@ -617,12 +617,28 @@ def exact_shape(b: Bound, ctx: Context) -> bool:
             if base and base <= SIZES and exp - SIZES:
                 return True
     names = variables(expr)
-    if names and names <= set(ctx.not_poly_bounded):
+    if names & set(ctx.not_poly_bounded):
+        # polynomial in all its variables, one of them a value that is not polynomially
+        # bounded; sizes may stay in the O* form when a factor such as 1/\log\log n keeps
+        # them (Seddighin and Seddighin's n t \log\log\log n/\log\log n; review of
+        # 24 December 2026)
         try:
             terms = bound_terms(Bound("O*", expr))
         except (UnsupportedBound, Unspecified):
-            return False
+            return _polynomial_like(expr)
         return all(a == 0 for t in terms for key in t.hi.terms for _, (a, _, _) in key)
+    return False
+
+
+def _polynomial_like(node: Node) -> bool:
+    """Built from variables, numbers and logarithms by sums, products, quotients and powers
+    with exponents free of variables: polynomial up to logarithmic factors."""
+    if isinstance(node, (Num, Const, Var, Log)):
+        return not isinstance(node, Log) or not any(isinstance(x, Pow) and variables(x.exp) for x in _walk(node))
+    if isinstance(node, (Add, Mul, Div, Sqrt)):
+        return all(_polynomial_like(c) for c in children(node))
+    if isinstance(node, Pow):
+        return not variables(node.exp) and _polynomial_like(node.base)
     return False
 
 

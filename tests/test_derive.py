@@ -688,7 +688,7 @@ def test_cli_writes_json(tmp_path):
     out = tmp_path / "derived.json"
     assert main(["derive", "tests/fixtures/valid", "--out", str(out)]) == 0
     payload = json.loads(out.read_text())
-    assert payload["rulebook_version"] == 12
+    assert payload["rulebook_version"] == 13
     chains = [[s["id"] for s in r["chain"]] for r in payload["problems"]["problem-b"]["decision"]]
     assert ["problem-b--to--problem-a"] in chains
 
@@ -1314,6 +1314,23 @@ def test_equal_ostar_forms_are_equal_whatever_the_polynomial_factors():
         red("b-to-a", "b", "a", {"n": "n", "m": "n (n - 1)/2 - m"}),
     )
     assert "b-alg" in {r["id"] for r in rows(data, "b")}
+
+
+def test_pseudo_polynomial_bounds_compete_exactly():
+    # review of 24 December 2026 (approved 26 December): in O* form W beats W^2, so He and Xu's
+    # O~(n^{3/2} W) hid Jin's O(n + W^2 log^4 W), although the two are incomparable
+    a = problem("a", params=("W",))
+    a["parameters"]["W"]["poly_bounded"] = False
+    data = dataset(a, alg("a-jin", "a", r"O(n + W^{2} \log^{4} W)", params=("W",)),
+                   alg("a-hx", "a", r"\tilde{O}(n^{3/2} W)", params=("W",)),
+                   alg("a-slow", "a", r"O(n + W^{2.5})", params=("W",)))
+    assert {r["id"] for r in rows(data, "a")} == {"a-jin", "a-hx"}  # W^{2.5} is beaten exactly
+
+
+def test_xp_bounds_compete_exactly():
+    # n^{k + o(1)} and n^{k + 1} are equal in O* form; exactly, the first is better
+    data = dataset(problem("a"), alg("a-old", "a", r"O(n^{k + 1})"), alg("a-new", "a", r"O(n^{k + o(1)})"))
+    assert {r["id"] for r in rows(data, "a")} == {"a-new"}
 
 
 def test_xp_bounds_are_shown_exactly():

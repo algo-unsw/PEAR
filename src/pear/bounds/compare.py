@@ -1259,6 +1259,26 @@ def compare_ostar(a: Bound | Analysed, b: Bound | Analysed, ctx: Context, witnes
     return _unordered(a, b, ctx) if witnesses else Relation.UNDECIDED
 
 
+def compare_exact(a: Bound | Analysed, b: Bound | Analysed, ctx: Context, witnesses: bool = True) -> Relation:
+    r"""Compare exact forms, with only the constants their notations hide (O, Õ, O*): what the
+    Overview compares when both bounds are shown exactly, as XP and pseudo-polynomial bounds
+    are (review of 24 December 2026, approved by Serge on 26 December): Jin's O(n + W^2 \log^4 W)
+    and He and Xu's Õ(n^{3/2} W) are incomparable, although W ⪯ W^2 in O* form."""
+    a = a if isinstance(a, Analysed) else analyse(a)
+    b = b if isinstance(b, Analysed) else analyse(b)
+    ab, ba = le(a, b, ctx, "exact"), le(b, a, ctx, "exact")
+    if ab and ba:
+        return Relation.EQUAL
+    if ab:
+        return Relation.BETTER
+    if ba:
+        return Relation.WORSE
+    if not witnesses:
+        return Relation.UNDECIDED
+    both = refuted(a, b, ctx, "exact") is not None and refuted(b, a, ctx, "exact") is not None
+    return Relation.INCOMPARABLE if both else Relation.UNDECIDED
+
+
 _UNORDERED: dict[tuple, Relation] = {}
 
 

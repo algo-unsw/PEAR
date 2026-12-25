@@ -18,8 +18,8 @@ from fractions import Fraction
 from typing import Iterable
 
 from .bounds import Bound, Relation, compare, display, ostar, parse_bound, parse_expr
-from .bounds.compare import Analysed, Context, _resolve, analyse, compare_ostar, power_of
-from .bounds.display import hide_constants_exact, simplify, substitute
+from .bounds.compare import Analysed, Context, _resolve, analyse, compare_exact, compare_ostar, power_of
+from .bounds.display import exact_shape, hide_constants_exact, simplify, substitute
 from .bounds.expr import Add, Asym, Bell, Binom, Const, Div, Fact, Log, LogStar, Mul, Node, Num, Pow, Sqrt, Var, children, variables
 from .bounds.growth import Shape, UnsupportedBound, bound_terms, is_monotone
 from .bounds.params import Parameter, listed_parameters
@@ -27,7 +27,7 @@ from .bounds.numeric import dominates, samples, value
 from .schema import Algorithm, FolkloreSource, Hypothesis, PaperSource, Problem, Reduction, Variant
 from .validate import Dataset, constant_practical, problem_context, usable_condition
 
-RULEBOOK_VERSION = 12
+RULEBOOK_VERSION = 13
 LONG_CHAIN = 3  # rulebook §9: longer chains get a label (they are followed while they improve results)
 FORMAL_ORDER = {"informal": 0, "statement": 1, "proved": 2}
 
@@ -226,6 +226,7 @@ class Engine:
         self.out = Derivation()
         self.analysed: dict[str, Analysed] = {}
         self.analysed_ostar: dict[str, Analysed] = {}
+        self.exact_shapes: dict[str, bool] = {}
         self.hypotheses: dict[str, Hypothesis] = data.entries["hypotheses"]  # type: ignore[assignment]
         for pid, problem in data.problems.items():
             self.out.contexts[pid] = problem_context(data, problem, "between")
@@ -367,6 +368,28 @@ class Engine:
             self.analysed_ostar[key] = analyse(ostar(r.bound, self.out.contexts[r.problem]))
         return self.analysed_ostar[key]
 
+    def shown_exactly(self, r: Result) -> bool:
+        """r's bound is XP or pseudo-polynomial, which the site shows exactly (bounds §4)."""
+        if r.id not in self.exact_shapes:
+            self.exact_shapes[r.id] = exact_shape(r.bound, self.out.contexts[r.problem])
+        return self.exact_shapes[r.id]
+
+    def mode(self, a: Result, b: Result) -> str:
+        """How the Overview compares a and b: in O* form, or exactly when both are shown
+        exactly (review of 24 December 2026, approved by Serge on 26 December): O* hides
+        what XP and pseudo-polynomial bounds are about. Against any other bound, O* form
+        decides, so 2^k n^{O(1)} still beats n^{k + 1}."""
+        return "exact" if self.shown_exactly(a) and self.shown_exactly(b) else "ostar"
+
+    def form(self, r: Result, mode: str) -> Analysed:
+        return self.analyse(r) if mode == "exact" else self.analyse_ostar(r)
+
+    def rel(self, a: Result, b: Result, ctx: Context, witnesses: bool = False) -> Relation:
+        """The Overview's comparison of a with b (see mode)."""
+        if self.mode(a, b) == "exact":
+            return compare_exact(self.analyse(a), self.analyse(b), ctx, witnesses=witnesses)
+        return compare_ostar(self.analyse_ostar(a), self.analyse_ostar(b), ctx, witnesses=witnesses)
+
     def analyse_space_ostar(self, r: Result) -> Analysed:
         """The O* form of r's space bound (exponential space), analysed."""
         if r.space is None:
@@ -447,7 +470,7 @@ class Engine:
             return False
         if not self.variables(s) <= self.variables(r):
             return False
-        in_ostar = compare_ostar(self.analyse_ostar(s), self.analyse_ostar(r), ctx, witnesses=False)
+        in_ostar = self.rel(s, r, ctx)
         if in_ostar not in (Relation.BETTER, Relation.EQUAL):
             return False
         # time–space frontiers (23 November 2026): a faster result in exponential space does not
@@ -1062,9 +1085,10 @@ class Engine:
                 for sid in self.out.beaten_by.get(r.id, [])[:3]:
                     s = by_id[sid]
                     ctx = self.narrow(self.out.published[pid], r)
-                    proof = explain(self.analyse_ostar(s), self.analyse_ostar(r), ctx, "ostar")
-                    if proof is None or compare_ostar(self.analyse_ostar(s), self.analyse_ostar(r), ctx,
-                                                      witnesses=False) == Relation.EQUAL:
+                    proof = None
+                    if self.mode(s, r) == "ostar":
+                        proof = explain(self.analyse_ostar(s), self.analyse_ostar(r), ctx, "ostar")
+                    if proof is None or self.rel(s, r, ctx) == Relation.EQUAL:
                         proof = explain(self.analyse(s), self.analyse(r), ctx, "exact")
                     if proof is not None:
                         out.append({"by": sid, "proof": proof})
@@ -1081,8 +1105,9 @@ class Engine:
                     continue
                 ctx = self.narrow(self.out.published[pid], a)
                 names = set(self.variables(a)) | set(self.variables(b))
-                ab = _trim_witness(witness(self.analyse_ostar(a), self.analyse_ostar(b), ctx), names)
-                ba = _trim_witness(witness(self.analyse_ostar(b), self.analyse_ostar(a), ctx), names)
+                mode = self.mode(a, b)
+                ab = _trim_witness(witness(self.form(a, mode), self.form(b, mode), ctx, mode), names)
+                ba = _trim_witness(witness(self.form(b, mode), self.form(a, mode), ctx, mode), names)
                 if ab or ba:
                     items.append({"a": a.id, "b": b.id, "a_not_at_most_b": ab, "b_not_at_most_a": ba})
             if items:
@@ -1106,7 +1131,7 @@ class Engine:
                 continue  # at most a polynomial-space point and a faster one, as the filter shows
 
             def time_rel(a: Result, b: Result) -> Relation:
-                return compare_ostar(self.analyse_ostar(a), self.analyse_ostar(b), ctx, witnesses=False)
+                return self.rel(a, b, ctx)
 
             def space_rel(a: Result, b: Result) -> Relation:
                 if a.props.poly_space or b.props.poly_space:
@@ -1173,7 +1198,7 @@ class Engine:
             for a, b in itertools.combinations(rs, 2):
                 if a.conditions != b.conditions:
                     continue  # results on different instances do not compete
-                rel = compare_ostar(self.analyse_ostar(a), self.analyse_ostar(b), ctx)
+                rel = self.rel(a, b, ctx, witnesses=True)
                 if rel == Relation.UNDECIDED:
                     pair = (pid, node, *sorted((a.id, b.id)))
                     found.setdefault(pair, []).append(view)
@@ -1203,15 +1228,15 @@ class Engine:
             exprs = {r.id: ostar(r.bound, ctx).expr for r in rs}
             for a in rs:
                 for b in rs:
-                    if a is b or a.conditions != b.conditions or compare_ostar(
-                            self.analyse_ostar(a), self.analyse_ostar(b), ctx, witnesses=False) not in (
+                    if a is b or a.conditions != b.conditions or self.rel(a, b, ctx) not in (
                             Relation.INCOMPARABLE, Relation.UNDECIDED):
                         continue
-                    if dominates(exprs[a.id], exprs[b.id], points):
-                        both = dominates(exprs[b.id], exprs[a.id], points)
+                    ea, eb = (a.bound.expr, b.bound.expr) if self.mode(a, b) == "exact" else (exprs[a.id], exprs[b.id])
+                    if dominates(ea, eb, points):
+                        both = dominates(eb, ea, points)
                         if both and a.id > b.id:
                             continue  # report an apparent equality once
-                        if compare_ostar(self.analyse_ostar(a), self.analyse_ostar(b), ctx) == Relation.INCOMPARABLE:
+                        if self.rel(a, b, ctx, witnesses=True) == Relation.INCOMPARABLE:
                             # a witness proves that neither is at most the other; the samples only
                             # missed where the order turns (2^{O(tw)} against 2^{O(n/\sqrt{\log n})}
                             # turns far beyond 10^18, where the samples end)
@@ -1229,7 +1254,7 @@ class Engine:
         (ignore the random bits; space is bounded by time)."""
         if not covers(s, r):
             return False
-        rel = compare_ostar(self.analyse_ostar(s), self.analyse_ostar(r), self.narrow(ctx, r), witnesses=False)
+        rel = self.rel(s, r, self.narrow(ctx, r))
         return rel == Relation.BETTER or (rel in (Relation.EQUAL, Relation.TIE) and stronger(s.props, r.props))
 
     def overview(self, include_all: bool = False, nongalactic: bool = False) -> dict[tuple[str, str], list[dict]]:
@@ -1261,8 +1286,7 @@ class Engine:
             groups: list[list[Result]] = []
             for r in best:
                 for g in groups:
-                    if g[0].conditions == r.conditions and compare_ostar(
-                            self.analyse_ostar(g[0]), self.analyse_ostar(r), self.narrow(ctx, r), witnesses=False) == Relation.EQUAL:
+                    if g[0].conditions == r.conditions and self.rel(g[0], r, self.narrow(ctx, r)) == Relation.EQUAL:
                         g.append(r)
                         break
                 else:
@@ -1302,8 +1326,7 @@ class Engine:
             for u in kept:
                 if (u.props.verified and u.props.reviewed) or u.props.quantum:
                     continue
-                rel = [compare_ostar(self.analyse_ostar(b), self.analyse_ostar(u), self.narrow(ctx, u), witnesses=False)
-                       if covers(b, u) else Relation.INCOMPARABLE for b in best]
+                rel = [self.rel(b, u, self.narrow(ctx, u)) if covers(b, u) else Relation.INCOMPARABLE for b in best]
                 # including u changes nothing if an Overview member beats it, or matches it and is
                 # at least as strong (deterministic, polynomial space)
                 ties = [b for b, x in zip(best, rel) if x in (Relation.EQUAL, Relation.TIE)]
