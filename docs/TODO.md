@@ -29,6 +29,12 @@ Added from Crossref and DataCite metadata for 28 papers (the review's list); the
 
 `tools/published_versions.py` runs monthly (`.github/workflows/published-versions.yml`) and keeps one issue open with its matches.
 
+### Left from the review of 24 December 2026
+
+- `minimum-degree-spanning-tree--n--nederlof-2013` cites only the Algorithmica 2013 version; the ICALP 2009 abstract ([10.1007/978-3-642-02927-1_59](https://doi.org/10.1007/978-3-642-02927-1_59)) claims polynomial-space $O^*(2^n)$ algorithms for "several NP-complete spanning tree and partition problems". Read the ICALP version (closed; Zotero) to see whether Minimum Degree Spanning Tree is among them, and if so add its statement so the result dates from 2009, as done for Steiner Tree by $t$.
+- Max Bisection also satisfies $m \le 2k$ (a uniformly random bisection cuts each edge with probability $n/(2(n-1)) > 1/2$); not yet added (review finding F31, not in the approved list).
+- Missing `given` flags the review found (low): `dominating-set--tw--alber-niedermeier-2002`, `cycle-packing--tw--folklore` (tree decomposition), `minimum-degree-spanning-tree--pw--bojikian-firbas-ganian-2025` (path decomposition), `test-cover--tw--chakraborty-foucaud-majumdar-2024-tight` (tree decomposition), and tree-cut decompositions, which `given` cannot record yet (`capacitated-dominating-set--tcw--ganian-kim-szeider-2015`).
+
 ### Suggestions from the site (GitHub issues)
 
 - Issue #52 (7 December 2026): Subset Sum in $O(2^{(1/2 - 1/450000)n}) = O(2^{0.49999\overline{7}n})$ (Li and Ye, [arXiv:2610.10446v2](https://arxiv.org/abs/2610.10446), Theorem 4.1) and $O(2^{0.49n})$ (OpenAI, [4 October 2026 preprint](https://github.com/openai/math/blob/main/preprints/Subset-Sum-in-Time-2-power-0-49n-October-4-2026/subset-sum.pdf), Theorem 1.1), both randomized, entered as preprint results. Space: OpenAI bounds the allocated words by the running time (Section 6.2) and stores lists of about $2^{0.49n}$ records; Li and Ye state none, so exponential is guessed (sorted half-lists of up to $2^{(1/2-\xi/6)n}$ entries, counters implemented by sorting all circuit edges; see the result's note). TODO(verify): Serge to confirm the Li–Ye guess.
