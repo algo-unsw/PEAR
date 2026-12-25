@@ -442,19 +442,29 @@ class Engine:
 
     def narrow(self, ctx: Context, r: Result) -> Context:
         """The context for comparisons on r's instances: the problem's constraints plus r's
-        conditions that the comparator can read (rulebook §1c, 1 December 2026)."""
-        if not r.conditions:
+        conditions that the comparator can read (rulebook §1c, 1 December 2026), plus the
+        constraints of the versions of r's node (26 December 2026)."""
+        on_node = self.node_constraints(r.problem, r.node)
+        if not r.conditions and not on_node:
             return ctx
-        key = (id(ctx), r.conditions)
+        key = (id(ctx), r.conditions, on_node)
         got = self._narrowed.get(key)
         if got is None:
             problem = self.data.problems[r.problem]
             mode = next((m for m, table in (("between", self.out.contexts), ("published", self.out.published),
                                               ("claimed", self.out.claimed), ("practical", self.out.practical))
                          if table.get(r.problem) is ctx), "between")
-            extra = sorted(c for c in r.conditions if usable_condition(problem, c))
+            extra = sorted(c for c in r.conditions if usable_condition(problem, c)) + list(on_node)
             got = self._narrowed[key] = problem_context(self.data, problem, mode, extra) if extra else ctx
         return got
+
+    def node_constraints(self, pid: str, node: str) -> tuple[str, ...]:
+        """The version constraints that hold on a node: those every version of it states
+        (schema §5, review of 24 December 2026), such as n \\le 3m for Exact Cover with sets of
+        size 3."""
+        versions = self.data.problems[pid].versions
+        sets = [{c.constraint for c in versions[v].constraints} for v in node.split("+") if v in versions]
+        return tuple(sorted(set.intersection(*sets))) if sets else ()
 
     def dominates(self, s: Result, r: Result, ctx: Context) -> bool:
         """s makes r redundant: at least as good a bound, at least as good in every filter,
@@ -1198,7 +1208,7 @@ class Engine:
             for a, b in itertools.combinations(rs, 2):
                 if a.conditions != b.conditions:
                     continue  # results on different instances do not compete
-                rel = self.rel(a, b, ctx, witnesses=True)
+                rel = self.rel(a, b, self.narrow(ctx, a), witnesses=True)
                 if rel == Relation.UNDECIDED:
                     pair = (pid, node, *sorted((a.id, b.id)))
                     found.setdefault(pair, []).append(view)
@@ -1224,11 +1234,12 @@ class Engine:
             rs = [kept[i] for i in dict.fromkeys(ids) if i in kept and not kept[i].props.quantum]
             if len(rs) < 2:
                 continue
-            points = samples(problem.symbols(), [c.constraint for c in problem.constraints], ctx.constants, count=200)
+            points = samples(problem.symbols(), [c.constraint for c in problem.constraints] + list(self.node_constraints(pid, node)),
+                             ctx.constants, count=200)
             exprs = {r.id: ostar(r.bound, ctx).expr for r in rs}
             for a in rs:
                 for b in rs:
-                    if a is b or a.conditions != b.conditions or self.rel(a, b, ctx) not in (
+                    if a is b or a.conditions != b.conditions or self.rel(a, b, self.narrow(ctx, a)) not in (
                             Relation.INCOMPARABLE, Relation.UNDECIDED):
                         continue
                     ea, eb = (a.bound.expr, b.bound.expr) if self.mode(a, b) == "exact" else (exprs[a.id], exprs[b.id])
@@ -1236,7 +1247,7 @@ class Engine:
                         both = dominates(eb, ea, points)
                         if both and a.id > b.id:
                             continue  # report an apparent equality once
-                        if self.rel(a, b, ctx, witnesses=True) == Relation.INCOMPARABLE:
+                        if self.rel(a, b, self.narrow(ctx, a), witnesses=True) == Relation.INCOMPARABLE:
                             # a witness proves that neither is at most the other; the samples only
                             # missed where the order turns (2^{O(tw)} against 2^{O(n/\sqrt{\log n})}
                             # turns far beyond 10^18, where the samples end)

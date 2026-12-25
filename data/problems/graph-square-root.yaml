@@ -35,7 +35,7 @@ versions:
     input: A graph $G = (V, E)$ and an integer $k$.
     question: Is there a graph $H$ on $V$ with $H^2 = G$ and $|E(G) \setminus E(H)| \le k$?
     generalises:
-    - decision
+    - { version: decision, parameter_map: { k: "m" } }
 default_version: decision
 related:
 - problem: graph-homomorphism

@@ -250,6 +250,13 @@ WEIGHT_DOMAINS: dict[str, str] = {
 _WEIGHT_FUNCTION = re.compile(r"\$w \\colon [^$]*?\\to (\\mathbb\{Z\}(?:_\{\\ge [01]\})?)\$")
 
 
+class Constraint(Model):
+    """A relation between a problem's variables (bounds B5), e.g. k \\le n."""
+
+    constraint: Annotated[str, StringConstraints(pattern=r"^.+\\(le|ge)\b.+$|^[^=]+=[^=]+$")]
+    because: Text
+
+
 class Version(Model):
     kind: VersionKind
     input: Text
@@ -257,6 +264,10 @@ class Version(Model):
     goal: Text | None = None  # all other versions
     generalises: list[Id | Specialisation] = []
     weights: WeightKind | None = None  # None: positive integers, if the version has weights
+    # relations that hold on this version's instances beyond the problem's constraints, such as
+    # n \le 3m when every set has size 3 (review of 24 December 2026); the comparator uses them
+    # for results on a node all of whose versions state them
+    constraints: list[Constraint] = []
 
     def specials(self) -> list[tuple[str, dict[str, str]]]:
         """The special cases, each with its parameter map (empty: parameters unchanged)."""
@@ -283,13 +294,6 @@ class Version(Model):
                 kind = self.weights or "positive-integers (the default)"
                 raise ValueError(f"the weights are written {d}, but the version allows {kind}: {expected}")
         return self
-
-
-class Constraint(Model):
-    """A relation between a problem's variables (bounds B5), e.g. k \\le n."""
-
-    constraint: Annotated[str, StringConstraints(pattern=r"^.+\\(le|ge)\b.+$|^[^=]+=[^=]+$")]
-    because: Text
 
 
 class SharedBounds(Model):

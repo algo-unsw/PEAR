@@ -16,6 +16,7 @@ parameters:
 constraints:
   - { constraint: "k \\le m", because: "At most $m$ clauses can be satisfied; an instance with $k > m$ is a no-instance." }
   - { constraint: "n \\le 3m", because: "Each clause has at most three variables; variables that occur in no clause can be removed." }
+  - { constraint: "m \\le 2k", because: "A uniformly random assignment satisfies each nonempty clause with probability at least $1/2$, so the method of conditional expectations finds one that satisfies at least $m/2$ clauses in polynomial time; an instance with $2k \\le m$ is a yes-instance. Empty clauses, satisfied by no assignment, are removed first." }
 versions:
   decision:
     kind: decision

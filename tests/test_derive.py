@@ -1333,6 +1333,20 @@ def test_xp_bounds_compete_exactly():
     assert {r["id"] for r in rows(data, "a")} == {"a-new"}
 
 
+def test_version_constraints_narrow_comparisons_on_their_node():
+    # n <= 3m holds only when every set has size 3: m^{n/9} beats 1.2^n only without it
+    a = problem("a", params=(), versions=("decision", "decision-3"))
+    a["versions"]["decision"]["generalises"] = ["decision-3"]
+    a["versions"]["decision-3"]["constraints"] = [{"constraint": "n \\le 3m", "because": "Fixture."}]
+    def kept(version: str) -> set:
+        data = dataset(a, alg("a-exp", "a", r"O^*(1.2^{n})", params=(), version=version),
+                       alg("a-xp", "a", r"O^*(m^{n/9})", params=(), version=version))
+        return {r["id"] for r in rows(data, "a", version)}
+
+    assert kept("decision-3") == {"a-exp"}
+    assert kept("decision") == {"a-exp", "a-xp"}  # m may be small: m^{n/9} < 1.2^n for m < 5
+
+
 def test_xp_bounds_are_shown_exactly():
     data = dataset(problem("a"), alg("a-alg", "a", r"O(n^{k + 1})"), alg("a-exp", "a", r"O(k^{n} n)"))
     shown = {r["id"]: r["shown"] for r in rows(data, "a")}

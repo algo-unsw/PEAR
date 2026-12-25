@@ -20,6 +20,7 @@ parameters:
   tw: { shared: treewidth }
 constraints:
   - { constraint: "k \\le m", because: "A cut has at most $m$ edges." }
+  - { constraint: "m \\le 2k", because: "A uniformly random set $S$ cuts each edge with probability $1/2$, so the method of conditional expectations finds a cut with at least $m/2$ edges in polynomial time; an instance with $2k \\le m$ is a yes-instance." }
   - { constraint: "m \\le n(n - 1)/2", because: "A simple graph has at most $n(n-1)/2$ edges." }
   - { constraint: "tw \\le n", because: "A single bag containing all vertices is a tree decomposition of width $n - 1$." }
 versions:

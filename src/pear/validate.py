@@ -439,6 +439,11 @@ def check_expressions(data: Dataset) -> list[Issue]:
             build_context(problem.symbols(), [c.constraint for c in problem.constraints])
         except (BoundSyntaxError, ConstraintError) as exc:
             issues.append(Issue(f"problems/{pid}.yaml: constraints", str(exc)))
+        for vid, version in problem.versions.items():
+            for c in version.constraints:
+                if not usable_condition(problem, c.constraint):
+                    issues.append(Issue(f"problems/{pid}.yaml: versions.{vid}.constraints",
+                                        f"'{c.constraint}' is not a relation the comparator reads exactly"))
 
     for cid, const in data.entries["constants"].items():
         assert isinstance(const, NamedConstant)
