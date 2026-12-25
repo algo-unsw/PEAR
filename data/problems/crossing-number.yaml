@@ -35,8 +35,8 @@ versions:
     goal: "Find a drawing of $G$ in the plane (distinct points for the vertices, simple curves for the edges joining their endpoints and passing through no other vertex) with at most $k$ crossings, a crossing being a pair of distinct edges together with a point in the interior of both curves, or report that none exists."
 default_version: decision
 shared_bounds:
-  - versions: [decision, optimisation]
-    because: "Binary search on $k$, which is at most $m(m-1)/2$."
+  - versions: [decision, optimisation, search]
+    because: "Binary search on $k$, which is at most $m(m-1)/2$. A search algorithm decides, and the algorithms recorded find a drawing with at most $k$ crossings, so they solve the search version too (those that do not are marked non-constructive)."
 related:
   - { problem: maximum-planar-subgraph, relation: variant }
   - { problem: minimum-linear-arrangement, relation: variant }

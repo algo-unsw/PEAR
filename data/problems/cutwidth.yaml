@@ -37,8 +37,8 @@ versions:
     goal: 'Find a bijection $\pi \colon V \to \{1, \dots, n\}$ such that for every $i \in \{1, \dots, n - 1\}$ at most $k$ edges $uv \in E$ have $\pi(u) \le i < \pi(v)$, or report that none exists.'
 default_version: decision
 shared_bounds:
-  - versions: [decision, optimisation]
-    because: 'Binary search on $k$, which is at most $m$.'
+  - versions: [decision, optimisation, search]
+    because: 'Binary search on $k$, which is at most $m$. A search algorithm decides, and the algorithms recorded find a layout, so they solve the search version too (those that do not are marked non-constructive).'
 related:
   - { problem: bandwidth, relation: variant }
   - { problem: minimum-linear-arrangement, relation: variant }

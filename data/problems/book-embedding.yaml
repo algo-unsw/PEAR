@@ -37,6 +37,6 @@ versions:
     goal: "Find a linear order $\\prec$ of $V$ and an assignment of the edges to $k$ pages such that no two edges $uv$, $wx$ on the same page have $u \\prec w \\prec v \\prec x$, or report that none exists."
 default_version: decision
 shared_bounds:
-  - versions: [decision, optimisation]
-    because: "Binary search on $k$, which is at most $m$."
+  - versions: [decision, optimisation, search]
+    because: "Binary search on $k$, which is at most $m$. A search algorithm decides, and the algorithms recorded find an embedding in $k$ pages, so they solve the search version too (those that do not are marked non-constructive)."
 related: []
