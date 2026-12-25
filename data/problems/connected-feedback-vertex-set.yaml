@@ -6,7 +6,8 @@ complexity:
   class: NP-complete
   source:
     folklore: true
-    note: "Feedback Vertex Set (one of Karp's 21 NP-complete problems) reduces to it by adding a universal vertex (`feedback-vertex-set--to--connected-feedback-vertex-set`); membership in NP is immediate. Grigoriev and Sitters (WG 2009) show NP-hardness on planar graphs. TODO(verify): Wikipedia has no page on the problem; no classic source was checked."
+    note: 'Feedback Vertex Set (one of Karp''s 21 NP-complete problems) reduces to it by adding a universal vertex (`feedback-vertex-set--to--connected-feedback-vertex-set`); membership in NP is immediate. Grigoriev and Sitters (WG 2009) show NP-hardness on planar graphs.'
+    editor_note: 'TODO(verify): Wikipedia has no page on the problem; no classic source was checked.'
 objects:
   n: number of vertices
   m: number of edges

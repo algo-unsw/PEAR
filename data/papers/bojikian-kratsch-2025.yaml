@@ -8,3 +8,9 @@ versions:
     arxiv: "2512.01900v1"
     year: 2025
     open_access: true
+  conference:
+    kind: conference
+    venue: "ICALP 2026, LIPIcs 374, pp. 39:1–39:13"
+    year: 2026
+    doi: "10.4230/LIPIcs.ICALP.2026.39"
+    open_access: true

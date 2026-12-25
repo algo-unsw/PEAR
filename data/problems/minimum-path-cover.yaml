@@ -6,7 +6,8 @@ complexity:
   class: NP-complete
   source:
     folklore: true
-    note: "In NP (guess the paths). NP-hard because the case $k = 1$ is Hamiltonian Path. Wikipedia (Path cover): \"The Hamiltonian path problem is NP-complete, and hence the minimum path cover problem is NP-hard\" (no citation given). Fernau, Foucaud, Mann, Padariya and Rao (arXiv 2212.11653v3, abstract) say Path Partition \"includes Hamiltonian Path as a special case\"; Foucaud, Majumder, Mömke and Roshany-Tabrizi (arXiv 2511.07160v1, Introduction) say it is NP-hard as it generalises Hamiltonian Path, even on 2-connected cubic bipartite planar graphs. TODO(verify): no paper file for Hamiltonian Path's NP-completeness (Garey and Johnson GT39) is linked here."
+    note: 'In NP (guess the paths). NP-hard because the case $k = 1$ is Hamiltonian Path. Wikipedia (Path cover): "The Hamiltonian path problem is NP-complete, and hence the minimum path cover problem is NP-hard" (no citation given). Fernau, Foucaud, Mann, Padariya and Rao (arXiv 2212.11653v3, abstract) say Path Partition "includes Hamiltonian Path as a special case"; Foucaud, Majumder, Mömke and Roshany-Tabrizi (arXiv 2511.07160v1, Introduction) say it is NP-hard as it generalises Hamiltonian Path, even on 2-connected cubic bipartite planar graphs.'
+    editor_note: 'TODO(verify): no paper file for Hamiltonian Path''s NP-completeness (Garey and Johnson GT39) is linked here.'
     reference: { paper: fernau-foucaud-mann-2022, version: arxiv-v3, statement: "Abstract and Section 1" }
 objects:
   n: number of vertices

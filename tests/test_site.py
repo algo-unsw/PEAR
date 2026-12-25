@@ -103,8 +103,9 @@ def test_vertex_cover_page(real):
     page = site["pages"]["vertex-cover"]
     node = page["nodes"]["decision+optimisation+search"]
     headings = [g["heading"] for g in node["overview"]]
-    assert headings[0] == "By $k$, solution size" and headings[-1] == r"By $\mathit{tw}$, treewidth"
-    assert "By $n$, number of vertices" in headings
+    # main parameters first (26 December 2026): n, then k
+    assert headings[:2] == ["By $n$, number of vertices", "By $k$, solution size"]
+    assert headings[-1] == r"By $\mathit{tw}$, treewidth"
     # parameters the definition leaves undefined are stated below it (1 December 2026)
     versions = {v["id"]: v for v in page["versions"]}
     below = {vid: [q["tex"] for q in versions[vid]["undefined_parameters"]] for vid in ("decision", "optimisation")}
@@ -529,3 +530,89 @@ def test_omega_at_its_practical_value_with_non_galactic_ticked(real):
     row = {r["shown"]: r for r in node["rows"]}["O^*(2^{\\omega n/3})"]
     assert row["shown_practical"] == "O^*(2^{0.9245 n})"
     assert not row["properties"]["galactic"]
+
+
+# --- galactic bounds and review tags in the Overview (Serge, 26 December 2026) ---------------------
+
+
+def test_galactic_bounds_are_followed_by_the_best_non_galactic_bound(real):
+    _, site, _ = real
+    groups = site["pages"]["3-sat"]["nodes"]["decision+search"]["overview"]
+    by_n = next(g for g in groups if g["parameters"] == ["n"])["entries"]
+    galactic = [i for i, e in enumerate(by_n) if e["cite"][0]["properties"]["galactic"]]
+    nongal = [i for i, e in enumerate(by_n) if e.get("nongalactic")]
+    assert galactic and nongal and min(nongal) == max(galactic) + 1  # on the line below
+    # with the switch off, Hertli's PPSZ bound (FOCS 2011); with it on, the best non-galactic bound
+    # of a preprint
+    off = [e for e in by_n if e.get("nongalactic") and _visible(e, "default")]
+    on = [e for e in by_n if e.get("nongalactic") and _visible(e, "all")]
+    assert [e["cite"][0]["algorithm"] for e in off] == ["3-sat--n--hertli-2011"]
+    assert [e["cite"][0]["algorithm"] for e in on] == ["3-sat--n--jiang-cai-2026"]
+    assert [t["text"] for t in on[0]["cite"][0]["review_tags"]] == ["not peer reviewed"]
+
+
+@pytest.mark.parametrize("mode", ["default", "all"])
+def test_non_galactic_lines_only_below_galactic_bounds(real, mode):
+    _, site, _ = real
+    for pid, page in site["pages"].items():
+        for node, data in page["nodes"].items():
+            for g in data["overview"]:
+                shown = [e for e in g["entries"] if _visible(e, mode)]
+                extra = [e for e in shown if e.get("nongalactic")]
+                assert not any(r["properties"]["galactic"] for e in extra for r in e["cite"]), (pid, node)
+                if extra:
+                    assert any(r["properties"]["galactic"] for e in shown if not e.get("nongalactic")
+                               for r in e["cite"]), (pid, node, g["heading"])
+    front = {e["id"]: e for e in site["index"]}
+    assert any(b["nongalactic"] for b in front["3-sat"]["bounds"])
+    assert any(b["galactic"] for b in front["3-sat"]["bounds"])
+
+
+def test_one_tag_for_results_not_peer_reviewed(real):
+    _, site, _ = real
+    rows = {r["algorithm"]: r for r in site["pages"]["vertex-cover"]["nodes"]["decision+optimisation+search"]["rows"]}
+    # a site-written composition marked unverified one by one; the Lean-checked result it uses counts as verified
+    assert [t["text"] for t in rows["vertex-cover--n--anthropic-2026-theorem-1"]["review_tags"]] == ["unverified"]
+    assert [t["text"] for t in rows["vertex-cover--k--clinch-gaspers-he-2025"]["review_tags"]] == ["not peer reviewed"]
+    for page in site["pages"].values():
+        for node in page["nodes"].values():
+            for r in node["rows"]:
+                texts = [t["text"] for t in r["review_tags"]]
+                assert ("not peer reviewed" in texts) == ("preprint" in r["flags"] or (
+                    "unverified" in r["flags"] and "unverified" not in texts)), r["id"]
+                assert all(t["title"] for t in r["review_tags"])
+
+
+def test_pages_leave_out_decisions_and_open_work(real):
+    # Serge, 26 December 2026: no decisions of his, TODO(verify) notes or "not mapped" sentences
+    # on the site; the data keeps them
+    import re
+
+    _, site, _ = real
+    text = json.dumps(site, ensure_ascii=False)
+    assert "TODO(verify)" not in text and " not mapped" not in text
+    decisions = re.findall(r"[^\"]{0,40}\bSerge(?: Gaspers)?(?:'s)?,? (?:on )?\d{1,2} [A-Z][a-z]+ 20\d\d", text)
+    decisions += re.findall(r"[^\"]{0,40}\b(?:by|at) Serge(?: Gaspers)?(?:'s|’s)?(?! Gaspers)(?: request)?\b(?! and)", text)
+    assert decisions == []
+
+
+def test_main_parameters_first_and_the_rest_folded(real):
+    """Serge, 26 December 2026: "2-3 main parameters first (typically n and k), fold the rest":
+    n, the problem's first listed parameter and m, single ones before combinations."""
+    _, site, _ = real
+    ds = site["pages"]["dominating-set"]["nodes"]["decision+optimisation+search"]
+    assert [(g["parameters"], g["main"]) for g in ds["overview"]] == [
+        (["n"], True), (["k", "n"], True), (["kd"], False), (["tw"], False)]
+    assert ds["folded_label"] == "$\\mathit{kd}$, $\\mathit{tw}$"
+    sat = site["pages"]["sat"]["nodes"]["decision+search"]["overview"]
+    main = [g["parameters"] for g in sat if g["main"]]
+    assert main == [["L"], ["m"], ["m", "n"]]
+    assert sat[: len(main)] == [g for g in sat if g["main"]]  # the folded groups come after
+    assert not any(g["main"] for g in sat if g["parameters"][0].startswith(("sb_", "db_", "tw_")))
+    # the front page and category tables show the main groups, and link to the rest
+    entry = next(e for e in site["index"] if e["id"] == "sat")
+    assert entry["more_params"] == len(sat) - len(main)
+    knapsack = site["pages"]["knapsack"]["nodes"]
+    for node in knapsack.values():
+        if node["overview"]:
+            assert node["overview"][0]["parameters"] == ["n"]

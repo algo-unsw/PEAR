@@ -1,0 +1,44 @@
+name: Published versions of preprints
+# Monthly: look up, in OpenAlex, published versions of papers that PEAR records as preprints only
+# (approved by Serge, 26 December 2026), and keep one open issue listing what it finds.
+on:
+  schedule:
+    - cron: "0 19 1 * *"  # the 1st of each month, 19:00 UTC (early morning in Sydney)
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: published-versions
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - name: Search OpenAlex
+        run: python tools/published_versions.py --out report.md
+      - name: Open or update the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          TITLE="Published versions of preprint-only papers"
+          NUMBER=$(gh api "repos/$REPO/issues?state=open&creator=github-actions%5Bbot%5D&per_page=100" \
+            --jq ".[] | select(.title == \"$TITLE\") | .number" | head -n1)
+          if [ ! -s report.md ]; then
+            echo "Nothing new."
+            [ -z "$NUMBER" ] || gh api -X PATCH "repos/$REPO/issues/$NUMBER" -f state=closed >/dev/null
+            exit 0
+          fi
+          if [ -n "$NUMBER" ]; then
+            gh api -X PATCH "repos/$REPO/issues/$NUMBER" -F body=@report.md >/dev/null
+          else
+            gh api -X POST "repos/$REPO/issues" -f title="$TITLE" -F body=@report.md >/dev/null
+          fi

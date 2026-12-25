@@ -7,7 +7,7 @@ bound:
   parameters: [nd, n]
 properties:
   randomized: false
-  space: { class: polynomial, note: "Not stated; educated guess: polynomial. It solves integer linear programs with a number of variables bounded by a function of nd (Lenstra-type algorithms run in polynomial space); no dynamic programming over subsets found. TODO(verify)" }
+  space: { class: polynomial, note: 'Not stated; educated guess: polynomial. It solves integer linear programs with a number of variables bounded by a function of nd (Lenstra-type algorithms run in polynomial space); no dynamic programming over subsets found.', editor_note: 'TODO(verify)' }
   algebraic: false
   fast_matrix_multiplication: false
   constructive: true

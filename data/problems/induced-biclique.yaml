@@ -6,7 +6,8 @@ complexity:
   class: NP-complete
   source:
     folklore: true
-    note: "In NP (guess $X$ and $Y$). NP-hard on general graphs: Gaspers, Kratsch and Liedloff state \"The maximum biclique problem is polynomial for bipartite graphs [7], and NP-hard for general graphs [32]\", with [32] = M. Yannakakis, \"Node- and edge-deletion NP-complete problems\", STOC 1978, pp. 253–264 (not opened); Fernau, Gaspers, Kratsch, Liedloff and Raible (CTW 2009) state that maximum cardinality induced biclique is NP-complete on general graphs, citing Yannakakis. TODO(verify): add a paper file yannakakis-1978 with three attestations (Wikipedia could not be fetched)."
+    note: 'In NP (guess $X$ and $Y$). NP-hard on general graphs: Gaspers, Kratsch and Liedloff state "The maximum biclique problem is polynomial for bipartite graphs [7], and NP-hard for general graphs [32]", with [32] = M. Yannakakis, "Node- and edge-deletion NP-complete problems", STOC 1978, pp. 253–264 (not opened); Fernau, Gaspers, Kratsch, Liedloff and Raible (CTW 2009) state that maximum cardinality induced biclique is NP-complete on general graphs, citing Yannakakis.'
+    editor_note: 'TODO(verify): add a paper file yannakakis-1978 with three attestations (Wikipedia could not be fetched).'
     reference: { paper: gaspers-kratsch-liedloff-2008, version: journal, statement: "Section 1" }
 objects:
   n: number of vertices

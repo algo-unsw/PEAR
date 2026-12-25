@@ -8,7 +8,8 @@ complexity:
     paper: drange-fomin-pilipczuk-villanger-2013
     statements:
       arxiv-v2: { statement: "Section 2" }
-    note: "Section 2 (arXiv version 2): \"The decision version of the problem was shown to be NP-complete by Yannakakis.\" TODO(verify): Yannakakis's paper not read."
+    note: 'Section 2 (arXiv version 2): "The decision version of the problem was shown to be NP-complete by Yannakakis."'
+    editor_note: 'TODO(verify): Yannakakis''s paper not read.'
 objects:
   n: number of vertices
   m: number of edges

@@ -19,7 +19,7 @@ source:
   paper: moser-scheder-2011
   statements:
     arxiv-v1:
-      statement: 'Theorem 5 with  = 3$: "For every $\epsilon > 0$, there is a deterministic algorithm solving k-SAT in time ^*\left(\left(\frac{2(k-1)}{k} + \epsilon\right)^n\right)$."'
+      statement: 'Theorem 5 with $k = 3$: "For every $\epsilon > 0$, there is a deterministic algorithm solving k-SAT in time $O^*\left(\left(\frac{2(k-1)}{k} + \epsilon\right)^n\right)$."'
       page: 4
   note: 'Derandomizes Schöning''s random walk algorithm. Read in arXiv v1 (24 August 2010).'
 formal:

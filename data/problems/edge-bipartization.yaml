@@ -6,7 +6,8 @@ complexity:
   class: NP-complete
   source:
     folklore: true
-    note: "Max Cut (NP-complete; Garey, Johnson and Stockmeyer 1976) reduces to it: a graph has a cut with at least $k$ edges if and only if deleting at most $m - k$ edges makes it bipartite (delete the edges that do not cross the cut). See the reduction from Max Cut. TODO(verify): Serge to choose a classic citation (no Wikipedia article on this problem was found)."
+    note: 'Max Cut (NP-complete; Garey, Johnson and Stockmeyer 1976) reduces to it: a graph has a cut with at least $k$ edges if and only if deleting at most $m - k$ edges makes it bipartite (delete the edges that do not cross the cut). See the reduction from Max Cut.'
+    editor_note: 'TODO(verify): Serge to choose a classic citation (no Wikipedia article on this problem was found).'
 objects:
   n: number of vertices
   m: number of edges

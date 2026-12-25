@@ -13,8 +13,8 @@ eleventyComputed:
 <main class="page">
 <p class="crumbs small"><a href="{{ '/' | url }}">Browse</a> › {{ c.plural }}</p>
 <h1>{{ c.plural }}</h1>
-<p class="note" style="margin-top: 12px">{{ "All " + c.count + " problems" if c.count != 1 else "The one problem" }} in this category, with their best classical bounds for the default version: randomized and non-constructive algorithms allowed, quantum algorithms left out, and results from preprints and unverified papers included unless you switch them off.</p>
-<label class="include-all"><input type="checkbox" data-include-all> Include preprints and unverified results</label>
+<p class="note" style="margin-top: 12px">{{ "All " + c.count + " problems" if c.count != 1 else "The one problem" }} in this category, with their best classical bounds for the default version: randomized and non-constructive algorithms allowed, quantum algorithms left out, and results not peer reviewed and unverified results included unless you switch them off.</p>
+<label class="include-all"><input type="checkbox" data-include-all> Include results not peer reviewed and unverified results</label>
 {{ problemsTable(c.problems) }}
 {%- if c.others.length %}
 <p class="more">Other categories: {% for o in c.others %}<a href="{{ ('/categories/' + o.id + '/') | url }}">{{ o.plural }}</a> <span class="muted">({{ o.count }})</span>{% if not loop.last %} · {% endif %}{% endfor %}</p>

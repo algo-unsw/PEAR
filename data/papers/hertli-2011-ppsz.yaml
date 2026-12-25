@@ -8,3 +8,15 @@ versions:
     arxiv: 1103.2165v2
     year: 2011
     open_access: true
+  conference:
+    kind: conference
+    venue: "2011 IEEE 52nd Annual Symposium on Foundations of Computer Science (FOCS 2011), pp. 277–284"
+    year: 2011
+    doi: "10.1109/focs.2011.22"
+    open_access: false
+  journal:
+    kind: journal
+    venue: "SIAM Journal on Computing 43(2), pp. 718–729"
+    year: 2014
+    doi: "10.1137/120868177"
+    open_access: false

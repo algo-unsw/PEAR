@@ -10,7 +10,8 @@ complexity:
       - "https://arxiv.org/abs/1711.06397"
       - "https://www.cs.bme.hu/~dmarx/papers/klein-marx-mway-icalp2012.pdf"
       - "https://collaborate.princeton.edu/en/publications/complexity-of-multiterminal-cuts/"
-    note: "NP-hard already for three terminals (Dahlhaus, Johnson, Papadimitriou, Seymour and Yannakakis, SIAM J. Comput. 1994). Cao, Chen and Fan (arXiv 1711.06397, Section 1) and Klein and Marx (ICALP 2012, Section 1) credit this to that paper; the Princeton research portal reproduces its abstract (NP-hard as soon as there are three terminals). TODO(verify): Wikipedia's choice of source could not be checked."
+    note: 'NP-hard already for three terminals (Dahlhaus, Johnson, Papadimitriou, Seymour and Yannakakis, SIAM J. Comput. 1994). Cao, Chen and Fan (arXiv 1711.06397, Section 1) and Klein and Marx (ICALP 2012, Section 1) credit this to that paper; the Princeton research portal reproduces its abstract (NP-hard as soon as there are three terminals).'
+    editor_note: 'TODO(verify): Wikipedia''s choice of source could not be checked.'
 objects:
   n: number of vertices
   m: number of edges

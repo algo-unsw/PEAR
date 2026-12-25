@@ -10,3 +10,16 @@ versions:
     arxiv: 1102.3766v1
     year: 2011
     open_access: true
+  conference:
+    kind: conference
+    venue: "Computing and Combinatorics, LNCS, pp. 1–12"
+    year: 2011
+    doi: "10.1007/978-3-642-22685-4_1"
+    open_access: false
+  journal:
+    kind: journal
+    title: "Derandomizing the HSSW Algorithm for 3-SAT"
+    venue: "Algorithmica 67(2), pp. 112–124"
+    year: 2013
+    doi: "10.1007/s00453-012-9741-4"
+    open_access: false

@@ -439,6 +439,11 @@ def check_expressions(data: Dataset) -> list[Issue]:
             build_context(problem.symbols(), [c.constraint for c in problem.constraints])
         except (BoundSyntaxError, ConstraintError) as exc:
             issues.append(Issue(f"problems/{pid}.yaml: constraints", str(exc)))
+        for vid, version in problem.versions.items():
+            for c in version.constraints:
+                if not usable_condition(problem, c.constraint):
+                    issues.append(Issue(f"problems/{pid}.yaml: versions.{vid}.constraints",
+                                        f"'{c.constraint}' is not a relation the comparator reads exactly"))
 
     for cid, const in data.entries["constants"].items():
         assert isinstance(const, NamedConstant)
@@ -548,8 +553,10 @@ def constant_practical(const: NamedConstant) -> float | None:
 # How comparisons treat a named constant such as ω (decided 18 November 2026): at its best
 # published value (the default Overview), at its best claimed value (the Overview with
 # preprints and unverified results included), or anywhere between the two (keeping results,
-# so that a result is dropped only if it is beaten at both values).
-CONSTANT_MODES = ("published", "claimed", "between")
+# so that a result is dropped only if it is beaten at both values). "practical": the value
+# non-galactic algorithms reach, else the published one (the best non-galactic bounds in the
+# Overview, 26 December 2026).
+CONSTANT_MODES = ("published", "claimed", "between", "practical")
 
 
 def problem_context(data: Dataset, problem: Problem, constants: str = "between", extra: Iterable[str] = ()) -> Context:
@@ -573,6 +580,9 @@ def problem_context(data: Dataset, problem: Problem, constants: str = "between",
             consts[cid] = (published, published)
         elif constants == "claimed" and claimed is not None:
             consts[cid] = (claimed, claimed)
+        elif constants == "practical" and (constant_practical(const) or published) is not None:  # type: ignore[arg-type]
+            value = constant_practical(const) or published  # type: ignore[arg-type]
+            consts[cid] = (value, value)
         elif constants == "between" and claimed is not None:
             # up to the practical value: a result is dropped only if it is beaten at every value
             # a reader can see, the non-galactic one in Details included (22 December 2026)

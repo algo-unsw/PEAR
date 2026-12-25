@@ -25,6 +25,9 @@ from pydantic import (
 Id = Annotated[str, StringConstraints(pattern=r"^[a-z0-9]+(?:-{1,2}[a-z0-9]+)*$")]
 Symbol = Annotated[str, StringConstraints(pattern=r"^[A-Za-z][A-Za-z0-9_]*$")]
 Text = Annotated[str, StringConstraints(min_length=1, strip_whitespace=True)]
+# Internal notes for the editors (open work marked TODO(verify), questions for Serge). The site
+# never shows them; the public fields beside them hold no TODO(verify) (a test checks this).
+EditorNote = Text | None
 
 APPROVER = "Serge Gaspers"  # Q7: sole sign-off on pilot data
 SIZE_SYMBOLS = ("n", "m", "N")
@@ -73,6 +76,7 @@ class PaperSource(Model):
     attested_by: list[Text] = []
     confirmed_by: Confirmation | None = None
     note: Text | None = None
+    editor_note: EditorNote = None
 
     @model_validator(mode="after")
     def _statement_or_attestation(self) -> PaperSource:
@@ -91,6 +95,7 @@ class FolkloreSource(Model):
     folklore: Literal[True]
     note: Text
     reference: Reference | None = None
+    editor_note: EditorNote = None
 
 
 def _source_tag(value: Any) -> str:
@@ -149,6 +154,7 @@ class Space(Model):
     class_: Literal["polynomial", "exponential"] = Field(alias="class")
     bound: Text | None = None
     note: Text | None = None
+    editor_note: EditorNote = None
 
     @model_validator(mode="after")
     def _bound_is_exponential(self) -> Space:
@@ -244,6 +250,13 @@ WEIGHT_DOMAINS: dict[str, str] = {
 _WEIGHT_FUNCTION = re.compile(r"\$w \\colon [^$]*?\\to (\\mathbb\{Z\}(?:_\{\\ge [01]\})?)\$")
 
 
+class Constraint(Model):
+    """A relation between a problem's variables (bounds B5), e.g. k \\le n."""
+
+    constraint: Annotated[str, StringConstraints(pattern=r"^.+\\(le|ge)\b.+$|^[^=]+=[^=]+$")]
+    because: Text
+
+
 class Version(Model):
     kind: VersionKind
     input: Text
@@ -251,6 +264,10 @@ class Version(Model):
     goal: Text | None = None  # all other versions
     generalises: list[Id | Specialisation] = []
     weights: WeightKind | None = None  # None: positive integers, if the version has weights
+    # relations that hold on this version's instances beyond the problem's constraints, such as
+    # n \le 3m when every set has size 3 (review of 24 December 2026); the comparator uses them
+    # for results on a node all of whose versions state them
+    constraints: list[Constraint] = []
 
     def specials(self) -> list[tuple[str, dict[str, str]]]:
         """The special cases, each with its parameter map (empty: parameters unchanged)."""
@@ -279,16 +296,10 @@ class Version(Model):
         return self
 
 
-class Constraint(Model):
-    """A relation between a problem's variables (bounds B5), e.g. k \\le n."""
-
-    constraint: Annotated[str, StringConstraints(pattern=r"^.+\\(le|ge)\b.+$|^[^=]+=[^=]+$")]
-    because: Text
-
-
 class SharedBounds(Model):
     versions: list[Id] = Field(min_length=2)
     because: Text
+    editor_note: EditorNote = None
 
 
 class Related(Model):
@@ -418,6 +429,7 @@ class PaperVersion(Model):
     arxiv: Text | None = None
     url: Text | None = None
     open_access: bool
+    editor_note: EditorNote = None
 
     @model_validator(mode="after")
     def _open_needs_link(self) -> PaperVersion:

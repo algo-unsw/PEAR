@@ -8,7 +8,8 @@ complexity:
     paper: bliznets-sagunov-2018
     statements:
       arxiv: { statement: "Section 1 (Introduction)" }
-    note: "The introduction states that Centeno et al. (2011) showed Perfect Target Set Selection NP-hard even when all thresholds equal two; membership in NP is clear (simulate the activation process). The folklore reduction from Vertex Cover with thresholds $\\mathrm{thr}(v) = \\deg(v)$ (`vertex-cover--to--target-set-selection`) also shows NP-hardness. TODO(verify): Serge to choose the source to cite (Chen, SIAM J. Discrete Math. 2009, or Centeno et al., Theoret. Comput. Sci. 2011; neither opened here); no Wikipedia article on the problem was found."
+    note: 'The introduction states that Centeno et al. (2011) showed Perfect Target Set Selection NP-hard even when all thresholds equal two; membership in NP is clear (simulate the activation process). The folklore reduction from Vertex Cover with thresholds $\mathrm{thr}(v) = \deg(v)$ (`vertex-cover--to--target-set-selection`) also shows NP-hardness.'
+    editor_note: 'TODO(verify): Serge to choose the source to cite (Chen, SIAM J. Discrete Math. 2009, or Centeno et al., Theoret. Comput. Sci. 2011; neither opened here); no Wikipedia article on the problem was found.'
 objects:
   n: number of vertices
   m: number of edges

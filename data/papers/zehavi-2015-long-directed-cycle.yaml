@@ -7,3 +7,9 @@ versions:
     arxiv: "1510.08892v1"
     year: 2015
     open_access: true
+  journal:
+    kind: journal
+    venue: "Information Processing Letters 116(6), pp. 419–422"
+    year: 2016
+    doi: "10.1016/j.ipl.2016.02.005"
+    open_access: false

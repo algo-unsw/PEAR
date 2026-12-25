@@ -9,3 +9,9 @@ versions:
     arxiv: 0801.1300v4
     year: 2008
     open_access: true
+  journal:
+    kind: journal
+    venue: "Journal of Computer and System Sciences 75(8), pp. 435–450"
+    year: 2009
+    doi: "10.1016/j.jcss.2009.04.002"
+    open_access: false

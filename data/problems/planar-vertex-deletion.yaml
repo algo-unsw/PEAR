@@ -8,7 +8,8 @@ complexity:
     paper: jansen-lokshtanov-saurabh-2014
     statements:
       author-copy: { statement: "Section 1 (Introduction)" }
-    note: "The introduction states that the decision version of Vertex Planarization is NP-complete, by the general NP-completeness result for node-deletion problems of Lewis and Yannakakis (\"The node-deletion problem for hereditary properties is NP-complete\", J. Comput. Syst. Sci. 20(2), 1980). TODO(verify): Serge to choose whether to cite Lewis–Yannakakis directly (no open copy checked here; it would need three attestations) or this paper; no Wikipedia article on the problem was checked for its choice of source."
+    note: 'The introduction states that the decision version of Vertex Planarization is NP-complete, by the general NP-completeness result for node-deletion problems of Lewis and Yannakakis ("The node-deletion problem for hereditary properties is NP-complete", J. Comput. Syst. Sci. 20(2), 1980).'
+    editor_note: 'TODO(verify): Serge to choose whether to cite Lewis–Yannakakis directly (no open copy checked here; it would need three attestations) or this paper; no Wikipedia article on the problem was checked for its choice of source.'
 objects:
   n: number of vertices
   m: number of edges

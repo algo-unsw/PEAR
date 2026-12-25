@@ -18,8 +18,8 @@ from fractions import Fraction
 from typing import Iterable
 
 from .bounds import Bound, Relation, compare, display, ostar, parse_bound, parse_expr
-from .bounds.compare import Analysed, Context, _resolve, analyse, compare_ostar, power_of
-from .bounds.display import hide_constants_exact, simplify, substitute
+from .bounds.compare import Analysed, Context, _resolve, analyse, compare_exact, compare_ostar, power_of
+from .bounds.display import exact_shape, hide_constants_exact, simplify, substitute
 from .bounds.expr import Add, Asym, Bell, Binom, Const, Div, Fact, Log, LogStar, Mul, Node, Num, Pow, Sqrt, Var, children, variables
 from .bounds.growth import Shape, UnsupportedBound, bound_terms, is_monotone
 from .bounds.params import Parameter, listed_parameters
@@ -27,7 +27,7 @@ from .bounds.numeric import dominates, samples, value
 from .schema import Algorithm, FolkloreSource, Hypothesis, PaperSource, Problem, Reduction, Variant
 from .validate import Dataset, constant_practical, problem_context, usable_condition
 
-RULEBOOK_VERSION = 12
+RULEBOOK_VERSION = 13
 LONG_CHAIN = 3  # rulebook §9: longer chains get a label (they are followed while they improve results)
 FORMAL_ORDER = {"informal": 0, "statement": 1, "proved": 2}
 
@@ -64,6 +64,12 @@ def domain_minima(problem: Problem) -> dict[str, int]:
         if m:
             out[m.group(1)] = max(2, int(m.group(2)), out.get(m.group(1), 2))
     return out
+
+
+# Chen, Kanj and Xia (vertex-cover--k--chen-kanj-xia-2006): a minimum vertex cover in
+# O(1.2738^k + kn) time; with it, decompositions of width vc are computable (rulebook §7)
+VC_TIME = Bound("O*", parse_expr("1.2738^{vc}", ("vc",)), None)
+VC_DECOMPOSITIONS = frozenset({"given-tree-decomposition", "given-path-decomposition"})
 
 
 @dataclass(frozen=True)
@@ -166,10 +172,16 @@ class Derivation:
     contexts: dict[str, Context] = field(default_factory=dict)
     published: dict[str, Context] = field(default_factory=dict)
     claimed: dict[str, Context] = field(default_factory=dict)
+    practical: dict[str, Context] = field(default_factory=dict)  # ω at its practical value
     beaten_by: dict[str, list[str]] = field(default_factory=dict)  # result id -> ids of strictly better bounds
     overview: dict[tuple[str, str], list[dict]] = field(default_factory=dict)  # (problem, node) -> groups
     # the Overview with preprints and unverified results included (claimed constants)
     overview_all: dict[tuple[str, str], list[dict]] = field(default_factory=dict)
+    # the best non-galactic bounds, shown below galactic ones (26 December 2026), without and
+    # with preprints and unverified results; named constants at their practical value; only
+    # where some kept result is galactic
+    overview_nongalactic: dict[tuple[str, str], list[dict]] = field(default_factory=dict)
+    overview_nongalactic_all: dict[tuple[str, str], list[dict]] = field(default_factory=dict)
     # unverified results a reader may add to the Overview (decided 12 November 2026), with the
     # Overview members each one beats in O* form
     optional: dict[tuple[str, str], list[dict]] = field(default_factory=dict)
@@ -214,11 +226,13 @@ class Engine:
         self.out = Derivation()
         self.analysed: dict[str, Analysed] = {}
         self.analysed_ostar: dict[str, Analysed] = {}
+        self.exact_shapes: dict[str, bool] = {}
         self.hypotheses: dict[str, Hypothesis] = data.entries["hypotheses"]  # type: ignore[assignment]
         for pid, problem in data.problems.items():
             self.out.contexts[pid] = problem_context(data, problem, "between")
             self.out.published[pid] = problem_context(data, problem, "published")
             self.out.claimed[pid] = problem_context(data, problem, "claimed")
+            self.out.practical[pid] = problem_context(data, problem, "practical")
         self._logged: set[str] = set()
         self._narrowed: dict[tuple[int, frozenset[str]], Context] = {}
         self.variant_of: dict[str, Variant] = {}  # effective reduction id -> its variant
@@ -354,6 +368,28 @@ class Engine:
             self.analysed_ostar[key] = analyse(ostar(r.bound, self.out.contexts[r.problem]))
         return self.analysed_ostar[key]
 
+    def shown_exactly(self, r: Result) -> bool:
+        """r's bound is XP or pseudo-polynomial, which the site shows exactly (bounds §4)."""
+        if r.id not in self.exact_shapes:
+            self.exact_shapes[r.id] = exact_shape(r.bound, self.out.contexts[r.problem])
+        return self.exact_shapes[r.id]
+
+    def mode(self, a: Result, b: Result) -> str:
+        """How the Overview compares a and b: in O* form, or exactly when both are shown
+        exactly (review of 24 December 2026, approved by Serge on 26 December): O* hides
+        what XP and pseudo-polynomial bounds are about. Against any other bound, O* form
+        decides, so 2^k n^{O(1)} still beats n^{k + 1}."""
+        return "exact" if self.shown_exactly(a) and self.shown_exactly(b) else "ostar"
+
+    def form(self, r: Result, mode: str) -> Analysed:
+        return self.analyse(r) if mode == "exact" else self.analyse_ostar(r)
+
+    def rel(self, a: Result, b: Result, ctx: Context, witnesses: bool = False) -> Relation:
+        """The Overview's comparison of a with b (see mode)."""
+        if self.mode(a, b) == "exact":
+            return compare_exact(self.analyse(a), self.analyse(b), ctx, witnesses=witnesses)
+        return compare_ostar(self.analyse_ostar(a), self.analyse_ostar(b), ctx, witnesses=witnesses)
+
     def analyse_space_ostar(self, r: Result) -> Analysed:
         """The O* form of r's space bound (exponential space), analysed."""
         if r.space is None:
@@ -406,18 +442,29 @@ class Engine:
 
     def narrow(self, ctx: Context, r: Result) -> Context:
         """The context for comparisons on r's instances: the problem's constraints plus r's
-        conditions that the comparator can read (rulebook §1c, 1 December 2026)."""
-        if not r.conditions:
+        conditions that the comparator can read (rulebook §1c, 1 December 2026), plus the
+        constraints of the versions of r's node (26 December 2026)."""
+        on_node = self.node_constraints(r.problem, r.node)
+        if not r.conditions and not on_node:
             return ctx
-        key = (id(ctx), r.conditions)
+        key = (id(ctx), r.conditions, on_node)
         got = self._narrowed.get(key)
         if got is None:
             problem = self.data.problems[r.problem]
             mode = next((m for m, table in (("between", self.out.contexts), ("published", self.out.published),
-                                              ("claimed", self.out.claimed)) if table.get(r.problem) is ctx), "between")
-            extra = sorted(c for c in r.conditions if usable_condition(problem, c))
+                                              ("claimed", self.out.claimed), ("practical", self.out.practical))
+                         if table.get(r.problem) is ctx), "between")
+            extra = sorted(c for c in r.conditions if usable_condition(problem, c)) + list(on_node)
             got = self._narrowed[key] = problem_context(self.data, problem, mode, extra) if extra else ctx
         return got
+
+    def node_constraints(self, pid: str, node: str) -> tuple[str, ...]:
+        """The version constraints that hold on a node: those every version of it states
+        (schema §5, review of 24 December 2026), such as n \\le 3m for Exact Cover with sets of
+        size 3."""
+        versions = self.data.problems[pid].versions
+        sets = [{c.constraint for c in versions[v].constraints} for v in node.split("+") if v in versions]
+        return tuple(sorted(set.intersection(*sets))) if sets else ()
 
     def dominates(self, s: Result, r: Result, ctx: Context) -> bool:
         """s makes r redundant: at least as good a bound, at least as good in every filter,
@@ -433,7 +480,7 @@ class Engine:
             return False
         if not self.variables(s) <= self.variables(r):
             return False
-        in_ostar = compare_ostar(self.analyse_ostar(s), self.analyse_ostar(r), ctx, witnesses=False)
+        in_ostar = self.rel(s, r, ctx)
         if in_ostar not in (Relation.BETTER, Relation.EQUAL):
             return False
         # time–space frontiers (23 November 2026): a faster result in exponential space does not
@@ -750,17 +797,20 @@ class Engine:
             seen.add(expr)
             step = Step("projection", f"projection:{label}", f"{r.problem}:{r.node}", f"{r.problem}:{r.node}", counted=False)
             flags = r.flags
-            if label != "drop-subtractions" and not label.startswith("tw"):
-                # every constraint bounding a treewidth in PEAR is witnessed by a single bag
-                # holding all vertices, so the projected bound needs no given decomposition
-                # (rulebook §7, 20 November 2026)
-                flags = flags - {"given-tree-decomposition"}
             if label in ("n", "m", "N"):
-                # a path decomposition (one bag), a clique-width expression (one label per
-                # vertex), a linear arrangement (any order), an interval ordering (any order)
+                # a tree or path decomposition (one bag), a clique-width expression (one label
+                # per vertex), a linear arrangement (any order), an interval ordering (any order)
                 # and a deletion set (all vertices) of the trivial size are computable, so a
-                # bound projected to n, m or N needs none given (21 November 2026)
+                # bound projected to n, m or N needs none given (rulebook §7; 21 November 2026)
                 flags = frozenset(f for f in flags if not f.startswith("given-"))
+            elif label == "vc" and flags & VC_DECOMPOSITIONS and compare(
+                    analyse(VC_TIME), analyse(proj), ctx, witnesses=False) in (Relation.BETTER, Relation.EQUAL):
+                # a minimum vertex cover S, found in O(1.2738^{vc} + vc n) time, gives tree and
+                # path decompositions of width vc (bags S ∪ {v}); kept when finding S could take
+                # longer than the projected bound (rulebook §7; review of 24 December 2026)
+                flags = flags - VC_DECOMPOSITIONS
+            # any other projection keeps the flags: tw ≤ pw, tw ≤ ctw or tw ≤ fvs + 1 gives no
+            # way to compute a decomposition of that width within the bound
             projected = replace(r, bound=proj, chain=r.chain + (step,), flags=flags)
             out.append(self.with_space(projected, self.project_space(r, space_map, variables(expr))))
         return out
@@ -1022,6 +1072,8 @@ class Engine:
         self.out.beaten_by = self.beaten_by()
         self.out.overview = self.overview()
         self.out.overview_all = self.overview(include_all=True)
+        self.out.overview_nongalactic = self.overview(nongalactic=True)
+        self.out.overview_nongalactic_all = self.overview(include_all=True, nongalactic=True)
         self.out.optional = self.optional_overview()
         self.out.undecided = self.undecided()
         self.out.open = self.open_comparisons()
@@ -1043,9 +1095,10 @@ class Engine:
                 for sid in self.out.beaten_by.get(r.id, [])[:3]:
                     s = by_id[sid]
                     ctx = self.narrow(self.out.published[pid], r)
-                    proof = explain(self.analyse_ostar(s), self.analyse_ostar(r), ctx, "ostar")
-                    if proof is None or compare_ostar(self.analyse_ostar(s), self.analyse_ostar(r), ctx,
-                                                      witnesses=False) == Relation.EQUAL:
+                    proof = None
+                    if self.mode(s, r) == "ostar":
+                        proof = explain(self.analyse_ostar(s), self.analyse_ostar(r), ctx, "ostar")
+                    if proof is None or self.rel(s, r, ctx) == Relation.EQUAL:
                         proof = explain(self.analyse(s), self.analyse(r), ctx, "exact")
                     if proof is not None:
                         out.append({"by": sid, "proof": proof})
@@ -1062,8 +1115,9 @@ class Engine:
                     continue
                 ctx = self.narrow(self.out.published[pid], a)
                 names = set(self.variables(a)) | set(self.variables(b))
-                ab = _trim_witness(witness(self.analyse_ostar(a), self.analyse_ostar(b), ctx), names)
-                ba = _trim_witness(witness(self.analyse_ostar(b), self.analyse_ostar(a), ctx), names)
+                mode = self.mode(a, b)
+                ab = _trim_witness(witness(self.form(a, mode), self.form(b, mode), ctx, mode), names)
+                ba = _trim_witness(witness(self.form(b, mode), self.form(a, mode), ctx, mode), names)
                 if ab or ba:
                     items.append({"a": a.id, "b": b.id, "a_not_at_most_b": ab, "b_not_at_most_a": ba})
             if items:
@@ -1087,7 +1141,7 @@ class Engine:
                 continue  # at most a polynomial-space point and a faster one, as the filter shows
 
             def time_rel(a: Result, b: Result) -> Relation:
-                return compare_ostar(self.analyse_ostar(a), self.analyse_ostar(b), ctx, witnesses=False)
+                return self.rel(a, b, ctx)
 
             def space_rel(a: Result, b: Result) -> Relation:
                 if a.props.poly_space or b.props.poly_space:
@@ -1135,20 +1189,31 @@ class Engine:
         return out
 
     def open_comparisons(self) -> list[dict]:
-        """Pairs of Overview bounds (published constants) that the comparator leaves undecided:
-        no proof either way and no witness of incomparability (bounds §5)."""
-        out: list[dict] = []
-        for (pid, node), entries in sorted(self.out.overview.items()):
-            ctx = self.out.published[pid]
-            kept = {r.id: r for r in self.out.results.get((pid, node), [])}
-            rs = [kept[m] for e in entries for m in e["members"] if m in kept and not kept[m].props.quantum]
+        """Pairs of Overview bounds that the comparator leaves undecided: no proof either way and
+        no witness of incomparability (bounds §5). Every view is checked (review of 24 December
+        2026, approved 26 December): the verified results with the optional ones (published
+        constants), and the view with all results (claimed constants), the site's default.
+        Each pair is listed once, with the views it occurs in."""
+        found: dict[tuple[str, str, str, str], list[str]] = {}
+        views = [("verified", key, entries, False) for key, entries in sorted(self.out.overview.items())]
+        views += [("all", key, entries, True) for key, entries in sorted(self.out.overview_all.items())]
+        for view, key, entries, include_all in views:
+            pid, node = key
+            ctx = (self.out.claimed if include_all else self.out.published)[pid]
+            kept = {r.id: r for r in self.out.results.get(key, [])}
+            ids = [m for e in entries for m in e["members"]]
+            if not include_all:
+                ids += [e["id"] for e in self.out.optional.get(key, [])]
+            rs = [kept[i] for i in dict.fromkeys(ids) if i in kept and not kept[i].props.quantum]
             for a, b in itertools.combinations(rs, 2):
                 if a.conditions != b.conditions:
                     continue  # results on different instances do not compete
-                rel = compare_ostar(self.analyse_ostar(a), self.analyse_ostar(b), ctx)
+                rel = self.rel(a, b, self.narrow(ctx, a), witnesses=True)
                 if rel == Relation.UNDECIDED:
-                    out.append({"problem": pid, "node": node, "a": a.id, "b": b.id})
-        return out
+                    pair = (pid, node, *sorted((a.id, b.id)))
+                    found.setdefault(pair, []).append(view)
+        return [{"problem": pid, "node": node, "a": a, "b": b, "views": views}
+                for (pid, node, a, b), views in sorted(found.items())]
 
     def undecided(self) -> list[dict]:
         """Pairs among the Overview bounds (with the optional ones) that the comparator cannot
@@ -1169,18 +1234,24 @@ class Engine:
             rs = [kept[i] for i in dict.fromkeys(ids) if i in kept and not kept[i].props.quantum]
             if len(rs) < 2:
                 continue
-            points = samples(problem.symbols(), [c.constraint for c in problem.constraints], ctx.constants, count=200)
+            points = samples(problem.symbols(), [c.constraint for c in problem.constraints] + list(self.node_constraints(pid, node)),
+                             ctx.constants, count=200)
             exprs = {r.id: ostar(r.bound, ctx).expr for r in rs}
             for a in rs:
                 for b in rs:
-                    if a is b or a.conditions != b.conditions or compare_ostar(
-                            self.analyse_ostar(a), self.analyse_ostar(b), ctx, witnesses=False) not in (
+                    if a is b or a.conditions != b.conditions or self.rel(a, b, self.narrow(ctx, a)) not in (
                             Relation.INCOMPARABLE, Relation.UNDECIDED):
                         continue
-                    if dominates(exprs[a.id], exprs[b.id], points):
-                        both = dominates(exprs[b.id], exprs[a.id], points)
+                    ea, eb = (a.bound.expr, b.bound.expr) if self.mode(a, b) == "exact" else (exprs[a.id], exprs[b.id])
+                    if dominates(ea, eb, points):
+                        both = dominates(eb, ea, points)
                         if both and a.id > b.id:
                             continue  # report an apparent equality once
+                        if self.rel(a, b, self.narrow(ctx, a), witnesses=True) == Relation.INCOMPARABLE:
+                            # a witness proves that neither is at most the other; the samples only
+                            # missed where the order turns (2^{O(tw)} against 2^{O(n/\sqrt{\log n})}
+                            # turns far beyond 10^18, where the samples end)
+                            continue
                         item = {"problem": pid, "node": node, "smaller": a.id, "larger": b.id,
                                 "equal": bool(both), "samples": len(points)}
                         if item not in out:
@@ -1194,22 +1265,28 @@ class Engine:
         (ignore the random bits; space is bounded by time)."""
         if not covers(s, r):
             return False
-        rel = compare_ostar(self.analyse_ostar(s), self.analyse_ostar(r), self.narrow(ctx, r), witnesses=False)
+        rel = self.rel(s, r, self.narrow(ctx, r))
         return rel == Relation.BETTER or (rel in (Relation.EQUAL, Relation.TIE) and stronger(s.props, r.props))
 
-    def overview(self, include_all: bool = False) -> dict[tuple[str, str], list[dict]]:
+    def overview(self, include_all: bool = False, nongalactic: bool = False) -> dict[tuple[str, str], list[dict]]:
         """What the Overview tab (the default view) shows: the best non-quantum bounds
         obtained by any means, compared in O* form. Bounds equal in O* form are grouped;
         the earliest by year are cited, all of them on a tie (decided 7 November 2026).
         The Details tab lists every kept result, with filters. With include_all, results
         from preprints and unverified papers count too, and named constants take their best
-        claimed value instead of the best published one (18 November 2026)."""
+        claimed value instead of the best published one (18 November 2026). With nongalactic,
+        the best bounds of non-galactic results, with named constants at their practical
+        value, for the cells where some kept result is galactic (26 December 2026)."""
         out: dict[tuple[str, str], list[dict]] = {}
         for key, kept in sorted(self.out.results.items()):
-            ctx = (self.out.claimed if include_all else self.out.published)[key[0]]
+            if nongalactic and not any(r.props.galactic for r in kept):
+                continue
+            table = self.out.practical if nongalactic else self.out.claimed if include_all else self.out.published
+            ctx = table[key[0]]
             # the Overview leaves out quantum results and results from unverified papers or
             # preprints; readers can include those (optional_overview, overview_all)
-            cands = [r for r in kept if not r.props.quantum and (include_all or (r.props.verified and r.props.reviewed))]
+            cands = [r for r in kept if not r.props.quantum and (include_all or (r.props.verified and r.props.reviewed))
+                     and not (nongalactic and r.props.galactic)]
             best = [
                 r for r in cands
                 if not any(
@@ -1220,8 +1297,7 @@ class Engine:
             groups: list[list[Result]] = []
             for r in best:
                 for g in groups:
-                    if g[0].conditions == r.conditions and compare_ostar(
-                            self.analyse_ostar(g[0]), self.analyse_ostar(r), self.narrow(ctx, r), witnesses=False) == Relation.EQUAL:
+                    if g[0].conditions == r.conditions and self.rel(g[0], r, self.narrow(ctx, r)) == Relation.EQUAL:
                         g.append(r)
                         break
                 else:
@@ -1261,8 +1337,7 @@ class Engine:
             for u in kept:
                 if (u.props.verified and u.props.reviewed) or u.props.quantum:
                     continue
-                rel = [compare_ostar(self.analyse_ostar(b), self.analyse_ostar(u), self.narrow(ctx, u), witnesses=False)
-                       if covers(b, u) else Relation.INCOMPARABLE for b in best]
+                rel = [self.rel(b, u, self.narrow(ctx, u)) if covers(b, u) else Relation.INCOMPARABLE for b in best]
                 # including u changes nothing if an Overview member beats it, or matches it and is
                 # at least as strong (deterministic, polynomial space)
                 ties = [b for b, x in zip(best, rel) if x in (Relation.EQUAL, Relation.TIE)]
@@ -1437,6 +1512,8 @@ def to_json(data: Dataset, d: Derivation) -> dict:
         "problems": nodes,
         "overview": overview,
         "overview_all": overview_all,
+        "overview_nongalactic": _by_problem(d.overview_nongalactic),
+        "overview_nongalactic_all": _by_problem(d.overview_nongalactic_all),
         "overview_optional": {
             pid: {node: e for (p2, node), e in sorted(d.optional.items()) if p2 == pid}
             for pid in sorted({p for p, _ in d.optional})
@@ -1455,6 +1532,13 @@ def to_json(data: Dataset, d: Derivation) -> dict:
         },
         "log": d.log,
     }
+
+
+def _by_problem(table: dict[tuple[str, str], list[dict]]) -> dict[str, dict[str, list[dict]]]:
+    out: dict[str, dict[str, list[dict]]] = {}
+    for (pid, node), groups in sorted(table.items()):
+        out.setdefault(pid, {})[node] = groups
+    return out
 
 
 def claimed_values(ctx: Context | None) -> dict[str, Fraction]:

@@ -261,6 +261,7 @@ The agreed schema is `docs/specs/schema.md`. Decisions:
 ## Usability at scale
 
 - Search is the main entry point: alternative names, typos, shorthand like "vc k". Informal descriptions too ("fewest vertices touching every edge"): at build time a small open-source embedding model embeds each problem's definition and names (free, on Actions); in the browser the same model (about 20–30 MB, cached) embeds the query. No paid API, so bot traffic costs nothing. Google Programmable Search is only a fallback if this proves unfriendly; no Google link for now.
+  - Built so far (26 December 2026, after Serge noted that "cover edges by vertices" did not find Vertex Cover): suggestions as the reader types, ranked by words of the names, aliases and definitions (stemmed, a few synonyms such as fewest = minimum, rarer words weigh more; `site/src/assets/search-core.js`, index in `/assets/search.json`, loaded when the field is first used; tests in `site/test/`). The embedding model is not built yet; it would help with paraphrases the definitions do not share words with ("shortest tour visiting every city").
 - Every page stays the same length: best bounds up front; older results, full history and long reduction lists behind a click.
 - Consistent notation and tags, each with a short hover explanation.
 - Links never break: merged or renamed problems redirect.
@@ -272,7 +273,7 @@ The agreed schema is `docs/specs/schema.md`. Decisions:
 Encyclopedia look, for desktop and mobile. See `DESIGN.md` and `../design/`.
 
 - Best bounds first, right under the title; definition after, compact and collapsible.
-- Overview view by default (prose-style results); Details view one click away (filters, tables with "proved for", origin, formal status).
+- Overview view by default (prose-style results); Details view one click away (filters, tables with "proved for" and origin).
 - Version switcher tabs; the bound history is in the Details view; derived bounds expand to their chain.
 - Dropped: Lean-first layout (too technical) and the reduction-map diagram (too busy).
 
@@ -321,6 +322,10 @@ Garey and Johnson's *Computers and Intractability* (1979) is the natural seed fo
 ## Decisions log
 
 Open items and facts still to verify against sources: `docs/TODO.md`.
+
+- 26 December 2026 (Serge, more comments on the review): search versions share the bounds of five layout problems whose algorithms find a solution ("do this"); Nederlof's ICALP 2009 abstract recorded as that version's statement ("ok"); the front page no longer claims that every result cites an openly readable source ("remove that claim"); the search matches descriptions ("cover edges by vertices" finds Vertex Cover); the Overview shows the main parameters ($n$, the problem's first parameter, $m$) first and folds the rest ("yes, 2-3 main parameters first (typically n and k), fold the rest"; DESIGN.md); one panel per result set, Details and the other result sets fetched on demand, and MathML for screen readers ("yes"; Independent Set goes from 23 MB to 1.1 MB).
+- 26 December 2026 (Serge, comments on the review of 24 December 2026): working notes move to `editor_note`, which the site leaves out ("fix, move TODOs that are still relevant to internal"); published versions for papers recorded as preprints, and a monthly OpenAlex check ("yes to adding the new references, removing the preprint tag, and periodic check"); undecided pairs checked in every view and $O(\cdot)$/$o(\cdot)$ read numerically ("do this"; composite-argument rules, bounds §5 item 10, proposed with it); a projection keeps a given decomposition unless it goes to $n$, $m$, $N$, or to $\mathit{vc}$ within $1.2738^{\mathit{vc}}$ ("fix"; rulebook §7); XP and pseudo-polynomial bounds compete exactly ("yes"; rulebook version 13); main to be protected and the review token narrowed ("ok"; GitHub settings, done by Serge).
+- 26 December 2026 (Serge, on the review of 24 December 2026): a "galactic" tag in the Overview and on the front page, with the best non-galactic bound on the line below ("yes"); one tag, "not peer reviewed", with the reason on hover, and "unverified" only for results marked one by one ("yes"); no "derived" tag in the Overview ("does not seem useful"); in the Details reductions table one line per parameter in the map, a wider Reduction column and no formal status column for now (the data keeps it); decisions of Serge, sentences on unmapped parameters and other working notes off the public pages (the data keeps them); inline Markdown in notes rendered.
 
 - 24 December 2026 (Serge, PR 62): approved the best-bound changes from Angelsmark–Thapper (Odd Cycle Transversal by $n$, $1.2025^{2n}$) and Scott–Sorkin (Max 2-CSP by $m$, exponential space $r^{(13/75+o(1))m}$).
 - 24 December 2026 (Serge, PR 62): "approve all new bound in this PR": approved every best-bound change of the deeper search (Hybridization Number, Equal Subset Sum, Closest String, SAT, Min-Ones 3-SAT, Geodetic Set by $vc$, polynomial systems over GF(2), Maximum Agreement Forest, Metric Dimension by $kd$, Bin Packing by $n$ and $k$, Odd Cycle Transversal, Max Cut, Edge Bipartization and Chromatic Number by treewidth, Edge-Disjoint Paths by $k$, Kemeny by $n$).

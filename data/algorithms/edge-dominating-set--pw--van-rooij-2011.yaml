@@ -15,10 +15,12 @@ properties:
   fast_matrix_multiplication: false
   constructive: true
   quantum: false
+given: [path-decomposition]
 source:
   paper: van-rooij-2011
   statements:
     thesis:
       statement: Proposition 2.13
       page: 31
-  note: 'Stated for a path decomposition of width $k$ given with the input; $k$ is written $pw$ here. The schema has no `given: path-decomposition` value yet, so the requirement is recorded here only. Fomin, Gaspers, Saurabh and Stepanov (Algorithmica 2009, Lemma 3 of the author copy) give the same base for Minimum Maximal Matching. No Edge Dominating Set algorithm parameterized by treewidth was found. TODO(verify): proved_for.'
+  note: 'Stated for a path decomposition of width $k$ given with the input; $k$ is written $pw$ here. Fomin, Gaspers, Saurabh and Stepanov (Algorithmica 2009, Lemma 3 of the author copy) give the same base for Minimum Maximal Matching. No Edge Dominating Set algorithm parameterized by treewidth was found.'
+  editor_note: 'TODO(verify): proved_for.'

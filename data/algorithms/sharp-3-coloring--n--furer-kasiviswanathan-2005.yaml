@@ -10,7 +10,8 @@ properties:
   randomized: false
   space:
     class: polynomial
-    note: 'Not stated. Educated guess: algorithm C3COL branches on R{G/B} assignments and enumerates 3-colourings of an independent set; neither stores tables. It computes one maximum independent set with Robson''s algorithm (cited as $O(1.2025^n)$), which can be replaced by any polynomial-space algorithm faster than $1.7702^n$. TODO(verify) by Serge.'
+    note: 'Not stated. Educated guess: algorithm C3COL branches on R{G/B} assignments and enumerates 3-colourings of an independent set; neither stores tables. It computes one maximum independent set with Robson''s algorithm (cited as $O(1.2025^n)$), which can be replaced by any polynomial-space algorithm faster than $1.7702^n$.'
+    editor_note: 'TODO(verify) by Serge.'
   algebraic: false
   fast_matrix_multiplication: false
   constructive: true

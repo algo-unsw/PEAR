@@ -23,6 +23,7 @@ constraints:
   - { constraint: "k \\le r", because: "Every instance with $k \\ge r$ is decided in polynomial time by checking whether every blue vertex has a red neighbour." }
   - { constraint: "r \\le n", because: "The red vertices are among the $n$ vertices." }
   - { constraint: "b \\le n", because: "The blue vertices are among the $n$ vertices." }
+  - { constraint: "n \\le r + b", because: "Every vertex is red or blue." }
   - { constraint: "m \\le n(n - 1)/2", because: "A simple graph has at most $n(n-1)/2$ edges." }
   - { constraint: "tw \\le n", because: "A single bag containing all vertices is a tree decomposition of width $n - 1$." }
 versions:

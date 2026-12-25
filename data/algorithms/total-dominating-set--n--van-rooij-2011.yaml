@@ -21,4 +21,5 @@ source:
     thesis:
       statement: Corollary 5.4
       page: 90
-  note: 'Section 5.5 (Additional Results on Related Problems); Remark 5.1 notes that the analysis applies to Set Cover instances with at most $n$ sets and at most $n$ elements. TODO(verify): proved_for; the thesis says "solves Total Dominating Set".'
+  note: 'Section 5.5 (Additional Results on Related Problems); Remark 5.1 notes that the analysis applies to Set Cover instances with at most $n$ sets and at most $n$ elements.'
+  editor_note: 'TODO(verify): proved_for; the thesis says "solves Total Dominating Set".'

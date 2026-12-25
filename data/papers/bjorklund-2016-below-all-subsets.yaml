@@ -8,3 +8,9 @@ versions:
     arxiv: 1211.0391v3
     year: 2013
     open_access: true
+  conference:
+    kind: conference
+    venue: "SWAT 2016, LIPIcs 53, pp. 17:1–17:11"
+    year: 2016
+    doi: "10.4230/LIPIcs.SWAT.2016.17"
+    open_access: true

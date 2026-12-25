@@ -10,7 +10,8 @@ complexity:
       - "https://dc.etsu.edu/etsu-works/12183"
       - "https://arxiv.org/abs/2112.05486"
       - "https://ar5iv.arxiv.org/html/1904.00964"
-    note: "Haynes and Slater, who introduced paired domination: 'We show that the paired-domination problem is NP-complete' (abstract, on the ETSU repository page); Tripathi, Kloks, Pandey, Paul and Wang (arXiv 2112.05486, Section 1) and Henning, Pandey and Tripathi (arXiv 1904.00964, Section 3) cite it for NP-completeness on general graphs. TODO(verify): Wikipedia's choice of source (Wikipedia was not fetched)."
+    note: 'Haynes and Slater, who introduced paired domination: ''We show that the paired-domination problem is NP-complete'' (abstract, on the ETSU repository page); Tripathi, Kloks, Pandey, Paul and Wang (arXiv 2112.05486, Section 1) and Henning, Pandey and Tripathi (arXiv 1904.00964, Section 3) cite it for NP-completeness on general graphs.'
+    editor_note: 'TODO(verify): Wikipedia''s choice of source (Wikipedia was not fetched).'
 objects:
   n: number of vertices
   m: number of edges

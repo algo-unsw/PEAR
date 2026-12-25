@@ -688,7 +688,7 @@ def test_cli_writes_json(tmp_path):
     out = tmp_path / "derived.json"
     assert main(["derive", "tests/fixtures/valid", "--out", str(out)]) == 0
     payload = json.loads(out.read_text())
-    assert payload["rulebook_version"] == 12
+    assert payload["rulebook_version"] == 13
     chains = [[s["id"] for s in r["chain"]] for r in payload["problems"]["problem-b"]["decision"]]
     assert ["problem-b--to--problem-a"] in chains
 
@@ -1281,6 +1281,29 @@ def test_projection_to_n_needs_no_given_tree_decomposition():
     assert "given-tree-decomposition" not in flags[r"O^*(2^{n})"]
 
 
+def test_projection_to_another_width_keeps_the_given_decomposition():
+    # review of 24 December 2026: tw <= pw gives no way to compute a tree decomposition of
+    # width pw, so a bound projected from tw to pw still needs the decomposition given
+    a = alg("a-alg", "a", r"O^*(1.1^{tw})", params=("tw",))
+    a["given"] = ["tree-decomposition"]
+    data = dataset(problem("a", params=("tw", "pw"), constraints=[r"tw \le pw", r"pw \le n"]), a)
+    flags = {r["shown"]: r["flags"] for r in rows(data, "a")}
+    assert "given-tree-decomposition" in flags[r"O^*(1.1^{\mathit{pw}})"]
+    assert "given-tree-decomposition" not in flags[r"O^*(1.1^{n})"]
+
+
+def test_projection_to_vc_drops_the_decomposition_only_when_a_vertex_cover_is_found_in_time():
+    # a minimum vertex cover (O(1.2738^{vc} + vc n), Chen, Kanj and Xia) gives decompositions of
+    # width vc; a bound below 1.2738^{vc} keeps the flag
+    def flags(base: str) -> dict:
+        a = alg("a-alg", "a", rf"O^*({base}^{{tw}})", params=("tw",)) | {"given": ["tree-decomposition"]}
+        data = dataset(problem("a", params=("tw", "vc"), constraints=[r"tw \le vc", r"vc \le n"]), a)
+        return {r["shown"]: r["flags"] for r in rows(data, "a")}
+
+    assert "given-tree-decomposition" in flags("1.1")[r"O^*(1.1^{\mathit{vc}})"]
+    assert "given-tree-decomposition" not in flags("3")[r"O^*(3^{\mathit{vc}})"]
+
+
 def test_equal_ostar_forms_are_equal_whatever_the_polynomial_factors():
     # b's own O(2^n (n + m)) is not dropped for a's 2^n arriving through the complement map,
     # whose factor n + (n(n-1)/2 - m) has no lower estimate (20 November 2026)
@@ -1291,6 +1314,37 @@ def test_equal_ostar_forms_are_equal_whatever_the_polynomial_factors():
         red("b-to-a", "b", "a", {"n": "n", "m": "n (n - 1)/2 - m"}),
     )
     assert "b-alg" in {r["id"] for r in rows(data, "b")}
+
+
+def test_pseudo_polynomial_bounds_compete_exactly():
+    # review of 24 December 2026 (approved 26 December): in O* form W beats W^2, so He and Xu's
+    # O~(n^{3/2} W) hid Jin's O(n + W^2 log^4 W), although the two are incomparable
+    a = problem("a", params=("W",))
+    a["parameters"]["W"]["poly_bounded"] = False
+    data = dataset(a, alg("a-jin", "a", r"O(n + W^{2} \log^{4} W)", params=("W",)),
+                   alg("a-hx", "a", r"\tilde{O}(n^{3/2} W)", params=("W",)),
+                   alg("a-slow", "a", r"O(n + W^{2.5})", params=("W",)))
+    assert {r["id"] for r in rows(data, "a")} == {"a-jin", "a-hx"}  # W^{2.5} is beaten exactly
+
+
+def test_xp_bounds_compete_exactly():
+    # n^{k + o(1)} and n^{k + 1} are equal in O* form; exactly, the first is better
+    data = dataset(problem("a"), alg("a-old", "a", r"O(n^{k + 1})"), alg("a-new", "a", r"O(n^{k + o(1)})"))
+    assert {r["id"] for r in rows(data, "a")} == {"a-new"}
+
+
+def test_version_constraints_narrow_comparisons_on_their_node():
+    # n <= 3m holds only when every set has size 3: m^{n/9} beats 1.2^n only without it
+    a = problem("a", params=(), versions=("decision", "decision-3"))
+    a["versions"]["decision"]["generalises"] = ["decision-3"]
+    a["versions"]["decision-3"]["constraints"] = [{"constraint": "n \\le 3m", "because": "Fixture."}]
+    def kept(version: str) -> set:
+        data = dataset(a, alg("a-exp", "a", r"O^*(1.2^{n})", params=(), version=version),
+                       alg("a-xp", "a", r"O^*(m^{n/9})", params=(), version=version))
+        return {r["id"] for r in rows(data, "a", version)}
+
+    assert kept("decision-3") == {"a-exp"}
+    assert kept("decision") == {"a-exp", "a-xp"}  # m may be small: m^{n/9} < 1.2^n for m < 5
 
 
 def test_xp_bounds_are_shown_exactly():

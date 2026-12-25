@@ -11,7 +11,8 @@ complexity:
       - "https://arxiv.org/abs/cs/0205040"
       - "https://imada.sdu.dk/u/jbj/DM209/JBJAYMSSS.pdf"
       - "https://www.csc.kth.se/tcs/compendium/node49.html"
-    note: "As on Wikipedia (Transitive reduction: \"it is NP-hard to find the smallest subgraph of a given graph G with the same reachability (its minimum equivalent graph)\"), which cites Aho, Garey and Ullman (SIAM J. Comput. 1972). Khuller, Raghavachari and Young (arXiv cs/0205040, abstract: \"This problem is NP-hard\"), Bang-Jensen and Yeo (Discrete Applied Mathematics 2008, Section 1: the strongly connected case \"generalizes the hamiltonian cycle problem and hence is NP-hard\") and Kann's compendium (APX-complete; Garey and Johnson GT33) confirm it. The decision version is in NP (problem GT33 of Garey and Johnson, as the compendium says), hence NP-complete. TODO(verify): no open copy of Aho–Garey–Ullman was found."
+    note: 'As on Wikipedia (Transitive reduction: "it is NP-hard to find the smallest subgraph of a given graph G with the same reachability (its minimum equivalent graph)"), which cites Aho, Garey and Ullman (SIAM J. Comput. 1972). Khuller, Raghavachari and Young (arXiv cs/0205040, abstract: "This problem is NP-hard"), Bang-Jensen and Yeo (Discrete Applied Mathematics 2008, Section 1: the strongly connected case "generalizes the hamiltonian cycle problem and hence is NP-hard") and Kann''s compendium (APX-complete; Garey and Johnson GT33) confirm it. The decision version is in NP (problem GT33 of Garey and Johnson, as the compendium says), hence NP-complete.'
+    editor_note: 'TODO(verify): no open copy of Aho–Garey–Ullman was found.'
 objects:
   n: number of vertices
   m: number of arcs

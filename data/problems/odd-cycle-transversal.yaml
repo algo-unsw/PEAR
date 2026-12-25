@@ -10,7 +10,8 @@ complexity:
       - "https://en.wikipedia.org/wiki/Odd_cycle_transversal"
       - "https://arxiv.org/pdf/2402.11465"
       - "https://www.imsc.res.in/~vraman/exact/neel.pdf"
-    note: "As on Wikipedia, which cites Garey and Johnson (GT21, induced subgraph with a hereditary property) and Yannakakis (STOC 1978). The other two sources give the general node-deletion result of Lewis and Yannakakis (JCSS 1980), which covers bipartite graphs. TODO(verify): Serge to confirm the citation choice."
+    note: 'As on Wikipedia, which cites Garey and Johnson (GT21, induced subgraph with a hereditary property) and Yannakakis (STOC 1978). The other two sources give the general node-deletion result of Lewis and Yannakakis (JCSS 1980), which covers bipartite graphs.'
+    editor_note: 'TODO(verify): Serge to confirm the citation choice.'
 objects:
   n: number of vertices
   m: number of edges

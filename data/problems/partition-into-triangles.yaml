@@ -8,7 +8,8 @@ complexity:
     paper: van-rooij-van-kooten-niekerk-bodlaender-2010
     statements:
       techreport: { statement: "Theorem 3" }
-    note: "Theorem 3 of the technical report: 'Partition Into Triangles on graphs of maximum degree four is NP-complete', hence NP-complete in general (membership in NP is immediate). The general problem is Garey and Johnson's GT11 (as cited for Triangle Packing and Cycle Packing in PEAR). TODO(verify): Wikipedia's choice of source (Wikipedia was not fetched)."
+    note: 'Theorem 3 of the technical report: ''Partition Into Triangles on graphs of maximum degree four is NP-complete'', hence NP-complete in general (membership in NP is immediate). The general problem is Garey and Johnson''s GT11 (as cited for Triangle Packing and Cycle Packing in PEAR).'
+    editor_note: 'TODO(verify): Wikipedia''s choice of source (Wikipedia was not fetched).'
 objects:
   n: number of vertices
   m: number of edges

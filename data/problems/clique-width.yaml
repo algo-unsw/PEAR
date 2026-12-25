@@ -36,5 +36,5 @@ versions:
     goal: 'Find a $k$-expression for $G$, that is, a term over the operations $i(v)$ (create vertex $v$ with label $i$), disjoint union, $\eta_{i,j}$ (add all edges between vertices labelled $i$ and $j \ne i$) and $\rho_{i \to j}$ (relabel $i$ to $j$), with labels in $\{1, \dots, k\}$, that defines $G$, or report that none exists.'
 default_version: decision
 shared_bounds:
-  - versions: [decision, optimisation]
-    because: 'Binary search on $k$, which is at most $n$.'
+  - versions: [decision, optimisation, search]
+    because: 'Binary search on $k$, which is at most $n$. A search algorithm decides, and the algorithms recorded find a $k$-expression, so they solve the search version too (those that do not are marked non-constructive).'

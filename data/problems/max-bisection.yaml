@@ -6,7 +6,8 @@ complexity:
   class: NP-complete
   source:
     folklore: true
-    note: "Max Cut reduces to Max Bisection by adding $n$ isolated vertices: $G$ has a cut of size at least $k$ if and only if the new graph has a bisection of size at least $k$ (reduction max-cut--to--max-bisection). Hanaka, Kobayashi and Sone give this reduction and say it appears implicitly in Bui et al. (1987); Lyuu's lecture notes (https://www.csie.ntu.edu.tw/~lyuu/complexity/2005/20050602.pdf) prove that max bisection is NP-complete in the same way. Membership in NP is immediate. TODO(verify): Wikipedia's choice of source could not be checked (the page could not be fetched)."
+    note: 'Max Cut reduces to Max Bisection by adding $n$ isolated vertices: $G$ has a cut of size at least $k$ if and only if the new graph has a bisection of size at least $k$ (reduction max-cut--to--max-bisection). Hanaka, Kobayashi and Sone give this reduction and say it appears implicitly in Bui et al. (1987); Lyuu''s lecture notes (https://www.csie.ntu.edu.tw/~lyuu/complexity/2005/20050602.pdf) prove that max bisection is NP-complete in the same way. Membership in NP is immediate.'
+    editor_note: 'TODO(verify): Wikipedia''s choice of source could not be checked (the page could not be fetched).'
     reference: { paper: hanaka-kobayashi-sone-2020, version: arxiv, statement: "Section 3.3 (Optimality of our algorithm)" }
 objects:
   n: number of vertices

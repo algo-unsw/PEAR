@@ -10,7 +10,8 @@ complexity:
       - "https://en.wikipedia.org/wiki/Karp%27s_21_NP-complete_problems"
       - "https://arxiv.org/pdf/1902.10349"
       - "https://www.iitg.ac.in/rinkulu/note/npprobs-note.pdf"
-    note: "Directed Hamiltonian Circuit, one of Karp's 21 NP-complete problems, asks whether the count is nonzero. TODO(verify): a source for #P-completeness."
+    note: 'Directed Hamiltonian Circuit, one of Karp''s 21 NP-complete problems, asks whether the count is nonzero.'
+    editor_note: 'TODO(verify): a source for #P-completeness.'
 objects:
   n: number of vertices
   m: number of arcs

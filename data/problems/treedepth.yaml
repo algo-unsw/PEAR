@@ -10,7 +10,8 @@ complexity:
       - "https://en.wikipedia.org/wiki/Tree-depth"
       - "https://core.ac.uk/download/74507333.pdf"
       - "https://arxiv.org/pdf/2004.08959"
-    note: 'As on Wikipedia (Tree-depth: "the corresponding decision problem is NP-complete"), which cites Pothen (1988). Kobayashi and Tamaki (IPEC 2016, Section 1: "known to be NP-hard [29]") and Trimble (arXiv 2004.08959: "The decision variant of the treedepth problem is NP-complete [13]") cite the same report. Wikipedia and Kobayashi and Tamaki give the report number as CS-88-13, Trimble as CS 88-16 (TODO(verify)). No open copy was found.'
+    note: 'As on Wikipedia (Tree-depth: "the corresponding decision problem is NP-complete"), which cites Pothen (1988). Kobayashi and Tamaki (IPEC 2016, Section 1: "known to be NP-hard [29]") and Trimble (arXiv 2004.08959: "The decision variant of the treedepth problem is NP-complete [13]") cite the same report. Wikipedia and Kobayashi and Tamaki give the report number as CS-88-13, Trimble as CS 88-16. No open copy was found.'
+    editor_note: 'Wikipedia and Kobayashi and Tamaki give the report number as CS-88-13, Trimble as CS 88-16 (TODO(verify)).'
 objects:
   n: number of vertices
   m: number of edges

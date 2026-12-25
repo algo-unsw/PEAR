@@ -8,3 +8,10 @@ versions:
     arxiv: 1804.07901v7
     year: 2020
     open_access: true
+  conference:
+    kind: conference
+    authors: [Sixue Liu]
+    venue: "ICALP 2018, LIPIcs 107, pp. 88:1–88:13"
+    year: 2018
+    doi: "10.4230/LIPIcs.ICALP.2018.88"
+    open_access: true
