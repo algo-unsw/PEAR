@@ -541,10 +541,11 @@ def test_galactic_bounds_are_followed_by_the_best_non_galactic_bound(real):
     galactic = [i for i, e in enumerate(by_n) if e["cite"][0]["properties"]["galactic"]]
     nongal = [i for i, e in enumerate(by_n) if e.get("nongalactic")]
     assert galactic and nongal and min(nongal) == max(galactic) + 1  # on the line below
-    # with the switch off, Schöning's (4/3)^n; with it on, the best non-galactic bound of a preprint
+    # with the switch off, Hertli's PPSZ bound (FOCS 2011); with it on, the best non-galactic bound
+    # of a preprint
     off = [e for e in by_n if e.get("nongalactic") and _visible(e, "default")]
     on = [e for e in by_n if e.get("nongalactic") and _visible(e, "all")]
-    assert [e["cite"][0]["algorithm"] for e in off] == ["3-sat--n--schoning-1999"]
+    assert [e["cite"][0]["algorithm"] for e in off] == ["3-sat--n--hertli-2011"]
     assert [e["cite"][0]["algorithm"] for e in on] == ["3-sat--n--jiang-cai-2026"]
     assert [t["text"] for t in on[0]["cite"][0]["review_tags"]] == ["not peer reviewed"]
 

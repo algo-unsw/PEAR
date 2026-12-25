@@ -10,3 +10,9 @@ versions:
     arxiv: 1608.04355v1
     year: 2016
     open_access: true
+  conference:
+    kind: conference
+    venue: "2016 IEEE 57th Annual Symposium on Foundations of Computer Science (FOCS 2016), pp. 467–476"
+    year: 2016
+    doi: "10.1109/focs.2016.57"
+    open_access: false

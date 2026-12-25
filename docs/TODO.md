@@ -20,6 +20,15 @@ Rule (widened by Serge on 1 December 2026): a parameter gets a lower bound $c$ w
 
 ## To do
 
+### Published versions of preprint-only papers (26 December 2026)
+
+Added from Crossref and DataCite metadata for 28 papers (the review's list); their results now count as peer reviewed, still cited by the preprint version that was read. Left out:
+- `bazgan-et-al-2015-upper-domination`: the match (TCS 2021) is another paper, on upper *edge* domination. The published versions of upper domination were not looked up.
+- `zhou-yin-2011`: the match is a link to Journal of Computer Research and Development 51(3), 2014, p. 598, not checked.
+- `junosza-szaniawski-rzazewski-2011`: Discrete Applied Mathematics 161(13–14), 2013, pp. 2052–2061 ([doi:10.1016/j.dam.2013.03.027](https://doi.org/10.1016/j.dam.2013.03.027)) merges it with Kratochvíl and Liedloff's work under the title "Determining the L(2,1)-span in polynomial space"; found by the first run of `tools/published_versions.py`. Its bound may be better than the arXiv one: read it before adding.
+
+`tools/published_versions.py` runs monthly (`.github/workflows/published-versions.yml`) and keeps one issue open with its matches.
+
 ### Suggestions from the site (GitHub issues)
 
 - Issue #52 (7 December 2026): Subset Sum in $O(2^{(1/2 - 1/450000)n}) = O(2^{0.49999\overline{7}n})$ (Li and Ye, [arXiv:2610.10446v2](https://arxiv.org/abs/2610.10446), Theorem 4.1) and $O(2^{0.49n})$ (OpenAI, [4 October 2026 preprint](https://github.com/openai/math/blob/main/preprints/Subset-Sum-in-Time-2-power-0-49n-October-4-2026/subset-sum.pdf), Theorem 1.1), both randomized, entered as preprint results. Space: OpenAI bounds the allocated words by the running time (Section 6.2) and stores lists of about $2^{0.49n}$ records; Li and Ye state none, so exponential is guessed (sorted half-lists of up to $2^{(1/2-\xi/6)n}$ entries, counters implemented by sorting all circuit edges; see the result's note). TODO(verify): Serge to confirm the Li–Ye guess.

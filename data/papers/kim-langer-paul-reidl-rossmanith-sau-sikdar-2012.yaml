@@ -7,3 +7,15 @@ versions:
     arxiv: "1207.0835v2"
     year: 2012
     open_access: true
+  conference:
+    kind: conference
+    venue: "Automata, Languages, and Programming, LNCS, pp. 613–624"
+    year: 2013
+    doi: "10.1007/978-3-642-39206-1_52"
+    open_access: false
+  journal:
+    kind: journal
+    venue: "ACM Transactions on Algorithms 12(2), pp. 1–41"
+    year: 2016
+    doi: "10.1145/2797140"
+    open_access: false
