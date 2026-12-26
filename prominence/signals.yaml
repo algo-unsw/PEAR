@@ -1534,6 +1534,19 @@ problems:
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 54
+  longest-cycle:
+    phrases:
+    - longest cycle problem
+    - longest cycle
+    - longest circuit
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 822
+    openlibrary_books: null
+    google_books: 1274
+    wikipedia_pageviews: 0
+    wikipedia_mentions: null
+    stackexchange_questions: 0
   longest-induced-path:
     phrases:
     - Longest Induced Path

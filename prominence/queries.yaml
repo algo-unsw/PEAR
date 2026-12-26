@@ -334,3 +334,7 @@ directed-optimal-linear-arrangement:
   phrases: ["directed optimal linear arrangement", "directed linear arrangement"]
   wikipedia: false
   why: "No article of its own; the undirected problem is in Graph bandwidth and Linear arrangement articles."
+longest-cycle:
+  phrases: ["longest cycle problem", "longest cycle", "longest circuit"]
+  wikipedia: false
+  why: "No article of its own; covered in the Longest path problem and Hamiltonian path articles."

@@ -1,0 +1,42 @@
+id: longest-cycle
+name: Longest Cycle
+aliases: [Longest Circuit, Long Cycle, k-Long Cycle]
+category: networks
+complexity:
+  class: NP-complete
+  source:
+    paper: garey-johnson-1979
+    statements:
+      book: { statement: "Appendix A2.3, problem [ND28]" }
+    note: "[ND28] Longest Circuit: given a graph with positive integer edge lengths and an integer $K$, is there a simple circuit of length $K$ or more? Transformation from Hamiltonian Circuit; the comment says it remains NP-complete if all lengths are 1, as does the directed problem."
+objects:
+  n: number of vertices
+  m: number of edges
+  N: total encoding length of the input
+parameters:
+  k: { meaning: "the cycle length: the integer $k$ in the input (decision), or the number of vertices of a longest cycle (optimisation)" }
+constraints:
+  - { constraint: "k \\le n", because: "A simple cycle has at most $n$ vertices." }
+  - { constraint: "m \\le n(n - 1)/2", because: "A simple graph has at most $n(n-1)/2$ edges." }
+versions:
+  decision:
+    kind: decision
+    input: "A graph $G = (V, E)$ and an integer $k \\ge 3$."
+    question: "Does $G$ contain a simple cycle on at least $k$ vertices?"
+  optimisation:
+    kind: optimisation
+    input: "A graph $G = (V, E)$."
+    goal: "Find the number of vertices of a longest simple cycle of $G$."
+  weighted-decision:
+    kind: decision
+    input: "A graph $G = (V, E)$, edge lengths $\\ell \\colon E \\to \\mathbb{Z}_{\\ge 1}$ and an integer $K$."
+    question: "Does $G$ contain a simple cycle whose edge lengths sum to at least $K$?"
+    generalises: [decision]
+default_version: decision
+shared_bounds:
+  - versions: [decision, optimisation]
+    because: "Binary search on $k \\le n$."
+related:
+  - { problem: long-directed-cycle, relation: directed }
+  - { problem: hamiltonian-cycle, relation: special-case }
+  - { problem: longest-path, relation: variant }
