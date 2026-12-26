@@ -1348,6 +1348,19 @@ problems:
     wikipedia_pageviews: 0
     wikipedia_mentions: null
     stackexchange_questions: 1
+  job-shop-scheduling:
+    phrases:
+    - job shop scheduling
+    - job-shop scheduling
+    - job shop problem
+    wikipedia_title: Job-shop scheduling
+    wikipedia_section: null
+    openalex_works: 10304
+    openlibrary_books: 2451
+    google_books: 510
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 17
   jump-number:
     phrases:
     - Jump Number

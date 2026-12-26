@@ -1,0 +1,48 @@
+id: job-shop-scheduling
+name: Job-Shop Scheduling
+aliases: ["J||C_max", "J2||C_max", Jobshop Scheduling, Job Shop Makespan Minimization]
+category: scheduling
+complexity:
+  class: NP-complete
+  source:
+    paper: garey-johnson-1979
+    statements:
+      book: { statement: "Appendix A5.3, problem [SS18]" }
+    note: "[SS18] Job-Shop Scheduling, by transformation from 3-Partition (Garey, Johnson and Sethi 1976): \"NP-complete in the strong sense for $m=2$.\""
+objects:
+  n: number of tasks (operations) of all jobs together
+  N: total encoding length of the input
+parameters:
+  M: { meaning: "the number of machines" }
+constraints: []
+versions:
+  decision:
+    kind: decision
+    input: "A number $M$ of machines, a set of jobs, each an ordered sequence of tasks, each task with a length in $\\mathbb{Z}_{\\ge 0}$ and a machine in $\\{1, \\dots, M\\}$, consecutive tasks of a job on different machines, $n$ tasks in total, and a deadline $D$."
+    question: "Is there a non-preemptive schedule, with each machine processing at most one task at a time and the tasks of each job processed one after the other in the given order, in which every job finishes by time $D$?"
+    generalises: [decision-two-machines]
+  optimisation:
+    kind: optimisation
+    input: "A number $M$ of machines and a set of jobs, each an ordered sequence of tasks, each task with a length in $\\mathbb{Z}_{\\ge 0}$ and a machine in $\\{1, \\dots, M\\}$, consecutive tasks of a job on different machines, $n$ tasks in total."
+    goal: "Find a non-preemptive schedule, with each machine processing at most one task at a time and the tasks of each job processed one after the other in the given order, that minimises the makespan (the time at which the last job finishes)."
+    generalises: [optimisation-two-machines]
+  decision-two-machines:
+    kind: decision
+    input: "A set of jobs, each an ordered sequence of tasks, each task with a length in $\\mathbb{Z}_{\\ge 0}$ and a machine in $\\{1, 2\\}$, consecutive tasks of a job on different machines, $n$ tasks in total, and a deadline $D$."
+    question: "Is there a non-preemptive schedule, with each machine processing at most one task at a time and the tasks of each job processed one after the other in the given order, in which every job finishes by time $D$?"
+  optimisation-two-machines:
+    kind: optimisation
+    input: "A set of jobs, each an ordered sequence of tasks, each task with a length in $\\mathbb{Z}_{\\ge 0}$ and a machine in $\\{1, 2\\}$, consecutive tasks of a job on different machines, $n$ tasks in total."
+    goal: "Find a non-preemptive schedule, with each machine processing at most one task at a time and the tasks of each job processed one after the other in the given order, that minimises the makespan."
+# Default: the two-machine version. Unlike flow shop and open shop, job shop is already strongly NP-hard
+# for two machines (Garey and Johnson, [SS18]), and the known exact algorithm is for a constant number of
+# machines. n counts tasks, not jobs, because a job can have any number of tasks.
+default_version: optimisation-two-machines
+shared_bounds:
+  - versions: [decision, optimisation]
+    because: "The algorithms compute the optimum makespan and a schedule."
+  - versions: [decision-two-machines, optimisation-two-machines]
+    because: "The algorithms compute the optimum makespan and a schedule."
+related:
+  - { problem: flow-shop-scheduling, relation: special-case }
+  - { problem: open-shop-scheduling, relation: variant }

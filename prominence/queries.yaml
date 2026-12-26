@@ -353,3 +353,6 @@ cyclic-ordering:
   phrases: ["cyclic ordering problem"]
   wikipedia: false
   why: "No article on the decision problem; Cyclic order is about the order relation itself, and plain \"cyclic ordering\" is a common phrase."
+job-shop-scheduling:
+  phrases: ["job shop scheduling", "job-shop scheduling", "job shop problem"]
+  wikipedia: Job-shop scheduling
