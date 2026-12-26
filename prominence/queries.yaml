@@ -338,3 +338,6 @@ longest-cycle:
   phrases: ["longest cycle problem", "longest cycle", "longest circuit"]
   wikipedia: false
   why: "No article of its own; covered in the Longest path problem and Hamiltonian path articles."
+open-shop-scheduling:
+  phrases: ["open shop scheduling", "open-shop scheduling", "open shop problem"]
+  wikipedia: Open-shop scheduling
