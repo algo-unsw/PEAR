@@ -76,8 +76,8 @@ Shown in Details only, never in the Overview.
 | `cluster-deletion--nd--italiano-konstantinidis-papadopoulos-2025` | `properties.space.editor_note` | TODO(verify) |
 | `cluster-vertex-deletion--n--tsur-2019-cvd` | `source.editor_note` | TODO(verify): Serge to say whether this monotone-local-search application should instead come from the technique (add Cluster Vertex Deletion to its applies_to), and whether to read it as deterministic or randomized. |
 | `cluster-vertex-deletion--tw--sau-souza-2020` | `source.editor_note` | TODO(verify): the hidden constant in $O(tw)$ is not explicit. |
-| `correlation-clustering--n--folklore-inclusion-exclusion` | `source.note` | …n its proof. The same reduction as their Proposition 6 for Max $k$-Cut. Written by the site from the standard argument; TODO(verify) by Serge. |
-| `correlation-clustering--n--folklore-subset-dp` | `source.note` | …t}(\emptyset) = 0$; the pairs $T \subseteq S \subseteq V$ number $3^n$. Written by the site from the standard argument; TODO(verify) by Serge. |
+| `correlation-clustering--n--folklore-inclusion-exclusion` | `source.editor_note` | TODO(verify): Serge to check this site-written argument. |
+| `correlation-clustering--n--folklore-subset-dp` | `source.editor_note` | TODO(verify): Serge to check this site-written argument. |
 | `crossing-number--k--lokshtanov-panolan-saurabh-2025` | `source.editor_note` | TODO(verify): deterministic. |
 | `densest-k-subgraph--nd--hanaka-2022` | `properties.space.editor_note` | TODO(verify): the space of the IQP algorithm. |
 | `domatic-number--n--nederlof-van-rooij-van-dijk-2014-polyspace` | `source.editor_note` | TODO(verify): first published at CIAC 2010 (van Rooij, LNCS 6078); that version was not read. |
@@ -87,7 +87,7 @@ Shown in Details only, never in the Overview.
 | `graph-homomorphism--n-tw-h--fomin-heggernes-kratsch-2005` | `source.editor_note` | TODO(verify): compare with the FCT 2005 version. |
 | `graph-motif--vc--bonnet-sikora-2015` | `source.editor_note` | TODO(verify): whether the DAM 2017 version, or Das, Enduri, Misra and Reddy (CALDAM 2017), improves the bound. |
 | `group-steiner-tree--g--misra-philip-raman-saurabh-sikdar-2009` | `source.editor_note` | Stated for pairwise vertex-disjoint groups; the reduction does not use disjointness (TODO(verify)). |
-| `group-steiner-tree--n-g--hajiaghayi-mittal-2026` | `source.note` | …xponent exceeds $n$ for large $n$ and enumerating the $2^n$ vertex sets (Section 2) is within it (a remark by the site; TODO(verify) by Serge). PEAR's weighted version allows costs of any length, so the weighted case is not entered. Uses th… |
+| `group-steiner-tree--n-g--hajiaghayi-mittal-2026` | `source.editor_note` | TODO(verify): Serge to check the remark that the bound holds for every $g$. |
 | `hamiltonian-cycle--n--cygan-kratsch-nederlof-2013-max-degree-3` | `source.editor_note` | TODO(verify): the numbering in the STOC 2013 and JACM 2018 versions. |
 | `hamiltonian-cycle--n--xiao-nagamochi-2016-max-degree-3` | `source.editor_note` | TODO(verify): the theorem number in the Algorithmica 2016 version. |
 | `independent-dominating-set--n--bourgeois-escoffier-paschos-2009` | `source.editor_note` | TODO(verify): the statement in the journal version (DAM 2013), not opened. |
