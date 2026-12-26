@@ -9,15 +9,15 @@ properties:
   randomized: false
   space:
     class: polynomial
-    note: 'Not stated in the paper read; educated guess: polynomial. The original algorithm was not read, so TODO(verify) whether it uses exponential-space techniques (memoization, dynamic programming tables).'
+    note: 'Not stated; educated guess: polynomial. The survey describes a DLL-type search tree whose height is at most the maximum deficiency, with a polynomial-time reduction at each node; no memoization or dynamic programming tables are mentioned. The original was not read, so TODO(verify).'
   algebraic: false
   fast_matrix_multiplication: false
   constructive: true
   quantum: false
 source:
-  paper: szeider-2007-matched
+  paper: szeider-2003-survey
   statements:
-    journal: { statement: 'Section 1.1: "Szeider [21] develops an algorithm that overcomes this limitation: the algorithm decides satisfiability of CNF formulas with $n$ variables and maximum deficiency $r$ in time $O(2^r n^3)$ and recognizes minimal unsatisfiable formulas with deficiency $r$ in time $O(2^r n^4)$."', page: 2 }
-  note: 'The result of Szeider, Minimal unsatisfiable formulas with bounded clause-variable difference are fixed-parameter tractable (COCOON 2003, doi:10.1007/3-540-45071-8_55; J. Comput. Syst. Sci. 69(4), 2004, doi:10.1016/j.jcss.2004.04.009; ECCC TR03-002), reported in Section 1.1 of the paper read. TODO(verify): read the original (the ECCC copy could not be reached on 26 December 2026) for the theorem number and whether a satisfying assignment is found. It improves the $O(L \cdot n^{r+1/2})$ algorithm of Fleischner, Kullmann and Szeider (Theorem 5 of TCS 289, 2002, doi:10.1016/S0304-3975(01)00337-1), as stated in the same paragraph. Read in the authors'' copy of the journal version.'
+    sat: { statement: 'Section 5, before Theorem 5: "a DLL-type algorithm which decides satisfiability of clause-sets with $n$ variables in time $O(2^{\delta^*(F)} n^3)$", and Theorem 5 (Szeider): "Satisfiability of clause-sets with bounded maximum deficiency is fixed-parameter tractable."', page: 195 }
+  note: 'The result of Szeider, Minimal unsatisfiable formulas with bounded clause-variable difference are fixed-parameter tractable (COCOON 2003, doi:10.1007/3-540-45071-8_55; J. Comput. Syst. Sci. 69(4), 2004, doi:10.1016/j.jcss.2004.04.009), reported in Section 5 of Szeider''s survey: at each node of the search tree the formula is reduced to a satisfiability-equivalent one in which assigning any variable either way lowers the maximum deficiency, so the tree has height at most $\delta^*(F)$. Also stated as $O(2^r n^3)$ in Section 1.1 of Szeider, Matched Formulas and Backdoor Sets (JSAT 2008, page 2; doi:10.3233/SAT190059). TODO(verify): read the original for the theorem number and whether a satisfying assignment is found (the passages read say only that it decides). Improves the $O(L \cdot n^{r+1/2})$ algorithm of Fleischner, Kullmann and Szeider (Theorem 5 of TCS 289, 2002, doi:10.1016/S0304-3975(01)00337-1).'
 formal: { status: informal }
 status: valid

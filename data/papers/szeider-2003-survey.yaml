@@ -1,0 +1,11 @@
+id: szeider-2003-survey
+title: On Fixed-Parameter Tractable Parameterizations of SAT
+authors:
+- Stefan Szeider
+versions:
+  sat:
+    kind: conference
+    venue: "Theory and Applications of Satisfiability Testing (SAT 2003, selected revised papers), LNCS 2919, pp. 188–202"
+    year: 2004
+    doi: 10.1007/978-3-540-24605-3_15
+    open_access: false
