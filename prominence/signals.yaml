@@ -1,6 +1,6 @@
 # Prominence signals, fetched by `python -m pear prominence fetch` (src/pear/prominence.py).
 # Generated: edit prominence/queries.yaml instead, then refetch.
-as_of: '2026-12-24'
+as_of: '2026-12-26'
 problems:
   3-coloring:
     phrases:
@@ -2959,16 +2959,73 @@ problems:
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 0
+  bottleneck-travelling-salesperson:
+    phrases:
+    - bottleneck traveling salesman
+    - bottleneck travelling salesman
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 49
+    openlibrary_books: null
+    google_books: 356
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 1
+  flow-shop-scheduling:
+    phrases:
+    - flow shop scheduling
+    - flowshop scheduling
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 5033
+    openlibrary_books: 441
+    google_books: 668
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 6
+  hamiltonian-path:
+    phrases:
+    - Hamiltonian path problem
+    - Hamiltonian path
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 2510
+    openlibrary_books: 1372
+    google_books: 1111
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 72
+  rectilinear-steiner-tree:
+    phrases:
+    - rectilinear Steiner tree
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 366
+    openlibrary_books: 130
+    google_books: 1280
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 1
+  single-machine-total-tardiness:
+    phrases:
+    - single machine total tardiness
+    - single machine total weighted tardiness
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 179
+    openlibrary_books: null
+    google_books: 749
+    wikipedia_pageviews: 0
+    wikipedia_mentions: null
+    stackexchange_questions: 0
 errors:
-- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Binary+r-Means&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
-- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Binary+r-means&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
-- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Binary+r-Means+problem&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
-- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Binary+r-means+problem&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
-- 'URLError: <urlopen error [Errno 104] Connection reset by peer> https://openlibrary.org/search/inside.json?q=%22Binary+r-Means%22'
-- 429 https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=%22Binary+r-Means%22&srwhat=text&srinfo=totalhits&srlimit=1&format=json
+- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Bottleneck+traveling+salesman+problem&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
+- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Bottleneck+Travelling+Salesperson&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
+- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Bottleneck+travelling+salesperson&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
+- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Bottleneck+Travelling+Salesperson+problem&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
+- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Bottleneck+travelling+salesperson+problem&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
 - skipped en.wikipedia.org after 5 failures in a row
-- 'URLError: <urlopen error [Errno 104] Connection reset by peer> https://openlibrary.org/search/inside.json?q=%22Bipartite+Permutation+Vertex+Deletion%22'
-- 'URLError: <urlopen error [Errno 104] Connection reset by peer> https://openlibrary.org/search/inside.json?q=%22Block+Graph+Vertex+Deletion%22'
-- 'URLError: <urlopen error [Errno 104] Connection reset by peer> https://openlibrary.org/search/inside.json?q=%22Cactus+Vertex+Deletion%22'
-- 'TimeoutError: The read operation timed out https://openlibrary.org/search/inside.json?q=%22Capacitated+Vertex+Cover%22'
-- skipped openlibrary.org after 5 failures in a row
+- 'URLError: <urlopen error [Errno 104] Connection reset by peer> https://openlibrary.org/search/inside.json?q=%22bottleneck+traveling+salesman%22'
+- 'URLError: <urlopen error [Errno 104] Connection reset by peer> https://openlibrary.org/search/inside.json?q=%22bottleneck+travelling+salesman%22'
+- 'URLError: <urlopen error [Errno 104] Connection reset by peer> https://openlibrary.org/search/inside.json?q=%22single+machine+total+tardiness%22'
+- 'openlibrary: unexpected response keys [''error''] for ''single machine total weighted tardiness'''

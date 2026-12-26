@@ -1,0 +1,10 @@
+id: fomin-kratsch-2010
+title: Exact Exponential Algorithms
+authors: [Fedor V. Fomin, Dieter Kratsch]
+versions:
+  book:
+    kind: book
+    venue: "Texts in Theoretical Computer Science. An EATCS Series, Springer, Berlin"
+    year: 2010
+    doi: 10.1007/978-3-642-16533-7
+    open_access: false

@@ -1,0 +1,44 @@
+id: single-machine-total-tardiness
+name: Single Machine Total Tardiness
+aliases: ["1||\\sum T_j", "1||\\sum w_j T_j", Single Machine Total Weighted Tardiness, Sequencing to Minimize Weighted Tardiness]
+category: scheduling
+complexity:
+  class: NP-hard
+  source:
+    paper: garraffa-shang-della-croce-tkindt-2018
+    statements:
+      hal-v1: { statement: "Section 1 (Introduction)" }
+    note: "Section 1: the single machine total tardiness problem \"is NP-hard in the ordinary sense\", citing Du and Leung (Mathematics of Operations Research 1990; not opened). The weighted version is NP-complete in the strong sense (Garey and Johnson 1979, problem [SS5], citing Lawler 1977), where the comment notes that the equal-weights case can be solved in pseudo-polynomial time (Lawler 1977) and was then open as to NP-completeness."
+objects:
+  n: number of jobs
+  N: total encoding length of the input
+parameters: {}
+constraints: []
+versions:
+  decision:
+    kind: decision
+    input: "$n$ jobs, each with a processing time $p_j \\in \\mathbb{Z}_{\\ge 1}$ and a due date $d_j \\in \\mathbb{Z}_{\\ge 0}$, and an integer $K$."
+    question: "Is there an order of the jobs on a single machine, without idle time or preemption, whose total tardiness $\\sum_j \\max(0, C_j - d_j)$ is at most $K$, where $C_j$ is the completion time of job $j$?"
+  optimisation:
+    kind: optimisation
+    input: "$n$ jobs, each with a processing time $p_j \\in \\mathbb{Z}_{\\ge 1}$ and a due date $d_j \\in \\mathbb{Z}_{\\ge 0}$."
+    goal: "Find an order of the jobs on a single machine, without idle time or preemption, that minimises the total tardiness $\\sum_j \\max(0, C_j - d_j)$, where $C_j$ is the completion time of job $j$."
+  weighted-decision:
+    kind: decision
+    input: "$n$ jobs, each with a processing time $p_j \\in \\mathbb{Z}_{\\ge 1}$, a weight $w_j \\in \\mathbb{Z}_{\\ge 1}$ and a due date $d_j \\in \\mathbb{Z}_{\\ge 0}$, and an integer $K$."
+    question: "Is there an order of the jobs on a single machine, without idle time or preemption, whose total weighted tardiness $\\sum_j w_j \\max(0, C_j - d_j)$ is at most $K$?"
+    generalises: [decision]
+  weighted:
+    kind: optimisation
+    input: "$n$ jobs, each with a processing time $p_j \\in \\mathbb{Z}_{\\ge 1}$, a weight $w_j \\in \\mathbb{Z}_{\\ge 1}$ and a due date $d_j \\in \\mathbb{Z}_{\\ge 0}$."
+    goal: "Find an order of the jobs on a single machine, without idle time or preemption, that minimises the total weighted tardiness $\\sum_j w_j \\max(0, C_j - d_j)$."
+    generalises: [optimisation]
+default_version: optimisation
+shared_bounds:
+  - versions: [decision, optimisation]
+    because: "The algorithms compute the optimum and an optimal order."
+  - versions: [weighted-decision, weighted]
+    because: "The algorithms compute the optimum and an optimal order."
+related:
+  - { problem: weighted-tardy-jobs-identical-machines, relation: variant }
+  - { problem: single-machine-precedence-total-completion-time, relation: variant }

@@ -1,0 +1,24 @@
+id: flow-shop-scheduling--n--shang-lente-liedloff-tkindt-2018
+problem: flow-shop-scheduling
+proved_for: optimisation-three-machines
+bound:
+  as_stated: "O^*(3^{n})"
+  notation: O*
+  parameters: [n]
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: "Stated: $O^*(3^n)$ space, for the stored Pareto permutations of every subset of jobs."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: shang-lente-liedloff-tkindt-2018
+  statements:
+    journal: { statement: "Abstract" }
+    thesis: { statement: "Section 2.3.1 (Complexity Analysis), with Theorem 2" }
+  note: "Abstract (journal): a dynamic programming algorithm for minimising the makespan on a 3-machine flowshop in $O^*(3^n)$ time, using a dominance condition and the Pareto front in the criteria space; it extends to $F3\\|f_{\\max}$ and $F3\\|\\sum f_i$. The proof was read in Shang's thesis (arXiv 1712.02103), Chapter 2: the recurrence of Theorem 2 keeps, for every subset of jobs, the Pareto-optimal permutations for the completion times on machines 2 and 3; Section 2.3.1 sums $O(t^3 2^t)$ over subsets of size $t$ to get $O(n^3 3^n)$ time and $O^*(3^n)$ space (alternatively $O^*(M 2^n)$ when all processing times are at most $M$). The algorithm searches permutation schedules, which suffice for two or three machines (Section 2.2, citing Brucker 2007). Journal version not read beyond the abstract."
+formal: { status: informal }
+status: valid

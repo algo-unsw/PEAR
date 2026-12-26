@@ -1,0 +1,23 @@
+id: single-machine-total-tardiness--n--fomin-kratsch-2010
+problem: single-machine-total-tardiness
+proved_for: weighted
+bound:
+  as_stated: "O(n 2^{n})"
+  notation: O
+  parameters: [n]
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: "A table $OPT[S]$ for every subset $S$ of jobs."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: fomin-kratsch-2010
+  statements:
+    book: { statement: "Theorem 3.1 (Section 3.1)" }
+  note: "Theorem 3.1: the Scheduling problem, with execution times $\\tau_i$ and a cost $c_i(t)$ for finishing job $J_i$ at time $t$, on one machine without idle time or preemption, minimising the total cost, \"is solvable in time $O(n2^n)$\" by dynamic programming across subsets, $OPT[S] = \\min\\{OPT[S \\setminus \\{J_i\\}] + c_i(t_S) : J_i \\in S\\}$. Total weighted tardiness is the case $c_i(t) = w_i \\max(0, t - d_i)$. Woeginger's survey (2003, Section 3, Exercise 32(b)) gives the same $O^*(2^n)$ dynamic program for total tardiness as an exercise; the method goes back to Held and Karp (1962)."
+formal: { status: informal }
+status: valid

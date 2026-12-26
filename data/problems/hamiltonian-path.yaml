@@ -1,0 +1,37 @@
+id: hamiltonian-path
+name: Hamiltonian Path
+aliases: [HAM-PATH, Undirected Hamiltonian Path]
+category: graphs
+complexity:
+  class: NP-complete
+  source:
+    paper: garey-johnson-1979
+    statements:
+      book: { statement: "Appendix A1.3, problem [GT39]" }
+    note: "[GT39] Hamiltonian Path: \"Does $G$ contain a Hamiltonian path?\", by transformation from Vertex Cover (Chapter 3 of the book). The comment adds that the variants with a specified start, end or both are also NP-complete, as is Directed Hamiltonian Path."
+objects:
+  n: number of vertices
+  m: number of edges
+  N: total encoding length of the input
+parameters:
+  tw: { shared: treewidth }
+constraints:
+  - { constraint: "m \\le n(n - 1)/2", because: "A simple graph has at most $n(n-1)/2$ edges." }
+  - { constraint: "tw \\le n", because: "A single bag containing all vertices is a tree decomposition of width $n - 1$." }
+versions:
+  decision:
+    kind: decision
+    input: "A graph $G = (V, E)$."
+    question: "Is there a path in $G$ that contains every vertex exactly once?"
+  search:
+    kind: search
+    input: "A graph $G = (V, E)$."
+    goal: "Find a path in $G$ that contains every vertex exactly once, or report that none exists."
+default_version: decision
+shared_bounds:
+  - versions: [decision, search]
+    because: "Self-reducibility: delete edges one at a time while a Hamiltonian path remains."
+related:
+  - { problem: hamiltonian-cycle, relation: variant }
+  - { problem: minimum-path-cover, relation: generalisation }
+  - { problem: longest-path, relation: generalisation }

@@ -1,6 +1,6 @@
 id: single-machine-precedence-total-completion-time
 name: Single Machine Scheduling with Precedence Constraints and Total Completion Time
-aliases: ["1|prec|\\sum C_j", SCHED]
+aliases: ["1|prec|\\sum C_j", "1|prec|\\sum w_j C_j", SCHED, Sequencing to Minimize Weighted Completion Time]
 category: scheduling
 complexity:
   class: NP-complete
@@ -25,6 +25,11 @@ versions:
     kind: optimisation
     input: "An acyclic directed graph $G = (V, A)$ on $n$ jobs, defining a partial order on them, and a processing time $t(v) \\ge 0$ for each job."
     goal: "Find an ordering $\\sigma : V \\to \\{1, \\dots, n\\}$ with $\\sigma(u) < \\sigma(v)$ whenever $u$ precedes $v$ that minimises the total completion time $\\sum_{v} \\sum_{u : \\sigma(u) \\le \\sigma(v)} t(u)$."
+  weighted:
+    kind: optimisation
+    input: "An acyclic directed graph $G = (V, A)$ on $n$ jobs, defining a partial order on them, a processing time $t(v) \\ge 0$ and a weight $w(v) \\ge 0$ for each job."
+    goal: "Find an ordering $\\sigma : V \\to \\{1, \\dots, n\\}$ with $\\sigma(u) < \\sigma(v)$ whenever $u$ precedes $v$ that minimises the total weighted completion time $\\sum_{v} w(v) \\sum_{u : \\sigma(u) \\le \\sigma(v)} t(u)$."
+    generalises: [optimisation]
 default_version: optimisation
 shared_bounds:
   - versions: [decision, optimisation]
