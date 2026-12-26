@@ -341,3 +341,15 @@ longest-cycle:
 open-shop-scheduling:
   phrases: ["open shop scheduling", "open-shop scheduling", "open shop problem"]
   wikipedia: Open-shop scheduling
+permutation-csp:
+  phrases: ["permutation CSP", "permutation constraint satisfaction", "ordering CSP"]
+  wikipedia: false
+  why: "No Wikipedia article of its own."
+betweenness:
+  phrases: ["betweenness problem", "total ordering problem"]
+  wikipedia: Betweenness problem
+  why: "Plain \"betweenness\" mostly finds betweenness centrality, so the phrases say \"problem\"."
+cyclic-ordering:
+  phrases: ["cyclic ordering problem"]
+  wikipedia: false
+  why: "No article on the decision problem; Cyclic order is about the order relation itself, and plain \"cyclic ordering\" is a common phrase."

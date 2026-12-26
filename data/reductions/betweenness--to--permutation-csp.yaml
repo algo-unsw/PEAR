@@ -1,0 +1,12 @@
+id: betweenness--to--permutation-csp
+from: { problem: betweenness, version: decision }
+to: { problem: permutation-csp, version: decision-arity-3 }
+type: polytime-deterministic
+calls: 1
+time: "O(N)"
+parameter_map: { n: "n", m: "2 m" }
+source:
+  folklore: true
+  note: "Replace each triple $(a, b, c)$ by the two constraints $(a, b, c)$ and $(c, b, a)$ on the same variables, and set $k = m$. An ordering satisfies at most one of the two constraints of a triple, and satisfies one exactly when it puts $b$ between $a$ and $c$; so some ordering satisfies $k = m$ constraints if and only if all triples can be met. Kim and Gonçalves (Section 1 of arXiv version 1) note that Permutation CSP expresses Betweenness problems."
+formal: { status: informal }
+status: valid

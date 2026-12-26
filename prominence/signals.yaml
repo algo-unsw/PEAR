@@ -112,6 +112,18 @@ problems:
     wikipedia_pageviews: 5005
     wikipedia_mentions: 13
     stackexchange_questions: 5
+  betweenness:
+    phrases:
+    - betweenness problem
+    - total ordering problem
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 5179
+    openlibrary_books: null
+    google_books: 148
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 5
   bicluster-editing:
     phrases:
     - bicluster editing
@@ -603,6 +615,17 @@ problems:
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 3
+  cyclic-ordering:
+    phrases:
+    - cyclic ordering problem
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 1
+    openlibrary_books: 2
+    google_books: 16
+    wikipedia_pageviews: 0
+    wikipedia_mentions: null
+    stackexchange_questions: 0
   d-cut:
     phrases:
     - d-cut problem
@@ -2144,6 +2167,19 @@ problems:
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 17
+  permutation-csp:
+    phrases:
+    - permutation CSP
+    - permutation constraint satisfaction
+    - ordering CSP
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 21
+    openlibrary_books: 4
+    google_books: 62
+    wikipedia_pageviews: 0
+    wikipedia_mentions: null
+    stackexchange_questions: 0
   permutation-pattern-matching:
     phrases:
     - permutation pattern matching
