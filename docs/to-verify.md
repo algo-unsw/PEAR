@@ -60,7 +60,7 @@ Shown in Details only, never in the Overview.
 - paper `yamano-shibuya-2026`: Faster Exact Algorithms for 3- and 4-Coloring: Deterministic Improvements and Further Randomized Speedups
 - paper `zamir-2026`: k-Coloring is Faster than Computing the Chromatic Number
 
-## 4. `TODO(verify)` markers (125)
+## 4. `TODO(verify)` markers (127)
 
 | Record | Field | Text |
 | --- | --- | --- |
@@ -131,6 +131,8 @@ Shown in Details only, never in the Overview.
 | `s-club--k--schafer-komusiewicz-moser-2012` | `source.note` | …xt extracted from the theorem statement reads "$O((k-2)^k \cdot k! \cdot kn + nm)$", which may have lost a superscript (TODO(verify): the polynomial factor in Theorem 4). The stored form is implied by either reading. The paper asks for size… |
 | `s-club--vc--hartung-komusiewicz-nichterlein-2012` | `properties.space.note` | …classes ($2^{2^{vc}}$ choices) and checks each in polynomial time; no dynamic programming table found in the statement. TODO(verify): read the proof of Theorem 5. |
 | `sat--db-qhorn--ramanujan-saurabh-2013` | `source.note` | …nt arXiv version of 1304.7505; the numbers Theorem 6 and Corollary 1 come from the rendered PDF as reported by a fetch, TODO(verify). SODA 2014 and TALG 2017 versions not read. |
+| `sat--md--szeider-2003` | `properties.space.note` | Not stated in the paper read; educated guess: polynomial. The original algorithm was not read, so TODO(verify) whether it uses exponential-space techniques (memoization, dynamic programming tables). |
+| `sat--md--szeider-2003` | `source.note` | …put. Syst. Sci. 69(4), 2004, doi:10.1016/j.jcss.2004.04.009; ECCC TR03-002), reported in Section 1.1 of the paper read. TODO(verify): read the original (the ECCC copy could not be reached on 26 December 2026) for the theorem number and whet… |
 | `sat--sb-forest--gaspers-szeider-2012-treewidth` | `source.note` | …s$ until it returns a count gives time $f(sb_{forest}) N^3$, and $F$ is satisfiable exactly when the count is positive. TODO(verify): that the function of $k$ is computable (needed for the meaning of $f$ in PEAR). |
 | `set-packing--k--zehavi-2015` | `properties.space.note` | …sets with divide-and-color and "balanced cutting"), which are stored families of partial solutions of exponential size. TODO(verify) by Serge. |
 | `sharp-3-coloring--n--furer-kasiviswanathan-2005` | `properties.space.note` | …n's algorithm (cited as $O(1.2025^n)$), which can be replaced by any polynomial-space algorithm faster than $1.7702^n$. TODO(verify) by Serge. |

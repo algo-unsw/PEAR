@@ -1,0 +1,23 @@
+id: sat--md--szeider-2003
+problem: sat
+proved_for: decision
+bound:
+  as_stated: 'O(2^{md} n^{3})'
+  notation: O
+  parameters: [md, n]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated in the paper read; educated guess: polynomial. The original algorithm was not read, so TODO(verify) whether it uses exponential-space techniques (memoization, dynamic programming tables).'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: szeider-2007-matched
+  statements:
+    journal: { statement: 'Section 1.1: "Szeider [21] develops an algorithm that overcomes this limitation: the algorithm decides satisfiability of CNF formulas with $n$ variables and maximum deficiency $r$ in time $O(2^r n^3)$ and recognizes minimal unsatisfiable formulas with deficiency $r$ in time $O(2^r n^4)$."', page: 2 }
+  note: 'The result of Szeider, Minimal unsatisfiable formulas with bounded clause-variable difference are fixed-parameter tractable (COCOON 2003, doi:10.1007/3-540-45071-8_55; J. Comput. Syst. Sci. 69(4), 2004, doi:10.1016/j.jcss.2004.04.009; ECCC TR03-002), reported in Section 1.1 of the paper read. TODO(verify): read the original (the ECCC copy could not be reached on 26 December 2026) for the theorem number and whether a satisfying assignment is found. It improves the $O(L \cdot n^{r+1/2})$ algorithm of Fleischner, Kullmann and Szeider (Theorem 5 of TCS 289, 2002, doi:10.1016/S0304-3975(01)00337-1), as stated in the same paragraph. Read in the authors'' copy of the journal version.'
+formal: { status: informal }
+status: valid
