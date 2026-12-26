@@ -34,6 +34,9 @@ versions:
     kind: optimisation
     input: "$n$ jobs, each consisting of three tasks with lengths $p_{j1}, p_{j2}, p_{j3} \\in \\mathbb{Z}_{\\ge 0}$ that must be processed in this order on machines 1, 2 and 3."
     goal: "Find a non-preemptive schedule, with each machine processing at most one task at a time and each job's tasks processed one after the other, that minimises the makespan."
+# Default: the three-machine version. The problem is NP-hard from three machines on (Garey and Johnson,
+# [SS15]; two machines are polynomial), and the published exact algorithms are for three machines; the
+# general versions keep no bound beyond enumeration, so their tab would be empty.
 default_version: optimisation-three-machines
 shared_bounds:
   - versions: [decision, optimisation]

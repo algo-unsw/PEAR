@@ -17,7 +17,7 @@ parameters:
   tw: { shared: treewidth }
 constraints:
   - { constraint: "m \\le n(n - 1)/2", because: "A simple graph has at most $n(n-1)/2$ edges." }
-  - { constraint: "tw \\le n", because: "A single bag containing all vertices is a tree decomposition of width $n - 1$." }
+  - { constraint: "tw \\le n - 1", because: "A single bag containing all vertices is a tree decomposition of width $n - 1$." }
 versions:
   decision:
     kind: decision

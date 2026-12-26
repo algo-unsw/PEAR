@@ -309,7 +309,7 @@ treewidth-deletion:
 hamiltonian-path:
   phrases: ["Hamiltonian path problem", "Hamiltonian path"]
   wikipedia: Hamiltonian path problem
-  why: "The article Hamiltonian path is about the object and is used by Hamiltonian Cycle."
+  why: "Use the article Hamiltonian path problem; the article Hamiltonian path (about paths and cycles in general) is the one used by Hamiltonian Cycle."
 bottleneck-travelling-salesperson:
   phrases: ["bottleneck traveling salesman", "bottleneck travelling salesman"]
   wikipedia: Bottleneck traveling salesman problem
