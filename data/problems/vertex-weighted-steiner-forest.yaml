@@ -1,8 +1,7 @@
 id: vertex-weighted-steiner-forest
 name: Vertex-Weighted Steiner Forest
 aliases: [Node-Weighted Steiner Forest]
-category: graphs
-subcategory: subgraphs-and-supergraphs
+category: networks
 complexity:
   class: NP-complete
   source:
