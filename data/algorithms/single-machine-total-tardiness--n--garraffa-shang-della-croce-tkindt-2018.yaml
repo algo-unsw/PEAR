@@ -1,0 +1,23 @@
+id: single-machine-total-tardiness--n--garraffa-shang-della-croce-tkindt-2018
+problem: single-machine-total-tardiness
+proved_for: optimisation
+bound:
+  as_stated: "O^*((2 + \\varepsilon)^{n})"
+  notation: O*
+  parameters: [n]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: "Stated: polynomial space."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: garraffa-shang-della-croce-tkindt-2018
+  statements:
+    hal-v1: { statement: "Proposition 8 (Section 3.3), with Table 1" }
+  note: "Proposition 8: \"Algorithm TTBM runs in $O^*((2+\\epsilon)^n)$ time and polynomial space, where $\\epsilon \\to 0$ for large enough values of $k$\" ($k$ is a constant of the algorithm); Table 1 gives $O^*(2.0001^n)$ for $k \\ge 20$. Branch and merge on Lawler's decomposition property, for every $\\varepsilon > 0$. The earlier branch-and-reduce algorithms of the paper run in $O^*(3^n)$ and $O^*(2.4143^n)$ time (Propositions 1 and 2), also in polynomial space. The abstract compares with the $O^*(2^n)$ time and space dynamic programming across subsets. Read in HAL version 1 (preprint, February 2017); the journal version (TCS 2018) not read."
+formal: { status: informal }
+status: valid

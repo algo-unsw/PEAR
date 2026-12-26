@@ -1,0 +1,32 @@
+id: rectilinear-steiner-tree
+name: Rectilinear Steiner Tree
+aliases: [RST, Rectilinear Steiner Minimal Tree, Manhattan Steiner Tree, L1 Steiner Tree]
+category: networks
+complexity:
+  class: NP-complete
+  source:
+    paper: garey-johnson-1979
+    statements:
+      book: { statement: "Appendix A2.1, problem [ND13], comment" }
+    note: "[ND13] Geometric Steiner Tree (integer points in the plane, discretized Euclidean lengths) is NP-complete in the strong sense; the comment says it remains so if the distance measure is replaced by the $L_1$ (rectilinear) metric, citing Garey and Johnson (SIAM J. Appl. Math. 1977). Fomin et al. (TALG 2020, Section 1) also state that the decision version is NP-complete, citing the same paper."
+objects:
+  n: number of terminal points
+  N: total encoding length of the input
+parameters: {}
+constraints: []
+versions:
+  decision:
+    kind: decision
+    input: "A set $K$ of $n$ points in the plane with integer coordinates, and an integer $B$."
+    question: "Is there a tree made of horizontal and vertical line segments that connects all points of $K$ and has total length at most $B$?"
+  optimisation:
+    kind: optimisation
+    input: "A set $K$ of $n$ points in the plane with integer coordinates."
+    goal: "Find a tree made of horizontal and vertical line segments that connects all points of $K$ and has the smallest total length."
+default_version: optimisation
+shared_bounds:
+  - versions: [decision, optimisation]
+    because: "The algorithms compute an optimal tree."
+related:
+  - { problem: steiner-tree, relation: generalisation }
+  - { problem: euclidean-k-steiner-tree, relation: variant }

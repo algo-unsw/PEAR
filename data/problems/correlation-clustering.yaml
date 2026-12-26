@@ -2,6 +2,7 @@ id: correlation-clustering
 name: Correlation Clustering
 aliases: [Minimizing Disagreements, Correlation Clustering on general graphs, Weighted Fuzzy Cluster Editing]
 category: graphs
+subcategory: subgraphs-and-supergraphs
 complexity:
   class: NP-complete
   source:

@@ -1,0 +1,22 @@
+id: bottleneck-travelling-salesperson--to--hamiltonian-cycle
+from: { problem: bottleneck-travelling-salesperson, version: decision }
+to: { problem: hamiltonian-cycle, version: decision }
+type: polytime-deterministic
+calls: 1
+time: "O(n^{2})"
+parameter_map: { n: "n" }
+variants:
+  - id: optimisation
+    note: "Optimisation: try each of the at most $n(n-1)/2$ distinct distances as the bound $B$ (or binary search over them); the smallest $B$ that gives a Hamiltonian cycle is the optimum, and a search version of Hamiltonian Cycle returns the tour."
+    from: { problem: bottleneck-travelling-salesperson, version: optimisation }
+    to: { problem: hamiltonian-cycle, version: search }
+    calls: "n^{2}"
+    parameter_map: { n: "n" }
+    source:
+      folklore: true
+      note: "Threshold graphs for every candidate bound, as for the decision version."
+source:
+  folklore: true
+  note: "Map the instance to the graph on the $n$ cities whose edges are the pairs at distance at most $B$: a tour with longest edge at most $B$ is exactly a Hamiltonian cycle of this graph (for $n \\ge 3$; smaller instances are answered directly)."
+formal: { status: informal }
+status: valid

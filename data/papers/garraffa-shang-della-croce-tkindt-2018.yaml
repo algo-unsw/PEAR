@@ -1,0 +1,16 @@
+id: garraffa-shang-della-croce-tkindt-2018
+title: An Exact Exponential Branch-and-Merge Algorithm for the Single Machine Total Tardiness Problem
+authors: [Michele Garraffa, Lei Shang, Federico Della Croce, Vincent T'kindt]
+versions:
+  hal-v1:
+    kind: preprint
+    venue: "HAL preprint hal-01477835, version 1"
+    year: 2017
+    url: https://hal.science/hal-01477835v1
+    open_access: true
+  journal:
+    kind: journal
+    venue: "Theoretical Computer Science 745, pp. 133–149"
+    year: 2018
+    doi: 10.1016/j.tcs.2018.05.040
+    open_access: false

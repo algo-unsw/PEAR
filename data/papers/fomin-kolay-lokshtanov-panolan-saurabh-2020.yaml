@@ -1,0 +1,18 @@
+id: fomin-kolay-lokshtanov-panolan-saurabh-2020
+title: Subexponential Algorithms for Rectilinear Steiner Tree and Arborescence Problems
+authors: [Fedor V. Fomin, Daniel Lokshtanov, Sudeshna Kolay, Fahad Panolan, Saket Saurabh]
+versions:
+  socg:
+    kind: conference
+    authors: [Fedor V. Fomin, Sudeshna Kolay, Daniel Lokshtanov, Fahad Panolan, Saket Saurabh]
+    venue: "32nd International Symposium on Computational Geometry (SoCG 2016), LIPIcs 51, 39:1–39:15"
+    year: 2016
+    doi: 10.4230/LIPIcs.SoCG.2016.39
+    open_access: true
+  journal:
+    kind: journal
+    venue: "ACM Transactions on Algorithms 16(2), Article 21"
+    year: 2020
+    doi: 10.1145/3381420
+    url: https://sites.cs.ucsb.edu/~daniello/papers/subexponentialSteinterTreeTALG.pdf
+    open_access: true
