@@ -326,3 +326,7 @@ single-machine-total-tardiness:
   phrases: ["single machine total tardiness", "single machine total weighted tardiness"]
   wikipedia: false
   why: "Scheduling problems have no article of their own; Single-machine scheduling covers many objectives."
+directed-optimal-linear-arrangement:
+  phrases: ["directed optimal linear arrangement", "directed linear arrangement"]
+  wikipedia: false
+  why: "No article of its own; the undirected problem is in Graph bandwidth and Linear arrangement articles."

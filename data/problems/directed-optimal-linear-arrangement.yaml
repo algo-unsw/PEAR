@@ -1,0 +1,33 @@
+id: directed-optimal-linear-arrangement
+name: Directed Optimal Linear Arrangement
+aliases: [Directed Minimum Linear Arrangement, Directed OLA]
+category: graphs
+complexity:
+  class: NP-complete
+  source:
+    paper: garey-johnson-1979
+    statements:
+      book: { statement: "Appendix A1.3, problem [GT43]" }
+    note: "[GT43] Directed Optimal Linear Arrangement, by transformation from Optimal Linear Arrangement (Even and Shiloach 1975); solvable in polynomial time if $G$ is a tree."
+objects:
+  n: number of vertices
+  m: number of arcs
+  N: total encoding length of the input
+parameters: {}
+constraints:
+  - { constraint: "m \\le n(n - 1)/2", because: "An acyclic directed graph without parallel arcs has at most $n(n-1)/2$ arcs; with a cycle there is no solution." }
+versions:
+  decision:
+    kind: decision
+    input: "A directed graph $G = (V, A)$ and an integer $K$."
+    question: "Is there a bijection $f : V \\to \\{1, \\dots, n\\}$ with $f(u) < f(v)$ for every arc $(u, v) \\in A$ and $\\sum_{(u, v) \\in A} (f(v) - f(u)) \\le K$?"
+  optimisation:
+    kind: optimisation
+    input: "A directed graph $G = (V, A)$."
+    goal: "Find a bijection $f : V \\to \\{1, \\dots, n\\}$ with $f(u) < f(v)$ for every arc $(u, v) \\in A$ that minimises $\\sum_{(u, v) \\in A} (f(v) - f(u))$, or report that $G$ has a cycle."
+default_version: optimisation
+shared_bounds:
+  - versions: [decision, optimisation]
+    because: "The algorithms compute the optimum and an ordering."
+related:
+  - { problem: minimum-linear-arrangement, relation: undirected }

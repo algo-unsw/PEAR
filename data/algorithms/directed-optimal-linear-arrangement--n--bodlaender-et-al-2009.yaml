@@ -1,0 +1,24 @@
+id: directed-optimal-linear-arrangement--n--bodlaender-et-al-2009
+problem: directed-optimal-linear-arrangement
+proved_for: optimisation
+bound:
+  as_stated: O^*(2^{n})
+  notation: O*
+  parameters: [n]
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: "Stated: $O^*(2^n)$ space (Theorems 1 and 10), a table over vertex subsets."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: bodlaender-et-al-2009
+  statements:
+    techreport:
+      statement: Theorem 10 (1), with Theorem 1 and Section 5.6
+  note: "Theorem 10 lists Directed Optimal Linear Arrangement among the vertex ordering problems solvable in $O^*(2^n)$ time and space. Section 5.6: the directed variant, over topological orderings, \"can be handled in a similar way\" to Lemma 8, and Section 5.5 forces topological orderings by giving $f(G, S, v)$ a very high value when an arc leaves $v$ into $S$."
+formal: { status: informal }
+status: valid
