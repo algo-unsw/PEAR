@@ -1,0 +1,25 @@
+id: vertex-disjoint-paths--k-n--hajiaghayi-mittal-2026
+problem: vertex-disjoint-paths
+proved_for: search
+bound:
+  as_stated: '2^{O(k n (\log\log n)^{3/2} / (\log n)^{1/8})} N^{O(1)}'
+  notation: O
+  parameters: [k, n, N]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Stated: "in polynomial space" (Theorem 6.6).'
+  algebraic: true
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+uses:
+- sharp-3-sat--n--anthropic-2026
+source:
+  paper: hajiaghayi-mittal-2026-steiner
+  statements:
+    arxiv-v2: { statement: 'Theorem 6.6: "Let $1 \le k \le n$. Steiner Forest restricted to $j$-forests with $j \le k$, in particular Steiner Forest with $k$ nets, and Vertex-Disjoint Steiner Trees with $k$ terminal sets can be solved by a deterministic algorithm in polynomial space and time $\mathrm{poly}(|I|) \cdot 2^{O(kn(\log\log n)^{3/2}/(\log n)^{1/8})}$ for costs of length $n^{1-\delta}$. This is $2^{o(n)}$ for $k = o((\log n)^{1/8}/(\log\log n)^{3/2})$, and $\tau_{ps}(n)$ for every fixed $k$." Section 6.5: "With $|T_i| = 2$ and $c \equiv 0$, it is Min-Sum Vertex-Disjoint Paths: since $w \ge 0$, a tree containing $s_i$ and $t_i$ contains an $s_i$–$t_i$ path of no larger cost, and paths inside disjoint trees are disjoint."', page: 24 }
+  note: 'Vertex-Disjoint Steiner Trees with the $k$ terminal sets $\{s_i, t_i\}$ and zero costs: the proof decides whether a feasible solution exists (the optimum on the auxiliary graph is below $M$) and reads one off an optimal tree, and the paths are taken inside the trees. Uses the clique contraction algorithm of the Anthropic #3-SAT preprint (Section 5.1), hence `uses`. Unrefereed preprint, read in arXiv v2.'
+formal: { status: informal }
+status: valid

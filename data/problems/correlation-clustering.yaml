@@ -1,0 +1,46 @@
+id: correlation-clustering
+name: Correlation Clustering
+aliases: [Minimizing Disagreements, Correlation Clustering on general graphs, Weighted Fuzzy Cluster Editing]
+category: graphs
+complexity:
+  class: NP-complete
+  source:
+    paper: bansal-blum-chawla-2002
+    statements:
+      journal: { statement: "Section 3 (NP-completeness): minimizing disagreements is NP-complete already on complete graphs with unit weights, by a reduction from Partition into Triangles; with arbitrary weights, by a reduction from Multiway Cut." }
+    note: "As on Wikipedia (Correlation clustering: \"The (decision version of the) problem is NP-complete\"), which cites Bansal, Blum and Chawla (Machine Learning 2004). Complete graphs with unit weights are the special case Cluster Editing. Read in the authors' copy of the journal version."
+objects:
+  n: number of vertices
+  m: "number of labelled edges ($+$ and $-$ together)"
+  N: total encoding length of the input
+parameters:
+  k: { meaning: "the solution size: the integer $k$ in the input (decision, search), or the minimum number of disagreements (optimisation)" }
+  k_w: { meaning: "the solution weight: the minimum total weight of disagreements (weighted); with unit weights it is $k$", poly_bounded: false }
+constraints:
+  - { constraint: "k \\le m", because: "Putting every vertex in its own cluster makes only the $+$ edges disagreements, so the optimum is at most $m$; every instance with $k \\ge m$ is a yes-instance." }
+  - { constraint: "m \\le n(n - 1)/2", because: "Each pair of vertices carries at most one label." }
+versions:
+  decision:
+    kind: decision
+    input: "A graph $G = (V, E)$ with a labelling $\\sigma \\colon E \\to \\{+, -\\}$, and an integer $k$."
+    question: "Is there a partition of $V$ into clusters with at most $k$ disagreements, that is, $+$ edges whose endpoints lie in different clusters and $-$ edges whose endpoints lie in the same cluster?"
+  optimisation:
+    kind: optimisation
+    input: "A graph $G = (V, E)$ with a labelling $\\sigma \\colon E \\to \\{+, -\\}$."
+    goal: "Find the minimum number of disagreements ($+$ edges whose endpoints lie in different clusters and $-$ edges whose endpoints lie in the same cluster) of a partition of $V$ into clusters."
+  search:
+    kind: search
+    input: "A graph $G = (V, E)$ with a labelling $\\sigma \\colon E \\to \\{+, -\\}$, and an integer $k$."
+    goal: "Find a partition of $V$ into clusters with at most $k$ disagreements ($+$ edges whose endpoints lie in different clusters and $-$ edges whose endpoints lie in the same cluster), or report that none exists."
+  weighted:
+    kind: optimisation
+    input: "A graph $G = (V, E)$ with a labelling $\\sigma \\colon E \\to \\{+, -\\}$ and edge weights $w \\colon E \\to \\mathbb{Z}_{\\ge 1}$."
+    goal: "Find the minimum total weight of the disagreements ($+$ edges whose endpoints lie in different clusters and $-$ edges whose endpoints lie in the same cluster) of a partition of $V$ into clusters."
+    generalises: [{ version: optimisation, parameter_map: { k_w: "k" } }]
+default_version: decision
+shared_bounds:
+  - versions: [decision, optimisation, search]
+    because: "Binary search on $k$ and self-reducibility: delete an edge whenever the optimum drops by one; at the end the components of the remaining $+$ edges are optimal clusters."
+related:
+  - { problem: cluster-editing, relation: special-case }
+  - { problem: multicut, relation: variant }

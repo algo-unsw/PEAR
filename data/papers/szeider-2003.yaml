@@ -1,0 +1,17 @@
+id: szeider-2003
+title: Minimal Unsatisfiable Formulas with Bounded Clause-Variable Difference are Fixed-Parameter Tractable
+authors:
+- Stefan Szeider
+versions:
+  cocoon:
+    kind: conference
+    venue: "Computing and Combinatorics (COCOON 2003), LNCS 2697, pp. 548–558"
+    year: 2003
+    doi: 10.1007/3-540-45071-8_55
+    open_access: false
+  journal:
+    kind: journal
+    venue: "Journal of Computer and System Sciences 69(4), pp. 656–674"
+    year: 2004
+    doi: 10.1016/j.jcss.2004.04.009
+    open_access: false

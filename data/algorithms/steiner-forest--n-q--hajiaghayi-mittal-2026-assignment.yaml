@@ -1,0 +1,23 @@
+id: steiner-forest--n-q--hajiaghayi-mittal-2026-assignment
+problem: steiner-forest
+proved_for: weighted
+bound:
+  as_stated: '(q + 1)^{n} N^{O(1)}'
+  notation: O
+  parameters: [q, n, N]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated; educated guess: polynomial. One assignment of the vertices to the nets at a time, with a minimum spanning forest computation for each.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: hajiaghayi-mittal-2026-steiner
+  statements:
+    arxiv-v2: { statement: 'Section 6.5, after the proof of Theorem 6.6 (arXiv version 2): "With $t$ terminals, Steiner Forest can be solved in time $3^t \mathrm{poly}(n)$ by computing optimal Steiner trees for all sets of terminals [16] and combining them over partitions of the terminals; with $k$ nets, assigning every vertex to a net or to none takes $(k + 1)^n \mathrm{poly}(n)$ time."', page: 25 }
+  note: 'Stated as known, not as a theorem: for each assignment, a minimum spanning tree of the subgraph induced by each class, if connected (Lemma 2.3 gives that some optimal forest consists of such trees). Unrefereed preprint, read in arXiv v2.'
+formal: { status: informal }
+status: valid

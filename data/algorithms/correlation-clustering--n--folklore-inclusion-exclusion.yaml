@@ -1,0 +1,23 @@
+id: correlation-clustering--n--folklore-inclusion-exclusion
+problem: correlation-clustering
+proved_for: optimisation
+bound:
+  as_stated: 'O^*(2^{n})'
+  notation: O*
+  parameters:
+  - n
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Zeta and Möbius transforms over all subsets of $V$ (Björklund, Husfeldt and Koivisto).'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  folklore: true
+  note: 'The number of disagreements of a partition into $n$ possibly empty clusters $S_1, \dots, S_n$ is $|E^{+}| - \sum_{c} g(S_c)$, where $g(S)$ is the number of $+$ edges inside $S$ minus the number of $-$ edges inside $S$, an integer in $[-m, m]$. So the optimum is $|E^{+}|$ minus the value of Max Weighted Partition with $k = n$ copies of $g$ and $M = m$, solved in $O^*(2^n k^2 M) = O^*(2^n)$ time (Theorem 4), with a heaviest partition found by the self-reduction in its proof. The same reduction as their Proposition 6 for Max $k$-Cut. Written by the site from the standard argument; TODO(verify) by Serge.'
+  reference: { paper: bjorklund-husfeldt-koivisto-2009, version: journal, statement: "Theorem 4 (Section 3.4) and Proposition 6 (Section 4.2) of the author copy at the journal version's URL" }
+formal: { status: informal }
+status: valid

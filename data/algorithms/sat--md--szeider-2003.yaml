@@ -1,0 +1,23 @@
+id: sat--md--szeider-2003
+problem: sat
+proved_for: search
+bound:
+  as_stated: 'O(2^{md} n^{3})'
+  notation: O
+  parameters: [md, n]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated; educated guess: polynomial. A DLL-type search tree of height at most $md$ with polynomial-time reductions at each node (Theorem 3), no memoization or dynamic programming; explored depth-first it decides and outputs an assignment in polynomial space (writing out a regular resolution refutation would need more).'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: szeider-2003
+  statements:
+    journal: { statement: 'Theorem 4: "Satisfiability of formulas with $n$ variables and maximum deficiency $k$ can be decided in time $O(2^k n^3)$. The decision is certified by a satisfying truth assignment or a regular resolution refutation of the input formula."', page: 671 }
+  note: 'Maximum deficiency as defined on pages 657–658. The search tree branches on a variable whose assignment either way lowers the maximum deficiency, after the polynomial-time reductions of Theorem 3, so its height is at most $md$. Returns a satisfying assignment when one exists (page 658). Improves the $O(L \cdot n^{k+1/2})$ algorithm of Fleischner, Kullmann and Szeider (Theorem 5 of TCS 289, 2002, doi:10.1016/S0304-3975(01)00337-1). Read in the journal version.'
+formal: { status: informal }
+status: valid

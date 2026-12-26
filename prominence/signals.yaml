@@ -1,6 +1,6 @@
 # Prominence signals, fetched by `python -m pear prominence fetch` (src/pear/prominence.py).
 # Generated: edit prominence/queries.yaml instead, then refetch.
-as_of: '2026-12-24'
+as_of: '2026-12-25'
 problems:
   3-coloring:
     phrases:
@@ -2959,16 +2959,34 @@ problems:
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 0
+  correlation-clustering:
+    phrases:
+    - Correlation Clustering
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 1688
+    openlibrary_books: null
+    google_books: 1228
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 1
+  vertex-weighted-steiner-forest:
+    phrases:
+    - vertex-weighted Steiner forest
+    - node-weighted Steiner forest
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 13
+    openlibrary_books: 0
+    google_books: 243
+    wikipedia_pageviews: 0
+    wikipedia_mentions: null
+    stackexchange_questions: 0
 errors:
-- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Binary+r-Means&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
-- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Binary+r-means&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
-- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Binary+r-Means+problem&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
-- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Binary+r-means+problem&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
-- 'URLError: <urlopen error [Errno 104] Connection reset by peer> https://openlibrary.org/search/inside.json?q=%22Binary+r-Means%22'
-- 429 https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=%22Binary+r-Means%22&srwhat=text&srinfo=totalhits&srlimit=1&format=json
+- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Correlation+clustering&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
+- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Correlation+Clustering+problem&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
+- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Correlation+clustering+problem&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
+- 'openlibrary: unexpected response keys [''error''] for ''Correlation Clustering'''
+- 429 https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=%22Correlation+Clustering%22&srwhat=text&srinfo=totalhits&srlimit=1&format=json
+- 429 https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=%22vertex-weighted+Steiner+forest%22&srwhat=text&srinfo=totalhits&srlimit=1&format=json
 - skipped en.wikipedia.org after 5 failures in a row
-- 'URLError: <urlopen error [Errno 104] Connection reset by peer> https://openlibrary.org/search/inside.json?q=%22Bipartite+Permutation+Vertex+Deletion%22'
-- 'URLError: <urlopen error [Errno 104] Connection reset by peer> https://openlibrary.org/search/inside.json?q=%22Block+Graph+Vertex+Deletion%22'
-- 'URLError: <urlopen error [Errno 104] Connection reset by peer> https://openlibrary.org/search/inside.json?q=%22Cactus+Vertex+Deletion%22'
-- 'TimeoutError: The read operation timed out https://openlibrary.org/search/inside.json?q=%22Capacitated+Vertex+Cover%22'
-- skipped openlibrary.org after 5 failures in a row
