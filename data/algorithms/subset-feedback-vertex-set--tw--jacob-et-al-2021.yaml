@@ -21,4 +21,5 @@ source:
   statements:
     arxiv-v1:
       statement: 'Section 1, remark after Theorem 1 (LaTeX label thm:subset-ect): the bound of Theorem 1 applies to Subset Feedback Vertex Set, which reduces to Subset Even Cycle Transversal by subdividing every edge once'
-  note: 'Theorem 1 is stated for $n$-vertex graphs of treewidth $k$, even in the weighted setting; Section 2 works from a given tree decomposition of width $k$ ($k$ is written $tw$ here). TODO(verify): whether a decomposition must be given; it is recorded as given. Improves the polynomial factor of Bergougnoux, Bonnet, Brettell and Kwon ($2^{O(tw \log tw)} n^{O(1)}$, arXiv:2007.14179, IPEC 2020), who rule out $2^{o(tw \log tw)} n^{O(1)}$ under ETH. IPEC 2021 (LIPIcs) version not opened.'
+  note: 'Theorem 1 is stated for $n$-vertex graphs of treewidth $k$, even in the weighted setting; Section 2 works from a given tree decomposition of width $k$ ($k$ is written $tw$ here). Improves the polynomial factor of Bergougnoux, Bonnet, Brettell and Kwon ($2^{O(tw \log tw)} n^{O(1)}$, arXiv:2007.14179, IPEC 2020), who rule out $2^{o(tw \log tw)} n^{O(1)}$ under ETH. IPEC 2021 (LIPIcs) version not opened.'
+  editor_note: 'TODO(verify): whether a decomposition must be given; it is recorded as given.'

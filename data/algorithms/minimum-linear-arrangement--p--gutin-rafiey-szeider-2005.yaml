@@ -19,4 +19,5 @@ source:
   statements:
     arxiv-v3:
       statement: Theorem 3.7
-  note: 'Theorem 3.7: one can check whether $\mathrm{ola}^+(G) \le k$, and compute $\mathrm{ola}^+(G)$ if so, in time $O(|V| + |E| + 5.88^k)$, where $\mathrm{ola}^+(G)$ is the minimum cost minus $|E|$; the paper''s $k$ is $p = k - m$ here. The abstract says the algorithm computes such an arrangement if it exists. A corrigendum appeared in Theory of Computing Systems 53(4), 2013; it was not read (TODO(verify) whether it affects Theorem 3.7).'
+  note: 'Theorem 3.7: one can check whether $\mathrm{ola}^+(G) \le k$, and compute $\mathrm{ola}^+(G)$ if so, in time $O(|V| + |E| + 5.88^k)$, where $\mathrm{ola}^+(G)$ is the minimum cost minus $|E|$; the paper''s $k$ is $p = k - m$ here. The abstract says the algorithm computes such an arrangement if it exists. A corrigendum appeared in Theory of Computing Systems 53(4), 2013; it was not read.'
+  editor_note: 'A corrigendum appeared in Theory of Computing Systems 53(4), 2013; it was not read (TODO(verify) whether it affects Theorem 3.7).'

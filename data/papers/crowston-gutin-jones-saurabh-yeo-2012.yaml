@@ -7,3 +7,9 @@ versions:
     arxiv: "1212.0117"
     year: 2012
     open_access: true
+  conference:
+    kind: conference
+    venue: "Mathematical Foundations of Computer Science 2012, LNCS, pp. 283–295"
+    year: 2012
+    doi: "10.1007/978-3-642-32589-2_27"
+    open_access: false

@@ -10,7 +10,8 @@ properties:
   randomized: false
   space:
     class: polynomial
-    note: 'Not stated; educated guess: polynomial. It enumerates the minimal dominating sets one at a time with the branching algorithm of Fomin, Grandoni, Pyatkin and Stepanov and runs a maximum-matching subroutine on each; no tables found. TODO(verify): that the enumeration it calls uses polynomial space.'
+    note: 'Not stated; educated guess: polynomial. It enumerates the minimal dominating sets one at a time with the branching algorithm of Fomin, Grandoni, Pyatkin and Stepanov and runs a maximum-matching subroutine on each; no tables found.'
+    editor_note: 'TODO(verify): that the enumeration it calls uses polynomial space.'
   algebraic: false
   fast_matrix_multiplication: false
   constructive: true

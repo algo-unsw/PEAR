@@ -19,6 +19,8 @@ properties:
 source:
   paper: nederlof-2013
   statements:
+    icalp:
+      statement: 'Abstract: "Given a graph with n vertices, k terminals and bounded integer weights on the edges, we compute the minimum Steiner Tree in $\mathcal{O}^*(2^k)$ time and polynomial space, where the $\mathcal{O}^*$ notation omits poly(n,k) factors."'
     journal:
       statement: 'Theorem 3, with $c = 1$'
-  note: 'Theorem 3: $O^*(2^k c)$ time and $O^*(c)$ space for edge weights at most $c$, so polynomial space for unit weights. Inclusion–exclusion over branching walks; deterministic. Preliminary version ICALP 2009.'
+  note: 'Theorem 3: $O^*(2^k c)$ time and $O^*(c)$ space for edge weights at most $c$, so polynomial space for unit weights. Inclusion–exclusion over branching walks; deterministic. The ICALP 2009 version states the same bound in its abstract (read on the publisher''s page; the full text of that version was not read), so the result dates from 2009.'

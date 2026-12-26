@@ -17,4 +17,36 @@ variants:
     source:
       folklore: true
       note: "The maximum weight of an independent set is $w(V)$ minus the minimum weight of a vertex cover of the same graph."
+  - id: max-degree-3
+    note: "Graphs of maximum degree at most $3$: the same complementation, on the same graph."
+    from: { problem: independent-set, version: decision-max-degree-3 }
+    to: { problem: vertex-cover, version: decision-max-degree-3 }
+    parameter_map: { n: "n", m: "m", k: "n - k" }
+    source:
+      folklore: true
+      note: "The graph is unchanged, so its maximum degree is too."
+  - id: max-degree-4
+    note: "Graphs of maximum degree at most $4$: the same complementation, on the same graph."
+    from: { problem: independent-set, version: decision-max-degree-4 }
+    to: { problem: vertex-cover, version: decision-max-degree-4 }
+    parameter_map: { n: "n", m: "m", k: "n - k" }
+    source:
+      folklore: true
+      note: "The graph is unchanged, so its maximum degree is too."
+  - id: max-degree-5
+    note: "Graphs of maximum degree at most $5$: the same complementation, on the same graph."
+    from: { problem: independent-set, version: decision-max-degree-5 }
+    to: { problem: vertex-cover, version: decision-max-degree-5 }
+    parameter_map: { n: "n", m: "m", k: "n - k" }
+    source:
+      folklore: true
+      note: "The graph is unchanged, so its maximum degree is too."
+  - id: max-degree-6
+    note: "Graphs of maximum degree at most $6$: the same complementation, on the same graph."
+    from: { problem: independent-set, version: decision-max-degree-6 }
+    to: { problem: vertex-cover, version: decision-max-degree-6 }
+    parameter_map: { n: "n", m: "m", k: "n - k" }
+    source:
+      folklore: true
+      note: "The graph is unchanged, so its maximum degree is too."
 review: { approved_by: Serge Gaspers, date: 2026-11-08 }

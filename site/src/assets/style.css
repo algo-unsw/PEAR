@@ -37,10 +37,21 @@ a { color: var(--accent); }
 .wordmark b { font-size: 20px; letter-spacing: 0.02em; }
 .wordmark span { font-size: 14px; color: var(--muted); }
 .search { flex: 1 1 300px; display: flex; align-items: center; gap: 8px; font-size: 15px; color: var(--muted); margin: 0; }
+.search-box { position: relative; flex: 1; min-width: 0; display: flex; }
 .search input {
   flex: 1; min-width: 0; font: inherit; font-size: 15px; padding: 8px 12px;
   border: 1px solid var(--border); border-radius: 4px; background: var(--bg); color: var(--text);
 }
+.search-results {
+  position: absolute; top: calc(100% + 2px); left: 0; right: 0; z-index: 20; margin: 0; padding: 4px 0;
+  list-style: none; background: var(--bg); border: 1px solid var(--border); border-radius: 4px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.25); max-height: 70vh; overflow-y: auto;
+}
+.search-results li { padding: 6px 12px; cursor: pointer; color: var(--text); line-height: 1.35; }
+.search-results li .alias { color: var(--muted); font-size: 14px; }
+.search-results li[aria-selected="true"], .search-results li:hover { background: var(--tagBg); }
+.search-results li.empty { cursor: default; color: var(--muted); }
+.search-results li.empty:hover { background: transparent; }
 .mainnav { display: flex; flex-wrap: wrap; gap: 18px; font-size: 15px; }
 .theme-switch {
   margin-left: auto; display: flex; align-items: center; min-height: 44px; padding: 0;
@@ -121,6 +132,7 @@ p { margin: 0; }
 .disclose svg { flex: 0 0 auto; transition: transform 120ms ease; }
 .disclose[aria-expanded="true"] svg { transform: rotate(90deg); }
 .disclose.chain { margin-top: 4px; min-height: 36px; font-size: 16px; }
+.disclose.more-params { display: flex; margin: 20px 0 4px; min-height: 36px; font-size: 18px; font-weight: 600; }
 h2 .disclose { color: var(--text); gap: 10px; }
 h2 .disclose svg path, .disclose svg path { fill: var(--accent); }
 [hidden] { display: none !important; }
@@ -130,6 +142,8 @@ h2 .disclose svg path, .disclose svg path { fill: var(--accent); }
   background: var(--tagBg); color: var(--tagText); border-radius: 3px; cursor: help;
 }
 .tag.warn { background: var(--warnBg); color: var(--warnText); }
+/* "Best non-galactic:" before the best non-galactic bound (26 December 2026) */
+.lead-in { color: var(--muted); cursor: help; }
 .bound { margin: 0; }
 .bound + .bound { margin-top: 8px; }
 .hover { border-bottom: 1px dotted var(--muted); position: relative; cursor: help; }
@@ -167,6 +181,8 @@ table.results { min-width: 760px; }
 table.results th:nth-child(5) { min-width: 190px; }
 table.results th:nth-child(6) { min-width: 120px; }
 table.reductions { min-width: 720px; }
+/* a wide Reduction column, one line per parameter (Serge, 26 December 2026) */
+table.reductions th:nth-child(1) { width: 40%; min-width: 300px; }
 /* one entry per bound (20 November 2026): later results with the same bound continue it */
 tr.cont .gb { display: none; }
 tr.cont > td:nth-child(-n+2) { border-top-style: hidden; }

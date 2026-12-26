@@ -37,6 +37,9 @@ versions:
     kind: decision
     input: A finite universe $U$ and a family $\mathcal{F}$ of subsets of $U$ each of size exactly 3.
     question: Is there a subfamily $S \subseteq \mathcal{F}$ such that every element of $U$ is in exactly one set of $S$?
+    constraints:
+    - constraint: n \le 3m
+      because: Every set has 3 elements, so with $n > 3m$ some element is in no set and the instance is a no-instance, answered in polynomial time.
 default_version: decision
 shared_bounds:
 - versions:

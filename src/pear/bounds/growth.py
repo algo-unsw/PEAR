@@ -41,6 +41,7 @@ from .expr import (
     Pow,
     Sqrt,
     Var,
+    constants,
     variables,
 )
 
@@ -839,11 +840,15 @@ def _c_plus_delta(terms) -> float | None:  # noqa: ANN001
     """c if the terms are c + δ (in either order) for a number c > 0, else None."""
     if len(terms) != 2 or any(s < 0 for s, _ in terms):
         return None
-    nums = [t for _, t in terms if isinstance(t, Num)]
+    from .numeric import value  # local import: numeric is a leaf module, kept free of growth
+
     deltas = [t for _, t in terms if isinstance(t, Const) and t.name == "delta" and not t.deps]
-    if len(nums) == 1 and len(deltas) == 1 and nums[0].value > 0:
-        return float(nums[0].value)
-    return None
+    others = [t for _, t in terms if not (isinstance(t, Const) and t.name == "delta")]
+    if len(deltas) != 1 or len(others) != 1 or variables(others[0]) or constants(others[0]):
+        return None
+    # a number, or a constant expression such as 3/2 or (1 + \sqrt{5})/2 (review of 24 December 2026)
+    c = float(others[0].value) if isinstance(others[0], Num) else value(others[0], {})
+    return c if c is not None and c > 0 else None
 
 
 def _x_plus_delta(terms) -> Node | None:  # noqa: ANN001

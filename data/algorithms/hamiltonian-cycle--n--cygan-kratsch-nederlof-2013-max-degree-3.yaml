@@ -21,7 +21,8 @@ source:
   statements:
     arxiv-v1:
       statement: 'Corollary 4.5: "There exists a Monte-Carlo algorithm that given a graph $G$ of maximum degree three solves the Hamiltonian cycle problem in $(1+\sqrt{2})^{n/6} n^{O(1)} \le 1.1583^n n^{O(1)}$ time."'
-  note: 'The algorithm "cannot give false positives and may give false negatives with probability at most 1/2" (Corollary 4.5). Decision only. The introduction writes the base as $(2+\sqrt{2})^{n/6}$, which does not match $1.1583^n$; the corollary''s $(1+\sqrt{2})^{n/6}$ does. Read in arXiv v1, 27 November 2026. TODO(verify): the numbering in the STOC 2013 and JACM 2018 versions.'
+  note: 'The algorithm "cannot give false positives and may give false negatives with probability at most 1/2" (Corollary 4.5). Decision only. The introduction writes the base as $(2+\sqrt{2})^{n/6}$, which does not match $1.1583^n$; the corollary''s $(1+\sqrt{2})^{n/6}$ does. Read in arXiv v1, 27 November 2026.'
+  editor_note: 'TODO(verify): the numbering in the STOC 2013 and JACM 2018 versions.'
 formal:
   status: informal
 status: valid

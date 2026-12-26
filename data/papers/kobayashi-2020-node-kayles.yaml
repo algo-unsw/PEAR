@@ -7,3 +7,9 @@ versions:
     arxiv: "2003.11775v2"
     year: 2021
     open_access: true
+  conference:
+    kind: conference
+    venue: "Discrete and Computational Geometry, Graphs, and Games, LNCS, pp. 96–105"
+    year: 2021
+    doi: "10.1007/978-3-030-90048-9_8"
+    open_access: false

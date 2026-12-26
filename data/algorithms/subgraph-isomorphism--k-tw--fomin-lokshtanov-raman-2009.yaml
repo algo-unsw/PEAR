@@ -16,4 +16,5 @@ source:
   paper: fomin-lokshtanov-raman-2009
   statements:
     arxiv-v1: { statement: "Theorem 1" }
-  note: "Stated as $\\mathcal{O}^*(2^k (nt)^t)$ for a pattern $F$ on $k$ vertices with $\\mathrm{tw}(F) \\le t$ and a host on $n$ vertices; the abstract gives the weaker $\\mathcal{O}^*(2^k n^{2t})$. Whether a tree decomposition of $F$ is given is not stated in the theorem; the proof starts from a nice tree decomposition of $F$ (computable for a $k$-vertex graph by an exact treewidth algorithm). TODO(verify): read Theorem 1 in the PDF (only read through a text extraction)."
+  note: 'Stated as $\mathcal{O}^*(2^k (nt)^t)$ for a pattern $F$ on $k$ vertices with $\mathrm{tw}(F) \le t$ and a host on $n$ vertices; the abstract gives the weaker $\mathcal{O}^*(2^k n^{2t})$. Whether a tree decomposition of $F$ is given is not stated in the theorem; the proof starts from a nice tree decomposition of $F$ (computable for a $k$-vertex graph by an exact treewidth algorithm).'
+  editor_note: 'TODO(verify): read Theorem 1 in the PDF (only read through a text extraction).'

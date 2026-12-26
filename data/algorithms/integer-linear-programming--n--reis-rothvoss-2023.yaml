@@ -7,7 +7,7 @@ bound:
   parameters: [n, N]
 properties:
   randomized: true
-  space: {class: exponential, note: 'Not stated; educated guess: exponential. It follows Dadush''s framework (Dadush 2012, 2019), whose subroutines (computing a stable filtration in $2^{O(n)}$ time, Theorem 50, and lattice enumeration in subspaces) are not known to work in polynomial space. TODO(verify) by Serge.'}
+  space: {class: exponential, note: 'Not stated; educated guess: exponential. It follows Dadush''s framework (Dadush 2012, 2019), whose subroutines (computing a stable filtration in $2^{O(n)}$ time, Theorem 50, and lattice enumeration in subspaces) are not known to work in polynomial space.', editor_note: 'TODO(verify) by Serge.'}
   algebraic: false
   fast_matrix_multiplication: false
   constructive: true

@@ -5,6 +5,7 @@ authors:
 versions:
   report:
     kind: technical-report
-    venue: 'Report, Institut für Ökonometrie und Operations Research, Universität Bonn (TODO(verify): report number)'
+    venue: 'Report, Institut für Ökonometrie und Operations Research, Universität Bonn'
+    editor_note: 'Report, Institut für Ökonometrie und Operations Research, Universität Bonn (TODO(verify): report number)'
     year: 1981
     open_access: false

@@ -22,10 +22,10 @@
 <a class="wordmark" href="{{ '/' | url }}"><b>PEAR</b><span>Parameterized and Exact Algorithms and Reductions</span></a>
 <form class="search" role="search" action="{{ '/' | url }}" data-search>
 <label for="search-input">Search</label>
-<input id="search-input" type="search" name="q" list="problem-names" autocomplete="off" placeholder="Name, shorthand like “vc k”, or describe the problem">
-<datalist id="problem-names">
-{%- for e in pear.index %}{% if e.id %}<option value="{{ e.name }}">{% endif %}{% endfor %}
-</datalist>
+<span class="search-box">
+<input id="search-input" type="search" name="q" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-results" placeholder="Name, shorthand like “vc k”, or describe the problem">
+<ul id="search-results" class="search-results" role="listbox" aria-label="Matching problems" hidden></ul>
+</span>
 </form>
 <nav class="mainnav" aria-label="Main">
 <a href="{{ '/' | url }}">Browse</a><a href="{{ '/cite/' | url }}">How to cite</a>
@@ -38,7 +38,6 @@
 </button>
 </div>
 </header>
-<script type="application/json" id="search-index">{{ searchIndex | dump | safe }}</script>
 {{ content | safe }}
 </body>
 </html>

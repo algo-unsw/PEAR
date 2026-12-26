@@ -2,7 +2,7 @@ id: l21-labelling--n--junosza-szaniawski-rzazewski-2011
 problem: l21-labelling
 proved_for: optimisation
 bound:
-  as_stated: "O((9 + \\varepsilon)^{n})"
+  as_stated: "O((9 + \\delta)^{n}) \\text{ for every } \\delta > 0"
   notation: O
   parameters: [n]
 properties:

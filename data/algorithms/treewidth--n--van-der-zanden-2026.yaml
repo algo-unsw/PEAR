@@ -18,7 +18,8 @@ source:
   paper: van-der-zanden-2026
   statements:
     hexagon-v2: { statement: 'Theorem 1.1' }
-  note: 'Theorem 1.1 (v2, title): the treewidth of an $n$-vertex planar graph can be computed in time $2^{O(\sqrt n)}$; the proof tests each threshold $k \le \lfloor \zeta\sqrt n \rfloor$ by enumerating candidate potential maximal cliques after a reduction (Section 2). Version 1 (same day) proved $2^{O(\sqrt{n \log\log n})}$ (its Theorem 1.1), superseded. Constructive in that the Bouchitté–Todinca dynamic programme yields a decomposition (TODO(verify)). The AI-use statement says the improved algorithm was found by GPT-6.3 Astra and that the submitter has not yet studied it. Preprint (Hexagon, 7 December 2026).'
+  note: 'Theorem 1.1 (v2, title): the treewidth of an $n$-vertex planar graph can be computed in time $2^{O(\sqrt n)}$; the proof tests each threshold $k \le \lfloor \zeta\sqrt n \rfloor$ by enumerating candidate potential maximal cliques after a reduction (Section 2). Version 1 (same day) proved $2^{O(\sqrt{n \log\log n})}$ (its Theorem 1.1), superseded. Constructive in that the Bouchitté–Todinca dynamic programme yields a decomposition. The AI-use statement says the improved algorithm was found by GPT-6.3 Astra and that the submitter has not yet studied it. Preprint (Hexagon, 7 December 2026).'
+  editor_note: 'Constructive in that the Bouchitté–Todinca dynamic programme yields a decomposition (TODO(verify)).'
 formal:
   status: informal
 status: valid

@@ -21,7 +21,7 @@ source:
     arxiv-v1:
       statement: 'Theorem 1: "Problem 3-SAT is deterministically solvable in time $\tilde O(1.3303^n)$."'
       page: 2
-  note: 'Derandomizes the algorithm of Hofmeister, Schöning, Schuler and Watanabe (STACS 2002). $\tilde O$ hides polynomial factors, stored as ^*$. Read in arXiv v1 (18 February 2011).'
+  note: 'Derandomizes the algorithm of Hofmeister, Schöning, Schuler and Watanabe (STACS 2002). $\tilde O$ hides polynomial factors, stored as $O^*$. Read in arXiv v1 (18 February 2011).'
 formal:
   status: informal
 status: valid

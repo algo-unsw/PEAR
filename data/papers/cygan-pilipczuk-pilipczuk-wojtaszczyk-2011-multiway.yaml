@@ -11,3 +11,15 @@ versions:
     arxiv: 1107.1585v1
     year: 2011
     open_access: true
+  conference:
+    kind: conference
+    venue: "Parameterized and Exact Computation, LNCS, pp. 1–12"
+    year: 2012
+    doi: "10.1007/978-3-642-28050-4_1"
+    open_access: false
+  journal:
+    kind: journal
+    venue: "ACM Transactions on Computation Theory 5(1), pp. 1–11"
+    year: 2013
+    doi: "10.1145/2462896.2462899"
+    open_access: false

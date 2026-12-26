@@ -7,3 +7,9 @@ versions:
     arxiv: "1307.2521v1"
     year: 2013
     open_access: true
+  conference:
+    kind: conference
+    venue: "Proceedings of the Twenty-Fifth Annual ACM-SIAM Symposium on Discrete Algorithms (SODA 2014), pp. 1596–1606"
+    year: 2014
+    doi: "10.1137/1.9781611973402.116"
+    open_access: false

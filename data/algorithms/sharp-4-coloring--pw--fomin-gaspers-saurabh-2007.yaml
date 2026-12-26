@@ -16,9 +16,10 @@ properties:
   fast_matrix_multiplication: false
   constructive: true
   quantum: false
+given: [path-decomposition]
 source:
   paper: fomin-gaspers-saurabh-2007
   statements:
     cocoon-author-copy:
       statement: Lemma 4
-  note: 'Lemma 4: given a path decomposition of width $\ell$, #$k$-Coloring can be solved in time $O(k^{\ell} n^{O(1)})$; here $k = 4$. Stated for a path decomposition given with the input (the schema has no `given: path-decomposition` value yet). No proof is given in the paper (standard dynamic programming).'
+  note: 'Lemma 4: given a path decomposition of width $\ell$, #$k$-Coloring can be solved in time $O(k^{\ell} n^{O(1)})$; here $k = 4$. No proof is given in the paper (standard dynamic programming).'
