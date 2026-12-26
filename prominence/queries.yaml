@@ -306,3 +306,27 @@ treewidth-deletion:
   phrases: ["treewidth-eta deletion", "treewidth modulator", "treewidth deletion"]
   wikipedia: false
   why: "The name contains a Greek letter; no Wikipedia article of its own."
+hamiltonian-path:
+  phrases: ["Hamiltonian path problem", "Hamiltonian path"]
+  wikipedia: Hamiltonian path problem
+  why: "Use the article Hamiltonian path problem; the article Hamiltonian path (about paths and cycles in general) is the one used by Hamiltonian Cycle."
+bottleneck-travelling-salesperson:
+  phrases: ["bottleneck traveling salesman", "bottleneck travelling salesman"]
+  wikipedia: Bottleneck traveling salesman problem
+  why: "PEAR says Salesperson, but the literature says Salesman."
+rectilinear-steiner-tree:
+  phrases: ["rectilinear Steiner tree"]
+  wikipedia: Rectilinear Steiner tree
+  why: "Name as written; listed for the article title."
+flow-shop-scheduling:
+  phrases: ["flow shop scheduling", "flowshop scheduling"]
+  wikipedia: Flow-shop scheduling
+  why: "Both spellings are common."
+single-machine-total-tardiness:
+  phrases: ["single machine total tardiness", "single machine total weighted tardiness"]
+  wikipedia: false
+  why: "Scheduling problems have no article of their own; Single-machine scheduling covers many objectives."
+directed-optimal-linear-arrangement:
+  phrases: ["directed optimal linear arrangement", "directed linear arrangement"]
+  wikipedia: false
+  why: "No article of its own; the undirected problem is in Graph bandwidth and Linear arrangement articles."

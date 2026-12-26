@@ -1,0 +1,10 @@
+id: woeginger-2003
+title: "Exact Algorithms for NP-Hard Problems: A Survey"
+authors: [Gerhard J. Woeginger]
+versions:
+  proceedings:
+    kind: conference
+    venue: "Combinatorial Optimization — Eureka, You Shrink! (Edmonds Festschrift), LNCS 2570, Springer, pp. 185–207"
+    year: 2003
+    doi: 10.1007/3-540-36478-1_17
+    open_access: false

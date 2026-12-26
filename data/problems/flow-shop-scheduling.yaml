@@ -1,0 +1,47 @@
+id: flow-shop-scheduling
+name: Flow-Shop Scheduling
+aliases: ["F||C_max", "F3||C_max", Flowshop Scheduling, Flow Shop Makespan Minimization]
+category: scheduling
+complexity:
+  class: NP-complete
+  source:
+    paper: garey-johnson-1979
+    statements:
+      book: { statement: "Appendix A5.3, problem [SS15]" }
+    note: "[SS15] Flow-Shop Scheduling, by transformation from 3-Partition (Garey, Johnson and Sethi 1976): \"NP-complete in the strong sense for $m=3$. Solvable in polynomial time for $m=2$\" (Johnson 1954)."
+objects:
+  n: number of jobs
+  N: total encoding length of the input
+parameters:
+  M: { meaning: "the number of machines" }
+constraints: []
+versions:
+  decision:
+    kind: decision
+    input: "A number $M$ of machines, $n$ jobs, each consisting of $M$ tasks with lengths $p_{j1}, \\dots, p_{jM} \\in \\mathbb{Z}_{\\ge 0}$ that must be processed in this order, task $i$ on machine $i$, and a deadline $D$."
+    question: "Is there a non-preemptive schedule, with each machine processing at most one task at a time and each job's tasks processed one after the other, in which every job finishes by time $D$?"
+    generalises: [decision-three-machines]
+  optimisation:
+    kind: optimisation
+    input: "A number $M$ of machines and $n$ jobs, each consisting of $M$ tasks with lengths $p_{j1}, \\dots, p_{jM} \\in \\mathbb{Z}_{\\ge 0}$ that must be processed in this order, task $i$ on machine $i$."
+    goal: "Find a non-preemptive schedule, with each machine processing at most one task at a time and each job's tasks processed one after the other, that minimises the makespan (the time at which the last job finishes)."
+    generalises: [optimisation-three-machines]
+  decision-three-machines:
+    kind: decision
+    input: "$n$ jobs, each consisting of three tasks with lengths $p_{j1}, p_{j2}, p_{j3} \\in \\mathbb{Z}_{\\ge 0}$ that must be processed in this order on machines 1, 2 and 3, and a deadline $D$."
+    question: "Is there a non-preemptive schedule, with each machine processing at most one task at a time and each job's tasks processed one after the other, in which every job finishes by time $D$?"
+  optimisation-three-machines:
+    kind: optimisation
+    input: "$n$ jobs, each consisting of three tasks with lengths $p_{j1}, p_{j2}, p_{j3} \\in \\mathbb{Z}_{\\ge 0}$ that must be processed in this order on machines 1, 2 and 3."
+    goal: "Find a non-preemptive schedule, with each machine processing at most one task at a time and each job's tasks processed one after the other, that minimises the makespan."
+# Default: the three-machine version. The problem is NP-hard from three machines on (Garey and Johnson,
+# [SS15]; two machines are polynomial), and the published exact algorithms are for three machines; the
+# general versions keep no bound beyond enumeration, so their tab would be empty.
+default_version: optimisation-three-machines
+shared_bounds:
+  - versions: [decision, optimisation]
+    because: "The algorithms compute the optimum makespan and a schedule."
+  - versions: [decision-three-machines, optimisation-three-machines]
+    because: "The algorithms compute the optimum makespan and a schedule."
+related:
+  - { problem: makespan-uniform-machines, relation: variant }
