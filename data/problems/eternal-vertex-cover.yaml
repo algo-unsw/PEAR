@@ -2,6 +2,7 @@ id: eternal-vertex-cover
 name: Eternal Vertex Cover
 aliases: [EVC, Eternal Vertex Cover Number]
 category: graphs
+subcategory: covering-and-partitioning
 complexity:
   class: NP-hard
   source:

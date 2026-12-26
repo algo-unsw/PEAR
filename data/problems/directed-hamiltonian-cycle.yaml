@@ -2,6 +2,7 @@ id: directed-hamiltonian-cycle
 name: Directed Hamiltonian Cycle
 aliases: [Directed Hamiltonian Circuit, Directed HAM-CYCLE, DHC]
 category: graphs
+subcategory: vertex-ordering
 complexity:
   class: NP-complete
   source:

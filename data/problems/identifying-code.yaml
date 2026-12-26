@@ -2,6 +2,7 @@ id: identifying-code
 name: Identifying Code
 aliases: [Minimum Identifying Code, Identifying Code Problem, IC]
 category: graphs
+subcategory: covering-and-partitioning
 complexity:
   class: NP-complete
   source:

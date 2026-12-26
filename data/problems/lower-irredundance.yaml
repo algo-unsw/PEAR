@@ -2,6 +2,7 @@ id: lower-irredundance
 name: Lower Irredundance
 aliases: [Minimum Maximal Irredundant Set, Irredundance Number ir]
 category: graphs
+subcategory: covering-and-partitioning
 complexity:
   class: NP-complete
   source:

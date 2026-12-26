@@ -2,6 +2,7 @@ id: connected-vertex-cover
 name: Connected Vertex Cover
 aliases: [CVC, Minimum Connected Vertex Cover]
 category: graphs
+subcategory: covering-and-partitioning
 complexity:
   class: NP-complete
   source:

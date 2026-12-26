@@ -4,6 +4,7 @@ aliases:
 - 2DCS
 - Two Disjoint Connected Subgraphs
 category: graphs
+subcategory: covering-and-partitioning
 complexity:
   class: NP-complete
   source:

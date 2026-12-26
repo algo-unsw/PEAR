@@ -2,6 +2,7 @@ id: bipartite-dimension
 name: Bipartite Dimension
 aliases: [Biclique Cover, Minimum Biclique Cover, Biclique Edge Cover, Biclique Cover Number, Covering by Complete Bipartite Subgraphs, Bipartite Biclique Edge Cover]
 category: graphs
+subcategory: covering-and-partitioning
 complexity:
   class: NP-complete
   source:

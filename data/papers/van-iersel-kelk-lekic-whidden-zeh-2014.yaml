@@ -7,3 +7,9 @@ versions:
     arxiv: "1402.2136v3"
     year: 2016
     open_access: true
+  journal:
+    kind: journal
+    venue: "SIAM Journal on Discrete Mathematics 30(3), pp. 1607–1631"
+    year: 2016
+    doi: "10.1137/15m1036579"
+    open_access: false

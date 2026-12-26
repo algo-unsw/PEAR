@@ -5,6 +5,7 @@ aliases:
 - Maximum Regular Induced Subgraph
 - Maximum 2-Regular Induced Subgraph
 category: graphs
+subcategory: subgraphs-and-supergraphs
 complexity:
   class: NP-complete
   source:

@@ -2,13 +2,15 @@ id: cograph-editing
 name: Cograph Editing
 aliases: [Cograph Edge Editing, P4-free Editing, Cograph Edge Modification]
 category: graphs
+subcategory: subgraphs-and-supergraphs
 complexity:
   class: NP-complete
   source:
     paper: white-ludwig-bocker-2017
     statements:
       arxiv-v3: { statement: "Section 1" }
-    note: "Section 1 (arXiv version 3): the completion, deletion and editing problems for cographs are all NP-complete, citing Liu, Wang, Guo and Chen and El-Mallah and Colbourn. TODO(verify): those papers not read."
+    note: 'Section 1 (arXiv version 3): the completion, deletion and editing problems for cographs are all NP-complete, citing Liu, Wang, Guo and Chen and El-Mallah and Colbourn.'
+    editor_note: 'TODO(verify): those papers not read.'
 objects:
   n: number of vertices
   m: number of edges

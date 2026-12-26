@@ -9,3 +9,9 @@ versions:
     arxiv: 2302.03627v1
     year: 2023
     open_access: true
+  conference:
+    kind: conference
+    venue: "ESA 2023, LIPIcs 274, pp. 59:1–59:19"
+    year: 2023
+    doi: "10.4230/LIPIcs.ESA.2023.59"
+    open_access: true

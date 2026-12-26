@@ -10,3 +10,9 @@ versions:
     arxiv: 2105.04035v1
     year: 2021
     open_access: true
+  conference:
+    kind: conference
+    venue: "ICALP 2021, LIPIcs 198, pp. 106:1–106:19"
+    year: 2021
+    doi: "10.4230/LIPIcs.ICALP.2021.106"
+    open_access: true

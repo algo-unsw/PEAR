@@ -2,6 +2,7 @@ id: minimum-fill-in
 name: Minimum Fill-In
 aliases: [Chordal Completion, Minimum Chordal Completion]
 category: graphs
+subcategory: subgraphs-and-supergraphs
 complexity:
   class: NP-complete
   source:

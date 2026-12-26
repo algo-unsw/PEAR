@@ -1,0 +1,18 @@
+id: shang-lente-liedloff-tkindt-2018
+title: Exact Exponential Algorithms for 3-Machine Flowshop Scheduling Problems
+authors: [Lei Shang, Christophe Lenté, Mathieu Liedloff, Vincent T'kindt]
+versions:
+  journal:
+    kind: journal
+    venue: "Journal of Scheduling 21(2), pp. 227–233"
+    year: 2018
+    doi: 10.1007/s10951-017-0524-2
+    open_access: false
+  thesis:
+    kind: thesis
+    title: "Exact Algorithms With Worst-case Guarantee For Scheduling: From Theory to Practice"
+    authors: [Lei Shang]
+    venue: "PhD thesis, Université François Rabelais de Tours; arXiv:1712.02103"
+    year: 2017
+    arxiv: "1712.02103"
+    open_access: true

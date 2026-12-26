@@ -19,5 +19,6 @@ source:
   paper: foucaud-majumder-momke-2025
   statements:
     arxiv-v1: { statement: "Section 4, first paragraph (also stated in the abstract)" }
-  note: "\"Thus, we obtain an FPT algorithm for PP in time $2^{O(t\\cdot\\log t)}n$\" for a tree decomposition of width $t$; the abstract states the same bound. Not a numbered theorem. TODO(verify): whether this is in the CALDAM 2025 version."
+  note: '"Thus, we obtain an FPT algorithm for PP in time $2^{O(t\cdot\log t)}n$" for a tree decomposition of width $t$; the abstract states the same bound. Not a numbered theorem.'
+  editor_note: 'TODO(verify): whether this is in the CALDAM 2025 version.'
 formal: { status: informal }

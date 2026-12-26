@@ -2,6 +2,7 @@ id: induced-matching
 name: Induced Matching
 aliases: [Maximum Induced Matching, Strong Matching, MIM]
 category: graphs
+subcategory: subgraphs-and-supergraphs
 complexity:
   class: NP-complete
   source:

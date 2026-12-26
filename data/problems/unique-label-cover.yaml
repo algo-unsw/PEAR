@@ -2,6 +2,7 @@ id: unique-label-cover
 name: Unique Label Cover
 aliases: [Unique Games (deletion version), ULC]
 category: graphs
+subcategory: miscellaneous
 complexity:
   class: NP-complete
   source:

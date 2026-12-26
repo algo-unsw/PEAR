@@ -164,6 +164,22 @@ def _label_growth(label: str, shape: tuple[Fraction, Fraction, Fraction]):  # no
     return None
 
 
+def _fold_fixed(key, assign: dict[str, str]):  # noqa: ANN001, ANN202
+    """The monomial with every variable fixed to a constant c on the slice, as a plain power
+    v^a with a whole a ≥ 0, folded into the factor c^a: k log n on k = 2 is 2 log n, so it
+    merges with log n, and multiples of a named constant then cancel exactly (ω k/3 - 2ω/3
+    is 0 at k = 2; review of 24 December 2026)."""
+    factor = 1.0
+    rest = []
+    for v, (a, b, d) in key:
+        p = None if is_tower(v) or is_polyatom(v) else _poly(assign.get(v, ""))
+        if p is not None and set(p) <= {F(0)} and not b and not d and a >= 0 and a.denominator == 1:
+            factor *= float(p.get(F(0), F(0))) ** int(a)
+        else:
+            rest.append((v, (a, b, d)))
+    return (tuple(rest), factor) if factor != 1 else (key, 1.0)
+
+
 def _merge_key(key, assign: dict[str, str]):  # noqa: ANN001, ANN202
     """The monomial along the slice, as (label, shape) pairs: variables set to the same
     polynomial are the same function, so their factors combine exactly. A double-exponential
@@ -247,9 +263,14 @@ def leading_terms(g: Growth, sl: Slice, values: dict, ranges: dict | None = None
     assign = dict(sl.assign)
     merged: dict[tuple, list[Coef]] = {}
     for key, cs in g.terms.items():
+        key, factor = _fold_fixed(key, assign)
         skey = _merge_key(key, assign)
         if skey is None:
             return None
+        if factor != 1:
+            # exact and named-constant multipliers scale; the others are signs of unknowns
+            cs = [Coef(c.kind, c.value * factor, c.shift) if c.kind == "exact" or c.kind.startswith("sym:") else c
+                  for c in cs]
         merged.setdefault(skey, []).extend(cs)
     out: list[Term] = []
     exact_poly: UPoly = {}

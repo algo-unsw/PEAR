@@ -21,4 +21,5 @@ source:
     thesis:
       statement: Corollary 5.5
       page: 91
-  note: 'Section 5.5: the proof uses $|\mathcal{S}| + |\mathcal{U}| = n$ for the corresponding Set Cover instance. TODO(verify): proved_for; the thesis says "solves Red-Blue Dominating Set".'
+  note: 'Section 5.5: the proof uses $|\mathcal{S}| + |\mathcal{U}| = n$ for the corresponding Set Cover instance.'
+  editor_note: 'TODO(verify): proved_for; the thesis says "solves Red-Blue Dominating Set".'

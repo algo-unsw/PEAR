@@ -234,6 +234,10 @@ def _edge(frm: Key, to: Key, ctx) -> Edge | None:  # noqa: ANN001
         if e is not None and (best is None or e.kappa < best.kappa):
             best = e
     if best is None or best.kind != "strict":
+        e = _log_factor_edge(frm, to, ctx)
+        if e is not None:
+            best = e
+    if best is None or best.kind != "strict":
         e = _tower_edge(frm, to, ctx)
         if e is not None:
             best = e
@@ -270,6 +274,33 @@ def _log_edge(frm: Key, to: Key, ctx) -> Edge | None:  # noqa: ANN001
     if x == y and floor == 1:
         return None  # the same monomial
     return Edge("weak", p / floor, "log of a constraint")
+
+
+def _log_factor_edge(frm: Key, to: Key, ctx) -> Edge | None:  # noqa: ANN001
+    """K_from = K_to · (log y)^β with β > 0, where every variable of K_to has a positive power
+    and is at most c y^p (a constraint, loose ones included): K_to = o(K_from) on D, since
+    K_to grows only if y does (26 December 2026: n ≤ 3m for Exact Cover with sets of size 3
+    gives n = o(n log m), so 1.2^n ⪯ m^{n/9})."""
+    f, t = dict(frm), dict(to)
+    if any(is_tower(v) for v in f | t) or not t:
+        return None
+    extra = [v for v in f if f[v] != t.get(v)]
+    if len(extra) != 1:
+        return None
+    y = extra[0]
+    a_f, b_f, d_f = f[y]
+    a_t, b_t, d_t = t.get(y, (Fraction(0), Fraction(0), Fraction(0)))
+    if a_f != a_t or d_f or d_t or b_f <= b_t or any(v not in f for v in t):
+        return None
+    loose = getattr(ctx, "loose", {})
+    for v, (a, b, d) in t.items():
+        if v == y:
+            continue
+        if a <= 0 or b < 0 or d < 0 or ((v, y) not in ctx.le and (v, y) not in loose):
+            return None
+    if not any(a > 0 for v, (a, _, _) in t.items()):
+        return None
+    return Edge("strict", why="log factor of a polynomially larger variable")
 
 
 def _factor_edge(frm: Key, to: Key, ctx) -> Edge | None:  # noqa: ANN001

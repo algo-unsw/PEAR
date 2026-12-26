@@ -3,6 +3,7 @@ name: Independent Feedback Vertex Set
 aliases:
 - IFVS
 category: graphs
+subcategory: covering-and-partitioning
 complexity:
   class: NP-complete
   source:

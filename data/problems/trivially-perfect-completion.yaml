@@ -2,13 +2,15 @@ id: trivially-perfect-completion
 name: Trivially Perfect Completion
 aliases: [Quasi-Threshold Completion, Trivially Perfect Graph Completion, "{C4, P4}-Free Completion"]
 category: graphs
+subcategory: subgraphs-and-supergraphs
 complexity:
   class: NP-complete
   source:
     paper: drange-fomin-pilipczuk-villanger-2013
     statements:
       arxiv-v2: { statement: "Section 2" }
-    note: "Section 2 (arXiv version 2): \"The decision version of the problem was shown to be NP-complete by Yannakakis.\" TODO(verify): Yannakakis's paper not read."
+    note: 'Section 2 (arXiv version 2): "The decision version of the problem was shown to be NP-complete by Yannakakis."'
+    editor_note: 'TODO(verify): Yannakakis''s paper not read.'
 objects:
   n: number of vertices
   m: number of edges

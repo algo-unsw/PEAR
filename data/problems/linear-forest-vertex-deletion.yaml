@@ -5,6 +5,7 @@ aliases:
 - Maximum Induced Linear Forest
 - Path Forest Vertex Deletion
 category: graphs
+subcategory: subgraphs-and-supergraphs
 complexity:
   class: NP-complete
   source:

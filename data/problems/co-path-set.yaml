@@ -5,6 +5,7 @@ aliases:
 - Linear Forest Edge Deletion
 - Path Edge Deletion
 category: graphs
+subcategory: subgraphs-and-supergraphs
 complexity:
   class: NP-complete
   source:

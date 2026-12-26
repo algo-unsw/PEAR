@@ -7,10 +7,10 @@ permalink: /
 {%- from "problems-table.njk" import problemsTable -%}
 <main class="page">
 <h1>Parameterized and Exact Algorithms and Reductions</h1>
-<p style="margin-top: 12px; max-width: 760px">PEAR catalogues NP-hard problems, the reductions between them and the fastest known exact and parameterized algorithms, including bounds derived automatically by chaining reductions. Every result cites an openly readable source and the exact statement it relies on.</p>
+<p style="margin-top: 12px; max-width: 760px">PEAR catalogues NP-hard problems, the reductions between them and the fastest known exact and parameterized algorithms, including bounds derived automatically by chaining reductions.</p>
 
-<p class="note">Problems by category, following the sections of Garey and Johnson’s <i>Computers and Intractability</i>, with their best classical bounds for the default version: randomized and non-constructive algorithms allowed, quantum algorithms left out, and results from preprints and unverified papers included unless you switch them off.</p>
-<label class="include-all"><input type="checkbox" data-include-all> Include preprints and unverified results</label>
+<p class="note">Problems by category, following the sections of Garey and Johnson’s <i>Computers and Intractability</i>, with their best classical bounds for the default version: randomized and non-constructive algorithms allowed, quantum algorithms left out, and results not peer reviewed and unverified results included unless you switch them off.</p>
+<label class="include-all"><input type="checkbox" data-include-all> Include results not peer reviewed and unverified results</label>
 {%- for c in pear.categories %}
 <section class="category" aria-labelledby="cat-{{ c.id }}">
 <h2 id="cat-{{ c.id }}"><a class="plain" href="{{ ('/categories/' + c.id + '/') | url }}">{{ c.plural }}</a></h2>
@@ -30,6 +30,9 @@ permalink: /
 <input id="suggest-link" name="link" type="text" required placeholder="https://arxiv.org/abs/… or 10.xxxx/…">
 <label for="suggest-problem">Problem <span class="muted">(optional)</span></label>
 <input id="suggest-problem" name="problem" type="text" list="problem-names" autocomplete="off" placeholder="e.g. Dominating Set">
+<datalist id="problem-names">
+{%- for e in pear.index %}{% if e.id %}<option value="{{ e.name }}">{% endif %}{% endfor %}
+</datalist>
 <label for="suggest-bound">Running time <span class="muted">(optional)</span></label>
 <input id="suggest-bound" name="bound" type="text" placeholder="e.g. O(2^k · n)">
 </div>

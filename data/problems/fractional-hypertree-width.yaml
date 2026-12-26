@@ -4,6 +4,7 @@ aliases:
 - FHW
 - fhw
 category: graphs
+subcategory: miscellaneous
 complexity:
   class: NP-complete
   source:

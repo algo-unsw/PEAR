@@ -2,6 +2,7 @@ id: clique-cover
 name: Clique Cover
 aliases: [Partition into Cliques, Clique Partition, Minimum Clique Cover, Minimum Clique Partition, Vertex Clique Cover, VCC]
 category: graphs
+subcategory: covering-and-partitioning
 complexity:
   class: NP-complete
   source:

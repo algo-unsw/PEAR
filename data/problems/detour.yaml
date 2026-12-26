@@ -5,6 +5,7 @@ aliases:
 - Exact Detour
 - Path Above Distance
 category: graphs
+subcategory: subgraphs-and-supergraphs
 complexity:
   class: NP-complete
   source:

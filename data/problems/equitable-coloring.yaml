@@ -2,6 +2,7 @@ id: equitable-coloring
 name: Equitable Coloring
 aliases: [Equitable Colouring, Equitable Chromatic Number]
 category: graphs
+subcategory: covering-and-partitioning
 complexity:
   class: NP-complete
   source:

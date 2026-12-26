@@ -18,4 +18,5 @@ source:
   paper: aravind-saxena-2021
   statements:
     arxiv-v3: { statement: 'Theorem 1 (with $d = 1$)' }
-  note: 'Theorem 1 solves $k$-$d$-Cut (is there a $d$-cut with at most $k$ crossing edges, $d$ part of the input) in $2^{O(k\log k)} n^{O(1)}$ time; with $d = 1$ this is the minimum-decision version of Matching Cut. The paper does not say whether the algorithm is randomized; its family of separating subsets (Lemma 1, from Chitnis et al.) is stated as a construction with a running time and no error probability, so it is recorded as deterministic (TODO(verify)).'
+  note: 'Theorem 1 solves $k$-$d$-Cut (is there a $d$-cut with at most $k$ crossing edges, $d$ part of the input) in $2^{O(k\log k)} n^{O(1)}$ time; with $d = 1$ this is the minimum-decision version of Matching Cut. The paper does not say whether the algorithm is randomized; its family of separating subsets (Lemma 1, from Chitnis et al.) is stated as a construction with a running time and no error probability, so it is recorded as deterministic.'
+  editor_note: 'The paper does not say whether the algorithm is randomized; its family of separating subsets (Lemma 1, from Chitnis et al.) is stated as a construction with a running time and no error probability, so it is recorded as deterministic (TODO(verify)).'

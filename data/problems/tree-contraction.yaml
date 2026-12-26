@@ -2,6 +2,7 @@ id: tree-contraction
 name: Tree Contraction
 aliases: [Tree-Contractibility, Contraction to Trees, Tree Contractibility]
 category: graphs
+subcategory: morphisms
 complexity:
   class: NP-complete
   source:

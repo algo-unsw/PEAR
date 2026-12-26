@@ -1,0 +1,25 @@
+id: independent-feedback-vertex-set--n--hajiaghayi-mittal-2026
+problem: independent-feedback-vertex-set
+proved_for: optimisation
+bound:
+  as_stated: '2^{O(n (\log\log n)^{5/3} / (\log n)^{1/6})}'
+  notation: O
+  parameters: [n]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Stated: "in polynomial space" (Corollary 6.11).'
+  algebraic: true
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+uses:
+- sharp-3-sat--n--anthropic-2026
+source:
+  paper: hajiaghayi-mittal-2026-steiner
+  statements:
+    arxiv-v2: { statement: 'Corollary 6.11: "Weighted Feedback Vertex Set, Independent Feedback Vertex Set and Connected Feedback Vertex Set, with vertex weights of length $n^{1-\delta}$, can be solved deterministically in polynomial space and time $\tau_{if}(n)$", where $\tau_{if}(n) = 2^{O(n(\log\log n)^{5/3}/(\log n)^{1/6})}$ (Section 6.7); polynomial factors in the input length suppressed (Section 6).', page: 28 }
+  note: 'Independence of $X$ is a set of clauses of width two (proof of Corollary 6.11), added to the induced-forest problem of Theorem 6.10. Entered for unit costs. Uses the clique contraction algorithm of the Anthropic #3-SAT preprint (Section 5.1), hence `uses`. Unrefereed preprint, read in arXiv v2.'
+formal: { status: informal }
+status: valid

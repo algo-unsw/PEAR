@@ -7,3 +7,9 @@ versions:
     arxiv: "2501.04859v1"
     year: 2025
     open_access: true
+  conference:
+    kind: conference
+    venue: "ICALP 2025, LIPIcs 334, pp. 126:1–126:13"
+    year: 2025
+    doi: "10.4230/LIPIcs.ICALP.2025.126"
+    open_access: true

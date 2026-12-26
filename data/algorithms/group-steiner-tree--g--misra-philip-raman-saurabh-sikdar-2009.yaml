@@ -21,4 +21,5 @@ source:
   statements:
     arxiv-v1:
       statement: Lemma 3
-  note: 'Tree on at most $p$ vertices meeting each of the $l$ groups, in $O(2^l n^{O(1)})$ time and polynomial space, by reduction to Directed Steiner Out-Tree. Stated for pairwise vertex-disjoint groups; the reduction does not use disjointness (TODO(verify)). Also Lemma 3 in the authors'' manuscript copy.'
+  note: 'Tree on at most $p$ vertices meeting each of the $l$ groups, in $O(2^l n^{O(1)})$ time and polynomial space, by reduction to Directed Steiner Out-Tree. Stated for pairwise vertex-disjoint groups; the reduction does not use disjointness. Also Lemma 3 in the authors'' manuscript copy.'
+  editor_note: 'Stated for pairwise vertex-disjoint groups; the reduction does not use disjointness (TODO(verify)).'

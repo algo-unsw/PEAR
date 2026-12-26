@@ -40,7 +40,8 @@ versions:
 default_version: decision
 shared_bounds:
   - versions: [decision, optimisation]
-    because: "The decision version asks whether the maximum is at least $v$ (or unbounded); conversely, binary search on $v$ finds a finite maximum, whose encoding length is polynomial in the input (Papadimitriou, J. ACM 1981; not read, TODO(verify))."
+    because: 'The decision version asks whether the maximum is at least $v$ (or unbounded); conversely, binary search on $v$ finds a finite maximum, whose encoding length is polynomial in the input (Papadimitriou, J. ACM 1981; not read).'
+    editor_note: 'The decision version asks whether the maximum is at least $v$ (or unbounded); conversely, binary search on $v$ finds a finite maximum, whose encoding length is polynomial in the input (Papadimitriou, J. ACM 1981; not read, TODO(verify)).'
 related:
   - { problem: knapsack, relation: special-case }
   - { problem: closest-vector-problem, relation: variant }

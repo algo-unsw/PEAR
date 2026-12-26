@@ -4,6 +4,7 @@ aliases:
 - Channel Assignment Problem
 - Span Minimisation
 category: graphs
+subcategory: covering-and-partitioning
 complexity:
   class: NP-complete
   source:

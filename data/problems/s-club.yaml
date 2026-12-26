@@ -2,6 +2,7 @@ id: s-club
 name: s-Club
 aliases: [Maximum s-Club, Maximum k-Club, k-Club, s-Club Problem, 2-Club]
 category: graphs
+subcategory: subgraphs-and-supergraphs
 complexity:
   class: NP-complete
   source:

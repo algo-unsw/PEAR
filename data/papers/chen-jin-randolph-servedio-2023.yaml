@@ -11,3 +11,9 @@ versions:
     arxiv: 2301.07134v2
     year: 2023
     open_access: true
+  conference:
+    kind: conference
+    venue: "APPROX/RANDOM 2023, LIPIcs 275, pp. 39:1–39:18"
+    year: 2023
+    doi: "10.4230/LIPIcs.APPROX/RANDOM.2023.39"
+    open_access: true

@@ -8,3 +8,9 @@ versions:
     arxiv: 2512.08583v1
     year: 2025
     open_access: true
+  conference:
+    kind: conference
+    venue: "2025 IEEE 66th Annual Symposium on Foundations of Computer Science (FOCS 2025), pp. 2813–2824"
+    year: 2025
+    doi: "10.1109/focs63196.2025.00143"
+    open_access: false

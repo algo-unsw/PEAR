@@ -20,6 +20,7 @@ source:
   paper: lokshtanov-panolan-saurabh-2025
   statements:
     accepted: { statement: "Theorem 1.2 (Main Theorem)" }
-  note: 'Theorem 1.2: "The Crossing Number problem is solvable in time $2^{O(k \log k)} \cdot n$." The problem is defined to output a drawing with at most $k$ crossings when one exists (Section 2: the drawing "can be obtained by backtracking the brute-force decisions and reduction operations"). Determinism is not stated explicitly; no randomization is mentioned. Read in the accepted manuscript (White Rose); the SODA 2025 version (extended abstract) was not checked. TODO(verify): deterministic.'
+  note: 'Theorem 1.2: "The Crossing Number problem is solvable in time $2^{O(k \log k)} \cdot n$." The problem is defined to output a drawing with at most $k$ crossings when one exists (Section 2: the drawing "can be obtained by backtracking the brute-force decisions and reduction operations"). Determinism is not stated explicitly; no randomization is mentioned. Read in the accepted manuscript (White Rose); the SODA 2025 version (extended abstract) was not checked.'
+  editor_note: 'TODO(verify): deterministic.'
 formal: { status: informal }
 status: valid

@@ -9,3 +9,9 @@ versions:
     arxiv: 1603.04376v3
     year: 2016
     open_access: true
+  conference:
+    kind: conference
+    venue: "IPEC 2016, LIPIcs 63, pp. 28:1–28:13"
+    year: 2017
+    doi: "10.4230/LIPIcs.IPEC.2016.28"
+    open_access: true

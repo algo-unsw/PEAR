@@ -4,6 +4,7 @@ aliases:
 - CVC
 - Hard-Capacitated Vertex Cover
 category: graphs
+subcategory: covering-and-partitioning
 complexity:
   class: NP-complete
   source:

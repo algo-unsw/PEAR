@@ -2,6 +2,7 @@ id: dominating-set
 name: Dominating Set
 aliases: [Minimum Dominating Set, MDS, DS, Nonblocker]
 category: graphs
+subcategory: covering-and-partitioning
 complexity:
   class: NP-complete
   source:

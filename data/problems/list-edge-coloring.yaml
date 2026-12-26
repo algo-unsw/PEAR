@@ -2,6 +2,7 @@ id: list-edge-coloring
 name: List Edge Coloring
 aliases: [List Edge Colouring, List Chromatic Index]
 category: graphs
+subcategory: covering-and-partitioning
 complexity:
   class: NP-complete
   source:

@@ -2,6 +2,7 @@ id: long-directed-cycle
 name: Long Directed Cycle
 aliases: [LDC, Longest Directed Cycle, Long Cycle in digraphs]
 category: graphs
+subcategory: subgraphs-and-supergraphs
 complexity:
   class: NP-complete
   source:

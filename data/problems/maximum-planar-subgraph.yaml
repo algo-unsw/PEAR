@@ -2,6 +2,7 @@ id: maximum-planar-subgraph
 name: Maximum Planar Subgraph
 aliases: [MPS, Planar Subgraph, Edge Planarization, Planar Edge Deletion, Skewness]
 category: graphs
+subcategory: subgraphs-and-supergraphs
 complexity:
   class: NP-complete
   source:

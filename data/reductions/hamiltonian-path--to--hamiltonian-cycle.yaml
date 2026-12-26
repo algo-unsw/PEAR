@@ -1,0 +1,12 @@
+id: hamiltonian-path--to--hamiltonian-cycle
+from: { problem: hamiltonian-path, version: decision }
+to: { problem: hamiltonian-cycle, version: decision }
+type: polytime-deterministic
+calls: 1
+time: "O(n + m)"
+parameter_map: { n: "n + 1", m: "m + n", tw: "tw + 1" }
+source:
+  folklore: true
+  note: "Add a new vertex $u$ adjacent to every vertex of $G$. A Hamiltonian path $v_1, \\dots, v_n$ of $G$ closes to the Hamiltonian cycle $u, v_1, \\dots, v_n, u$; conversely, deleting $u$ from a Hamiltonian cycle of the new graph leaves a Hamiltonian path of $G$ (for $n \\ge 2$; smaller graphs are answered directly). Adding $u$ to every bag of a tree decomposition of $G$ gives one of width $tw + 1$."
+formal: { status: informal }
+status: valid

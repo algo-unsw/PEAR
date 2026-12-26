@@ -4,6 +4,7 @@ aliases:
 - Induced Path Through Terminals
 - 3-in-a-Path
 category: graphs
+subcategory: subgraphs-and-supergraphs
 complexity:
   class: NP-complete
   source:

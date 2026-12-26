@@ -2,6 +2,7 @@ id: domatic-number
 name: Domatic Number
 aliases: [Domatic Partition, Domatic Number Problem, Maximum Domatic Partition]
 category: graphs
+subcategory: covering-and-partitioning
 complexity:
   class: NP-complete
   source:

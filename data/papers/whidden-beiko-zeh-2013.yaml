@@ -7,3 +7,9 @@ versions:
     arxiv: "1108.2664v2"
     year: 2013
     open_access: true
+  journal:
+    kind: journal
+    venue: "SIAM Journal on Computing 42(4), pp. 1431–1466"
+    year: 2013
+    doi: "10.1137/110845045"
+    open_access: false

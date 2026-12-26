@@ -2,6 +2,7 @@ id: tanglegram-layout
 name: Tanglegram Layout
 aliases: [Binary Tanglegram Layout, Binary TL, TL, Tanglegram Crossing Minimization, Two-Tree Crossing Minimization]
 category: graphs
+subcategory: vertex-ordering
 complexity:
   class: NP-complete
   source:

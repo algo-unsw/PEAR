@@ -1,0 +1,31 @@
+id: demaine-emanuel-fiat-immorlica-2003
+title: Correlation Clustering in General Weighted Graphs
+authors:
+- Erik D. Demaine
+- Dotan Emanuel
+- Amos Fiat
+- Nicole Immorlica
+versions:
+  approx:
+    kind: conference
+    title: Correlation Clustering with Partial Information
+    authors: [Erik D. Demaine, Nicole Immorlica]
+    venue: "Approximation, Randomization, and Combinatorial Optimization (APPROX 2003), LNCS 2764, pp. 1–13"
+    year: 2003
+    doi: 10.1007/978-3-540-45198-3_1
+    open_access: false
+  esa:
+    kind: conference
+    title: "Correlation Clustering – Minimizing Disagreements on Arbitrary Weighted Graphs"
+    authors: [Dotan Emanuel, Amos Fiat]
+    venue: "Algorithms – ESA 2003, LNCS 2832, pp. 208–220"
+    year: 2003
+    doi: 10.1007/978-3-540-39658-1_21
+    open_access: false
+  journal:
+    kind: journal
+    venue: "Theoretical Computer Science 361(2–3), pp. 172–187"
+    year: 2006
+    doi: 10.1016/j.tcs.2006.05.008
+    url: https://erikdemaine.org/papers/Clustering_TCS/paper.pdf
+    open_access: true

@@ -1,5 +1,6 @@
 // Eleventy renders the pipeline's JSON (build/site, from `python -m pear site`).
 // Mathematics is typeset with KaTeX at build time (DESIGN.md); a TeX error fails the build.
+// MathML goes with the HTML so that screen readers read the maths (Serge, 26 December 2026).
 import katex from "katex";
 
 const REPO = "https://github.com/algo-unsw/PEAR";
@@ -8,7 +9,16 @@ const escapeHtml = (s) =>
   String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 function tex(source, display = false) {
-  return katex.renderToString(String(source), { throwOnError: true, output: "html", strict: "error", displayMode: !!display });
+  return katex.renderToString(String(source), { throwOnError: true, output: "htmlAndMathml", strict: "error", displayMode: !!display });
+}
+
+// Inline Markdown in notes (Serge, 26 December 2026): **bold**, `code` and [text](https://…),
+// applied to prose that is already escaped.
+function inlineMarkdown(html) {
+  return html
+    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+    .replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2">$1</a>');
 }
 
 // Text with inline $...$ maths: escape the prose, typeset the maths.
@@ -16,7 +26,7 @@ function mathText(source) {
   if (source === null || source === undefined) return "";
   const parts = String(source).split(/(\$[^$]+\$)/g);
   return parts
-    .map((p) => (p.length > 1 && p.startsWith("$") && p.endsWith("$") ? tex(p.slice(1, -1)) : escapeHtml(p)))
+    .map((p) => (p.length > 1 && p.startsWith("$") && p.endsWith("$") ? tex(p.slice(1, -1)) : inlineMarkdown(escapeHtml(p))))
     .join("");
 }
 

@@ -2,6 +2,7 @@ id: treewidth
 name: Treewidth
 aliases: [Tree-Width, Computing the Treewidth of a Graph]
 category: graphs
+subcategory: miscellaneous
 complexity:
   class: NP-complete
   source:

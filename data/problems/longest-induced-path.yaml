@@ -2,6 +2,7 @@ id: longest-induced-path
 name: Longest Induced Path
 aliases: [Induced Path, Maximum Induced Path, Chordless Path, LIP]
 category: graphs
+subcategory: subgraphs-and-supergraphs
 complexity:
   class: NP-complete
   source:

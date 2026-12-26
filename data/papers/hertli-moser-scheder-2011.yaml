@@ -10,3 +10,9 @@ versions:
     arxiv: 1009.4830v3
     year: 2011
     open_access: true
+  conference:
+    kind: conference
+    venue: "STACS 2011, LIPIcs 9, pp. 237–248"
+    year: 2011
+    doi: "10.4230/LIPIcs.STACS.2011.237"
+    open_access: true

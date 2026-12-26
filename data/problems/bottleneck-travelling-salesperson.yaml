@@ -1,0 +1,29 @@
+id: bottleneck-travelling-salesperson
+name: Bottleneck Travelling Salesperson
+aliases: [Bottleneck Traveling Salesman, Bottleneck TSP, BTSP, Minimax Travelling Salesperson]
+category: networks
+complexity:
+  class: NP-complete
+  source:
+    paper: garey-johnson-1979
+    statements:
+      book: { statement: "Appendix A2.3, problem [ND24]" }
+    note: "[ND24] Bottleneck Traveling Salesman: given $m$ cities with positive integer distances and a bound $B$, is there a tour whose longest edge is no longer than $B$? Transformation from Hamiltonian Circuit; remains NP-complete when all distances are 1 or 2."
+objects:
+  n: number of cities
+  N: total encoding length of the input
+parameters: {}
+constraints: []
+versions:
+  decision:
+    kind: decision
+    input: "A set $C$ of $n$ cities, a distance $d(c, c') \\in \\mathbb{Z}_{\\ge 1}$ for each pair of cities, and an integer $B$."
+    question: "Is there a tour of $C$ (a cyclic ordering of all the cities) whose longest edge has length at most $B$?"
+  optimisation:
+    kind: optimisation
+    input: "A set $C$ of $n$ cities and a distance $d(c, c') \\in \\mathbb{Z}_{\\ge 1}$ for each pair of cities."
+    goal: "Find a tour of $C$ that minimises the length of its longest edge."
+default_version: optimisation
+related:
+  - { problem: travelling-salesperson, relation: variant }
+  - { problem: hamiltonian-cycle, relation: special-case }

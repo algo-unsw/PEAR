@@ -4,6 +4,7 @@ aliases:
 - Upward Planarity
 - Upward Planarity Testing
 category: graphs
+subcategory: miscellaneous
 complexity:
   class: NP-complete
   source:

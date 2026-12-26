@@ -164,6 +164,18 @@ def test_front_page_groups_by_category_in_prominence_order(data, tmp_path):
         assert got == sorted(got, reverse=True)
         assert c["top"] == c["problems"][:FRONT_PAGE_TOP]
         assert all(e["category"] == c["id"] for e in c["problems"])
+    # the graph page's sections (Serge, 25 December 2026): every graph problem in exactly one,
+    # each in prominence order; other categories have none
+    for c in cats:
+        if c["id"] != "graphs":
+            assert c["subcategories"] == []
+            continue
+        assert all(s["id"] != "other" for s in c["subcategories"]), "graph problem without a subcategory"
+        ids = [e["id"] for s in c["subcategories"] for e in s["problems"]]
+        assert sorted(ids) == sorted(e["id"] for e in c["problems"])
+        for s in c["subcategories"]:
+            got = [score[e["id"]] for e in s["problems"]]
+            assert got == sorted(got, reverse=True)
     # the search list stays complete and alphabetical
     names = [e["name"].lower() for e in site["index"]]
     assert names == sorted(names) and len(names) == len(data.problems)

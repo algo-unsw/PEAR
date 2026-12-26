@@ -12,7 +12,8 @@ complexity:
       - "https://arxiv.org/abs/2602.13981"
       - "https://www.cs.bme.hu/~dmarx/papers/klein-marx-mway-icalp2012.pdf"
       - "https://collaborate.princeton.edu/en/publications/complexity-of-multiterminal-cuts/"
-    note: "NP-hard already for three terminal pairs (Dahlhaus, Johnson, Papadimitriou, Seymour and Yannakakis, SIAM J. Comput. 1994): Multiway Cut with three terminals, NP-hard by that paper, is the special case whose pairs are the three pairs of terminals. Chu, Liu, Lokshtanov, Peng, Tian and Xiao (arXiv 2602.13981, Section 1) credit the NP-hardness of Edge and Vertex Multicut with three or more pairs to that paper; Klein and Marx (ICALP 2012) and the Princeton research portal attest the three-terminal Multiway Cut result. TODO(verify): Wikipedia's choice of source could not be checked."
+    note: 'NP-hard already for three terminal pairs (Dahlhaus, Johnson, Papadimitriou, Seymour and Yannakakis, SIAM J. Comput. 1994): Multiway Cut with three terminals, NP-hard by that paper, is the special case whose pairs are the three pairs of terminals. Chu, Liu, Lokshtanov, Peng, Tian and Xiao (arXiv 2602.13981, Section 1) credit the NP-hardness of Edge and Vertex Multicut with three or more pairs to that paper; Klein and Marx (ICALP 2012) and the Princeton research portal attest the three-terminal Multiway Cut result.'
+    editor_note: 'TODO(verify): Wikipedia''s choice of source could not be checked.'
 objects:
   n: number of vertices
   m: number of edges

@@ -4,6 +4,7 @@ aliases:
 - PVDS
 - Pumpkin Vertex Deletion Set
 category: graphs
+subcategory: subgraphs-and-supergraphs
 complexity:
   class: NP-complete
   source:

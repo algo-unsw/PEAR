@@ -2,6 +2,7 @@ id: roman-domination
 name: Roman Domination
 aliases: [Minimum Roman Domination, Roman Dominating Function, Roman Domination Number, RD, RDF]
 category: graphs
+subcategory: covering-and-partitioning
 complexity:
   class: NP-complete
   source:

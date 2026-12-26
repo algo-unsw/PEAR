@@ -2,6 +2,7 @@ id: independent-set
 name: Independent Set
 aliases: [Maximum Independent Set, MIS, Stable Set]
 category: graphs
+subcategory: subgraphs-and-supergraphs
 complexity:
   class: NP-complete
   source:

@@ -4,6 +4,7 @@ aliases:
 - Computing the Tutte Polynomial
 - Dichromatic Polynomial
 category: graphs
+subcategory: miscellaneous
 complexity:
   class: '#P-hard'
   source:

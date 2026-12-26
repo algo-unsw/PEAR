@@ -2,6 +2,7 @@ id: branchwidth
 name: Branchwidth
 aliases: [Branch-Width]
 category: graphs
+subcategory: miscellaneous
 complexity:
   class: NP-complete
   source:

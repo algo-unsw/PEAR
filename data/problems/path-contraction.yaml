@@ -2,6 +2,7 @@ id: path-contraction
 name: Path Contraction
 aliases: [Path-Contractibility, Contraction to Paths, Path Contractibility]
 category: graphs
+subcategory: morphisms
 complexity:
   class: NP-complete
   source:

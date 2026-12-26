@@ -19,7 +19,8 @@ from enum import Enum
 from fractions import Fraction
 from typing import Iterable, Sequence
 
-from .expr import Add, Bound, Div, Mul, Node, Num, Pow, Var, fixed_parameters, parse_expr, render, render_bound, variables
+from .expr import (Add, Asym, Bell, Binom, Bound, Div, Fact, Func, Log, LogStar, Mul, Node, Num, Poly, Pow, Sqrt, Var,
+                   children, fixed_parameters, parse_expr, render, render_bound, variables)
 from .numeric import interval
 from .growth import (
     CONST_EXPRS,
@@ -591,7 +592,7 @@ def _analyse(b: Bound) -> Analysed:
     fixed = fixed_parameters(b.expr)
     # O(·) hides constants, so O(2n/\log(2n)) and O(n/\log n) are the same statement; the
     # simpler one is in the normal form's class (bounds §4, 20 November 2026)
-    plain = Bound(b.notation, hide_constants(b.expr, Context()), b.family)
+    plain = Bound(b.notation, hide_constants(_reciprocal_asymptotics(b.expr), Context()), b.family)
     try:
         return Analysed(b, tuple(bound_terms(plain)), fixed)
     except UnsupportedBound:
@@ -618,10 +619,176 @@ def _le(a: Analysed, b: Analysed, ctx: Context, mode: str) -> bool:
             return True
         if _le_log_star(a, b, ctx, mode):
             return True
+    if _COMPOSITE_DEPTH[0] < 3 and _le_composite(a, b, ctx, mode):
+        return True
     if mode == "ostar":
         return _le_ostar_forms(a, b, ctx)
     return (a.bound.notation == b.bound.notation and a.bound.family == b.bound.family
             and _pointwise_le(a.bound.expr, b.bound.expr, ctx))
+
+
+# --- composite arguments (bounds §5 rule (10), review of 24 December 2026) -------------------
+# A bound such as 2^{O((n - k) \log\log(n - k)/\sqrt{\log(n - k)})} uses its variables only
+# through one expression X = n - k. Comparing such bounds needs no rule for logarithms of sums:
+# (a) when both bounds use their variables of X only through X, X is compared as one variable
+#     ξ (0 ≤ X ≤ input size, so polynomial factors in ξ stay polynomial);
+# (b) a bound nondecreasing in X, where X has subtracted terms, is at most the same bound in
+#     the positive part of X (f(n - k) ≤ f(n), as k ≥ 0; rulebook §7);
+# (c) a bound nondecreasing in a sum X of nonnegative terms is at least the same bound in any
+#     one term (f(n) ≤ f(n + m)).
+
+COMPOSITE_VAR = "\u03be"  # ξ
+_COMPOSITE_DEPTH = [0]
+
+
+def _polynomial(node: Node) -> bool:
+    """A polynomial in the variables with numeric coefficients (no unknowns, functions or logs)."""
+    if isinstance(node, (Num, Var)):
+        return True
+    if isinstance(node, (Add, Mul)):
+        return all(_polynomial(c) for c in children(node))
+    if isinstance(node, Pow):
+        return _polynomial(node.base) and isinstance(node.exp, Num) and node.exp.value > 0
+    if isinstance(node, Div):
+        return _polynomial(node.num) and isinstance(node.den, Num) and node.den.value > 0
+    return False
+
+
+def _composite_key(node: Node):
+    if not isinstance(node, (Add, Mul)) or len(variables(node)) < 2 or not _polynomial(node):
+        return None
+    if isinstance(node, Add):
+        return ("+", frozenset(node.terms))
+    return ("*", tuple(sorted(map(repr, node.factors))))
+
+
+def _known_nonneg(x: Node, ctx: Context) -> bool:
+    """X ≥ 0 on every instance: a sum or product of nonnegative parts, or a positive multiple of
+    an expression known to be nonnegative (a gap large - small of a constraint, or a parameter
+    map; Context.nonneg). n(n-1)/2 - m is one only where the exact edge bound is a constraint."""
+    if _nonneg_exponent(x):
+        return True
+    try:
+        g = value_growth(x)
+    except (UnsupportedBound, ValueError):
+        return False
+
+    def exact(cs) -> float | None:  # noqa: ANN001
+        return cs[0].value if len(cs) == 1 and cs[0].kind == "exact" and not cs[0].shift else None
+
+    for h in ctx.nonneg:
+        if set(g.terms) != set(h.terms):
+            continue
+        ratios = set()
+        for key, cs in h.terms.items():
+            u, v = exact(g.terms[key]), exact(cs)
+            if u is None or v is None or v == 0:
+                break
+            ratios.add(round(u / v, 12))
+        else:
+            if len(ratios) == 1 and ratios.pop() > 0:
+                return True
+    return False
+
+
+def _composites(node: Node, out: dict) -> dict:
+    key = _composite_key(node)
+    if key is not None:
+        out.setdefault(key, node)
+    for c in children(node):
+        _composites(c, out)
+    return out
+
+
+def _rewrite(node: Node, fn) -> Node:  # noqa: ANN001
+    """node with fn applied top-down: where fn returns a node, that node replaces the subtree."""
+    got = fn(node)
+    if got is not None:
+        return got
+    f = lambda x: _rewrite(x, fn)  # noqa: E731
+    if isinstance(node, Add):
+        return Add(tuple((sg, f(t)) for sg, t in node.terms))
+    if isinstance(node, Mul):
+        return Mul(tuple(f(x) for x in node.factors))
+    if isinstance(node, Div):
+        return Div(f(node.num), f(node.den))
+    if isinstance(node, Pow):
+        return Pow(f(node.base), f(node.exp))
+    if isinstance(node, Log):
+        return Log(f(node.arg), node.power if node.power is None else f(node.power),
+                   node.base if node.base is None else f(node.base))
+    if isinstance(node, Binom):
+        return Binom(f(node.top), f(node.bot))
+    if isinstance(node, (Sqrt, LogStar, Fact, Bell, Poly)):
+        return type(node)(f(node.arg))
+    if isinstance(node, Asym):
+        return Asym(node.kind, f(node.arg))
+    if isinstance(node, Func):
+        return Func(node.name, f(node.arg))
+    return node
+
+
+def _replace(node: Node, key, by: Node) -> Node:
+    """node with every occurrence of the composite with this key replaced by `by`."""
+    return _rewrite(node, lambda x: by if _composite_key(x) == key else None)
+
+
+def _reciprocal_asymptotics(node: Node) -> Node:
+    r"""x/O(g) is Ω(x/g): an O(g) function h is at most c·g, so x/h ≥ x/(c·g) (Max-3-SAT's
+    2^{n - n/O(\log^2 n (\log\log n)^2)}; review of 24 December 2026)."""
+    def fn(x: Node) -> Node | None:
+        if isinstance(x, Div) and isinstance(x.den, Asym) and x.den.kind in ("O", "Theta") and not _has_asym(x.num):
+            return Asym("Omega", Div(x.num, x.den.arg))
+        return None
+    return _rewrite(node, fn)
+
+
+def _has_asym(node: Node) -> bool:
+    return isinstance(node, Asym) or any(_has_asym(c) for c in children(node))
+
+
+def _through(b: Bound, key, x: Node, by: Node) -> Bound | None:
+    """b with the composite x replaced by `by`, if b uses the variables of x only through x."""
+    expr = _replace(b.expr, key, by)
+    return None if variables(expr) & variables(x) else Bound(b.notation, expr, b.family)
+
+
+def _le_sub(a: Bound, b: Bound, ctx: Context, mode: str) -> bool:
+    _COMPOSITE_DEPTH[0] += 1
+    try:
+        return le(analyse(a), analyse(b), ctx, mode)
+    finally:
+        _COMPOSITE_DEPTH[0] -= 1
+
+
+def _le_composite(a: Analysed, b: Analysed, ctx: Context, mode: str) -> bool:
+    if COMPOSITE_VAR in ctx.symbols:
+        return False
+    xi = Var(COMPOSITE_VAR)
+    found = _composites(a.bound.expr, {})
+    _composites(b.bound.expr, found)
+    for key, x in found.items():
+        # (a) both through X, where X ≥ 0 is known (ξ is read as a variable, so as nonnegative)
+        a1, b1 = _through(a.bound, key, x, xi), _through(b.bound, key, x, xi)
+        if a1 is not None and b1 is not None and _known_nonneg(x, ctx) and _le_sub(a1, b1, ctx, mode):
+            return True
+        if not isinstance(x, Add):
+            continue
+        pos = [t for sg, t in x.terms if sg > 0]
+        neg = [t for sg, t in x.terms if sg < 0]
+        # (b) a nondecreasing in X = P - Q: a(X) ≤ a(P)
+        if a1 is not None and neg and pos and is_monotone(a1):
+            plus = pos[0] if len(pos) == 1 else Add(tuple((1, t) for t in pos))
+            if all(_nonneg(t) for t in neg) and _le_sub(Bound(a.bound.notation, _replace(a.bound.expr, key, plus), a.bound.family),
+                                                         b.bound, ctx, mode):
+                return True
+        # (c) b nondecreasing in X = t_1 + ... + t_r: b(t_i) ≤ b(X)
+        if b1 is not None and not neg and is_monotone(b1) and all(_nonneg(t) for t in pos):
+            for t in pos:
+                if variables(t) and _le_sub(a.bound, Bound(b.bound.notation, _replace(b.bound.expr, key, t), b.bound.family),
+                                            ctx, mode):
+                    return True
+    return False
 
 
 LOG_STAR = "\u2217"  # ∗, the first character of the pseudo-variable 1 + log^* x
@@ -1090,6 +1257,26 @@ def compare_ostar(a: Bound | Analysed, b: Bound | Analysed, ctx: Context, witnes
     if ba:
         return Relation.WORSE
     return _unordered(a, b, ctx) if witnesses else Relation.UNDECIDED
+
+
+def compare_exact(a: Bound | Analysed, b: Bound | Analysed, ctx: Context, witnesses: bool = True) -> Relation:
+    r"""Compare exact forms, with only the constants their notations hide (O, Õ, O*): what the
+    Overview compares when both bounds are shown exactly, as XP and pseudo-polynomial bounds
+    are (review of 24 December 2026, approved by Serge on 26 December): Jin's O(n + W^2 \log^4 W)
+    and He and Xu's Õ(n^{3/2} W) are incomparable, although W ⪯ W^2 in O* form."""
+    a = a if isinstance(a, Analysed) else analyse(a)
+    b = b if isinstance(b, Analysed) else analyse(b)
+    ab, ba = le(a, b, ctx, "exact"), le(b, a, ctx, "exact")
+    if ab and ba:
+        return Relation.EQUAL
+    if ab:
+        return Relation.BETTER
+    if ba:
+        return Relation.WORSE
+    if not witnesses:
+        return Relation.UNDECIDED
+    both = refuted(a, b, ctx, "exact") is not None and refuted(b, a, ctx, "exact") is not None
+    return Relation.INCOMPARABLE if both else Relation.UNDECIDED
 
 
 _UNORDERED: dict[tuple, Relation] = {}
