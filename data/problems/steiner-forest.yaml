@@ -16,6 +16,7 @@ parameters:
   k: { meaning: "the solution size: the integer $k$ in the input (decision, search), or the minimum number of edges of a Steiner forest (optimisation)" }
   d: { meaning: "the number of demand pairs $|D|$" }
   p: { meaning: "the number of terminals: the vertices that lie in at least one demand pair" }
+  q: { meaning: "the number of nets: the connected components of the graph $(V, D)$ with at least two vertices (every optimal forest can be taken to have at most $q$ trees)" }
   vc: { shared: vertex-cover-number }
   fes: { shared: feedback-edge-set-number }
 constraints:
@@ -23,6 +24,8 @@ constraints:
   - { constraint: "p \\le 2k", because: "Both vertices of a demand pair $\\{s, t\\}$ ($s \\ne t$) are endpoints of edges of the forest, and a forest with at most $k$ edges has at most $2k$ endpoints, so every instance with $p > 2k$ is a no-instance (decision, search); for optimisation $k$ is the optimum (added 21 November 2026)." }
   - { constraint: "p \\le 2d", because: "Every demand pair has two vertices." }
   - { constraint: "p \\le n", because: "The terminals are vertices." }
+  - { constraint: "q \\le d", because: "Every net contains a demand pair, and different nets contain different pairs." }
+  - { constraint: "2q \\le p", because: "The nets are disjoint sets of at least two terminals each." }
   - { constraint: "m \\le n(n - 1)/2", because: "A simple graph has at most $n(n-1)/2$ edges." }
   - { constraint: "vc \\le n", because: "A vertex cover is a set of vertices." }
   - { constraint: "fes \\le m", because: "A feedback edge set is a set of edges." }

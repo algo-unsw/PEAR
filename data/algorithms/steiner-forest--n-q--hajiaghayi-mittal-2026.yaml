@@ -1,0 +1,25 @@
+id: steiner-forest--n-q--hajiaghayi-mittal-2026
+problem: steiner-forest
+proved_for: optimisation
+bound:
+  as_stated: '2^{O(q n (\log\log n)^{3/2} / (\log n)^{1/8})} N^{O(1)}'
+  notation: O
+  parameters: [q, n, N]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Stated: "in polynomial space" (Theorem 6.6).'
+  algebraic: true
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+uses:
+- sharp-3-sat--n--anthropic-2026
+source:
+  paper: hajiaghayi-mittal-2026-steiner
+  statements:
+    arxiv-v2: { statement: 'Theorem 6.6: "Let $1 \le k \le n$. Steiner Forest restricted to $j$-forests with $j \le k$, in particular Steiner Forest with $k$ nets, and Vertex-Disjoint Steiner Trees with $k$ terminal sets can be solved by a deterministic algorithm in polynomial space and time $\mathrm{poly}(|I|) \cdot 2^{O(kn(\log\log n)^{3/2}/(\log n)^{1/8})}$ for costs of length $n^{1-\delta}$. This is $2^{o(n)}$ for $k = o((\log n)^{1/8}/(\log\log n)^{3/2})$, and $\tau_{ps}(n)$ for every fixed $k$."', page: 24 }
+  note: 'Entered for unit edge costs and no vertex costs (unweighted optimisation, minimising the number of edges); the nets are the components of the demand graph (Section 6.5: "If the demands come from $k$ nets [...] some optimal solution is a $j$-forest with $j \le k$"), and the proof handles any demand set $D$ through these components (clause (iv)); PEAR''s $q$ is their $k$. PEAR''s weighted version allows costs of any length, so the weighted case (costs of at most $n^{1-\delta}$ bits) is not entered. Uses the clique contraction algorithm of the Anthropic #3-SAT preprint (Section 5.1), hence `uses`. Unrefereed preprint, read in arXiv v2.'
+formal: { status: informal }
+status: valid

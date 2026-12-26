@@ -1,0 +1,14 @@
+id: multicut--to--correlation-clustering
+from: { problem: multicut, version: optimisation }
+to: { problem: correlation-clustering, version: weighted }
+type: polytime-deterministic
+calls: 1
+time: "O(n + m + p)"
+parameter_map: { n: "n", m: "m + p", k_w: "k" }
+source:
+  paper: demaine-emanuel-fiat-immorlica-2003
+  statements:
+    journal: { statement: "Theorem 4.7 and Corollary 4.8 (Section 4.2.1)", page: 14 }
+  note: "If some terminal pair has $s_i = t_i$, no multicut exists and this is reported directly; repeated pairs are merged. Every multicut contains each edge $s_i t_i$ that joins a terminal pair, so these $r$ forced edges are deleted from $H$ first and the optimum is $r$ plus the optimum of the remaining instance. Then label the edges of the remaining graph with $+$ and weight $1$, and add for every terminal pair $(s_i, t_i)$ a $-$ edge of weight $m + 1$ (more than the total weight of the $+$ edges); no pair is now an edge, so the labelled graph is simple. An optimal clustering has no $-$ disagreement and its $+$ disagreements form a minimum multicut of the remaining instance, of the same size (Theorem 4.7, Corollary 4.8). Read in the authors' copy of the journal version."
+formal: { status: informal }
+status: valid
