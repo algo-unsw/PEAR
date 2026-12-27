@@ -145,6 +145,12 @@ h2 .disclose svg path, .disclose svg path { fill: var(--accent); }
 /* "Best non-galactic:" before the best non-galactic bound (26 December 2026) */
 .lead-in { color: var(--muted); cursor: help; }
 .bound { margin: 0; }
+/* the parameters and the running time stand out, the names are muted (27 December 2026) */
+h3.by { color: var(--muted); font-weight: 400; }
+h3.by .params, .bound .runtime { color: var(--accent); }
+h3.by .params { font-weight: 600; }
+.bound .runtime { font-size: 1.15em; }
+.derivation { margin: 8px 0 0; font-size: 16px; color: var(--muted); }
 .bound + .bound { margin-top: 8px; }
 .hover { border-bottom: 1px dotted var(--muted); position: relative; cursor: help; }
 .hover .tip {

@@ -587,6 +587,33 @@ def test_best_non_galactic_bound_by_a_main_parameter_shows_when_the_galactic_one
     assert [(b["shown"], b["nongalactic"]) for b in front if b["in_all"] and b["params"] == ["n"]] == [("O^*(2^{n/4})", True)]
 
 
+def test_one_derivation_disclosure_per_overview_bound(real):
+    # Serge, 27 December 2026: some bounds had two "Where this bound comes from" entries
+    _, site, _ = real
+    for pid, page in site["pages"].items():
+        for node, data in page["nodes"].items():
+            for e in (e for g in data["overview"] for e in g["entries"]):
+                derived = [r for ln in e["lines"] for r in ln["rows"] if r["chain_items"]]
+                assert bool(e["chains"]) == bool(derived), (pid, node)
+                # nothing is lost: every chain is one of the derivations, with its start
+                for r in derived:
+                    assert any(r["chain_items"][0] in c["starts"] and r["chain_items"][1:] == c["steps"]
+                               and r["props"]["sentence"] in c["sentences"] for c in e["chains"]), r["id"]
+    # Clique Cover by n and by k and n: two papers on Chromatic Number, one derivation each
+    overview = site["pages"]["clique-cover"]["nodes"]["decision+optimisation+search"]["overview"]
+    for params, count in ((["n"], 2), (["k", "n"], 2)):
+        entry = next(g for g in overview if g["parameters"] == params)["entries"][0]
+        assert [len(c["starts"]) for c in entry["chains"]] == [count]
+
+
+def test_headings_separate_the_parameters_from_their_names(real):
+    _, site, _ = real
+    overview = site["pages"]["clique-cover"]["nodes"]["decision+optimisation+search"]["overview"]
+    g = next(g for g in overview if g["parameters"] == ["k", "n"])
+    assert g["heading_params"] == "$k$ and $n$"
+    assert g["heading"] == f"By {g['heading_params']}, {g['heading_names']}"
+
+
 def test_one_tag_for_results_not_peer_reviewed(real):
     _, site, _ = real
     rows = {r["algorithm"]: r for r in site["pages"]["vertex-cover"]["nodes"]["decision+optimisation+search"]["rows"]}

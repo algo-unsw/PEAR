@@ -34,7 +34,7 @@
 {%- if r.conditions and r.conditions.length %}<span class="cellnote" title="The result holds only for these instances.">{% for c in r.conditions %}{{ ("when $" + c + "$") | mathtext | safe }}{% if not loop.last %}, {% endif %}{% endfor %}</span>{% endif -%}
 {%- endmacro -%}
 {%- macro entryBound(e, r) -%}
-{%- if e.nongalactic %}<span class="lead-in" title="The best bound of an algorithm that is not galactic, with ω at the value such algorithms reach.">Best non-galactic:</span> {{ practicalBound(r) }}{% else %}{{ bound(r) }}{% endif -%}
+{%- if e.nongalactic %}<span class="lead-in" title="The best bound of an algorithm that is not galactic, with ω at the value such algorithms reach.">Best non-galactic:</span> <span class="runtime">{{ practicalBound(r) }}</span>{% else %}<span class="runtime">{{ bound(r) }}</span>{% endif -%}
 {%- endmacro -%}
 {%- macro tradeoffTable(tb) -%}
 {#- time–space frontier (decided 23 November 2026): slowest first; space up to polynomial factors #}
@@ -49,15 +49,31 @@
 </table>
 </div>
 {%- endmacro -%}
-{%- macro chain(r, cid) -%}
+{#- one disclosure per bound, with every derivation of it (Serge, 27 December 2026) #}
+{%- macro chains(e, cid) -%}
 <button type="button" class="disclose chain" aria-expanded="false" aria-controls="{{ cid }}">{{ tri | safe }}Where this bound comes from</button>
-{{ chainList(r, cid, true) }}
+<div id="{{ cid }}" hidden>
+{%- for c in e.chains %}
+{%- if e.chains.length > 1 %}
+<p class="derivation">Derivation {{ loop.index }}: {{ c.sentences | join("; ") }}</p>
+{%- endif %}
+<ol class="chain">
+<li>{{ chainStart(c.starts[0]) }}{% for i in c.starts %}{% if not loop.first %}; also {{ startSource(i) }}{% endif %}{% endfor %}</li>
+{{- chainSteps(c.steps) }}
+</ol>
+{%- endfor %}
+</div>
 {%- endmacro -%}
-{%- macro chainList(r, cid, hide) -%}
-<ol class="chain"{% if cid %} id="{{ cid }}"{% endif %}{% if hide %} hidden{% endif %}>
-{%- for i in r.chain_items %}
+{%- macro startSource(i) -%}
+{{ i.refs | refs | safe }}{% if i.statements.length %} ({{ i.statements | join("; ") | mathtext | safe }}){% endif %}, proved for the {{ i.proved_for }} version
+{%- endmacro -%}
+{%- macro chainStart(i) -%}
+<a href="{{ ('/problems/' + i.problem_id + '/') | url }}">{{ i.problem }}</a> in {{ texAll(i.shown, i.shown_all) }} {{ startSource(i) }}
+{%- endmacro -%}
+{%- macro chainSteps(items) -%}
+{%- for i in items %}
 {%- if i.kind == "start" %}
-<li><a href="{{ ('/problems/' + i.problem_id + '/') | url }}">{{ i.problem }}</a> in {{ texAll(i.shown, i.shown_all) }} {{ i.refs | refs | safe }}{% if i.statements.length %} ({{ i.statements | join("; ") | mathtext | safe }}){% endif %}, proved for the {{ i.proved_for }} version</li>
+<li>{{ chainStart(i) }}</li>
 {%- elif i.kind == "reduction" %}
 <li>Reduction from <a href="{{ ('/problems/' + i.from_id + '/') | url }}">{{ i.from }}</a> to <a href="{{ ('/problems/' + i.to_id + '/') | url }}">{{ i.to }}</a>, {{ i.type }}, {{ i.calls }}: {{ i.map | tex | safe }}{% if i.folklore %} (folklore){% endif %}{% if i.refs.length %} {{ i.refs | refs | safe }}{% endif %}{% if i.note %}<span class="cellnote">{{ i.note | mathtext | safe }}</span>{% endif %}</li>
 {%- elif i.kind == "technique" %}
@@ -70,6 +86,10 @@
 <li>{{ i.problem }} in {{ texAll(i.shown, i.shown_all) }}</li>
 {%- endif %}
 {%- endfor %}
+{%- endmacro -%}
+{%- macro chainList(r) -%}
+<ol class="chain">
+{{- chainSteps(r.chain_items) }}
 </ol>
 {%- endmacro -%}
 {%- if part == "overview" %}
@@ -90,7 +110,8 @@
 <div id="{{ fid }}" class="folded-groups" hidden>
 {%- endif %}
 <div class="ov-group"{% if g.only_optional %} data-only-optional hidden{% endif %}>
-<h3>{{ g.heading | mathtext | safe }}</h3>
+<h3 class="by">By <span class="params">{{ g.heading_params | mathtext | safe }}</span>{% if g.heading_names %}, {{ g.heading_names | mathtext | safe }}{% endif %}</h3>
+{%- set gi = loop.index0 %}
 {%- for e in g.entries %}
 <div class="ov-entry" data-all="{{ '1' if e.in_all else '0' }}"{% if e.optional %} data-optional="{{ e.members | join(' ') }}" hidden{% endif %}{% if e.only_all %} data-only-all hidden{% endif %}{% if e.beaten_by.length %} data-beaten-by="{{ e.beaten_by | join(' ') }}"{% endif %}>
 {%- if e.lines.length == 1 %}{% set l = e.lines[0] %}{% set r = l.row %}
@@ -99,7 +120,7 @@
 {#- one bound, several results with different properties: the bound is stated once (20 November 2026) #}
 <p class="bound">{{ entryBound(e, e.lines[0].row) }}:{% for l in e.lines %}{% set r = l.row %} {{ r.props.sentence }}{% if r.from_problem %}, from the algorithm for <a href="{{ ('/problems/' + r.from_problem.id + '/') | url }}">{{ r.from_problem.name }}</a>{% endif %}{% if l.refs.length %} {{ l.refs | refs | safe }}{% endif %}{{ tags(r) }}{% if r.origin == "direct" %}, proved for the {{ r.proved_for }} version{% endif %}{{ ";" if not loop.last else "." }}{% endfor %}</p>
 {%- endif %}
-{%- for l in e.lines %}{% for c in l.rows %}{% if c.chain_items.length %}{{ chain(c, "chain-" + nid + "-" + c.id) }}{% endif %}{% endfor %}{% endfor %}
+{%- if e.chains.length %}{{ chains(e, "chain-" + nid + "-" + gi + "-" + loop.index0) }}{% endif %}
 </div>
 {%- endfor %}
 {%- if g.tradeoffs %}{% set tid = "tradeoffs-" + nid + "-" + (g.parameters | join("-")) %}

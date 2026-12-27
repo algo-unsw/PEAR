@@ -586,6 +586,28 @@ def merged_lines(cited: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return lines
 
 
+def merged_chains(lines: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """The derivations behind one Overview entry, for its single "Where this bound comes from"
+    (Serge, 27 December 2026: some entries had two). Chains that differ only in the result they
+    start from (two papers with the same bound for the same problem) are one derivation with
+    several starts; each keeps the properties of its results."""
+    chains: list[dict[str, Any]] = []
+    for r in (r for ln in lines for r in ln["rows"] if r["chain_items"]):
+        start, *steps = r["chain_items"]
+        key = (start["kind"], start.get("problem_id"), start.get("shown"), start.get("shown_all"), steps)
+        chain = next((c for c in chains if c["key"] == key), None)
+        if chain is None:
+            chain = {"key": key, "starts": [], "steps": steps, "sentences": []}
+            chains.append(chain)
+        if start not in chain["starts"]:
+            chain["starts"].append(start)
+        if r["props"]["sentence"] not in chain["sentences"]:
+            chain["sentences"].append(r["props"]["sentence"])
+    for c in chains:
+        del c["key"]
+    return chains
+
+
 def nongalactic_entries(groups: dict[tuple[str, ...], list[dict[str, Any]]], off: list[dict[str, Any]],
                         on: list[dict[str, Any]], rows: dict[str, dict[str, Any]],
                         main: list[str]) -> list[dict[str, Any]]:
@@ -1014,6 +1036,9 @@ def problem_page(data: Dataset, d: Derivation, derived: dict[str, Any], pid: str
             last = max((i for i, x in enumerate(entries) if any(r["properties"]["galactic"] for r in x["cite"])),
                        default=len(entries) - 1)
             entries.insert(last + 1 + sum(1 for x in entries[last + 1:] if x.get("nongalactic")), e)
+        for entries in groups.values():
+            for e in entries:
+                e["chains"] = merged_chains(e["lines"])
         detail_rows = grouped_rows(sorted(enriched_by_id.values(), key=sort_key))
         tradeoffs = frontier_tables(derived.get("frontier", {}).get(pid, {}).get(node, []), enriched_by_id, by_symbol)
         # main parameters first: single ones in main order, then their combinations; the other
@@ -1042,14 +1067,16 @@ def problem_page(data: Dataset, d: Derivation, derived: dict[str, Any], pid: str
             names = [by_symbol[p]["short"] for p in key if p in by_symbol]
             # "By $k$ and $m$, solution size and number of sets in the family" (1 December
             # 2026); a composite parameter ("By $m - k$") has no short name
-            heading = "By " + _join([f"${t}$" for t in symbols_tex])
-            if names and len(names) == len(key):
-                heading += ", " + _join(names)
+            # the parameters stand out and their names are muted (Serge, 27 December 2026)
+            heading_params = _join([f"${t}$" for t in symbols_tex])
+            heading_names = _join(names) if names and len(names) == len(key) else ""
             overview_out.append({
                 "only_optional": all(e.get("optional") or e.get("only_all") for e in entries),
                 "parameters": list(key),
                 "main": key in unfolded,
-                "heading": heading,
+                "heading_params": heading_params,
+                "heading_names": heading_names,
+                "heading": f"By {heading_params}" + (f", {heading_names}" if heading_names else ""),
                 "symbols_tex": symbols_tex,
                 "entries": entries,
                 "tradeoffs": next((tb for tb in tradeoffs if tuple(tb["parameters"]) == key), None),
