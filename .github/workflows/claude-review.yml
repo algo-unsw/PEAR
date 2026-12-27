@@ -45,7 +45,7 @@ jobs:
           trap 'rm -f "$CFG"' EXIT
           cat > "$CFG" <<CFG
           header = "x-api-key: $ANTHROPIC_API_KEY"
-          header = "anthropic-version: 2023-06-01"
+          header = "anthropic-version: 2026-10-21"
           header = "anthropic-beta: managed-agents-2026-04-01"
           header = "content-type: application/json"
           CFG
@@ -65,16 +65,16 @@ jobs:
           # never appears in a process's argv.
           : "${REVIEWER_TOKEN:?CLAUDE_TCS_PR_REVIEWER secret is not set}"
           SESSION=$(jq -n --arg repo "https://github.com/$REPO" --arg ref "$HEAD_REF" '{
-                agent: "agent_01UoCZzx2z6byjEmrDbVenV7",
-                environment_id: "env_01Szzs3Aoa88qF8uuMvBuiYd",
-                vault_ids: ["vlt_011CgHRB83PiyHj8DcoMvKwH"],
+                agent: {type: "agent", id: "agent_01G5WPrjMzmPpNEdJpP2Dxf3"},
+                environment_id: "env_01HNNKMqbK9wPDYtzvNRj4vm",
+                vault_ids: ["vlt_011CiS9FY8heomAgyFUvW56y"],
                 resources: [{
                   type: "github_repository",
                   url: $repo,
                   authorization_token: $ENV.REVIEWER_TOKEN,
                   checkout: {type: "branch", name: $ref}
                 }]
-              }' | curl -sS "$API/sessions" "${HEADERS[@]}" -d @-)
+              }' | curl -sS "$API/sessions?beta=true" "${HEADERS[@]}" -d @-)
           SESSION_ID=$(jq -r '.id // empty' <<<"$SESSION" 2>/dev/null || true)
           if [ -z "$SESSION_ID" ]; then
             echo "Session creation failed: $SESSION"
