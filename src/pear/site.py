@@ -587,11 +587,14 @@ def merged_lines(cited: list[dict[str, Any]]) -> list[dict[str, Any]]:
 
 
 def nongalactic_entries(groups: dict[tuple[str, ...], list[dict[str, Any]]], off: list[dict[str, Any]],
-                        on: list[dict[str, Any]], rows: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
+                        on: list[dict[str, Any]], rows: dict[str, dict[str, Any]],
+                        main: list[str]) -> list[dict[str, Any]]:
     """Overview entries for the best non-galactic bounds (Serge, 26 December 2026): for the view
     with the switch off (`off`) and on (`on`), the entries of the non-galactic Overview that the
-    view does not show already, in the parameter groups where it shows a galactic bound. An
-    entry in both views is one entry; one in a single view shows only there (in_all, only_all
+    view does not show already, in the parameter groups where it shows a galactic bound. For a
+    single main parameter, a galactic result the view considers is enough, shown or not (Serge,
+    27 December 2026): Independent Set's galactic bound by $n$ is hidden because the one by
+    $n - k$ implies it, but no non-galactic bound shown implies $2^{n/4}$. An entry in both views is one entry; one in a single view shows only there (in_all, only_all
     as for other entries)."""
     entries = [e for es in groups.values() for e in es]
     in_off = [e for e in entries if not e.get("optional") and not e.get("only_all")]
@@ -599,6 +602,10 @@ def nongalactic_entries(groups: dict[tuple[str, ...], list[dict[str, Any]]], off
     out: dict[tuple[str, ...], dict[str, Any]] = {}
     for view, shown, all_view in ((off, in_off, False), (on, in_on, True)):
         galactic = {tuple(e["cite"][0]["parameters"]) for e in shown if any(r["properties"]["galactic"] for r in e["cite"])}
+        galactic |= {tuple(r["parameters"]) for r in rows.values()
+                     if len(r["parameters"]) == 1 and r["parameters"][0] in main
+                     and r["properties"]["galactic"] and not r["properties"]["quantum"]
+                     and (all_view or not {"preprint", "unverified"} & set(r["flags"]))}
         members = {m for e in shown for m in e["members"]}
         for g in view:
             if set(g["members"]) & members or tuple(rows[g["cite"][0]]["parameters"]) not in galactic:
@@ -999,12 +1006,13 @@ def problem_page(data: Dataset, d: Derivation, derived: dict[str, Any], pid: str
             groups,
             derived.get("overview_nongalactic", {}).get(pid, {}).get(node, []),
             derived.get("overview_nongalactic_all", {}).get(pid, {}).get(node, []),
-            enriched_by_id)
+            enriched_by_id, main)
         for e in nongalactic:
             e["lines"] = merged_lines(e["cite"])
-            # on the line below the group's last galactic bound
-            entries = groups[tuple(e["cite"][0]["parameters"])]
-            last = max(i for i, x in enumerate(entries) if any(r["properties"]["galactic"] for r in x["cite"]))
+            # on the line below the group's last galactic bound, or last if the group has none
+            entries = groups.setdefault(tuple(e["cite"][0]["parameters"]), [])
+            last = max((i for i, x in enumerate(entries) if any(r["properties"]["galactic"] for r in x["cite"])),
+                       default=len(entries) - 1)
             entries.insert(last + 1 + sum(1 for x in entries[last + 1:] if x.get("nongalactic")), e)
         detail_rows = grouped_rows(sorted(enriched_by_id.values(), key=sort_key))
         tradeoffs = frontier_tables(derived.get("frontier", {}).get(pid, {}).get(node, []), enriched_by_id, by_symbol)
