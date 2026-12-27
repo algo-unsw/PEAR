@@ -1,0 +1,11 @@
+id: duin-volgenant-voss-2004
+title: Solving group Steiner problems as Steiner problems
+authors: [C. W. Duin, A. Volgenant, Stefan Voß]
+identifiers: { dblp: journals/eor/DuinVV04, openalex: W2071050202 }
+versions:
+  journal:
+    kind: journal
+    venue: "European Journal of Operational Research 154(1), pp. 323–329"
+    year: 2004
+    doi: 10.1016/S0377-2217(02)00707-5
+    open_access: false

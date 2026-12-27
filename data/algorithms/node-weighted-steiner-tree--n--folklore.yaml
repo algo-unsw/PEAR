@@ -18,7 +18,8 @@ properties:
   quantum: false
 source:
   folklore: true
-  note: 'Brute force: for every set $S$ of non-terminals, check whether $G[T \cup S]$ is connected; the best such set gives the optimum (a spanning tree of $G[T \cup S]$).'
+  note: 'Brute force: for every set $S$ of non-terminals, check whether $G[T \cup S]$ is connected; the best such set gives the optimum (a spanning tree of $G[T \cup S]$). Lemma 2 of the reference states $O(2^{n-k} n^2)$ for $k$ terminals, generalising the spanning tree enumeration of Hakimi (1971).'
+  reference: { paper: buchanan-wang-butenko-2018, version: journal, statement: Lemma 2 }
 formal:
   status: informal
 status: valid

@@ -1,0 +1,24 @@
+id: node-weighted-steiner-tree--n--buchanan-wang-butenko-2018
+problem: node-weighted-steiner-tree
+proved_for: optimisation
+bound:
+  as_stated: 'O(1.5296^{n})'
+  notation: O
+  parameters: [n]
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Not stated; educated guess: exponential. Runs the Dreyfus–Wagner dynamic program of Algorithm 1 when $k \le n \log_6 2$.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: buchanan-wang-butenko-2018
+  statements:
+    journal: { statement: Corollary 1, page: 243 }
+  note: 'Corollary 1. Algorithm 1 (Theorem 1) when the number $k$ of terminals is at most $n \log_6 2$, and otherwise enumeration of the sets of non-terminals (Lemma 2, $O(2^{n-k} n^2)$).'
+formal:
+  status: informal
+status: valid

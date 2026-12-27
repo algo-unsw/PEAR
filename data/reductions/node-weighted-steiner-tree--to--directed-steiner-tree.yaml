@@ -1,0 +1,12 @@
+id: node-weighted-steiner-tree--to--directed-steiner-tree
+from: { problem: node-weighted-steiner-tree, version: optimisation }
+to: { problem: directed-steiner-tree, version: weighted }
+type: polytime-deterministic
+calls: 1
+time: "O(n + m)"
+parameter_map: { n: "n", m: "2m", t: "t - 1" }
+source:
+  folklore: true
+  note: 'Fix a terminal $r$ (with no terminal the instance is solved directly). Replace each edge $uv$ by the arcs $(u, v)$ and $(v, u)$, of weights $n\,w(v) + 1$ and $n\,w(u) + 1$; the root is $r$ and the terminals are $T \setminus \{r\}$. An out-tree rooted at $r$ with vertex set $S$ weighs $n\,w(S \setminus \{r\}) + |S| - 1$, and $|S| - 1 < n$, so the optimum is $w(r) + \lfloor D/n \rfloor$ for the optimum $D$ of the directed instance. The factor $n$ and the $+1$ only make the arc weights positive integers.'
+formal: { status: informal }
+status: valid

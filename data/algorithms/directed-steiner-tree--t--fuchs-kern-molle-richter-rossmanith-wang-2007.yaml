@@ -1,0 +1,26 @@
+id: directed-steiner-tree--t--fuchs-kern-molle-richter-rossmanith-wang-2007
+problem: directed-steiner-tree
+proved_for: weighted
+bound:
+  as_stated: 'O^*((2 + \delta)^{t}) \text{ for every } \delta > 0'
+  notation: O*
+  parameters: [t]
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Not stated; educated guess: exponential, as for the undirected Algorithm ASC: a table over the subsets of an extended terminal set, filled by Dreyfus–Wagner dynamic programming for small subsets and by composition for larger ones.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: fuchs-kern-molle-richter-rossmanith-wang-2007
+  statements:
+    journal:
+      statement: Remark 2, with the running time of Theorem 2
+      page: 498
+  note: 'Remark 2: "An analogue of Algorithm ASC can be designed to solve the directed Steiner tree problem", with a prescribed root terminal; "it suffices to compute rooted Steiner trees $T_r(X)$ (rooted in $r \in X$) for all small $X \subseteq \tilde{Y}$ and then attach these successively in the obvious way". The remark is a sketch: it gives no proof and states no running time. The bound is that of Theorem 2 (p. 496), whose count of pairs of terminal sets does not depend on directions (a remark by the site). The root is a terminal in the paper, so its $k$ is $t + 1$, which changes the bound by a constant factor. Costs are nonnegative reals. The claim is repeated by Wang (PhD thesis, University of Twente, 2008, https://doi.org/10.3990/1.9789036526609, Remark 1, p. 50) and by Jones, Lokshtanov, Ramanujan, Saurabh and Suchý (SIAM J. Discrete Math. 31, 2017, https://doi.org/10.1137/15M103618X, p. 1296), who write, of a list of algorithms that includes this one, "All of these algorithms can also be modified to work for DST", and by the survey of Feldmann, Karthik C. S., Lee and Manurangsi (arXiv 2006.04411v1, Section 4): weighted DST is fixed-parameter tractable "using the same algorithm as for the undirected version".'
+formal:
+  status: informal
+status: valid
