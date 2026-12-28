@@ -10,8 +10,8 @@ bound:
 properties:
   randomized: false
   space:
-    class: exponential
-    note: 'Not stated; cautious guess: exponential. Based on the paper''s common scheme (Sections 1.2 and 3), not on a check of this problem''s proof: $2^{\varepsilon k}$ candidate lists, which may be enumerated one at a time, each tested by a satisfiability or tensor contraction algorithm. Polynomial space is plausible but not claimed.'
+    class: polynomial
+    note: 'Not stated; educated guess: polynomial. The edge lists of Theorem 8.4 come from branching that can be traversed depth first: polynomially many forests from multiplicative weights, guesses of a few forest edges, matroid sampling that branches over subsets of bases (Lemma 8.6) and a recursion on smaller graphs (Step 6). Each list is tested with one survival bit per edge, the component counts of Lemma 8.1 and a budget circuit, through the connectivity encoding of Corollary 16.11, evaluated by the CNF algorithm of Theorem 3.1 or the Boolean contraction of Theorem 16.1, stated to use polynomial space. No memoization, dynamic programming or stored family of sets found.'
   algebraic: false
   fast_matrix_multiplication: false
   constructive: true

@@ -12,7 +12,7 @@ properties:
     error: one-sided
   space:
     class: polynomial
-    note: 'Not stated; educated guess: polynomial. Random sampling, sparsification into $2^{O(k/q)}$ families that can be generated one at a time, and one Ring CSP count per family; no memoization, dynamic programming or decompositions found.'
+    note: 'Not stated; educated guess: polynomial. Random sampling, the sparsification of Kundu et al. (a branching tree whose $2^{O(k/q)}$ leaves can be generated depth first) and one Ring CSP count per leaf, by Theorem 2.2(b), i.e. Corollary 49(b) of `gaspers-2026-ring-csp`, which meets its time bound in polynomial space when the coefficients are computed one at a time (Proposition 69(b) there). No memoization, dynamic programming or decompositions found.'
   algebraic: true
   fast_matrix_multiplication: false
   constructive: true

@@ -11,7 +11,7 @@ properties:
   randomized: false
   space:
     class: exponential
-    note: 'Not stated; cautious guess: exponential. Found: a dynamic program that keeps a basis of partial wedges for each partial degree vector (Lemma 81.2).'
+    note: 'Not stated; educated guess: exponential, at most the running time. Lemma 81.2 keeps a greedy basis of forests for each degree vector, up to $2^{O(h\log(2+n/h))}$ sets, and then uses the frequency step of Lemma 5.2.'
   algebraic: false
   fast_matrix_multiplication: false
   constructive: true

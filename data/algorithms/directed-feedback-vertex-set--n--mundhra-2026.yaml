@@ -11,7 +11,7 @@ properties:
   randomized: false
   space:
     class: exponential
-    note: 'Not stated; cautious guess: exponential. Based on the paper''s common scheme (Sections 1.2 and 3), not on a check of this problem''s proof: $2^{\varepsilon k}$ candidate lists, which may be enumerated one at a time, each tested by a satisfiability or tensor contraction algorithm. Polynomial space is plausible but not claimed.'
+    note: 'Not stated; educated guess: exponential, at most the running time. The lists of tight arcs (Lemma 82.6) compute reachability in a box of up to $2^{2j}$ count vectors and pass the family to the direct part of Theorem 5.1 (Lemma 5.2), which stores it. The final test is the Boolean contraction of Theorem 16.1, stated to use polynomial space after the reductions of Lemma 66.14.'
   algebraic: false
   fast_matrix_multiplication: false
   constructive: true

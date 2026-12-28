@@ -11,7 +11,7 @@ properties:
   randomized: false
   space:
     class: exponential
-    note: 'Not stated; cautious guess: exponential. Based on the paper''s common scheme (Sections 1.2 and 3), not on a check of this problem''s proof: $2^{\varepsilon k}$ candidate lists, which may be enumerated one at a time, each tested by a satisfiability or tensor contraction algorithm. Polynomial space is plausible but not claimed.'
+    note: 'Not stated; educated guess: exponential, at most the running time. The lists of Lemma 7.2 come from Theorem 6.13 at a fixed rate, which keeps a basis of products level by level as in Lemma 5.3 (up to $2^{O(q\log(2t/q))}$ of them). Each list is tested by the CNF algorithm of Theorem 3.1.'
   algebraic: false
   fast_matrix_multiplication: false
   constructive: true

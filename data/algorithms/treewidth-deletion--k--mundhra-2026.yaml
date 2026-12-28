@@ -11,7 +11,7 @@ properties:
   randomized: false
   space:
     class: exponential
-    note: 'Not stated; cautious guess: exponential. Based on the paper''s common scheme (Sections 1.2 and 3), not on a check of this problem''s proof: $2^{\varepsilon k}$ candidate lists, which may be enumerated one at a time, each tested by a satisfiability or tensor contraction algorithm. Polynomial space is plausible but not claimed.'
+    note: 'Not stated; educated guess: exponential, at most the running time. The lists of Theorem 67.14 use Lemma 67.9, the linear version of Lemma 5.3: a greedy basis of retained sets built level by level, up to $2^{O(j\log(2K(m+j)/j^2))}$ of them kept for the container step. The bounded-width table calculations (Proposition 67.15) have polynomially many entries at fixed width.'
   algebraic: false
   fast_matrix_multiplication: false
   constructive: true
