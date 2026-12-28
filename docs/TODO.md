@@ -235,6 +235,18 @@ Each item was read in the version named; it waits for a decision by Serge (a new
   - Connected Odd Cycle Transversal by clique-width in $O^*(12^{cw})$ ([arXiv:2402.08046v2](https://arxiv.org/abs/2402.08046v2), abstract): problem not in PEAR.
   - Lead from Mai's Table 1: Stoian's general min-sum subset convolution gives CVRP in $O^*(2.9997^n)$ (Las Vegas $O^*(2.9987^n)$); not opened, superseded.
 
+### Hexagon papers of December 2026 (28 December 2026)
+
+Serge's list of nine papers. Five were already in (Integer Programming, Edge Multicut, Directed Feedback Vertex Set by $k$, Edge Coloring). Entered: Gaspers ([Hexagon 2612.07751](https://hexagonmath.org/2612.07751)), Mundhra ([Hexagon 2612.09084](https://hexagonmath.org/2612.09084)) and Liu's Subset Sum counting ([Hexagon 2612.03304](https://hexagonmath.org/2612.03304)).
+
+- **To confirm**: the space guesses. Mundhra states no space bounds, so every record cautiously says exponential; Gaspers states polynomial space for Feedback Vertex Set and 3-Path Vertex Cover only, polynomial is guessed for the rest.
+- **To read**: the proofs in Mundhra's 1532-page monograph; the records rest on its theorem statements. The Lean statements of Gaspers's paper (Palomar entries linked from its Hexagon page) were not checked, so its records say informal.
+- **Not entered, no matching problem or parameter**:
+  - Almost Forest Deletion in randomized $2^{O(\kappa/(\log\kappa)^{1/38})}$, $\kappa = k + \ell$ (Gaspers, Theorem 5.3).
+  - #Subset Sum in randomized $O^*(2^{0.48238n})$ (Liu, Theorem 1.1), entered for the decision problem only; deterministic $O^*(2^{0.4n})$ when all subset sums are distinct (Theorem 1.2).
+  - Min-sum subset convolution in deterministic $O^*(2.808735^n)$ time and $O^*(2.579989^n)$ space, or $O^*(2.851786^n)$ time and $O^*(2^n)$ space (Akiba, [Hexagon 2612.06592](https://hexagonmath.org/2612.06592), Theorems 1.1 and 1.2): the input has size $2^n$, so it is a subroutine, not a problem of PEAR, and the paper derives no bound for an NP-hard problem.
+  - From Mundhra: deterministic $2^{o(k)}$ for deletion to comparability, cocomparability, permutation, chordal bipartite, strongly chordal and chordal comparability graphs, Subset Feedback Edge Set, Subset Odd Cycle Transversal, Group Feedback Vertex and Edge Set, Vertex Multiway Cut; Vertex Cover above LP; Max-Cut and Max-2-SAT above the average; Min Ones for mergeable constraint languages; counting feedback vertex sets of each size up to $k$ (#Feedback Vertex Set has no parameter $k$).
+
 ### Zotero screening (24 December 2026)
 
 Every item of Serge's Zotero library not already cited by PEAR was screened by title (1,633 items), the relevant ones read from Zotero's full-text cache or an open copy, and their reference lists followed. Entered: see PR #62. Not entered:

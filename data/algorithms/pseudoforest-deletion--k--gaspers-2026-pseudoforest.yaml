@@ -1,0 +1,31 @@
+id: pseudoforest-deletion--k--gaspers-2026-pseudoforest
+problem: pseudoforest-deletion
+proved_for: search
+bound:
+  as_stated: 2^{O(k / (\log k)^{1/38})} N^{O(1)}
+  notation: O
+  parameters:
+  - k
+  - N
+properties:
+  randomized:
+    error: one-sided
+  space:
+    class: polynomial
+    note: 'Not stated; educated guess: polynomial. Random sampling, sparsification into $2^{O(k/q)}$ families that can be generated one at a time, and one Ring CSP count per family; no memoization, dynamic programming or decompositions found.'
+  algebraic: true
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+  impractical_constants: Relies on Theorem 2.2 (Ring CSPs) of `gaspers-2026-ring-csp`, whose algorithms are no better than brute force on their first $2^{370}$ operations (Serge Gaspers, 22 December 2026).
+  galactic: true
+source:
+  paper: gaspers-2026-pseudoforest
+  statements:
+    hexagon-v1:
+      statement: 'Theorem 4.8 (Theorem 1.1): "Pseudoforest Deletion has a randomized algorithm with one-sided error running in time $2^{O(k/s(k)^{1/19})} |I|^{O(1)} = 2^{O(k/(\log k)^{1/38})} |I|^{O(1)}$."'
+      page: 9
+  note: On multigraphs; a returned set is always verified, and a solution is found with probability at least $2/3$ (Lemma 2.5). The paper says its results are formalised in Lean 4 with the cited results as hypotheses (Section 9); the Lean statements were not checked here. The Hexagon page labels the text "Primarily AI-generated text". Unrefereed preprint, read in Hexagon v1.
+formal:
+  status: informal
+status: valid

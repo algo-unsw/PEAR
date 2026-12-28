@@ -1,0 +1,28 @@
+id: subset-sum--n--liu-2026-counting
+problem: subset-sum
+proved_for: decision
+bound:
+  as_stated: O^*(2^{0.48238 n})
+  notation: O*
+  parameters:
+  - n
+properties:
+  randomized:
+    error: two-sided
+  space:
+    class: exponential
+    note: 'Not stated; exponential: stored and sorted lists of up to $2^{0.48238n}$ records (Section 6).'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: liu-2026-subset-sum-counting
+  statements:
+    hexagon-v1:
+      statement: 'Theorem 1.1: "For arbitrary signed integers, a uniform randomized algorithm returns $N$ with probability at least $2/3$ and uses $O^*(2^{0.48238n})$ bit operations per run", where $N$ is the number of index sets with sum $t$'
+      page: 1
+  note: 'Counts the solutions exactly, so it decides whether one exists. Theorem 1.2: deterministic $O^*(2^{0.4n})$ when all subset sums are distinct (not entered). The Hexagon page labels the text "Primarily AI-generated text" with human understanding of "no parts"; the author used GPT-6.3 Astra to develop and review the proofs. Unrefereed preprint, read in Hexagon v1.'
+formal:
+  status: informal
+status: valid

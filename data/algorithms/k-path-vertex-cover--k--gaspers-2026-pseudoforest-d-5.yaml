@@ -1,0 +1,30 @@
+id: k-path-vertex-cover--k--gaspers-2026-pseudoforest-d-5
+problem: k-path-vertex-cover
+proved_for: decision-d-5
+bound:
+  as_stated: 2^{O(k (\log\log k)^{2} / \sqrt{\log k})} n^{O(1)}
+  notation: O
+  parameters:
+  - k
+  - n
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated; educated guess: polynomial, as guessed for the Hitting Set algorithm it calls; no memoization or dynamic programming found.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+uses:
+- sharp-3-sat--n--anthropic-2026
+source:
+  paper: gaspers-2026-pseudoforest
+  statements:
+    hexagon-v1:
+      statement: 'Corollary 6.2 (Theorem 1.4): "For every fixed $r$, $r$-Path Vertex Cover can be solved deterministically in time $2^{O_r(k\lambda(k)\log\log k)} n^{O(r)}$", with $\lambda(n) = \log\log n/\sqrt{\log n}$'
+      page: 12
+  note: The case $r = 5$. Lists the paths on $r$ vertices and applies the $d$-Hitting Set algorithm of Kundu, Panolan, Saurabh, Xue and Zehavi. The paper says its results are formalised in Lean 4 with the cited results as hypotheses (Section 9); the Lean statements were not checked here. The Hexagon page labels the text "Primarily AI-generated text". Unrefereed preprint, read in Hexagon v1.
+formal:
+  status: informal
+status: valid

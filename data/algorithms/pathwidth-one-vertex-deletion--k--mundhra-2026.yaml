@@ -1,0 +1,30 @@
+id: pathwidth-one-vertex-deletion--k--mundhra-2026
+problem: pathwidth-one-vertex-deletion
+proved_for: search
+bound:
+  as_stated: 2^{o(k)} N^{O(1)}
+  notation: O
+  parameters:
+  - k
+  - N
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Not stated; cautious guess: exponential. Found: families of $2^{\varepsilon k}$ candidate lists, which may be enumerated one at a time, each tested by a satisfiability or tensor contraction algorithm; no dynamic programming over subsets seen in the parts read. Polynomial space is plausible but not claimed.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+  impractical_constants: Relies on the Boolean tensor contraction theorem of `openai-2026-eth` (Theorem D.1; its Theorem 16.1), whose algorithms are no better than brute force on their first $2^{370}$ operations (Serge Gaspers, 22 December 2026).
+  galactic: true
+source:
+  paper: mundhra-2026
+  statements:
+    hexagon-v1:
+      statement: 'Theorem 67.32: "Fix a minor-closed class $\mathcal{C}$. In a simple undirected graph $G$ specify the vertices and edges eligible for deletion. In deterministic $2^{o(k)} N^{O(1)}$ time we can find eligible sets $X \subseteq V(G)$ and $Y \subseteq E(G)$ of minimum total size with $(G - Y) - X \in \mathcal{C}$ and $|X| + |Y| \le k$, or report that none exist."'
+      page: 1228
+  note: 'Graphs of pathwidth at most 1 are minor-closed; also named in Table A.1(e) (page 1515). Only vertices are eligible here. The Hexagon page labels the text "Primarily AI-generated text" with human understanding of "no parts"; the author writes that AI worked out all the proofs. Unrefereed 1532-page preprint, read in Hexagon v1: the statement and the text around it, not the whole proof.'
+formal:
+  status: informal
+status: valid

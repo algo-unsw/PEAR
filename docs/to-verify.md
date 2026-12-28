@@ -24,7 +24,7 @@ Read the paper; record the theorem; check the bound, the problem version, random
 
 None.
 
-## 3. Marked unverified (31)
+## 3. Marked unverified (33)
 
 Shown in Details only, never in the Overview.
 
@@ -46,9 +46,11 @@ Shown in Details only, never in the Overview.
 - paper `koana-kumabe-2026-chordal`: A Single-Exponential Algorithm for Chordal Vertex Deletion
 - paper `koana-kumabe-2026-multicut`: A single-exponential algorithm for Edge Multicut
 - paper `kundu-panolan-saurabh-xue-zehavi-2026`: Reverse Reductions: From Faster SAT to Subexponential Algorithms
+- paper `liu-2026-subset-sum-counting`: Exact Subset Sum Counting
 - paper `liu-tian-xiao-2026-copath-tw`: Deterministic Single Exponential Time Algorithms for Co-Path Packing and Co-Path Set Parameterized by Treewidth
 - paper `majdoddin-2026`: Lowered crossover points of Anthropic's subexponential 3-SAT algorithm
 - paper `meijer-2023`: 3-coloring in Time $O^*(1.3217^n)$
+- paper `mundhra-2026`: Subexponential Parameterized Algorithms and Polynomial Kernels for Graph Deletion Problems
 - paper `openai-2026-eth`: The Exponential Time Hypothesis is False
 - paper `pratt-2026`: Breaking the 2^n barrier for graph k-coloring
 - paper `robson-2001`: Finding a maximum independent set in time $O(2^{n/4})$
