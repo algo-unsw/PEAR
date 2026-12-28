@@ -1,0 +1,14 @@
+id: group-steiner-tree--to--steiner-tree
+from: { problem: group-steiner-tree, version: weighted }
+to: { problem: steiner-tree, version: weighted }
+type: polytime-deterministic
+calls: 1
+time: "O(n + m + g n)"
+parameter_map: { n: "n + g", m: "m + g n", t: "g" }
+source:
+  paper: duin-volgenant-voss-2004
+  statements:
+    journal: { statement: "Section 1 (transformation of the group Steiner problem)", page: 324 }
+  note: 'For each group $S_i$ add a vertex $s_i$ joined to every vertex of $S_i$ by an edge of cost $M$; the vertices $s_i$ are the terminals, and removing the new edges from a minimum Steiner tree gives a minimum group Steiner tree. The paper says only that $M$ is a "high cost"; $M = 1 + \sum_{e \in E} w(e)$ suffices (a remark by the site): every Steiner tree has at least one new edge at each $s_i$; with exactly $g$ new edges every $s_i$ is a leaf, and the tree costs less than $(g + 1)M$; with more it costs at least $(g + 1)M$. So the group Steiner optimum is the Steiner optimum minus $gM$, and there is no group Steiner tree if the Steiner optimum is at least $(g + 1)M$ or no Steiner tree exists. Groups may overlap. The paper calls the transformation known, citing Voß (1990) and Hwang, Richards and Winter (1992). Bounds that depend on the largest weight $W$ do not transfer, since $M$ is large.'
+formal: { status: informal }
+status: valid

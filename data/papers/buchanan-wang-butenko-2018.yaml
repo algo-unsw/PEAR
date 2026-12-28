@@ -1,0 +1,11 @@
+id: buchanan-wang-butenko-2018
+title: Algorithms for node-weighted Steiner tree and maximum-weight connected subgraph
+authors: [Austin Buchanan, Yiming Wang, Sergiy Butenko]
+identifiers: { dblp: journals/networks/BuchananWB18, openalex: W2800659169 }
+versions:
+  journal:
+    kind: journal
+    venue: "Networks 72(2), pp. 238–248"
+    year: 2018
+    doi: 10.1002/net.21825
+    open_access: false

@@ -21,5 +21,5 @@ source:
   paper: ding-et-al-2007
   statements:
     icde:
-      statement: 'Section 4.2.2 (algorithm DPBF-1)'
-  note: 'Dynamic programming over subsets of the $l$ groups (keywords) with nonnegative node and edge weights, on undirected or directed graphs: $O(3^l n + 2^l((l + \log n)n + m))$ time and $O(2^l n)$ space. Not a numbered theorem.'
+      statement: 'Theorem 4.2 and Section 4.2.2 (algorithm DPBF-1)'
+  note: 'Dynamic programming over subsets of the $l$ groups (keywords). Theorem 4.2: optimal for edge-weighted undirected graphs (weights are nonnegative, Section 2). Section 4.2.2: $O(3^l n + 2^l((l + \log n)n + m))$ time and $O(2^l n)$ space. Directed graphs are covered by a remark (Section 4.4), without a separate proof, and node weights count only on vertices that contain a keyword (Equations 13 to 15).'

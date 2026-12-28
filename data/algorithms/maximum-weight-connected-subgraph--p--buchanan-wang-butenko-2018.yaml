@@ -1,0 +1,24 @@
+id: maximum-weight-connected-subgraph--p--buchanan-wang-butenko-2018
+problem: maximum-weight-connected-subgraph
+proved_for: optimisation
+bound:
+  as_stated: 'O(4^{p} n^{3})'
+  notation: O
+  parameters: [p, n]
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Not stated; educated guess: exponential. Algorithm 3 calls the Dreyfus–Wagner dynamic program for Node-Weighted Steiner Tree (Theorem 1).'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: buchanan-wang-butenko-2018
+  statements:
+    journal: { statement: Corollary 2, page: 245 }
+  note: 'Corollary 2, with $p$ the number of positive-weight vertices: for every set $D$ of positive vertices, connect $D$ through the nonpositive vertices by the algorithm of Theorem 1 with terminal set $D$ (Theorem 4). Corollary 3 gives $O(4^{\alpha(G)} n^3)$ for independence number $\alpha(G)$; not entered.'
+formal:
+  status: informal
+status: valid
