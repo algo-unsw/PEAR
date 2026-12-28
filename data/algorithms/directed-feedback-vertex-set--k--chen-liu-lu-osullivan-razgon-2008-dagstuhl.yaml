@@ -1,0 +1,24 @@
+id: directed-feedback-vertex-set--k--chen-liu-lu-osullivan-razgon-2008-dagstuhl
+problem: directed-feedback-vertex-set
+proved_for: search
+bound:
+  as_stated: 'O(n^{4} (1.48k)^{k})'
+  notation: O
+  parameters: [n, k]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated; educated guess: polynomial. Iterative compression, guessing an ordering of the old solution, and a bounded search tree of flow computations for the constrained multicut problem (Theorems 4 to 6); no memoization or dynamic programming tables found.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+unverified: true
+source:
+  paper: chen-liu-lu-osullivan-razgon-2008
+  statements:
+    dagstuhl: { statement: 'Theorem 6 (Section 5)' }
+  note: 'Theorem 6 of the Dagstuhl Seminar Proceedings paper by Chen, Liu and Lu (2007): "Given a directed graph $D = (V, A)$ and an integer $k$, then in time of $O(n^4 (1.48k)^k)$, we can either find an FVS $F$ of size bounded by $k$ in the graph $D$, or report no such an $F$ exists." The abstract calls it the first FPT algorithm for the problem. The journal version, with O''Sullivan and Razgon, states $O(n^4 4^k k^3 k!)$ instead (Theorem 5.2), so this bound is in no peer-reviewed version. Theorem 7 gives $O(n^3 k^{3.5} \log k \log\log k\, (1.48k)^k)$ for Feedback Arc Set (not entered; Feedback Arc Set gets the bound through the reduction).'
+formal: { status: informal }
+status: valid

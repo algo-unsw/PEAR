@@ -1,0 +1,23 @@
+id: feedback-arc-set--n--ambainis-balodis-iraids-2018
+problem: feedback-arc-set
+proved_for: optimisation
+bound:
+  as_stated: 'O^*(1.728^{n})'
+  notation: O*
+  parameters: [n]
+properties:
+  randomized: { error: two-sided }
+  space:
+    class: exponential
+    note: 'Stated: exponential space (Section 1.1): the algorithm stores a partial dynamic programming table over vertex subsets.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: true
+source:
+  paper: ambainis-balodis-iraids-2018
+  statements:
+    arxiv: { statement: 'Corollary 9 (Section 5.2); read in arXiv v1' }
+  note: 'Corollary 9: "There is a bounded-error quantum algorithm that solves Directed Feedback Arc Set in time $O^*(1.728^n)$." It runs the Travelling Salesman algorithm of Section 5 on the recurrence $f(S) = \min_{A \subseteq S, |A| = k} (f(A) + f(S \setminus A) + |\{(a, b) \in E : a \in A, b \in S \setminus A\}|)$ for the minimum feedback arc set of $G[S]$. Section 1.1: all the algorithms of the paper need exponential space and are correct with probability at least $2/3$.'
+formal: { status: informal }
+status: valid

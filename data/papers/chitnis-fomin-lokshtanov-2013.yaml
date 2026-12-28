@@ -1,0 +1,23 @@
+id: chitnis-fomin-lokshtanov-2013
+title: "Faster Exact Algorithms for Some Terminal Set Problems"
+authors: [Rajesh Chitnis, Fedor V. Fomin, Daniel Lokshtanov, Pranabendu Misra, M. S. Ramanujan, Saket Saurabh]
+identifiers: { dblp: journals/jcss/ChitnisFLMRS17 }
+versions:
+  ipec:
+    kind: conference
+    venue: "Parameterized and Exact Computation, 8th International Symposium (IPEC 2013), LNCS 8246, pp. 150–162"
+    year: 2013
+    doi: "10.1007/978-3-319-03898-8_14"
+    open_access: false
+  journal:
+    kind: journal
+    venue: "Journal of Computer and System Sciences 88, pp. 195–207"
+    year: 2017
+    doi: "10.1016/j.jcss.2017.04.003"
+    open_access: false
+  journal-author-copy:
+    kind: preprint
+    venue: "Author copy of the Journal of Computer and System Sciences article (Daniel Lokshtanov's web page)"
+    year: 2017
+    url: "https://cs.ucsb.edu/~daniello/papers/exactMultiwayCutJ.pdf"
+    open_access: true

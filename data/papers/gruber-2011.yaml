@@ -1,0 +1,16 @@
+id: gruber-2011
+title: "Digraph Complexity Measures and Applications in Formal Language Theory"
+authors: [Hermann Gruber]
+versions:
+  arxiv-v1:
+    kind: preprint
+    year: 2011
+    arxiv: "1111.5357v1"
+    open_access: true
+  journal:
+    kind: journal
+    venue: "Discrete Mathematics and Theoretical Computer Science 14(2), pp. 189–204"
+    year: 2012
+    doi: "10.46298/dmtcs.583"
+    url: "https://dmtcs.episciences.org/583"
+    open_access: true

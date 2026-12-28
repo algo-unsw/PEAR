@@ -1,0 +1,22 @@
+id: kim-kratsch-pilipczuk-wahlstrom-2021
+title: "Flow-augmentation I: Directed graphs"
+authors: [Eun Jung Kim, Stefan Kratsch, Marcin Pilipczuk, Magnus Wahlström]
+versions:
+  arxiv-v2:
+    kind: preprint
+    year: 2023
+    arxiv: "2111.03450v2"
+    open_access: true
+  stoc:
+    kind: conference
+    title: "Directed flow-augmentation"
+    venue: "54th Annual ACM SIGACT Symposium on Theory of Computing (STOC 2022), pp. 938–947"
+    year: 2022
+    doi: "10.1145/3519935.3520018"
+    open_access: false
+  journal:
+    kind: journal
+    venue: "Journal of the ACM 72(1), pp. 1–38"
+    year: 2025
+    doi: "10.1145/3706103"
+    open_access: false

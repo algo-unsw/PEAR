@@ -1,0 +1,24 @@
+id: directed-subset-feedback-vertex-set--n--chitnis-fomin-lokshtanov-2013
+problem: directed-subset-feedback-vertex-set
+proved_for: decision
+bound:
+  as_stated: 'O^*(1.9993^{n})'
+  notation: O*
+  parameters: [n]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated; educated guess: polynomial. Enumerates the sets $X \subseteq V \setminus T$ of at most $|T|$ vertices one at a time and runs Razgon''s polynomial-space algorithm for Directed Feedback Vertex Set on the torso of the terminals (proof of Theorem 6.4); no tables kept.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+uses: [directed-feedback-vertex-set--n--razgon-2007]
+source:
+  paper: chitnis-fomin-lokshtanov-2013
+  statements:
+    journal-author-copy: { statement: 'Theorem 6.4 (Section 6)', page: 16 }
+  note: 'Theorem 6.4: "There is an algorithm that given an instance $(D = (V, A), T)$ of Directed Subset Feedback Vertex Set returns an optimum solution in time $O^*(1.9993^n)$, where $n = |V|$." The algorithm guesses the non-terminal part $X$ of a solution and solves Directed Feedback Vertex Set on the torso of the remaining terminals with Razgon''s $O(1.9977^{\ell})$ algorithm, $\ell \le |T|$ (Lemma 6.2). The paper calls it the first algorithm beating $O^*(2^n)$ for the problem. Read in the author copy of the journal version; IPEC 2013 version not opened.'
+formal: { status: informal }
+status: valid

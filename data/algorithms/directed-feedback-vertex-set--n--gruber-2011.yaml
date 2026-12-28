@@ -1,0 +1,25 @@
+id: directed-feedback-vertex-set--n--gruber-2011
+problem: directed-feedback-vertex-set
+proved_for: optimisation-max-outdegree-2
+bound:
+  as_stated: 'O^*(1.9129^{n})'
+  notation: O*
+  parameters: [n]
+properties:
+  randomized: false
+  space:
+    class: exponential
+    bound: 'O^*(1.9129^{n})'
+    note: 'Stated: "in time and space $O^*(1.9129^n)$" (Theorem 17).'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: gruber-2011
+  statements:
+    journal: { statement: 'Theorem 17 (Section 4)' }
+    arxiv-v1: { statement: 'Theorem 15' }
+  note: 'Theorem 17: "Let $G$ be a digraph of order $n$ with constant maximum outdegree $d$. Then a minimum directed feedback vertex set of $G$ can be computed in time and space $O^*((2 - \varepsilon)^n)$, where $\varepsilon$ is a constant depending on $d$. In particular, for digraphs of maximum outdegree 2, a minimum directed feedback vertex set can be computed in time and space $O^*(1.9129^n)$." The proof enumerates the maximal acyclic vertex sets with polynomial delay and bounds their number by $n$ times the number of strongly connected vertex sets (Lemma 15), with $1.9129 = 7^{1/3}$ for $d = 2$. Only the case $d = 2$ is entered. The paper notes that the problem stays NP-complete for maximum outdegree 2 (Garey and Johnson, GT7).'
+formal: { status: informal }
+status: valid
