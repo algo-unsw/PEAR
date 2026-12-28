@@ -9,8 +9,7 @@ properties:
   randomized: false
   space:
     class: polynomial
-    note: 'Not stated; educated guess: polynomial. Deterministic directed flow-augmentation (Theorem 1.2), whose recursion branches and outputs a family of $2^{O(k^4 \log k)} (\log n)^{O(k^3)}$ arc sets, then branching and colour coding derandomized with the function families of Theorem 2.3, and a minimum cut per branch (proof of Theorem 4.1). No dynamic programming tables, memoization or decompositions found; the families can be generated one member at a time.'
-    editor_note: 'TODO(verify): space guess to confirm with Serge (if the families are stored, the space is exponential in $k$).'
+    note: 'Not stated; educated guess: polynomial. Deterministic directed flow-augmentation (Theorem 1.2), whose recursion branches and outputs a family of $2^{O(k^4 \log k)} (\log n)^{O(k^3)}$ arc sets, then branching and colour coding derandomized with the function families of Theorem 2.3, and a minimum cut per branch (proof of Theorem 4.1). No dynamic programming tables, memoization or decompositions found; the families can be generated one member at a time. Confirmed by Serge, 28 December 2026.'
   algebraic: false
   fast_matrix_multiplication: false
   constructive: true
