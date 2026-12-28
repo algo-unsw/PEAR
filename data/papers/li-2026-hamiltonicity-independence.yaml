@@ -1,0 +1,11 @@
+id: li-2026-hamiltonicity-independence
+title: Deterministic Subexponential Algorithms for Hamiltonian Cycle and Hamiltonian Path Parameterized by the Independence Number
+authors:
+- Jianwei Li
+versions:
+  hexagon-v3:
+    kind: preprint
+    venue: Hexagon preprint 2612.07124v3
+    year: 2026
+    url: https://hexagonmath.org/2612.07124v3
+    open_access: true

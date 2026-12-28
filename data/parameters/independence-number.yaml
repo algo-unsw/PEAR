@@ -1,0 +1,6 @@
+# Definition as in Li, Hexagon 2612.07124v3, abstract: "Let a = alpha(G) be the independence number of an n-vertex undirected graph G".
+id: independence-number
+name: Independence Number
+symbol: a
+aliases: [alpha(G)]
+definition: "The maximum size of an independent set of the graph: a set $S \\subseteq V$ no two of whose vertices are adjacent."

@@ -1,0 +1,28 @@
+id: subset-sum--n--kim-fan-2026
+problem: subset-sum
+proved_for: search
+bound:
+  as_stated: O(2^{(1/2 - 1/450000) n})
+  notation: O
+  parameters:
+  - n
+properties:
+  randomized: false
+  space:
+    class: exponential
+    bound: 'O(2^{0.24725 n})'
+    note: 'Stated (Theorem 1.1): $O(2^{0.24725n})$ bits of working space, with read-only input.'
+  algebraic: true
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: kim-fan-2026
+  statements:
+    arxiv-v1:
+      statement: Theorem 1.1
+      page: 1
+  note: 'Theorem 1.1: "If $L = 2^{o(n)}$, a deterministic algorithm finds a solution or reports that none exists in $O(2^{(1/2-1/450000)n})$ worst-case time using $O(2^{0.24725n})$ bits of working space." $L$ is the total input length in bits; random-access machine with bit costs. Both exponents are below those of Horowitz and Sahni (time) and Schroeppel and Shamir (space) at once. It uses the half-specified partial match circuits of Li and Ye (`li-ye-2026`), hence algebraic, and the deterministic residue filters of a repository preprint by Jain. Unrefereed preprint, read in arXiv v1 (24 December 2026).'
+formal:
+  status: informal
+status: valid

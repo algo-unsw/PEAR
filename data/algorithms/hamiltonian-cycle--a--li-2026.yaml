@@ -1,0 +1,30 @@
+id: hamiltonian-cycle--a--li-2026
+problem: hamiltonian-cycle
+proved_for: search
+bound:
+  as_stated: '2^{O(a (\log\log(4 + a))^{2} / \sqrt{\log(2 + a)})} n^{O(1)}'
+  notation: O
+  parameters:
+  - a
+  - n
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated; educated guess: polynomial. Found: a constant number of nested enumerations of guesses (small-bias families, polynomially enumerable families of [Cla26, Lemma 13]), linear algebra over $\mathbb{F}_2$ in polynomial dimension, and counts by Corollary 40 of `gaspers-2026-ring-csp`, which uses polynomial space (Proposition 69(a) there); no memoization, dynamic programming or decompositions found.'
+  algebraic: true
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+  impractical_constants: 'Relies on Corollary 40 (Ring CSPs) of `gaspers-2026-ring-csp`, whose algorithms are no better than brute force on their first $2^{370}$ operations (Serge Gaspers, 22 December 2026).'
+  galactic: true
+source:
+  paper: li-2026-hamiltonicity-independence
+  statements:
+    hexagon-v3:
+      statement: 'Theorem 1 (worst case, given only $G$)'
+      page: 1
+  note: 'Simple undirected graphs (Section 1.2). The algorithm need not know $a$; Theorem 1 also gives $2^{O(a \log\log(4+a)/\sqrt{\log(2+a)})} n^{O(1)}$ when a witness exists or when an upper bound $b \ge a$ is given (with $b$ in place of $a$), and Theorem 2 a randomized algorithm with one-sided error and the same worst-case bound. It uses the proof of Chvátals toughness conjecture by Chen, Folz and Shan (2026). The Hexagon page labels the text "Primarily AI-generated" with human understanding "no parts" (declared tool: OpenAI ChatGPT 6.3 Astra). Unrefereed preprint, read in Hexagon v3: the statements and the cost analysis (Section 8), not the whole proof.'
+formal:
+  status: informal
+status: valid

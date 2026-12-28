@@ -1,0 +1,28 @@
+id: max-cut--m--verclytte-jakubik-2026-max-degree-4
+problem: max-cut
+proved_for: weighted-max-degree-4
+bound:
+  as_stated: 'O^*(2^{0.08492m + o(m)})'
+  notation: O*
+  parameters:
+  - m
+properties:
+  randomized:
+    error: two-sided
+  space:
+    class: polynomial
+    note: 'Stated (Corollary 3): polynomial space.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: true
+source:
+  paper: verclytte-jakubik-2026
+  statements:
+    arxiv-v1:
+      statement: 'Corollary 3 with $r = 2$'
+      page: 10
+  note: 'Corollary 3 with $r = 2$: "$r^{(0.08492+o(1))m}\mathrm{poly}(b)$ on graphs of maximum degree four [...] both without isolated vertices" (isolated vertices do not change a cut). Bounded-error quantum algorithm in polynomial space, for Max 2-CSP with $r$ values and $b$-bit integer scores; Max Cut with edge weights is the case $r = 2$, with constraint graph $G$ (as in `max-cut--n--gaspers-2026-pathwidth-max-degree-3`). It is a quantum speedup of the polynomial-space separator-tree algorithms of Gaspers (`gaspers-2026-pathwidth`), using Edwards separator trees with Gaspers bisections, and is the square root of the corresponding classical polynomial-space bound. Unrefereed preprint, read in arXiv v1.'
+formal:
+  status: informal
+status: valid
