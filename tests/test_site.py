@@ -565,6 +565,7 @@ def test_non_galactic_lines_only_for_parameters_with_galactic_bounds(real, mode)
                 if extra:
                     hidden = [r for r in data["rows"] if r["parameters"] == g["parameters"]
                               and g["parameters"][0] in main_parameters(dataset.problems[pid]) and len(g["parameters"]) == 1
+                              and not r["properties"]["quantum"]
                               and (mode == "all" or not {"preprint", "unverified"} & set(r["flags"]))]
                     assert any(r["properties"]["galactic"] for r in hidden + [
                         r for e in shown if not e.get("nongalactic") for r in e["cite"]]), (pid, node, g["heading"])

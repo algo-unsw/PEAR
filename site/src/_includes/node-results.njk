@@ -177,7 +177,7 @@
 <tr class="extra" id="note-{{ rid }}" data-parent="{{ rid }}" hidden><td colspan="6"><b>Note:</b> {{ r.source_note | mathtext | safe }}</td></tr>
 {%- endif %}
 {%- if r.chain_items.length %}
-<tr class="extra" id="chainrow-{{ rid }}" data-parent="{{ rid }}" hidden><td colspan="6">{{ chainList(r, null, false) }}</td></tr>
+<tr class="extra" id="chainrow-{{ rid }}" data-parent="{{ rid }}" hidden><td colspan="6">{{ chainList(r) }}</td></tr>
 {%- endif %}
 {%- if r.certificates.length %}
 <tr class="extra" id="certrow-{{ rid }}" data-parent="{{ rid }}" hidden><td colspan="6"><ul class="certs">

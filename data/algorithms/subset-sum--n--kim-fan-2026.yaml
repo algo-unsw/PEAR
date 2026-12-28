@@ -6,6 +6,9 @@ bound:
   notation: O
   parameters:
   - n
+conditions:
+- condition: N = 2^{o(n)}
+  note: 'Theorem 1.1 assumes $L = 2^{o(n)}$, where $L$ is the total input length in bits.'
 properties:
   randomized: false
   space:
