@@ -1,0 +1,30 @@
+id: max-2-sat--p--mundhra-2026
+problem: max-2-sat
+proved_for: search
+bound:
+  as_stated: 2^{o(p)} N^{O(1)}
+  notation: O
+  parameters:
+  - p
+  - N
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Not stated; educated guess: exponential, at most the running time. The lists of Lemma 7.2 come from Theorem 6.13 at a fixed rate, which keeps a basis of products level by level as in Lemma 5.3 (up to $2^{O(q\log(2t/q))}$ of them). Each list is tested by the CNF algorithm of Theorem 3.1.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+  impractical_constants: Relies on the counting algorithms for CNF formulas of `openai-2026-eth` and `anthropic-2026-eth` (its Theorem 3.1), which are no better than brute force on their first $2^{370}$ operations (Serge Gaspers, 22 December 2026).
+  galactic: true
+source:
+  paper: mundhra-2026
+  statements:
+    hexagon-v1:
+      statement: 'Theorem 7.1: "The constructions below give deterministic $2^{o(k)} N^{O(1)}$ search for rooted directed $d$-Tuple Cut at every fixed $d$ and for clause-deletion Almost 2-SAT. The latter permits hard clauses."'
+      page: 131
+  note: 'The paper''s $k$ is the number of deleted clauses, $p$ here. The Hexagon page labels the text "Primarily AI-generated text" with human understanding of "no parts"; the author writes that AI worked out all the proofs. Unrefereed 1532-page preprint, read in Hexagon v1: the statement and the text around it, not the whole proof.'
+formal:
+  status: informal
+status: valid

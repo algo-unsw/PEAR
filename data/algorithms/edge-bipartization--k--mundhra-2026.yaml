@@ -1,0 +1,30 @@
+id: edge-bipartization--k--mundhra-2026
+problem: edge-bipartization
+proved_for: search
+bound:
+  as_stated: 2^{O(k (\log\log k)^{4} / \sqrt{\log k})} N^{O(1)}
+  notation: O
+  parameters:
+  - k
+  - N
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Not stated; educated guess: exponential, at most the running time. The lists come from the exchange theorem (Theorems 6.2 and 6.3, with Lemma 6.8 at the quantitative scale), which applies Lemma 5.3: a greedy linear basis of the retained sets is built level by level (Lemma 5.3), and up to $2^{O(j\log(2K/j))}$ of them are kept for the frequency step of Lemma 5.2. Each list is tested by the CNF algorithm of Theorem 3.1.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+uses:
+- sharp-3-sat--n--anthropic-2026
+source:
+  paper: mundhra-2026
+  statements:
+    hexagon-v1:
+      statement: 'Theorem 6.7: vertex and edge two-terminal separation, Odd Cycle Transversal and Edge Bipartization "admit deterministic decision and witness recovery in time $2^{O_\Gamma((k+1)(\log\log(k+16))^4/\sqrt{\log(k+2)})} N^{O_\Gamma(1)}$"; "In particular this includes the ordinary graph problems with no side constraints."'
+      page: 115
+  note: 'Edge Bipartization is the case without side constraints ($\Gamma = \emptyset$). Theorem 6.1 states the weaker $2^{o(k)}$. The verification uses Theorem 1 of `anthropic-2026-eth`, with clause width $O(\log\log k)$; that theorem covers every width. PEAR records it for width 3, and the record listed under `uses` stands for it. The Hexagon page labels the text "Primarily AI-generated text" with human understanding of "no parts"; the author writes that AI worked out all the proofs. Unrefereed 1532-page preprint, read in Hexagon v1: the statement and the text around it, not the whole proof.'
+formal:
+  status: informal
+status: valid

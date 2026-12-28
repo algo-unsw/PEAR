@@ -1,0 +1,12 @@
+id: liu-2026-subset-sum-counting
+title: Exact Subset Sum Counting
+authors:
+- Yilin Liu
+unverified: true
+versions:
+  hexagon-v1:
+    kind: preprint
+    venue: Hexagon preprint 2612.03304v1 (17 December 2026)
+    year: 2026
+    url: https://hexagonmath.org/2612.03304v1
+    open_access: true

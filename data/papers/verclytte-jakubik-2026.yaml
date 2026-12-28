@@ -1,0 +1,11 @@
+id: verclytte-jakubik-2026
+title: Quadratic quantum speedups for static AND/OR search in polynomial space
+authors:
+- Mathurin Verclytte
+- Johannes Jakubik
+versions:
+  arxiv-v1:
+    kind: preprint
+    year: 2026
+    arxiv: 2612.38905v1
+    open_access: true

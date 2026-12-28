@@ -19,12 +19,14 @@ parameters:
   kd: { meaning: "the dual parameter $n - k$ (distance from triviality: $n$ single-vertex paths always form a solution); in the optimisation version, $n$ minus the optimum" }
   tw: { shared: treewidth }
   vc: { shared: vertex-cover-number }
+  a: { shared: independence-number }
 constraints:
   - { constraint: "k \\le n", because: "The $n$ single-vertex paths form a solution, so every instance with $k \\ge n$ is a yes-instance, answered in polynomial time." }
   - { constraint: "kd \\le n", because: "$kd = n - k$ with $k \\ge 0$." }
   - { constraint: "m \\le n(n - 1)/2", because: "A simple graph has at most $n(n-1)/2$ edges." }
   - { constraint: "tw \\le vc", because: "For a minimum vertex cover $C$, the bags $C \\cup \\{v\\}$, $v \\notin C$, in a path form a tree decomposition of width $vc$." }
   - { constraint: "vc \\le n", because: "$V$ is a vertex cover." }
+  - { constraint: "a \\le n", because: "An independent set is a set of vertices." }
 versions:
   decision:
     kind: decision

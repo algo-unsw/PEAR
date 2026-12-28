@@ -18,10 +18,12 @@ objects:
   N: total encoding length of the input
 parameters:
   tw: { shared: treewidth }
+  a: { shared: independence-number }
 constraints:
   - { constraint: "m \\le n(n - 1)/2", because: "A simple graph has at most $n(n-1)/2$ edges." }
   - { constraint: "n \\le m", because: "A Hamiltonian cycle has $n$ edges, so an instance with $m < n$ is a no-instance, answered in polynomial time." }
   - { constraint: "tw \\le n", because: "A single bag containing all vertices is a tree decomposition of width $n - 1$." }
+  - { constraint: "a \\le n", because: "An independent set is a set of vertices." }
 versions:
   decision:
     kind: decision

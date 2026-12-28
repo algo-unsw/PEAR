@@ -1,0 +1,11 @@
+id: kim-fan-2026
+title: Deterministic Subset Sum via Space-Efficient Partial Match
+authors:
+- Geonpyo Kim
+- Chenglin Fan
+versions:
+  arxiv-v1:
+    kind: preprint
+    year: 2026
+    arxiv: 2612.40420v1
+    open_access: true

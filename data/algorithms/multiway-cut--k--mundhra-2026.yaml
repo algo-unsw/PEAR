@@ -1,0 +1,30 @@
+id: multiway-cut--k--mundhra-2026
+problem: multiway-cut
+proved_for: search
+bound:
+  as_stated: 2^{o(k)} N^{O(1)}
+  notation: O
+  parameters:
+  - k
+  - N
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated; educated guess: polynomial. The edge lists of Theorem 8.4 come from branching that can be traversed depth first: polynomially many forests from multiplicative weights, guesses of a few forest edges, matroid sampling that branches over subsets of bases (Lemma 8.6) and a recursion on smaller graphs (Step 6). Each list is tested with one survival bit per edge, the component counts of Lemma 8.1 and a budget circuit, through the connectivity encoding of Corollary 16.11, evaluated by the CNF algorithm of Theorem 3.1 or the Boolean contraction of Theorem 16.1, stated to use polynomial space. No memoization, dynamic programming or stored family of sets found.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+  impractical_constants: Relies on the counting algorithms for CNF formulas of `openai-2026-eth` and `anthropic-2026-eth` (its Theorem 3.1), which are no better than brute force on their first $2^{370}$ operations (Serge Gaspers, 22 December 2026).
+  galactic: true
+source:
+  paper: mundhra-2026
+  statements:
+    hexagon-v1:
+      statement: 'Theorem 8.2: "Undirected unit Edge Multiway Cut and Vertex Multiway Cut admit deterministic $2^{o(k)} N^{O(1)}$ decision and recovery for arbitrarily many protected terminals."'
+      page: 147
+  note: 'Edge version, any number of terminals. The Hexagon page labels the text "Primarily AI-generated text" with human understanding of "no parts"; the author writes that AI worked out all the proofs. Unrefereed 1532-page preprint, read in Hexagon v1: the statement and the text around it, not the whole proof.'
+formal:
+  status: informal
+status: valid
