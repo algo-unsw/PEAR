@@ -1,0 +1,24 @@
+id: node-weighted-steiner-tree--t--buchanan-wang-butenko-2018
+problem: node-weighted-steiner-tree
+proved_for: optimisation
+bound:
+  as_stated: 'O(3^{t} n + 2^{t} n^{2} + n^{3})'
+  notation: O
+  parameters: [t, n]
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Not stated; educated guess: exponential. Algorithm 1 is a Dreyfus–Wagner dynamic program with a table indexed by terminal subsets and vertices.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: buchanan-wang-butenko-2018
+  statements:
+    journal: { statement: Theorem 1, page: 241 }
+  note: 'Theorem 1: Algorithm 1 "solves the NWST problem in time $O(3^k n + 2^k n^2 + n^3)$, where $k$ denotes the number of terminals" ($t$ here). The paper allows nonnegative weights on vertices and edges (Section 1); this version has edge weights $0$.'
+formal:
+  status: informal
+status: valid

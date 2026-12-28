@@ -1,0 +1,16 @@
+id: jansen-land-land-2016
+title: "Bounding the Running Time of Algorithms for Scheduling and Packing Problems"
+authors: [Klaus Jansen, Felix Land, Kati Land]
+versions:
+  techreport:
+    kind: technical-report
+    venue: "Institut für Informatik, Christian-Albrechts-Universität zu Kiel, Bericht Nr. 1302"
+    year: 2013
+    url: "https://macau.uni-kiel.de/receive/macau_mods_00001780"
+    open_access: true
+  journal:
+    kind: journal
+    venue: "SIAM Journal on Discrete Mathematics 30(1), pp. 343–366"
+    year: 2016
+    doi: "10.1137/140952636"
+    open_access: false

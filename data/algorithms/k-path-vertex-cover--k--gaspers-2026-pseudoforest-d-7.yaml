@@ -1,0 +1,30 @@
+id: k-path-vertex-cover--k--gaspers-2026-pseudoforest-d-7
+problem: k-path-vertex-cover
+proved_for: decision-d-7
+bound:
+  as_stated: 2^{O(k (\log\log k)^{2} / \sqrt{\log k})} n^{O(1)}
+  notation: O
+  parameters:
+  - k
+  - n
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated; educated guess: polynomial. The algorithm builds the $d$-uniform hypergraph of paths and runs the deterministic $d$-Hitting Set algorithm of Kundu et al. (Theorem 6.13 and Section 6.7 of `kundu-panolan-saurabh-xue-zehavi-2026`): a sparsification branching tree traversed depth first, maps tried one at a time, and one SAT call per map. As written, the map family of their Lemma 6.15 keeps the set of still uncovered $r$-subsets with $r \le \lceil\log_2(k+2)\rceil^2$, which is quasi-polynomial in $k$; recomputing coverage from the $O(r\log n)$ stored maps avoids it.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+uses:
+- sharp-3-sat--n--anthropic-2026
+source:
+  paper: gaspers-2026-pseudoforest
+  statements:
+    hexagon-v1:
+      statement: 'Corollary 6.2 (Theorem 1.4): "For every fixed $r$, $r$-Path Vertex Cover can be solved deterministically in time $2^{O_r(k\lambda(k)\log\log k)} n^{O(r)}$", with $\lambda(n) = \log\log n/\sqrt{\log n}$'
+      page: 12
+  note: The case $r = 7$. Lists the paths on $r$ vertices and applies the $d$-Hitting Set algorithm of Kundu, Panolan, Saurabh, Xue and Zehavi, whose formulas have clause width at most $\max\{3, 2d\} = 14$. Theorem 1 of `anthropic-2026-eth` covers every width; PEAR records it for width 3, and the record listed under `uses` stands for it. The paper says its results are formalised in Lean 4 with the cited results as hypotheses (Section 9); the Lean statements were not checked here. The Hexagon page labels the text "Primarily AI-generated text". Unrefereed preprint, read in Hexagon v1.
+formal:
+  status: informal
+status: valid

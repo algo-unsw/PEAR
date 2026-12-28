@@ -1,0 +1,28 @@
+id: max-cut--n--verclytte-jakubik-2026-max-degree-3
+problem: max-cut
+proved_for: weighted-max-degree-3
+bound:
+  as_stated: 'O^*(2^{0.08968n + o(n)})'
+  notation: O*
+  parameters:
+  - n
+properties:
+  randomized:
+    error: two-sided
+  space:
+    class: polynomial
+    note: 'Stated (Corollary 2): polynomial space.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: true
+source:
+  paper: verclytte-jakubik-2026
+  statements:
+    arxiv-v1:
+      statement: 'Corollary 2 with $r = 2$'
+      page: 9
+  note: 'Corollary 2 with $r = 2$: "Max 2-CSP is solved in quantum time $r^{(0.08968+o(1))n}\mathrm{poly}(b)$ on graphs of maximum degree three." Bounded-error quantum algorithm in polynomial space, for Max 2-CSP with $r$ values and $b$-bit integer scores; Max Cut with edge weights is the case $r = 2$, with constraint graph $G$ (as in `max-cut--n--gaspers-2026-pathwidth-max-degree-3`). It is a quantum speedup of the polynomial-space separator-tree algorithms of Gaspers (`gaspers-2026-pathwidth`), using Edwards separator trees with Gaspers bisections, and is the square root of the corresponding classical polynomial-space bound. Unrefereed preprint, read in arXiv v1.'
+formal:
+  status: informal
+status: valid

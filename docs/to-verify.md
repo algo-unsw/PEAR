@@ -24,11 +24,12 @@ Read the paper; record the theorem; check the bound, the problem version, random
 
 None.
 
-## 3. Marked unverified (31)
+## 3. Marked unverified (34)
 
 Shown in Details only, never in the Overview.
 
 - algorithm `clique--n--anthropic-2026-theorem-1`
+- algorithm `directed-feedback-vertex-set--k--chen-liu-lu-osullivan-razgon-2008-dagstuhl`
 - algorithm `dominating-set--n--anthropic-2026-theorem-1`
 - algorithm `feedback-vertex-set--k--kociumaka-pilipczuk-2014-arxiv`
 - algorithm `independent-set--n--anthropic-2026-theorem-1`
@@ -46,9 +47,11 @@ Shown in Details only, never in the Overview.
 - paper `koana-kumabe-2026-chordal`: A Single-Exponential Algorithm for Chordal Vertex Deletion
 - paper `koana-kumabe-2026-multicut`: A single-exponential algorithm for Edge Multicut
 - paper `kundu-panolan-saurabh-xue-zehavi-2026`: Reverse Reductions: From Faster SAT to Subexponential Algorithms
+- paper `liu-2026-subset-sum-counting`: Exact Subset Sum Counting
 - paper `liu-tian-xiao-2026-copath-tw`: Deterministic Single Exponential Time Algorithms for Co-Path Packing and Co-Path Set Parameterized by Treewidth
 - paper `majdoddin-2026`: Lowered crossover points of Anthropic's subexponential 3-SAT algorithm
 - paper `meijer-2023`: 3-coloring in Time $O^*(1.3217^n)$
+- paper `mundhra-2026`: Subexponential Parameterized Algorithms and Polynomial Kernels for Graph Deletion Problems
 - paper `openai-2026-eth`: The Exponential Time Hypothesis is False
 - paper `pratt-2026`: Breaking the 2^n barrier for graph k-coloring
 - paper `robson-2001`: Finding a maximum independent set in time $O(2^{n/4})$
@@ -60,7 +63,7 @@ Shown in Details only, never in the Overview.
 - paper `yamano-shibuya-2026`: Faster Exact Algorithms for 3- and 4-Coloring: Deterministic Improvements and Further Randomized Speedups
 - paper `zamir-2026`: k-Coloring is Faster than Computing the Chromatic Number
 
-## 4. `TODO(verify)` markers (125)
+## 4. `TODO(verify)` markers (128)
 
 | Record | Field | Text |
 | --- | --- | --- |
@@ -80,8 +83,11 @@ Shown in Details only, never in the Overview.
 | `correlation-clustering--n--folklore-subset-dp` | `source.editor_note` | TODO(verify): Serge to check this site-written argument. |
 | `crossing-number--k--lokshtanov-panolan-saurabh-2025` | `source.editor_note` | TODO(verify): deterministic. |
 | `densest-k-subgraph--nd--hanaka-2022` | `properties.space.editor_note` | TODO(verify): the space of the IQP algorithm. |
+| `directed-feedback-vertex-set--n--fernau-raible-2007-max-degree-3` | `source.editor_note` | TODO(verify): the WALCOM 2008 version (closed) was not opened; check whether it states Corollary 3 too (Zotero). |
+| `directed-feedback-vertex-set--n--fernau-raible-2007-planar` | `source.editor_note` | TODO(verify): the WALCOM 2008 version (closed) was not opened; check whether it states Corollary 3 too (Zotero). |
 | `domatic-number--n--nederlof-van-rooij-van-dijk-2014-polyspace` | `source.editor_note` | TODO(verify): first published at CIAC 2010 (van Rooij, LNCS 6078); that version was not read. |
 | `edge-dominating-set--pw--van-rooij-2011` | `source.editor_note` | TODO(verify): proved_for. |
+| `feedback-arc-set--m--fernau-raible-2007-max-degree-3` | `source.editor_note` | TODO(verify): the WALCOM 2008 version (closed) was not opened; check whether it states Theorem 4 too (Zotero). |
 | `firefighter--nb--cygan-fomin-van-leeuwen-2011` | `source.editor_note` | The JCSS author copy states it for budget $b$ as $O((2^{b+1} - 1)^{k+b-1} n)$ (Corollary 3.6), which is $O(3^k n)$ for $b = 1$; exponent read from a PDF-to-text extraction (TODO(verify) the exact typeset form). |
 | `graph-genus--g--kawarabayashi-mohar-reed-2008` | `properties.space.editor_note` | TODO(verify). |
 | `graph-homomorphism--n-tw-h--fomin-heggernes-kratsch-2005` | `source.editor_note` | TODO(verify): compare with the FCT 2005 version. |

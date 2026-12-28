@@ -17,7 +17,7 @@ properties:
   quantum: false
 source:
   folklore: true
-  note: 'Brute force: try every set $S \subseteq V$ and check connectivity. Hajiaghayi and Mittal (arXiv 2612.02338v2, Section 6.6) write: "For Maximum-Weight Connected Subgraph we know of nothing faster than $2^n \mathrm{poly}(n)$ in the worst case."'
+  note: 'Brute force: try every set $S \subseteq V$ and check connectivity. Hajiaghayi and Mittal (arXiv 2612.02338v2, Section 6.6) write: "For Maximum-Weight Connected Subgraph we know of nothing faster than $2^n \mathrm{poly}(n)$ in the worst case." Buchanan, Wang and Butenko (2018, https://doi.org/10.1002/net.21825) had already given $O(1.5875^n)$ (Corollary 4).'
 formal:
   status: informal
 status: valid

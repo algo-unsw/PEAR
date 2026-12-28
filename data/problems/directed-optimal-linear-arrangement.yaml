@@ -16,7 +16,7 @@ objects:
   N: total encoding length of the input
 parameters: {}
 constraints:
-  - { constraint: "m \\le n(n - 1)/2", because: "An acyclic directed graph without parallel arcs has at most $n(n-1)/2$ arcs; with a cycle there is no solution." }
+  - { constraint: "m \\le n(n - 1)", because: "A directed graph without loops or parallel arcs has at most $n(n-1)$ arcs." }
 versions:
   decision:
     kind: decision

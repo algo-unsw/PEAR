@@ -1,0 +1,30 @@
+id: bipartite-permutation-vertex-deletion--k--mundhra-2026
+problem: bipartite-permutation-vertex-deletion
+proved_for: search
+bound:
+  as_stated: 2^{o(k)} N^{O(1)}
+  notation: O
+  parameters:
+  - k
+  - N
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Not stated; educated guess: exponential, at most the running time. The lists of Theorem 15.3 come from Lemma 5.4, where a greedy linear basis of the retained sets is built level by level (Lemma 5.3), and up to $2^{O(j\log(2K/j))}$ of them are kept for the frequency step of Lemma 5.2. Each list is checked by the Boolean contraction of Theorem 16.1, stated to use polynomial space.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+  impractical_constants: Relies on the Boolean tensor contraction theorem of `openai-2026-eth` (Theorem D.1; its Theorem 16.1), whose algorithms are no better than brute force on their first $2^{370}$ operations (Serge Gaspers, 22 December 2026).
+  galactic: true
+source:
+  paper: mundhra-2026
+  statements:
+    hexagon-v1:
+      statement: 'Corollary 15.4: "For every mask of forbidden ordered triples, deletion to its graph class admits deterministic subexponential search in the deletion budget."; bound $2^{o(k)} N^{O(1)}$ in Theorem 1.5 (page 6)'
+      page: 287
+  note: 'Bipartite permutation graphs are among the 256 masks (dictionary on page 280; Table A.1(a), page 1511). Section 1.1 (page 6) names interval, proper interval and bipartite permutation graphs as consequences. The Hexagon page labels the text "Primarily AI-generated text" with human understanding of "no parts"; the author writes that AI worked out all the proofs. Unrefereed 1532-page preprint, read in Hexagon v1: the statement and the text around it, not the whole proof.'
+formal:
+  status: informal
+status: valid

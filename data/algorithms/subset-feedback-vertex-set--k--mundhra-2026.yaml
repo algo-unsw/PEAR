@@ -1,0 +1,30 @@
+id: subset-feedback-vertex-set--k--mundhra-2026
+problem: subset-feedback-vertex-set
+proved_for: search
+bound:
+  as_stated: 2^{o(k)} N^{O(1)}
+  notation: O
+  parameters:
+  - k
+  - N
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Not stated; educated guess: exponential, at most the running time. The lists come from Lemma 5.4 at a fixed rate (and the path filter of Lemma 5.13), where a greedy linear basis of the retained sets is built level by level (Lemma 5.3), and up to $2^{O(j\log(2K/j))}$ of them are kept for the frequency step of Lemma 5.2.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+  impractical_constants: Relies on the Boolean tensor contraction theorem of `openai-2026-eth` (Theorem D.1; its Theorem 16.1), whose algorithms are no better than brute force on their first $2^{370}$ operations (Serge Gaspers, 22 December 2026).
+  galactic: true
+source:
+  paper: mundhra-2026
+  statements:
+    hexagon-v1:
+      statement: 'Theorem 53.1: "On arbitrary undirected graphs, finding a minimum-price vertex set through $k$ hitting every cycle that uses a marked edge takes deterministic $2^{o(k)} N^{O(1)}$ time. The same bound holds for marked vertices."'
+      page: 878
+  note: 'The marked vertices are the terminals $T$; unit prices. The Hexagon page labels the text "Primarily AI-generated text" with human understanding of "no parts"; the author writes that AI worked out all the proofs. Unrefereed 1532-page preprint, read in Hexagon v1: the statement and the text around it, not the whole proof.'
+formal:
+  status: informal
+status: valid

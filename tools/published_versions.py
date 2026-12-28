@@ -54,13 +54,16 @@ def preprint_only(papers_dir: Path):
 def search(title: str) -> list[dict]:
     query = urllib.parse.urlencode({"search": norm(title), "per-page": "10",
                                     "select": "doi,title,publication_year,type,primary_location,locations"})
+    error: Exception | None = None
     for attempt in range(4):
         try:
             with urllib.request.urlopen(urllib.request.Request(f"{API}?{query}", headers=HEADERS), timeout=30) as r:
                 return json.load(r).get("results", [])
-        except Exception:  # rate limit or network: back off and retry
+        except Exception as e:  # rate limit or network: back off and retry
+            error = e
             time.sleep(5 * (attempt + 1))
-    return []
+    # Fail the run: an empty answer would read as "nothing new" and close the open issue.
+    raise SystemExit(f"OpenAlex search failed four times for {title!r}: {error}")
 
 
 def published(work: dict) -> list[tuple[str, int | None, str]]:

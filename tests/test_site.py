@@ -9,7 +9,7 @@ import pytest
 
 from pear.bounds import parse_expr
 from pear.derive import derive
-from pear.site import build, history, merged_entries, merged_lines, paper_version_label, parameter_info, single_base, strongest, uses_symbol
+from pear.site import build, history, main_parameters, merged_entries, merged_lines, paper_version_label, parameter_info, single_base, strongest, uses_symbol
 from pear.validate import validate_dir
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -113,7 +113,7 @@ def test_vertex_cover_page(real):
     assert below["optimisation"] == ["k", "n", "m", r"\mathit{tw}"]
     assert versions["decision"]["undefined_parameters"][0]["meaning"] == "the number of vertices"
     # Overview: no unverified result; Details: every kept result
-    shown = [e["cite"][0]["id"] for g in node["overview"] for e in g["entries"] if not e.get("optional")]
+    shown = [e["cite"][0]["id"] for g in node["overview"] for e in g["entries"] if _visible(e, "default")]
     assert not any("robson" in s or "kundu" in s for s in shown)
     assert any("kundu" in r["id"] for r in node["rows"])
     # every cited paper has a reference, numbered from 1 without gaps
@@ -552,8 +552,10 @@ def test_galactic_bounds_are_followed_by_the_best_non_galactic_bound(real):
 
 
 @pytest.mark.parametrize("mode", ["default", "all"])
-def test_non_galactic_lines_only_below_galactic_bounds(real, mode):
-    _, site, _ = real
+def test_non_galactic_lines_only_for_parameters_with_galactic_bounds(real, mode):
+    # a galactic bound shown in the group or, for a single main parameter, one hidden because a
+    # bound in another parameter implies it (Serge, 27 December 2026)
+    dataset, site, _ = real
     for pid, page in site["pages"].items():
         for node, data in page["nodes"].items():
             for g in data["overview"]:
@@ -561,11 +563,55 @@ def test_non_galactic_lines_only_below_galactic_bounds(real, mode):
                 extra = [e for e in shown if e.get("nongalactic")]
                 assert not any(r["properties"]["galactic"] for e in extra for r in e["cite"]), (pid, node)
                 if extra:
-                    assert any(r["properties"]["galactic"] for e in shown if not e.get("nongalactic")
-                               for r in e["cite"]), (pid, node, g["heading"])
+                    hidden = [r for r in data["rows"] if r["parameters"] == g["parameters"]
+                              and g["parameters"][0] in main_parameters(dataset.problems[pid]) and len(g["parameters"]) == 1
+                              and (mode == "all" or not {"preprint", "unverified"} & set(r["flags"]))]
+                    assert any(r["properties"]["galactic"] for r in hidden + [
+                        r for e in shown if not e.get("nongalactic") for r in e["cite"]]), (pid, node, g["heading"])
     front = {e["id"]: e for e in site["index"]}
     assert any(b["nongalactic"] for b in front["3-sat"]["bounds"])
     assert any(b["galactic"] for b in front["3-sat"]["bounds"])
+
+
+def test_best_non_galactic_bound_by_a_main_parameter_shows_when_the_galactic_one_is_hidden(real):
+    # Serge, 27 December 2026: Independent Set's galactic bound by n is implied by the one by
+    # n - k, so it is not shown, but the best non-galactic bound by n is, on both pages
+    _, site, _ = real
+    groups = site["pages"]["independent-set"]["nodes"]["decision+optimisation+search"]["overview"]
+    by_n = next(g for g in groups if g["parameters"] == ["n"])["entries"]
+    shown = [e for e in by_n if _visible(e, "all")]
+    assert [e["cite"][0]["algorithm"] for e in shown] == ["independent-set--n--robson-2001"]
+    assert shown[0]["nongalactic"]
+    assert not any(e.get("nongalactic") for e in by_n if _visible(e, "default"))
+    front = next(e for e in site["index"] if e["id"] == "independent-set")["bounds"]
+    assert [(b["shown"], b["nongalactic"]) for b in front if b["in_all"] and b["params"] == ["n"]] == [("O^*(2^{n/4})", True)]
+
+
+def test_one_derivation_disclosure_per_overview_bound(real):
+    # Serge, 27 December 2026: some bounds had two "Where this bound comes from" entries
+    _, site, _ = real
+    for pid, page in site["pages"].items():
+        for node, data in page["nodes"].items():
+            for e in (e for g in data["overview"] for e in g["entries"]):
+                derived = [r for ln in e["lines"] for r in ln["rows"] if r["chain_items"]]
+                assert bool(e["chains"]) == bool(derived), (pid, node)
+                # nothing is lost: every chain is one of the derivations, with its start
+                for r in derived:
+                    assert any(r["chain_items"][0] in c["starts"] and r["chain_items"][1:] == c["steps"]
+                               and r["props"]["sentence"] in c["sentences"] for c in e["chains"]), r["id"]
+    # Clique Cover by n and by k and n: two papers on Chromatic Number, one derivation each
+    overview = site["pages"]["clique-cover"]["nodes"]["decision+optimisation+search"]["overview"]
+    for params, count in ((["n"], 2), (["k", "n"], 2)):
+        entry = next(g for g in overview if g["parameters"] == params)["entries"][0]
+        assert [len(c["starts"]) for c in entry["chains"]] == [count]
+
+
+def test_headings_separate_the_parameters_from_their_names(real):
+    _, site, _ = real
+    overview = site["pages"]["clique-cover"]["nodes"]["decision+optimisation+search"]["overview"]
+    g = next(g for g in overview if g["parameters"] == ["k", "n"])
+    assert g["heading_params"] == "$k$ and $n$"
+    assert g["heading"] == f"By {g['heading_params']}, {g['heading_names']}"
 
 
 def test_one_tag_for_results_not_peer_reviewed(real):

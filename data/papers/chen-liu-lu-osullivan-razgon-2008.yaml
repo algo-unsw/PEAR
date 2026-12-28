@@ -2,6 +2,14 @@ id: chen-liu-lu-osullivan-razgon-2008
 title: "A Fixed-Parameter Algorithm for the Directed Feedback Vertex Set Problem"
 authors: [Jianer Chen, Yang Liu, Songjian Lu, Barry O'Sullivan, Igor Razgon]
 versions:
+  dagstuhl:
+    kind: technical-report
+    title: "Directed Feedback Vertex Set Problem is FPT"
+    authors: [Jianer Chen, Yang Liu, Songjian Lu]
+    venue: "Structure Theory and FPT Algorithmics for Graphs, Digraphs and Hypergraphs, Dagstuhl Seminar Proceedings 07281"
+    year: 2007
+    doi: "10.4230/DagSemProc.07281.5"
+    open_access: true
   stoc:
     kind: conference
     venue: "40th Annual ACM Symposium on Theory of Computing (STOC 2008), pp. 177–186"

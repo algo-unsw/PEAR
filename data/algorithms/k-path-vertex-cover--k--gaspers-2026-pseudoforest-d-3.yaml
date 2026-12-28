@@ -1,0 +1,30 @@
+id: k-path-vertex-cover--k--gaspers-2026-pseudoforest-d-3
+problem: k-path-vertex-cover
+proved_for: decision-d-3
+bound:
+  as_stated: 2^{O(k \log\log k / \sqrt{\log k})} n^{O(1)}
+  notation: O
+  parameters:
+  - k
+  - n
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Stated: polynomial space (Theorem 6.1).'
+  algebraic: true
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+  impractical_constants: Relies on Theorem 2.2 (Ring CSPs) of `gaspers-2026-ring-csp`, whose algorithms are no better than brute force on their first $2^{370}$ operations (Serge Gaspers, 22 December 2026).
+  galactic: true
+source:
+  paper: gaspers-2026-pseudoforest
+  statements:
+    hexagon-v1:
+      statement: 'Theorem 6.1 (Theorem 1.4): "3-Path Vertex Cover can be solved deterministically in polynomial space and time $2^{O(k\lambda(k))} n^{O(1)}$", with $\lambda(n) = \log\log n/\sqrt{\log n}$'
+      page: 11
+  note: The kernel of Xiao and Kou with $5k$ vertices, then a count of 3-CNF assignments. The paper says its results are formalised in Lean 4 with the cited results as hypotheses (Section 9); the Lean statements were not checked here. The Hexagon page labels the text "Primarily AI-generated text". Unrefereed preprint, read in Hexagon v1.
+formal:
+  status: informal
+status: valid

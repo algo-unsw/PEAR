@@ -1,0 +1,30 @@
+id: independent-feedback-vertex-set--k--mundhra-2026
+problem: independent-feedback-vertex-set
+proved_for: decision
+bound:
+  as_stated: 2^{o(k)} N^{O(1)}
+  notation: O
+  parameters:
+  - k
+  - N
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Not stated; educated guess: exponential, at most the running time. The packing is covered by Lemma 5.2 at $r = \lfloor\delta k\rfloor$, which takes all levels of the family up to $r$ as input and stores them (up to $2^{O(r\log(2K/r))}$ sets). Each list is checked by the Boolean contraction of Theorem 16.1, stated to use polynomial space.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+  impractical_constants: Relies on the Boolean tensor contraction theorem of `openai-2026-eth` (Theorem D.1; its Theorem 16.1), whose algorithms are no better than brute force on their first $2^{370}$ operations (Serge Gaspers, 22 December 2026).
+  galactic: true
+source:
+  paper: mundhra-2026
+  statements:
+    hexagon-v1:
+      statement: 'Theorem 70.1 with $F = K_2$: feedback vertex sets $X$ such that $G[X]$ contains no $F$; for the positive patterns, which include cliques, "there is a deterministic polynomial kernel and deterministic $2^{o(k)} N^{O(1)}$ search"'
+      page: 1367
+  note: 'Table A.1(e) (page 1515) states that Independent Feedback Vertex Set is the case $F = K_2$. The Hexagon page labels the text "Primarily AI-generated text" with human understanding of "no parts"; the author writes that AI worked out all the proofs. Unrefereed 1532-page preprint, read in Hexagon v1: the statement and the text around it, not the whole proof.'
+formal:
+  status: informal
+status: valid

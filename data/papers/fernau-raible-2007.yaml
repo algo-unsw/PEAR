@@ -1,0 +1,18 @@
+id: fernau-raible-2007
+title: "Exact Algorithms for Maximum Acyclic Subgraph on a Superclass of Cubic Graphs"
+authors: [Henning Fernau, Daniel Raible]
+identifiers: { dblp: conf/walcom/FernauR08 }
+versions:
+  dagstuhl:
+    kind: technical-report
+    title: "Exact Elimination of Cycles in Graphs"
+    venue: "Structure Theory and FPT Algorithmics for Graphs, Digraphs and Hypergraphs, Dagstuhl Seminar Proceedings 07281"
+    year: 2007
+    doi: "10.4230/DagSemProc.07281.6"
+    open_access: true
+  walcom:
+    kind: conference
+    venue: "WALCOM: Algorithms and Computation, Second International Workshop (WALCOM 2008), LNCS 4921, pp. 144–156"
+    year: 2008
+    doi: "10.1007/978-3-540-77891-2_14"
+    open_access: false

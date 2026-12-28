@@ -1,0 +1,24 @@
+id: maximum-weight-connected-subgraph--q--buchanan-wang-butenko-2018
+problem: maximum-weight-connected-subgraph
+proved_for: optimisation
+bound:
+  as_stated: 'O(2^{q} (m + n))'
+  notation: O
+  parameters: [q, m, n]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated; educated guess: polynomial. Algorithm 2 enumerates the sets of negative vertices one at a time and keeps only the best component; no exponential-space technique found.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: buchanan-wang-butenko-2018
+  statements:
+    journal: { statement: Theorem 3, page: 244 }
+  note: 'Theorem 3 (first claim), with $q$ the number of negative-weight vertices: for every set $D$ of negative vertices, take the heaviest connected component of $G - D$. The second claim is a lower bound under SETH, not entered.'
+formal:
+  status: informal
+status: valid

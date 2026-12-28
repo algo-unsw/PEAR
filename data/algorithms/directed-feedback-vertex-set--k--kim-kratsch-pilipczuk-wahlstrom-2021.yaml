@@ -1,0 +1,23 @@
+id: directed-feedback-vertex-set--k--kim-kratsch-pilipczuk-wahlstrom-2021
+problem: directed-feedback-vertex-set
+proved_for: weighted-decision
+bound:
+  as_stated: '2^{O(k^{8} \log k)} n^{O(1)}'
+  notation: O
+  parameters: [k, n]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated; educated guess: polynomial. Deterministic directed flow-augmentation (Theorem 1.2), whose recursion branches and outputs a family of $2^{O(k^4 \log k)} (\log n)^{O(k^3)}$ arc sets, then branching and colour coding derandomized with the function families of Theorem 2.3, and a minimum cut per branch (proof of Theorem 4.1). No dynamic programming tables, memoization or decompositions found; the families can be generated one member at a time. Confirmed by Serge, 28 December 2026.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: kim-kratsch-pilipczuk-wahlstrom-2021
+  statements:
+    arxiv-v2: { statement: 'Theorem 4.3 (Section 4.2), with Theorem 4.1 and Lemma 4.2', page: 24 }
+  note: 'Theorem 4.3: "Weighted DFAS and Weighted DFVS can be solved in time $2^{O(k^8 \log k)} n^{O(1)}$, that is, are FPT when parameterized by $k$." Weighted DFVS (footnote 2) has positive integer vertex weights and asks for a solution of at most $k$ vertices and weight at most $W$; Corollary 1.7 is the qualitative statement. The proof reduces to Weighted Skew Multicut and then to Weighted Bundled Cut with bundles of at most $k + 1$ deletable edges (Lemma 4.2), solved by Theorem 4.1 with the deterministic flow-augmentation. The STOC 2022 and Journal of the ACM versions were not opened.'
+formal: { status: informal }
+status: valid

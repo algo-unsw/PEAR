@@ -29,6 +29,7 @@ versions:
     kind: decision
     input: "A directed graph $D = (V, A)$ and an integer $k$."
     question: "Is there a set $S \\subseteq A$ with $|S| \\le k$ such that $D - S$ has no directed cycle?"
+    generalises: [decision-max-degree-3]
   optimisation:
     kind: optimisation
     input: "A directed graph $D = (V, A)$."
@@ -37,10 +38,30 @@ versions:
     kind: search
     input: "A directed graph $D = (V, A)$ and an integer $k$."
     goal: "Find a set $S \\subseteq A$ with $|S| \\le k$ such that $D - S$ has no directed cycle, or report that none exists."
+  decision-max-degree-3:
+    kind: decision
+    input: "A directed graph $D = (V, A)$ in which every vertex has at most three incident arcs (in-degree plus out-degree) and an integer $k$."
+    question: "Is there a set $S \\subseteq A$ with $|S| \\le k$ such that $D - S$ has no directed cycle?"
+    constraints:
+      - { constraint: "2m \\le 3n", because: "Every vertex has at most three incident arcs, and every arc has two ends." }
+  optimisation-max-degree-3:
+    kind: optimisation
+    input: "A directed graph $D = (V, A)$ in which every vertex has at most three incident arcs (in-degree plus out-degree)."
+    goal: "Find the minimum size of a set $S \\subseteq A$ such that $D - S$ has no directed cycle."
+    constraints:
+      - { constraint: "2m \\le 3n", because: "Every vertex has at most three incident arcs, and every arc has two ends." }
+  search-max-degree-3:
+    kind: search
+    input: "A directed graph $D = (V, A)$ in which every vertex has at most three incident arcs (in-degree plus out-degree) and an integer $k$."
+    goal: "Find a set $S \\subseteq A$ with $|S| \\le k$ such that $D - S$ has no directed cycle, or report that none exists."
+    constraints:
+      - { constraint: "2m \\le 3n", because: "Every vertex has at most three incident arcs, and every arc has two ends." }
 default_version: decision
 shared_bounds:
   - versions: [decision, optimisation, search]
     because: "Binary search on $k$ and self-reducibility."
+  - versions: [decision-max-degree-3, optimisation-max-degree-3, search-max-degree-3]
+    because: "Binary search on $k$ and self-reducibility: deleting an arc keeps every degree at most 3."
 related:
   - { problem: directed-feedback-vertex-set, relation: variant }
   - { problem: feedback-arc-set-in-tournaments, relation: special-case }

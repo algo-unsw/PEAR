@@ -1,0 +1,11 @@
+id: gaspers-2026-pseudoforest
+title: Subexponential Parameterized Algorithms for Pseudoforest Deletion and Almost Forest Deletion
+authors:
+- Serge Gaspers
+versions:
+  hexagon-v1:
+    kind: preprint
+    venue: Hexagon preprint 2612.07751v1 (25 December 2026)
+    year: 2026
+    url: https://hexagonmath.org/2612.07751v1
+    open_access: true

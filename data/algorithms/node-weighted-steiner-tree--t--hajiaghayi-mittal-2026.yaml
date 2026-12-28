@@ -21,7 +21,7 @@ source:
   statements:
     arxiv-v2:
       statement: 'Section 6.6 (arXiv version 2): "For Node-Weighted Steiner Tree with $k$ terminals, the Dreyfus–Wagner recursion extends to vertex costs and runs in time $3^k \mathrm{poly}(n)$; combined with the enumeration of the $2^{n-k}$ sets of non-terminals, this gives $O(1.53^n)$."'
-  note: Stated as known (the Dreyfus–Wagner recursion extended to vertex costs), not as a theorem. Unrefereed preprint.
+  note: Stated as known (the Dreyfus–Wagner recursion extended to vertex costs), not as a theorem. The bound is in Buchanan, Wang and Butenko (2018, https://doi.org/10.1002/net.21825, Theorem 1). Unrefereed preprint.
 formal:
   status: informal
 status: valid

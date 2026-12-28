@@ -1,0 +1,30 @@
+id: directed-feedback-vertex-set--n--mundhra-2026
+problem: directed-feedback-vertex-set
+proved_for: search
+bound:
+  as_stated: 2^{o(n)} N^{O(1)}
+  notation: O
+  parameters:
+  - n
+  - N
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Not stated; educated guess: exponential, at most the running time. The lists of tight arcs (Lemma 82.6) compute reachability in a box of up to $2^{2j}$ count vectors and pass the family to the direct part of Theorem 5.1 (Lemma 5.2), which stores it. The final test is the Boolean contraction of Theorem 16.1, stated to use polynomial space after the reductions of Lemma 66.14.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+  impractical_constants: Relies on the Boolean tensor contraction theorem of `openai-2026-eth` (Theorem D.1; its Theorem 16.1), whose algorithms are no better than brute force on their first $2^{370}$ operations (Serge Gaspers, 22 December 2026).
+  galactic: true
+source:
+  paper: mundhra-2026
+  statements:
+    hexagon-v1:
+      statement: 'Corollary 82.10: "On a digraph with $n$ vertices one can recover a minimum directed feedback vertex set in deterministic $2^{o(n)} N^{O(1)}$ time."'
+      page: 1497
+  note: 'Through Theorem 82.5 (choosing modes of events with strict precedences). The Hexagon page labels the text "Primarily AI-generated text" with human understanding of "no parts"; the author writes that AI worked out all the proofs. Unrefereed 1532-page preprint, read in Hexagon v1: the statement and the text around it, not the whole proof.'
+formal:
+  status: informal
+status: valid

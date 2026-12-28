@@ -16,8 +16,14 @@ objects:
   n: number of vertices
   m: number of edges
   N: total encoding length of the input
-parameters: {}
+parameters:
+  p:
+    meaning: the number of vertices of positive weight
+  q:
+    meaning: the number of vertices of negative weight
 constraints:
+- constraint: p + q \le n
+  because: No vertex has both a positive and a negative weight.
 - constraint: m \le n(n - 1)/2
   because: A simple graph has at most $n(n-1)/2$ edges.
 versions:

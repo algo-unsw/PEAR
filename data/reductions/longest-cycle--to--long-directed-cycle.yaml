@@ -1,0 +1,12 @@
+id: longest-cycle--to--long-directed-cycle
+from: { problem: longest-cycle, version: decision }
+to: { problem: long-directed-cycle, version: decision }
+type: polytime-deterministic
+calls: 1
+time: "O(n + m)"
+parameter_map: { n: "n", m: "2 m", k: "k" }
+source:
+  folklore: true
+  note: "Replace every edge $\\{u, v\\}$ by the arcs $(u, v)$ and $(v, u)$. For $k \\ge 3$, a simple directed cycle on at least $k$ vertices uses no pair of opposite arcs, so it is a simple cycle of $G$ on at least $k$ vertices, and conversely each cycle of $G$ gives a directed cycle by orienting it."
+formal: { status: informal }
+status: valid

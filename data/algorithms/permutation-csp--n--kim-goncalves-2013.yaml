@@ -1,0 +1,23 @@
+id: permutation-csp--n--kim-goncalves-2013
+problem: permutation-csp
+proved_for: optimisation-arity-3
+bound:
+  as_stated: "O^*(2^{n})"
+  notation: O*
+  parameters: [n]
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: "Not stated. Dynamic programming over subsets in the framework of Bodlaender et al. and Koivisto–Parviainen: a table indexed by the $2^n$ subsets of variables, so exponential space (educated guess)."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: kim-goncalves-2013
+  statements:
+    arxiv-v1: { statement: "Corollary 1 and Section 1" }
+  note: "Corollary 1 (arXiv version 1): \"The problem Arity k Permutation CSP can be solved in time $O^*(2^n)$ if $k \\le 3$. Otherwise, such an algorithm is unlikely to exist under ETH.\" Section 1: for arity up to three one can \"apply the framework of [1, 8] and obtain $2^n$-time algorithm\" ([1] Bodlaender et al., [8] Koivisto and Parviainen); no proof is given. Theorem 1 rules out $2^{o(n \\log n)}$ for arity 4 under the ETH."
+formal: { status: informal }
+status: valid

@@ -1,0 +1,30 @@
+# Rolling literature search
+
+Every problem in PEAR gets a thorough literature search once in 30 days (Serge, 29 December 2026), as part of the daily run at 6 AM Sydney time.
+
+## Which problems, on which day
+
+A problem's value is the SHA-256 hash of its id (the file name in `data/problems/`), read as a big-endian integer, mod 30. A date's value is the number of days since 29 December 2026 (Sydney dates), mod 30. A problem is searched on the days with its value: 0 on 29 December 2026, 1 on 30 December, …, 29 on 27 January 2027, 0 again on 28 January. New problems join automatically.
+
+`python tools/literature_rota.py` lists the problems due today; `--date YYYY-MM-DD` lists another day's and `--all` lists every value.
+
+## What to search for
+
+For each problem due, in every version PEAR has:
+
+1. **Parameters**: parameters studied in the literature that PEAR lacks for the problem.
+2. **Running times**: faster or incomparable algorithms for each parameter, in exponential and parameterized time, including new preprints and new versions of papers already recorded.
+3. **Reductions** to and from other problems in PEAR, with their parameter maps.
+
+Search the web, arXiv and the papers citing the current best results. Before reading a find, check whether it is already in `data/`, `docs/TODO.md` (including "found, not entered"), `docs/reading-list.md` or an open pull request.
+
+## What to do with a find
+
+`CLAUDE.md` applies in full: read the source, record the exact statement, never enter a fact from memory or from a search snippet. Finds go into one data pull request per day. It says which best bounds change; those, new parameters that need a definition, new problems and new reduction types wait for Serge. Something that can't be read or needs a decision first goes to `docs/TODO.md`.
+
+## Log
+
+One line per day, newest first: the date, the problems searched, and what was entered or "nothing new". The line goes into the day's pull request, which is opened even when there is nothing else to enter. A day that is neither here nor in an open pull request was not searched; the next run does it as well.
+
+| Date (Sydney) | Value | Problems searched | Outcome |
+|---|---|---|---|
