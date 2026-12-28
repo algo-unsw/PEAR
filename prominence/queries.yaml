@@ -334,3 +334,25 @@ directed-optimal-linear-arrangement:
   phrases: ["directed optimal linear arrangement", "directed linear arrangement"]
   wikipedia: false
   why: "No article of its own; the undirected problem is in Graph bandwidth and Linear arrangement articles."
+longest-cycle:
+  phrases: ["longest cycle problem", "longest cycle", "longest circuit"]
+  wikipedia: false
+  why: "No article of its own; covered in the Longest path problem and Hamiltonian path articles."
+open-shop-scheduling:
+  phrases: ["open shop scheduling", "open-shop scheduling", "open shop problem"]
+  wikipedia: Open-shop scheduling
+permutation-csp:
+  phrases: ["permutation CSP", "permutation constraint satisfaction", "ordering CSP"]
+  wikipedia: false
+  why: "No Wikipedia article of its own."
+betweenness:
+  phrases: ["betweenness problem", "total ordering problem"]
+  wikipedia: Betweenness problem
+  why: "Plain \"betweenness\" mostly finds betweenness centrality, so the phrases say \"problem\"."
+cyclic-ordering:
+  phrases: ["cyclic ordering problem"]
+  wikipedia: false
+  why: "No article on the decision problem; Cyclic order is about the order relation itself, and plain \"cyclic ordering\" is a common phrase."
+job-shop-scheduling:
+  phrases: ["job shop scheduling", "job-shop scheduling", "job shop problem"]
+  wikipedia: Job-shop scheduling

@@ -1,0 +1,27 @@
+id: cyclic-ordering
+name: Cyclic Ordering
+aliases: []
+category: logic
+complexity:
+  class: NP-complete
+  source:
+    paper: garey-johnson-1979
+    statements:
+      book: { statement: "Appendix A12, problem [MS2]" }
+    note: "[MS2] Cyclic Ordering, by transformation from 3SAT (Galil and Megiddo 1977)."
+objects:
+  n: number of elements
+  m: number of triples
+  N: total encoding length of the input
+parameters: {}
+constraints:
+  - { constraint: "m \\le n^{3}", because: "There are fewer than $n^3$ ordered triples of distinct elements." }
+versions:
+  decision:
+    kind: decision
+    input: "A finite set $A$ of $n$ elements and a collection $C$ of $m$ ordered triples $(a, b, c)$ of distinct elements of $A$."
+    question: "Is there a bijection $f : A \\to \\{1, \\dots, n\\}$ such that for each $(a, b, c) \\in C$, either $f(a) < f(b) < f(c)$, or $f(b) < f(c) < f(a)$, or $f(c) < f(a) < f(b)$?"
+default_version: decision
+related:
+  - { problem: permutation-csp, relation: variant }
+  - { problem: betweenness, relation: variant }

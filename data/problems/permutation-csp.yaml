@@ -1,0 +1,46 @@
+id: permutation-csp
+name: Permutation CSP
+aliases: [Permutation Constraint Satisfaction, Ordering CSP, Arity 3 Permutation CSP]
+category: logic
+complexity:
+  class: NP-complete
+  source:
+    paper: kim-goncalves-2013
+    statements:
+      arxiv-v1: { statement: "Section 1" }
+    note: "Section 1 (arXiv version 1): \"The Permutation CSP is NP-complete even when restricted to instances of arity two, which is also known as Maximum Acyclic Subgraph or Feedback Arc Set.\""
+objects:
+  n: number of variables
+  m: number of constraints
+  N: total encoding length of the input
+parameters: {}
+constraints: []
+versions:
+  decision:
+    kind: decision
+    input: "A set $V$ of $n$ variables, a collection $C$ of $m$ constraints, each a tuple $(v_1, \\dots, v_r)$ of distinct variables, and an integer $k$."
+    question: "Is there a bijection $\\pi : V \\to \\{1, \\dots, n\\}$ that satisfies at least $k$ constraints, where $(v_1, \\dots, v_r)$ is satisfied when $\\pi(v_1) < \\pi(v_2) < \\dots < \\pi(v_r)$?"
+    generalises: [decision-arity-3]
+  optimisation:
+    kind: optimisation
+    input: "A set $V$ of $n$ variables and a collection $C$ of $m$ constraints, each a tuple $(v_1, \\dots, v_r)$ of distinct variables."
+    goal: "Find a bijection $\\pi : V \\to \\{1, \\dots, n\\}$ that maximises the number of satisfied constraints, where $(v_1, \\dots, v_r)$ is satisfied when $\\pi(v_1) < \\pi(v_2) < \\dots < \\pi(v_r)$."
+    generalises: [optimisation-arity-3]
+  decision-arity-3:
+    kind: decision
+    input: "A set $V$ of $n$ variables, a collection $C$ of $m$ constraints, each a tuple of at most three distinct variables, and an integer $k$."
+    question: "Is there a bijection $\\pi : V \\to \\{1, \\dots, n\\}$ that satisfies at least $k$ constraints, where $(v_1, \\dots, v_r)$ is satisfied when $\\pi(v_1) < \\dots < \\pi(v_r)$?"
+  optimisation-arity-3:
+    kind: optimisation
+    input: "A set $V$ of $n$ variables and a collection $C$ of $m$ constraints, each a tuple of at most three distinct variables."
+    goal: "Find a bijection $\\pi : V \\to \\{1, \\dots, n\\}$ that maximises the number of satisfied constraints, where $(v_1, \\dots, v_r)$ is satisfied when $\\pi(v_1) < \\dots < \\pi(v_r)$."
+default_version: optimisation-arity-3
+shared_bounds:
+  - versions: [decision, optimisation]
+    because: "The decision version compares the optimum with $k$; the optimum is found by trying every $k \\le m$."
+  - versions: [decision-arity-3, optimisation-arity-3]
+    because: "The decision version compares the optimum with $k$; the optimum is found by trying every $k \\le m$."
+related:
+  - { problem: feedback-arc-set, relation: special-case }
+  - { problem: betweenness, relation: special-case }
+  - { problem: cyclic-ordering, relation: special-case }

@@ -1,0 +1,23 @@
+id: job-shop-scheduling--n--jansen-land-land-2016
+problem: job-shop-scheduling
+proved_for: optimisation-two-machines
+bound:
+  as_stated: "2^{O(n)} N^{O(1)}"
+  notation: O
+  parameters: [n, N]
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: "Not stated. Dynamic programming over all subsets of tasks and all outlines (Theorem 4.4), so the table has $2^{O(n)}$ entries: exponential space (educated guess)."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: jansen-land-land-2016
+  statements:
+    journal: { statement: "Section 4.1 (Theorem 4.4, Lemma 4.5 and Section 4.1.2)" }
+  note: "Section 4.1 of the journal version: a Held–Karp-style dynamic program over subsets of jobs and outlines of compact schedules (recurrence of Theorem 4.4); Lemma 4.5 bounds the number of outlines by $2^{O(n)}$ for a constant number $m$ of machines, and the algorithm \"solves the problem $\\langle Rm | prec, r(j), d(j) | f\\rangle$ and has running time $2^{O(n)} \\times \\|I\\|^{O(1)}$\", with $f$ including $C_{\\max}$. Section 4.1.2: \"Our algorithm can solve shop scheduling problems, even when we allow more than m operations per job\"; operations are handled like jobs (the order within a job as precedence constraints, one resource per job), and \"We consider n to be the number of operations with nonzero processing time.\" So $n$ is PEAR's number of tasks (tasks of length 0 only make it smaller). Stated for every constant $m$; recorded here for two machines, with $N$ for $\\|I\\|$. Theorem 3.15: $J2||C_{\\max}$ cannot be decided in time $2^{o(n)} \\times \\|I\\|^{O(1)}$ unless the ETH fails."
+formal: { status: informal }
+status: valid

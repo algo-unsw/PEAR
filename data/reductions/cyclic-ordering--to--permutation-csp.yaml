@@ -1,0 +1,12 @@
+id: cyclic-ordering--to--permutation-csp
+from: { problem: cyclic-ordering, version: decision }
+to: { problem: permutation-csp, version: decision-arity-3 }
+type: polytime-deterministic
+calls: 1
+time: "O(N)"
+parameter_map: { n: "n", m: "3 m" }
+source:
+  folklore: true
+  note: "Replace each triple $(a, b, c)$ by the three constraints $(a, b, c)$, $(b, c, a)$ and $(c, a, b)$, and set $k = m$. An ordering satisfies at most one of the three constraints of a triple, and satisfies one exactly when it meets the cyclic-ordering condition; so some ordering satisfies $k = m$ constraints if and only if all triples can be met."
+formal: { status: informal }
+status: valid

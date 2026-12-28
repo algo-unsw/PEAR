@@ -1,0 +1,20 @@
+id: eiben-koana-wahlstrom-2025
+title: "Determinantal Sieving"
+authors: [Eduard Eiben, Tomohiro Koana, Magnus Wahlström]
+versions:
+  arxiv:
+    kind: preprint
+    year: 2023
+    arxiv: "2304.02091"
+    open_access: true
+  soda:
+    kind: conference
+    venue: "Proceedings of the 2024 ACM-SIAM Symposium on Discrete Algorithms (SODA 2024), pp. 377–423"
+    year: 2024
+    open_access: false
+  journal:
+    kind: journal
+    venue: "TheoretiCS 4, Article 21"
+    year: 2025
+    doi: "10.46298/theoretics.25.21"
+    open_access: true

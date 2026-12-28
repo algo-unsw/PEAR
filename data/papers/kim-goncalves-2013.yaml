@@ -1,0 +1,17 @@
+id: kim-goncalves-2013
+title: "On Exact Algorithms for the Permutation CSP"
+authors: [Eun Jung Kim, Daniel Gonçalves]
+versions:
+  arxiv-v1:
+    kind: preprint
+    title: "On Exact Algorithms for Permutation CSP"
+    year: 2012
+    arxiv: "1203.2801v1"
+    open_access: true
+  journal:
+    kind: journal
+    venue: "Theoretical Computer Science 511, pp. 109–116"
+    year: 2013
+    doi: "10.1016/j.tcs.2012.10.035"
+    url: "https://hal-lirmm.ccsd.cnrs.fr/lirmm-01263918"
+    open_access: false

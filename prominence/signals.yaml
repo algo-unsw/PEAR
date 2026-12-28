@@ -112,6 +112,18 @@ problems:
     wikipedia_pageviews: 5005
     wikipedia_mentions: 13
     stackexchange_questions: 5
+  betweenness:
+    phrases:
+    - betweenness problem
+    - total ordering problem
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 5179
+    openlibrary_books: null
+    google_books: 148
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 5
   bicluster-editing:
     phrases:
     - bicluster editing
@@ -603,6 +615,17 @@ problems:
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 3
+  cyclic-ordering:
+    phrases:
+    - cyclic ordering problem
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 1
+    openlibrary_books: 2
+    google_books: 16
+    wikipedia_pageviews: 0
+    wikipedia_mentions: null
+    stackexchange_questions: 0
   d-cut:
     phrases:
     - d-cut problem
@@ -1325,6 +1348,19 @@ problems:
     wikipedia_pageviews: 0
     wikipedia_mentions: null
     stackexchange_questions: 1
+  job-shop-scheduling:
+    phrases:
+    - job shop scheduling
+    - job-shop scheduling
+    - job shop problem
+    wikipedia_title: Job-shop scheduling
+    wikipedia_section: null
+    openalex_works: 10304
+    openlibrary_books: 2451
+    google_books: 510
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 17
   jump-number:
     phrases:
     - Jump Number
@@ -1534,6 +1570,19 @@ problems:
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 54
+  longest-cycle:
+    phrases:
+    - longest cycle problem
+    - longest cycle
+    - longest circuit
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 822
+    openlibrary_books: null
+    google_books: 1274
+    wikipedia_pageviews: 0
+    wikipedia_mentions: null
+    stackexchange_questions: 0
   longest-induced-path:
     phrases:
     - Longest Induced Path
@@ -1993,6 +2042,19 @@ problems:
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 0
+  open-shop-scheduling:
+    phrases:
+    - open shop scheduling
+    - open-shop scheduling
+    - open shop problem
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 556
+    openlibrary_books: 164
+    google_books: 579
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 1
   orienteering:
     phrases:
     - Orienteering
@@ -2118,6 +2180,19 @@ problems:
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 17
+  permutation-csp:
+    phrases:
+    - permutation CSP
+    - permutation constraint satisfaction
+    - ordering CSP
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 21
+    openlibrary_books: 4
+    google_books: 62
+    wikipedia_pageviews: 0
+    wikipedia_mentions: null
+    stackexchange_questions: 0
   permutation-pattern-matching:
     phrases:
     - permutation pattern matching
