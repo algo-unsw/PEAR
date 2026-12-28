@@ -4,3 +4,4 @@ name: Independence Number
 symbol: a
 aliases: [alpha(G)]
 definition: "The maximum size of an independent set of the graph: a set $S \\subseteq V$ no two of whose vertices are adjacent."
+review: { approved_by: Serge Gaspers, date: 2026-12-29 }
