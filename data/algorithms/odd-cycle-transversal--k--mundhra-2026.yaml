@@ -11,7 +11,7 @@ properties:
   randomized: false
   space:
     class: exponential
-    note: 'Not stated; cautious guess: exponential. Found: families of $2^{\varepsilon k}$ candidate lists, which may be enumerated one at a time, each tested by a satisfiability or tensor contraction algorithm; no dynamic programming over subsets seen in the parts read. Polynomial space is plausible but not claimed.'
+    note: 'Not stated; cautious guess: exponential. Based on the paper''s common scheme (Sections 1.2 and 3), not on a check of this problem''s proof: $2^{\varepsilon k}$ candidate lists, which may be enumerated one at a time, each tested by a satisfiability or tensor contraction algorithm. Polynomial space is plausible but not claimed.'
   algebraic: false
   fast_matrix_multiplication: false
   constructive: true
@@ -24,7 +24,7 @@ source:
     hexagon-v1:
       statement: 'Theorem 6.7: vertex and edge two-terminal separation, Odd Cycle Transversal and Edge Bipartization "admit deterministic decision and witness recovery in time $2^{O_\Gamma((k+1)(\log\log(k+16))^4/\sqrt{\log(k+2)})} N^{O_\Gamma(1)}$"; "In particular this includes the ordinary graph problems with no side constraints."'
       page: 115
-  note: 'Odd Cycle Transversal is the case without side constraints ($\Gamma = \emptyset$). Theorem 6.1 states the weaker $2^{o(k)}$. The verification uses Theorem 1 of `anthropic-2026-eth`, with clause width growing with $k$. The Hexagon page labels the text "Primarily AI-generated text" with human understanding of "no parts"; the author writes that AI worked out all the proofs. Unrefereed 1532-page preprint, read in Hexagon v1: the statement and the text around it, not the whole proof.'
+  note: 'Odd Cycle Transversal is the case without side constraints ($\Gamma = \emptyset$). Theorem 6.1 states the weaker $2^{o(k)}$. The verification uses Theorem 1 of `anthropic-2026-eth`, with clause width $O(\log\log k)$; that theorem covers every width. PEAR records it for width 3, and the record listed under `uses` stands for it. The Hexagon page labels the text "Primarily AI-generated text" with human understanding of "no parts"; the author writes that AI worked out all the proofs. Unrefereed 1532-page preprint, read in Hexagon v1: the statement and the text around it, not the whole proof.'
 formal:
   status: informal
 status: valid

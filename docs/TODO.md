@@ -237,10 +237,10 @@ Each item was read in the version named; it waits for a decision by Serge (a new
 
 ### Hexagon papers of December 2026 (28 December 2026)
 
-Nine papers checked. Five were already in (Integer Programming, Edge Multicut, Directed Feedback Vertex Set by $k$, Edge Coloring). Entered: Gaspers ([Hexagon 2612.07751](https://hexagonmath.org/2612.07751)), Mundhra ([Hexagon 2612.09084](https://hexagonmath.org/2612.09084)) and Liu's Subset Sum counting ([Hexagon 2612.03304](https://hexagonmath.org/2612.03304)).
+Nine papers checked. Five were already in (Integer Programming twice, by Letwin, Reis and Rothvoss and by Aggarwal and Morolia; Edge Multicut, Directed Feedback Vertex Set by $k$, Edge Coloring). Entered: Gaspers ([Hexagon 2612.07751](https://hexagonmath.org/2612.07751)), Mundhra ([Hexagon 2612.09084](https://hexagonmath.org/2612.09084)) and Liu's Subset Sum counting ([Hexagon 2612.03304](https://hexagonmath.org/2612.03304)).
 
-- **To confirm**: the space guesses. Mundhra states no space bounds, so every record cautiously says exponential; Gaspers states polynomial space for Feedback Vertex Set and 3-Path Vertex Cover only, polynomial is guessed for the rest.
-- **To read**: the proofs in Mundhra's 1532-page monograph; the records rest on its theorem statements. The Lean statements of Gaspers's paper (Palomar entries linked from its Hexagon page) were not checked, so its records say informal.
+- **To confirm**: the space guesses. Mundhra states no space bounds, so every record cautiously says exponential, from the common scheme of the paper (candidate lists, each tested by satisfiability or tensor contraction; a dynamic program for the spanning trees) and not from a check of each proof; Gaspers states polynomial space for Feedback Vertex Set and 3-Path Vertex Cover only, polynomial is guessed for the rest.
+- **To read**: the proofs in Mundhra's 1532-page monograph; the records rest on its theorem statements. The Lean statements of Gaspers's paper (Palomar entries linked from its Hexagon page) were not checked, so its records say informal. Its Feedback Vertex Set result also rests on Wu and Wang's counting algorithm ([arXiv:2611.02548](https://arxiv.org/abs/2611.02548)), an unverified preprint.
 - **Not entered, no matching problem or parameter**:
   - Almost Forest Deletion in randomized $2^{O(\kappa/(\log\kappa)^{1/38})}$, $\kappa = k + \ell$ (Gaspers, Theorem 5.3).
   - #Subset Sum in randomized $O^*(2^{0.48238n})$ (Liu, Theorem 1.1), entered for the decision problem only; deterministic $O^*(2^{0.4n})$ when all subset sums are distinct (Theorem 1.2).
