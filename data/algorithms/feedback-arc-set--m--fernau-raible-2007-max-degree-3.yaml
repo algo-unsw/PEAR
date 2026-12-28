@@ -1,0 +1,24 @@
+id: feedback-arc-set--m--fernau-raible-2007-max-degree-3
+problem: feedback-arc-set
+proved_for: decision-max-degree-3
+bound:
+  as_stated: 'O^*(1.1798^{m})'
+  notation: O*
+  parameters: [m]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated; educated guess: polynomial. A branching algorithm on arcs with reduction rules (Algorithm 1, Section 3); no memoization or dynamic programming tables found.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: fernau-raible-2007
+  statements:
+    dagstuhl: { statement: 'Theorem 4 (Section 3.2)' }
+  note: 'Theorem 4: "On graphs $G$ with $\Delta(G) \le 3$ MAS is solvable in $O^*(1.1798^m)$." Maximum Acyclic Subgraph asks for at least $k''$ arcs inducing an acyclic subgraph, so it is Feedback Arc Set with $k = m - k''$. Theorem 6 extends it to $(1, n)$-graphs (every vertex has in-degree or out-degree at most 1) in $O^*(1.1871^m)$; not entered. Read in the Dagstuhl Seminar Proceedings version.'
+  editor_note: 'TODO(verify): the WALCOM 2008 version (closed) was not opened; check whether it states Theorem 4 too (Zotero).'
+formal: { status: informal }
+status: valid

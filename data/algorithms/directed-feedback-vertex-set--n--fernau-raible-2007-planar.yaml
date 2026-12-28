@@ -1,0 +1,24 @@
+id: directed-feedback-vertex-set--n--fernau-raible-2007-planar
+problem: directed-feedback-vertex-set
+proved_for: decision-planar
+bound:
+  as_stated: 'O^*(1.986^{n})'
+  notation: O*
+  parameters: [n]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated; educated guess: polynomial. A branching algorithm with reduction rules (Algorithm 1, Section 3); no memoization or dynamic programming tables found.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: fernau-raible-2007
+  statements:
+    dagstuhl: { statement: 'Corollary 3 (Section 3.2), proved in Appendix B.9' }
+  note: 'Corollary 3: Feedback Vertex Set "on planar directed graphs in $O^*(1.986^n)$". The vertex-splitting reduction gives a $(1, n)$-graph with at most $4n$ arcs, on which Maximum Acyclic Subgraph takes $O^*(1.1871^m)$ (Theorem 6): $1.1871^{4n} \le 1.986^n$. The abstract presents it as breaking the trivial $2^n$ bound on planar directed graphs. Read in the Dagstuhl Seminar Proceedings version.'
+  editor_note: 'TODO(verify): the WALCOM 2008 version (closed) was not opened; check whether it states Corollary 3 too (Zotero).'
+formal: { status: informal }
+status: valid
