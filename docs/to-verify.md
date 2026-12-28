@@ -83,7 +83,7 @@ Shown in Details only, never in the Overview.
 | `densest-k-subgraph--nd--hanaka-2022` | `properties.space.editor_note` | TODO(verify): the space of the IQP algorithm. |
 | `directed-feedback-vertex-set--k--kim-kratsch-pilipczuk-wahlstrom-2021` | `properties.space.editor_note` | TODO(verify): space guess to confirm with Serge (if the families are stored, the space is exponential in $k$). |
 | `directed-feedback-vertex-set--n--fernau-raible-2007-max-degree-3` | `source.editor_note` | TODO(verify): the WALCOM 2008 version (closed) was not opened; check whether it states Corollary 3 too (Zotero). |
-| `directed-feedback-vertex-set--n--fernau-raible-2007-planar` | `source.editor_note` | TODO(verify): the WALCOM 2008 version (closed) was not opened; check whether it states Corollary 3 too (Zotero). |
+| `directed-feedback-vertex-set--n--fernau-raible-2007-planar` | `source.editor_note` | TODO(verify): with antiparallel arcs a planar digraph can have up to $6n - 12$ arcs, and the split graph up to $7n - 12$, which would not give $1.986^n$; ask Serge whether this is a gap (an error flag needs his approval) or whether 2-cycles… |
 | `domatic-number--n--nederlof-van-rooij-van-dijk-2014-polyspace` | `source.editor_note` | TODO(verify): first published at CIAC 2010 (van Rooij, LNCS 6078); that version was not read. |
 | `edge-dominating-set--pw--van-rooij-2011` | `source.editor_note` | TODO(verify): proved_for. |
 | `feedback-arc-set--m--fernau-raible-2007-max-degree-3` | `source.editor_note` | TODO(verify): the WALCOM 2008 version (closed) was not opened; check whether it states Theorem 4 too (Zotero). |

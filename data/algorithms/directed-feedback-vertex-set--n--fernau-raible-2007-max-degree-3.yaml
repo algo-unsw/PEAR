@@ -18,7 +18,7 @@ source:
   paper: fernau-raible-2007
   statements:
     dagstuhl: { statement: 'Corollary 3 (Section 3.2), proved in Appendix B.9' }
-  note: 'Corollary 3: "Feedback Vertex Set on directed maximum degree 3 graphs can be solved in $O^*(1.282^n)$". The proof applies the vertex-splitting reduction to Directed Feedback Arc Set and runs the Maximum Acyclic Subgraph algorithm of Theorem 4 ($O^*(1.1798^m)$ on graphs of maximum degree 3), with $m \le 3n/2$: $1.1798^{3n/2} \le 1.282^n$. Maximum degree means in-degree plus out-degree (the bound uses $m \le 3n/2$). Read in the Dagstuhl Seminar Proceedings version.'
+  note: 'Corollary 3: "Feedback Vertex Set on directed maximum degree 3 graphs can be solved in $O^*(1.282^n)$". The proof (Appendix B.9) applies the vertex-splitting reduction to Directed Feedback Arc Set, but notes that the new arcs $v^-v^+$ are removed by reduction rule RR-2 because the split graph has the $(1, n)$-property, so the Maximum Acyclic Subgraph algorithm (Theorem 4, $O^*(1.1798^m)$ on graphs of maximum degree 3) in effect runs on the original digraph, whose arc count is $m \le 3n/2$: $1.1798^{3n/2} \le 1.282^n$. Maximum degree means in-degree plus out-degree. Read in the Dagstuhl Seminar Proceedings version.'
   editor_note: 'TODO(verify): the WALCOM 2008 version (closed) was not opened; check whether it states Corollary 3 too (Zotero).'
 formal: { status: informal }
 status: valid

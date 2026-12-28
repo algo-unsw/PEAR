@@ -28,8 +28,8 @@ versions:
   decision:
     kind: decision
     input: "A directed graph $D = (V, A)$ and an integer $k$."
-    generalises: [decision-max-degree-3]
     question: "Is there a set $S \\subseteq A$ with $|S| \\le k$ such that $D - S$ has no directed cycle?"
+    generalises: [decision-max-degree-3]
   optimisation:
     kind: optimisation
     input: "A directed graph $D = (V, A)$."
