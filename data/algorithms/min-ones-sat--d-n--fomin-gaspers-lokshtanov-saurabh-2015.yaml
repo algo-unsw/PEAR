@@ -17,7 +17,7 @@ properties:
 source:
   paper: fomin-gaspers-lokshtanov-saurabh-2015
   statements:
-    arxiv-v1: { statement: 'Table 1, row Min-Ones $d$-SAT ($d \ge 4$): $(2 - \frac{1}{d})^n$, by Theorem 1 from the $d^k$ algorithm for the extension version' }
-  note: 'Theorem 1 is randomized. Section 1 states the deterministic variant: "Hence, by Theorem 2, Min-Ones $d$-SAT can be solved in time $(2 - \frac{1}{d})^{n + o(n)}$." Stated for constant $d$; the sampling argument (Lemma 2.2) loses only a polynomial factor that does not depend on $d$.'
+    arxiv-v1: { statement: 'Theorem 1 (randomized, one-sided error: an extension algorithm in $c^k N^{O(1)}$ gives $(2 - \frac{1}{c})^n N^{O(1)}$) with the $d^k$ algorithm for the extension version; Table 1, row Min-Ones $d$-SAT ($d \ge 4$), lists $(2 - \frac{1}{d})^n$' }
+  note: 'Table 1 does not mark this row as randomized, but the deterministic Theorem 2 has an extra $2^{o(n)}$ factor. Section 1: "Hence, by Theorem 2, Min-Ones $d$-SAT can be solved in time $(2 - \frac{1}{d})^{n + o(n)}$." Stated for constant $d$ (Lemma 2.2 fixes the constant $c$).'
 formal: { status: informal }
 status: valid
