@@ -300,6 +300,26 @@ applies_to:
     extension:
       statement: "Section 1 of arXiv v1 ($\\Pi$-Vertex Deletion)"
       because: "An algorithm for $\\Pi$-Vertex Deletion gives the same running time for its extension version, since the vertices in $X$ can simply be deleted."
+  - problem: cactus-vertex-deletion
+    version: decision
+    universe: n
+    budget: k
+    setting:
+      statement: "Section 1 of arXiv v1 ($\\Pi$-Vertex Deletion)"
+      because: "Vertex deletion into forests of cacti, a hereditary class: $U_I = V(G)$ and $\\mathcal{F}_I$ is the family of sets $S$ of at most $k$ vertices with $G - S$ in the class. Added by the literature search of 29 December 2026."
+    extension:
+      statement: "Section 1 of arXiv v1 ($\\Pi$-Vertex Deletion)"
+      because: "An algorithm for $\\Pi$-Vertex Deletion gives the same running time for its extension version, since the vertices in $X$ can simply be deleted."
+  - problem: chordal-vertex-deletion
+    version: decision
+    universe: n
+    budget: k
+    setting:
+      statement: "Section 1 of arXiv v1 ($\\Pi$-Vertex Deletion)"
+      because: "Vertex deletion into chordal graphs, a hereditary class: $U_I = V(G)$ and $\\mathcal{F}_I$ is the family of sets $S$ of at most $k$ vertices with $G - S$ in the class. Added by the literature search of 29 December 2026."
+    extension:
+      statement: "Section 1 of arXiv v1 ($\\Pi$-Vertex Deletion)"
+      because: "An algorithm for $\\Pi$-Vertex Deletion gives the same running time for its extension version, since the vertices in $X$ can simply be deleted."
 status: valid
 review:
   approved_by: Serge Gaspers

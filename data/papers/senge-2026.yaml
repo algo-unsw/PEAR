@@ -1,0 +1,9 @@
+id: senge-2026
+title: "Polynomial-Space Quantum Algorithms from Classical Branching: Colouring, Domination and Monotone Local Search"
+authors: [Sebastian Senge]
+versions:
+  arxiv-v1:
+    kind: preprint
+    arxiv: 2611.12714v1
+    year: 2026
+    open_access: true

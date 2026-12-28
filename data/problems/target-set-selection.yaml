@@ -19,12 +19,14 @@ parameters:
   k: { meaning: "the solution size: the integer $k$ in the input (decision, search), or the minimum size of a target set (optimisation)" }
   t: { meaning: "the maximum threshold $\\max_{v \\in V} \\mathrm{thr}(v)$" }
   tw: { shared: treewidth }
+  cw: { shared: clique-width }
   vc: { shared: vertex-cover-number }
 constraints:
   - { constraint: "k \\le n", because: "Every instance with $k \\ge n$ is a yes-instance ($S = V$), answered in polynomial time." }
   - { constraint: "t \\le n", because: "A threshold above $\\deg(v)$ can be lowered to $\\deg(v) + 1 \\le n$ without changing which sets activate every vertex (such a vertex must be in $S$)." }
   - { constraint: "tw \\le n", because: "A single bag containing all vertices is a tree decomposition of width $n - 1$." }
   - { constraint: "vc \\le n", because: "$V$ is a vertex cover." }
+  - { constraint: "cw \\le n", because: "Giving every vertex its own label, every graph is built with $n$ labels." }
   - { constraint: "m \\le n(n - 1)/2", because: "A simple graph has at most $n(n-1)/2$ edges." }
 versions:
   decision:

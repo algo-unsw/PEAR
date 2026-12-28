@@ -1,0 +1,23 @@
+id: min-ones-sat--d-n--senge-2026
+problem: min-ones-sat
+proved_for: search
+bound:
+  as_stated: 'O^*((2 - 1/d)^{n/2})'
+  notation: O*
+  parameters: [d, n]
+properties:
+  randomized: { error: two-sided }
+  space:
+    class: polynomial
+    note: 'Stated: polynomial space and no quantum random access memory (Theorem 6.2).'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: true
+source:
+  paper: senge-2026
+  statements:
+    arxiv-v1: { statement: 'Theorem 6.2 with Table 3, row "Min-Ones $d$-SAT, $d \ge 3$": $(2 - 1/d)^{n/2}$, up to polynomial factors, with bounded error' }
+  note: 'Quantum monotone local search (Theorem 6.1) with the $d^k$ clause branching of Fomin, Gaspers, Lokshtanov and Saurabh. Stated for constant $d$; for $d = 3$ it is $1.2910^n$.'
+formal: { status: informal }
+status: valid

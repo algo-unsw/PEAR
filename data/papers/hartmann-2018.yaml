@@ -1,0 +1,15 @@
+id: hartmann-2018
+title: "Target Set Selection Parameterized by Clique-Width and Maximum Threshold"
+authors: [Tim A. Hartmann]
+versions:
+  arxiv-v1:
+    kind: preprint
+    arxiv: 1710.00635v1
+    year: 2017
+    open_access: true
+  sofsem:
+    kind: conference
+    venue: "44th International Conference on Current Trends in Theory and Practice of Computer Science (SOFSEM 2018), LNCS 10706, pp. 137–149"
+    year: 2018
+    doi: "10.1007/978-3-319-73117-9_10"
+    open_access: false

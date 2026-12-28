@@ -1,0 +1,23 @@
+id: channel-assignment--n-l--kowalik-socala-2014
+problem: channel-assignment
+proved_for: optimisation
+bound:
+  as_stated: 'O(2^{n} (l + 1)^{n/2} n^{2})'
+  notation: O
+  parameters: [n, l]
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Not stated as a bound; the table $T$ has size $O(2^n(\ell+1)^{n/2})$ (Section 3).'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: kowalik-socala-2014
+  statements:
+    arxiv-v3: { statement: 'Theorem 3: "For every $\ell$-bounded weight function the channel assignment problem can be solved in $O(2^n (\ell+1)^{n/2} n^2)$ time."' }
+  note: 'Meet in the middle over the set of the $n/2$ vertices with the smallest labels, with the $O^*((\ell+2)^n)$ dynamic programming as a subroutine. Section 3 says the assignment can be retrieved within the same time. Below $(\ell+1)^n$ (Cygan and Kowalik) exactly when $\ell > 3$.'
+formal: { status: informal }
+status: valid

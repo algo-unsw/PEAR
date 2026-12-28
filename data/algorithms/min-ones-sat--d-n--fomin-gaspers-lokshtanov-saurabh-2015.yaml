@@ -1,0 +1,23 @@
+id: min-ones-sat--d-n--fomin-gaspers-lokshtanov-saurabh-2015
+problem: min-ones-sat
+proved_for: search
+bound:
+  as_stated: 'O^*((2 - 1/d)^{n})'
+  notation: O*
+  parameters: [d, n]
+properties:
+  randomized: { error: one-sided }
+  space:
+    class: polynomial
+    note: 'Not stated for this problem; Theorem 1 keeps polynomial space, and the $d^k$ branching algorithm needs no memoization.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: fomin-gaspers-lokshtanov-saurabh-2015
+  statements:
+    arxiv-v1: { statement: 'Table 1, row Min-Ones $d$-SAT ($d \ge 4$): $(2 - \frac{1}{d})^n$, by Theorem 1 from the $d^k$ algorithm for the extension version' }
+  note: 'Theorem 1 is randomized. Section 1 states the deterministic variant: "Hence, by Theorem 2, Min-Ones $d$-SAT can be solved in time $(2 - \frac{1}{d})^{n + o(n)}$." Stated for constant $d$; the sampling argument (Lemma 2.2) loses only a polynomial factor that does not depend on $d$.'
+formal: { status: informal }
+status: valid

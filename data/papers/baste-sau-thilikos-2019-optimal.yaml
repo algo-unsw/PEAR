@@ -1,0 +1,15 @@
+id: baste-sau-thilikos-2019-optimal
+title: "Hitting Minors on Bounded Treewidth Graphs. IV. An Optimal Algorithm"
+authors: [Julien Baste, Ignasi Sau, Dimitrios M. Thilikos]
+versions:
+  arxiv-v2:
+    kind: preprint
+    arxiv: 1907.04442v2
+    year: 2021
+    open_access: true
+  journal:
+    kind: journal
+    venue: "SIAM Journal on Computing 52(4), pp. 865–912"
+    year: 2023
+    doi: "10.1137/21M140482X"
+    open_access: false

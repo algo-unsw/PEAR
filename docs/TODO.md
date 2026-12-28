@@ -139,6 +139,23 @@ Read on 27 November 2026 (arXiv v1 of each):
 - **Weighted Independent Set, Weighted Vertex Cover and Weighted Clique, by $n$** (done 27 November 2026): Wahlström (IWPEC 2008, Theorem 1) counts max-weight 2-SAT models in $O^*(1.2377^{n})$, and Weighted Independent Set is its special case with a clause $(\bar u \vee \bar v)$ per edge (`independent-set--n--wahlstrom-2008`, a simple step noted in the record). Weighted Vertex Cover and Weighted Clique now get $O^*(1.2377^{n})$ through it.
 - **Pathwidth by $m$ as a constraint**: the bound $pw \le 7m/48 + o(m)$ (Gaspers 2026, an unrefereed preprint) would let every problem with a $2^{O(pw)}$ algorithm project onto $m$. Constraints carry no source, so an unverified constraint would bring unverified bounds into the Overview untagged; it needs a sourced constraint (schema) first. For Weighted Vertex Cover the same bound comes through Max 2-CSP instead (25 November 2026).
 
+### Rolling literature search: found, not entered (29 December 2026)
+
+- **To confirm** (the pull request of the day): the parameters added to Cactus Vertex Deletion ($\mathit{tw}$), Upper Domination ($\mathit{pw}$) and Target Set Selection ($\mathit{cw}$), and monotone local search applied to Cactus and Chordal Vertex Deletion.
+- **Need a parameter**:
+  - Upward Planarity by treedepth in $2^{O(\mathit{td}^2)} n^2$ (Chaplick et al., [arXiv:2203.05364](https://arxiv.org/abs/2203.05364), Theorem 45): no shared treedepth parameter.
+  - Target Set Selection by bandwidth in $(2\,\mathit{bw})^{O(\mathit{bw})} n$ (Chopin, Nichterlein, Niedermeier and Weller, [doi:10.1007/s00224-013-9499-3](https://doi.org/10.1007/s00224-013-9499-3), proof of Theorem 2).
+  - Survivable Network Design, rooted version only, in $n \exp(O(c^4\,\mathit{tw} \log(\mathit{tw}\, c)))$ for largest demand $c$ ([arXiv:2007.07862](https://arxiv.org/abs/2007.07862)).
+- **No explicit running time**: Maximum Common (Induced) Subgraph by twin cover, neighbourhood diversity and max-leaf number (Hanaka et al., [arXiv:2512.06383](https://arxiv.org/abs/2512.06383), Theorems 3.1, 4.2 and 5.1); Target Set Selection by neighbourhood diversity with uniform thresholds (Dvořák et al., [arXiv:1610.07530](https://arxiv.org/abs/1610.07530)).
+- **Closed or not found, not read** (bounds as cited elsewhere, TODO(verify)):
+  - Target Set Selection by feedback edge set number and by distance to cluster graphs (Nichterlein, Niedermeier, Uhlmann and Weller, [doi:10.1007/s13278-012-0067-7](https://doi.org/10.1007/s13278-012-0067-7)).
+  - Upper Domination by treewidth in $O^*(10^{\mathit{tw}})$ (Bazgan et al., "The many facets of upper domination", [doi:10.1016/j.tcs.2017.05.042](https://doi.org/10.1016/j.tcs.2017.05.042)); the arXiv version ([1506.07260](https://arxiv.org/abs/1506.07260)) has only the pathwidth bound.
+  - Upward Planarity by the number of triconnected components and by $|E| - |V|$ (Healy and Lynch, [doi:10.1142/S0129054106004285](https://doi.org/10.1142/S0129054106004285)).
+  - Survivable Network Design with uniform requirements $\lambda$ in $2^{O(\lambda n)}$ (Agrawal, Misra, Panolan and Saurabh, [doi:10.1007/s00453-022-00959-3](https://doi.org/10.1007/s00453-022-00959-3)): also a special case of PEAR's version.
+  - Channel Assignment in $O^*(n!)$ (McDiarmid, cited in [arXiv:1407.7161](https://arxiv.org/abs/1407.7161)).
+- **Chordal Vertex Deletion**: version 3 of [arXiv:2611.28948](https://arxiv.org/abs/2611.28948) has the same Theorem 1 as before (depends on the longest chordless path).
+- **Quantum bounds for problems searched on other days** (Senge, [arXiv:2611.12714](https://arxiv.org/abs/2611.12714), polynomial space): Dominating Set, Independent and Edge Dominating Set, colouring, Feedback Vertex Set and its subset and group versions, Cluster and Proper Interval Vertex Deletion, Hitting Set and Multicut on Trees. Only Min-Ones $d$-SAT entered.
+
 ### Literature search: found, not entered (27 November 2026)
 
 Each item was read in the version named; it waits for a decision by Serge (a new parameter, version or derivation, or a known flaw).

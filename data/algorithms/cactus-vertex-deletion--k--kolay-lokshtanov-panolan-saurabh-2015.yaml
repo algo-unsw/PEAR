@@ -1,0 +1,23 @@
+id: cactus-vertex-deletion--k--kolay-lokshtanov-panolan-saurabh-2015
+problem: cactus-vertex-deletion
+proved_for: search
+bound:
+  as_stated: '12^{k} n^{O(1)}'
+  notation: O
+  parameters: [k, n]
+properties:
+  randomized: { error: one-sided }
+  space:
+    class: polynomial
+    note: 'Not stated; educated guess: polynomial. Reduction rules and random choices of an edge, repeated $O(12^k)$ times; no tables found.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: kolay-lokshtanov-panolan-saurabh-2015
+  statements:
+    author-copy: { statement: 'Theorem 4 (Theorem 2 in the introduction): "Diamond Hitting Set has a randomized algorithm with worst case running time $12^k n^{O(1)}$ [...]. The algorithm outputs No if the input is a No instance and for a Yes instance, with probability $1 - \frac{1}{e}$, returns a solution."' }
+  note: 'Diamond Hitting Set is deletion to forests of cacti (Proposition 1, from Fiorini et al.). The proof is given as a sketch that follows the proof of Theorem 3 (Even Cycle Transversal). Read in the author copy of the journal version.'
+formal: { status: informal }
+status: valid

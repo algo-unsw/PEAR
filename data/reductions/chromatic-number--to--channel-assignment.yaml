@@ -1,0 +1,13 @@
+id: chromatic-number--to--channel-assignment
+from: { problem: chromatic-number, version: optimisation }
+to: { problem: channel-assignment, version: optimisation }
+type: polytime-deterministic
+calls: 1
+time: "O(n^2)"
+parameter_map: { n: "n", l: "1" }
+source:
+  paper: cygan-kowalik-2011
+  statements:
+    arxiv-v1: { statement: "Section 1" }
+  note: "Section 1: \"the special case when $w$ is 1-bounded corresponds to the classical graph coloring problem\". Give weight 1 to the edges and 0 to the other pairs: an assignment of span $s$ is a proper $s$-colouring."
+status: valid

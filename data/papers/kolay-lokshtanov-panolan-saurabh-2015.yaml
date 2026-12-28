@@ -1,0 +1,22 @@
+id: kolay-lokshtanov-panolan-saurabh-2015
+title: "Quick but Odd Growth of Cacti"
+authors: [Sudeshna Kolay, Daniel Lokshtanov, Fahad Panolan, Saket Saurabh]
+versions:
+  ipec:
+    kind: conference
+    venue: "10th International Symposium on Parameterized and Exact Computation (IPEC 2015), LIPIcs 43, pp. 258–269"
+    year: 2015
+    doi: "10.4230/LIPIcs.IPEC.2015.258"
+    open_access: true
+  author-copy:
+    kind: preprint
+    venue: "Author copy of the journal version (Daniel Lokshtanov's web page)"
+    year: 2017
+    url: "https://sites.cs.ucsb.edu/~daniello/papers/quickOddAlgo17.pdf"
+    open_access: true
+  journal:
+    kind: journal
+    venue: "Algorithmica 79(1), pp. 271–290"
+    year: 2017
+    doi: "10.1007/s00453-017-0317-1"
+    open_access: false

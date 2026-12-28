@@ -28,3 +28,4 @@ One line per day, newest first: the date, the problems searched, and what was en
 
 | Date (Sydney) | Value | Problems searched | Outcome |
 |---|---|---|---|
+| 29 December 2026 | 0 | Cactus Vertex Deletion, Channel Assignment, Chordal Vertex Deletion, Directed Multiway Cut, Maximum Common Subgraph, Min-Ones SAT, Survivable Network Design, Target Set Selection, Tree Contraction, Upper Domination, Upward Planarity | Nine algorithms (Cactus Vertex Deletion 2, Channel Assignment 2, Min-Ones SAT 2, Target Set Selection 2, Upper Domination 1), one reduction (Chromatic Number to Channel Assignment), monotone local search for Cactus and Chordal Vertex Deletion; nothing new entered for the other five; leads in `docs/TODO.md` |
