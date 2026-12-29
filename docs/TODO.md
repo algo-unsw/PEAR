@@ -139,6 +139,13 @@ Read on 27 November 2026 (arXiv v1 of each):
 - **Weighted Independent Set, Weighted Vertex Cover and Weighted Clique, by $n$** (done 27 November 2026): Wahlström (IWPEC 2008, Theorem 1) counts max-weight 2-SAT models in $O^*(1.2377^{n})$, and Weighted Independent Set is its special case with a clause $(\bar u \vee \bar v)$ per edge (`independent-set--n--wahlstrom-2008`, a simple step noted in the record). Weighted Vertex Cover and Weighted Clique now get $O^*(1.2377^{n})$ through it.
 - **Pathwidth by $m$ as a constraint**: the bound $pw \le 7m/48 + o(m)$ (Gaspers 2026, an unrefereed preprint) would let every problem with a $2^{O(pw)}$ algorithm project onto $m$. Constraints carry no source, so an unverified constraint would bring unverified bounds into the Overview untagged; it needs a sourced constraint (schema) first. For Weighted Vertex Cover the same bound comes through Max 2-CSP instead (25 November 2026).
 
+### Found by the first sanity checks (29 December 2026)
+
+- **Done, approved by Serge** (29 December 2026): the three versions of Tree Deletion Set share bounds, so the decision version has $2^n$; the space guess of `crossing-number--k--grohe-2004` is exponential.
+- **Papers entered twice**: `bjorklund-2012` and `bjorklund-2016-below-all-subsets`; `gomes-sau-2019` and `gomes-sau-2021-d-cut` (whose arXiv version read is not recorded). Merge each pair.
+- `edge-clique-cover--k--cygan-fomin-kowalik-2016`: the note tells readers about a text extraction; check the superscripts in the PDF and remove the sentence.
+- **Versions without any result**: the search versions of Edge Coloring, Equitable Coloring, Firefighter, Graph Burning, $k$-Cut, Minimum Linear Arrangement, Roman Domination and Target Set Selection; weighted Connected Vertex Cover; the weighted decision version of Longest Cycle.
+
 ### Rolling literature search: found, not entered (29 December 2026)
 
 - **Approved by Serge** (29 December 2026, pull request 79): the parameters added to Cactus Vertex Deletion ($\mathit{tw}$), Upper Domination ($\mathit{pw}$) and Target Set Selection ($\mathit{cw}$), and monotone local search applied to Cactus and Chordal Vertex Deletion.

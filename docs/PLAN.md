@@ -140,6 +140,7 @@ Claude curates on a schedule and asks a human only about high-risk changes.
 
 - A scheduled run (e.g. daily) processes new submissions, error flags, OpenAlex tracker results and newly published papers. For each item it checks the cited statement in the paper, extracts the bound, parameters and tags, and opens a pull request.
 - **Rolling literature search**: the daily run also searches the literature (parameters, running times, reductions) for the problems whose id hashes to the day's value mod 30, so each problem is searched every 30 days. Rule, scope and log: `docs/literature-search.md`; list: `tools/literature_rota.py`.
+- **Sanity checks of the site**: the daily run also looks for contradictions and implausible things on the whole site with a script, and reads the pages of the day's problems: `docs/sanity-checks.md`.
 - **Low risk, auto-merge**: new paper versions, alternative names, metadata, related-problem links, new problems that pass the tracker, results that do not change any best bound.
 - **High risk, human approval**: anything that changes a best known bound, confirms an error flag, introduces a new reduction type, changes a hypothesis status, a new site-written fix, or where Claude is unsure.
 - **Lean exception**: Lean-proved results go live automatically, even if they change a best bound, provided the proof covers correctness and the parameter mapping and uses problem definitions already approved on the site. Only the reduction's own running time is then unproved, and Claude checks it against the paper. A Lean proof whose time bound holds in a non-uniform operations model (ring operations counted, bookkeeping free, the program may depend on the input's structure) counts as Lean-proved; `formal.model` records the model (Serge, 24 December 2026).
@@ -324,6 +325,7 @@ Garey and Johnson's *Computers and Intractability* (1979) is the natural seed fo
 
 Open items and facts still to verify against sources: `docs/TODO.md`.
 
+- 29 December 2026 (Serge): "add sanity checks to the daily issues and literature search that would have caught this [a 'Why beaten' on one of several bounds shown the same], and other things that look weird / not plausible / suspicious on the site" (`docs/sanity-checks.md`, `python -m pear sanity`).
 - 29 December 2026 (Serge): each problem gets a hash mod 30 giving the day of "a thorough literature search for additional parameters, running times, and reductions", value 0 on 29 December 2026, value 1 on 30 December, and so on, "on a rolling basis". The hash is SHA-256 of the problem id (`docs/literature-search.md`).
 - 29 December 2026 (Serge): "merge all open PRs" (69, 70, 71, 72, 74, 75 and 76), including the best-bound changes of 72 and 74 and the new definitions of 69 and 75.
 - 27 December 2026 (Serge): on the problem pages, one "Where this bound comes from" per bound; in the parameter headings the parameters are highlighted and their names muted, and the running times are highlighted.

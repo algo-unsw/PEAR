@@ -1154,6 +1154,9 @@ def problem_page(data: Dataset, d: Derivation, derived: dict[str, Any], pid: str
                  "a_all": shown_all_of.get(w["a"]), "b_all": shown_all_of.get(w["b"]),
                  "ab": _slice_text(w["a_not_at_most_b"]), "ba": _slice_text(w["b_not_at_most_a"])}
                 for w in derived.get("witnesses", {}).get(pid, {}).get(node, [])
+                # two unspecified functions are shown alike, f(k), and explain nothing (29 December 2026)
+                if any(shown.get(w["a"], shown_of.get(w["a"])) != shown.get(w["b"], shown_of.get(w["b"]))
+                       for shown in (shown_of, shown_all_of))
             ],
             "note": note,
             "history": {
