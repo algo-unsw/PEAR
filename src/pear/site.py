@@ -616,8 +616,8 @@ def nongalactic_entries(groups: dict[tuple[str, ...], list[dict[str, Any]]], off
     view does not show already, in the parameter groups where it shows a galactic bound. For a
     single main parameter, a galactic result the view considers is enough, shown or not (Serge,
     27 December 2026): Independent Set's galactic bound by $n$ is hidden because the one by
-    $n - k$ implies it, but no non-galactic bound shown implies $2^{n/4}$. An entry in both views is one entry; one in a single view shows only there (in_all, only_all
-    as for other entries)."""
+    $n - k$ implies it, but no non-galactic bound shown implies $2^{n/4}$. An entry in both
+    views is one entry; one in a single view shows only there (in_all, only_all as for other entries)."""
     entries = [e for es in groups.values() for e in es]
     in_off = [e for e in entries if not e.get("optional") and not e.get("only_all")]
     in_on = [e for e in entries if e.get("in_all")]
