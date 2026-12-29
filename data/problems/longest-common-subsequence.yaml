@@ -15,8 +15,12 @@ objects:
 parameters:
   k: { meaning: "the number of input strings" }
   l: { meaning: "the subsequence length: the integer $\\ell$ in the input (decision), or the length of a longest common subsequence (optimisation)" }
+  D: { meaning: "the maximum number of deletions per input string: $n - \\ell$, where $n$ is the largest length of an input string" }
+  d: { meaning: "the minimum number of deletions per input string: $\\min_i |s_i| - \\ell$" }
 constraints:
   - { constraint: "l \\le n", because: "A common subsequence is a subsequence of each input string." }
+  - { constraint: "d \\le D", because: "The shortest input string is no longer than the longest." }
+  - { constraint: "D \\le n", because: "$D = n - \\ell$ and $\\ell \\ge 0$." }
 versions:
   decision:
     kind: decision

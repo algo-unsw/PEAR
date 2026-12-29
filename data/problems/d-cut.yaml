@@ -8,9 +8,9 @@ subcategory: covering-and-partitioning
 complexity:
   class: NP-complete
   source:
-    paper: gomes-sau-2021-d-cut
+    paper: gomes-sau-2019
     statements:
-      arxiv:
+      arxiv-v1:
         statement: Theorem 3
     note: 'Theorem 3: "For every integer $d \ge 1$, d-cut is NP-hard even when restricted to $(2d + 2)$-regular graphs." Membership in NP is immediate.'
 objects:

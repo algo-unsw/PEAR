@@ -17,7 +17,7 @@ properties:
     note: 'Not stated; educated guess: exponential. The algorithm tabulates which of the generated small instances occur and how often (Section 3), and the introduction contrasts it with polynomial-space algorithms by "using almost as much space as time".'
   constructive: false
 source:
-  paper: bjorklund-2016-below-all-subsets
+  paper: bjorklund-2012
   statements:
     arxiv-v3:
       statement: 'Corollary 12: "The shortest Asymmetric Traveling Salesman Problem route in an $n$-vertex graph with integer arc weights in $[0, \dots, M]$ can be computed in $M n^2 2^{n-\Omega(\sqrt{n/\log(Mn)})} + M^2 n^4$ time."'

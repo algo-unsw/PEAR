@@ -1,0 +1,23 @@
+id: longest-common-subsequence--deletions--bulteau-jones-niedermeier-tantau-2022
+problem: longest-common-subsequence
+proved_for: optimisation
+bound:
+  as_stated: "O(2^{d + D} (D + 1)^{d} k n)"
+  notation: O
+  parameters: [d, D, k, n]
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: "Not stated; educated guess: exponential in the parameter. The algorithm builds an extended set of maximal common subsequences of size up to $(\\Delta + 1)^{\\delta}$ and stores each string explicitly (Section 3, Conclusion, names a more compact data structure as future work), on top of a precomputed subsequence table of size $O(n\\Delta)$; the recursion itself has depth at most $2n$."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: bulteau-jones-niedermeier-tantau-2022
+  statements:
+    cpm: { statement: "Corollary 2" }
+  note: "Corollary 2 (CPM 2022): \"All longest common subsequcences of S (and a fortiori the value LCS(S)) can be computed in time $O(2^{\\delta+\\Delta}(\\Delta+1)^{\\delta} kn)$\", where $n$ is the largest length of an input string, $\\Delta = n - \\ell$ and $\\delta$ is the smallest length minus $\\ell$, taken with $\\ell$ the length of a longest common subsequence (Section 2). Here $D = \\Delta$ and $d = \\delta$. Section 1 states the bound as $O((\\Delta + 1)^{\\Delta + 1} kn)$, which does not follow from Corollary 2 as written ($2^{\\delta + \\Delta}$ exceeds $\\Delta + 1$); the corollary is recorded. The decision version follows from Theorem 1 with the given $\\ell$."
+formal: { status: informal }
+status: valid
