@@ -521,6 +521,11 @@ def test_no_result_is_beaten_by_one_shown_the_same(real):
         for node in page["nodes"].values():
             for r in node["rows"]:
                 assert all(c["by_shown"] != r["shown"] for c in r["certificates"]), (pid, r["id"])
+            # and results shown the same are all beaten or none is (64 groups differed)
+            beaten: dict[tuple, bool] = {}
+            for r in node["rows"]:
+                key = (r["shown"], *r["parameters"])
+                assert beaten.setdefault(key, bool(r["certificates"])) == bool(r["certificates"]), (pid, r["id"])
 
 
 def test_galactic_results_are_marked_in_details_with_the_best_others_kept(real):
