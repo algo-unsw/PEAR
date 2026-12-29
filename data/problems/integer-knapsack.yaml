@@ -1,0 +1,25 @@
+id: integer-knapsack
+name: Integer Knapsack
+aliases: [Unbounded Knapsack]
+category: mathematical-programming
+complexity:
+  class: NP-complete
+  source:
+    paper: garey-johnson-1979
+    statements:
+      book: { statement: "Appendix A6, problem [MP10]" }
+    note: "[MP10] Integer Knapsack, by transformation from Subset Sum (Lueker 1975): \"Remains NP-complete if $s(u)=v(u)$ for all $u \\in U$. Solvable in pseudo-polynomial time by dynamic programming.\""
+objects:
+  n: "number of item types $|U|$"
+  N: total encoding length of the input
+parameters: {}
+constraints: []
+versions:
+  decision:
+    kind: decision
+    input: "A finite set $U$ of $n$ item types, a size $s(u) \\in \\mathbb{Z}^+$ and a value $v(u) \\in \\mathbb{Z}^+$ for each $u \\in U$, and positive integers $B$ and $K$."
+    question: "Is there an assignment of a non-negative integer $c(u)$ to each $u \\in U$ such that $\\sum_{u \\in U} c(u) s(u) \\le B$ and $\\sum_{u \\in U} c(u) v(u) \\ge K$?"
+default_version: decision
+related:
+  - { problem: knapsack, relation: variant }
+  - { problem: integer-linear-programming, relation: variant }

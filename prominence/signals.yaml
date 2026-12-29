@@ -1327,6 +1327,18 @@ problems:
     wikipedia_pageviews: 1637
     wikipedia_mentions: 10
     stackexchange_questions: 12
+  integer-knapsack:
+    phrases:
+    - integer knapsack
+    - unbounded knapsack
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 166
+    openlibrary_books: 92
+    google_books: 578
+    wikipedia_pageviews: 0
+    wikipedia_mentions: null
+    stackexchange_questions: 6
   integer-linear-programming:
     phrases:
     - integer linear programming
@@ -2505,6 +2517,18 @@ problems:
     wikipedia_pageviews: 0
     wikipedia_mentions: null
     stackexchange_questions: 0
+  sequencing-with-release-times-and-deadlines:
+    phrases:
+    - sequencing with release times and deadlines
+    - scheduling with release times and deadlines
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 14
+    openlibrary_books: 21
+    google_books: 244
+    wikipedia_pageviews: 0
+    wikipedia_mentions: 0
+    stackexchange_questions: 1
   set-cover:
     phrases:
     - Set Cover
