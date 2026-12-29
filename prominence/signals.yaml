@@ -47,7 +47,7 @@ problems:
     - 3-partition
     wikipedia_title: 3-partition problem
     wikipedia_section: null
-    openalex_works: null
+    openalex_works: 581
     openlibrary_books: 74
     google_books: 1527
     wikipedia_pageviews: null
@@ -693,7 +693,7 @@ problems:
     - digraph bandwidth
     wikipedia_title: null
     wikipedia_section: null
-    openalex_works: null
+    openalex_works: 32
     openlibrary_books: 0
     google_books: 1259
     wikipedia_pageviews: 0
@@ -2051,7 +2051,7 @@ problems:
     - numerical three-dimensional matching
     wikipedia_title: Numerical 3-dimensional matching
     wikipedia_section: null
-    openalex_works: null
+    openalex_works: 12
     openlibrary_books: 7
     google_books: 41
     wikipedia_pageviews: null
