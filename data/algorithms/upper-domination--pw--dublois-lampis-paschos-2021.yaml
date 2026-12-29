@@ -1,0 +1,24 @@
+id: upper-domination--pw--dublois-lampis-paschos-2021
+problem: upper-domination
+proved_for: optimisation
+bound:
+  as_stated: 'O^*(6^{pw})'
+  notation: O*
+  parameters: [pw]
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Not stated; educated guess: exponential. Dynamic programming over a path decomposition with six states per bag vertex.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+given: [path-decomposition]
+source:
+  paper: dublois-lampis-paschos-2021-upper
+  statements:
+    arxiv-v1: { statement: 'Theorem 3: "The Upper Dominating Set problem can be solved in time $O(6^{pw} \cdot pw)$, where $pw$ is the input graph''s pathwidth."' }
+  note: 'Needs a path decomposition of width $pw$. The bound is stored with $O^*$, as in the abstract; Theorem 3 states $O(6^{pw} \cdot pw)$ and does not mention a dependence on $n$. Improves the $O^*(7^{pw})$ of Bazgan et al. (arXiv 1506.07260, Proposition 3). Theorem 4: no $O^*((6-\varepsilon)^{pw})$ algorithm under SETH (claimed refuted on 26 October 2026).'
+formal: { status: informal }
+status: valid

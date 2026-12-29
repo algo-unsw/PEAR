@@ -1,0 +1,24 @@
+id: upper-domination--pw--bazgan-et-al-2015
+problem: upper-domination
+proved_for: optimisation
+bound:
+  as_stated: 'O^*(7^{pw})'
+  notation: O*
+  parameters: [pw]
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Not stated for this result; Corollary 2, which follows from it, uses exponential space. Dynamic programming over a path decomposition with six states per bag vertex.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+given: [path-decomposition]
+source:
+  paper: bazgan-et-al-2015-upper-domination
+  statements:
+    arxiv-v1: { statement: 'Proposition 3: "Upper Domination on graphs of pathwidth $p$ can be solved in time $O^*(7^p)$, given a corresponding path decomposition."' }
+  note: 'Improved to $O^*(6^{pw})$ by Dublois, Lampis and Paschos.'
+formal: { status: informal }
+status: valid

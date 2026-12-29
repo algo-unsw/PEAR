@@ -1,0 +1,24 @@
+id: target-set-selection--cw-t--hartmann-2018
+problem: target-set-selection
+proved_for: optimisation
+bound:
+  as_stated: 'cw^{3 cw (t + 1)} (t + 1)^{cw (4 (t + 1) + 1)} n^{2}'
+  notation: O
+  parameters: [cw, t, n]
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Not stated; educated guess: exponential. Dynamic programming over the given expression, with a table of local orderings per subexpression.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+given: [clique-width-expression]
+source:
+  paper: hartmann-2018
+  statements:
+    arxiv-v1: { statement: 'Theorem 1.1 (restated as Theorem 3.11): "There is an algorithm that, given a graph $G$, a threshold for each vertex $\mathrm{thr} \colon V(G) \to [0, t_{\max}]$ and an $\ell$-expression $f$ of $G$, computes the minimal size of a target set in time $O(\ell^{3\ell t} \cdot t^{\ell(4t+1)} \cdot |f|)$, where $t := t_{\max} + 1$ and $|f|$ is the length of $f$."' }
+  note: 'Here $t$ is the maximum threshold, so the paper''s $t$ is $t + 1$. The paper bounds $|f|$ by $n^2$ and says that a minimum target set can be obtained as well.'
+formal: { status: informal }
+status: valid

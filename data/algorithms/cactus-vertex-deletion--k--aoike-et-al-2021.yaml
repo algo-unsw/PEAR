@@ -20,7 +20,7 @@ source:
   statements:
     arxiv-v3:
       statement: 'Theorem 1: "Cactus Vertex Deletion can be solved deterministically in time $O^*(17.64^k)$."'
-  note: Section 1 cites a deterministic $O^*(26^k)$ algorithm of Bonnet et al. and a randomized $O^*(12^k)$ algorithm of Kolay et al. (neither opened).
+  note: Section 1 cites a deterministic $O^*(26^k)$ algorithm of Bonnet et al. (not opened) and a randomized $O^*(12^k)$ algorithm of Kolay et al. (recorded separately).
 formal:
   status: informal
 status: valid

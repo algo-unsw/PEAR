@@ -23,7 +23,11 @@ parameters:
     meaning: 'the solution size: the integer $k$ in the input (decision), or $\Gamma(G)$ (optimisation)'
   kd:
     meaning: the dual parameter $\ell = n - k$ (Co-Upper Domination); in the optimisation version, $n - \Gamma(G)$
+  pw:
+    shared: pathwidth
 constraints:
+- constraint: pw \le n
+  because: A single bag containing all vertices is a path decomposition of width $n - 1$.
 - constraint: k \le n
   because: $k$ counts vertices.
 - constraint: kd \le n

@@ -1,0 +1,23 @@
+id: cactus-vertex-deletion--tw--baste-sau-thilikos-2019
+problem: cactus-vertex-deletion
+proved_for: optimisation
+bound:
+  as_stated: '2^{O(tw \log tw)} n'
+  notation: O
+  parameters: [tw, n]
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Not stated; educated guess: exponential. Dynamic programming over a tree decomposition with tables of $2^{O(tw \log tw)}$ representatives.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: baste-sau-thilikos-2019-optimal
+  statements:
+    arxiv-v2: { statement: 'Theorem 2: "Let $\mathcal{F}$ be a finite non-empty collection of non-empty graphs. There exists a constant $c_{\mathcal{F}}$ such that the $\mathcal{F}$-M-Deletion problem is solvable in time $c_{\mathcal{F}}^{tw \cdot \log tw} \cdot n$ on $n$-vertex graphs of treewidth at most $tw$."' }
+  note: 'With $\mathcal{F} = \{\text{diamond}\}$: a graph is a forest of cacti if and only if it has no diamond minor. Theorem 1 of the paper gives a matching $2^{o(tw \log tw)}$ lower bound for the diamond under ETH (claimed refuted on 26 October 2026).'
+formal: { status: informal }
+status: valid

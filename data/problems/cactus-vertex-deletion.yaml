@@ -21,7 +21,11 @@ objects:
 parameters:
   k:
     meaning: 'the solution size: the integer $k$ in the input (decision, search), or the minimum number of vertices whose deletion leaves a cactus forest (optimisation)'
+  tw:
+    shared: treewidth
 constraints:
+- constraint: tw \le n
+  because: A single bag containing all vertices is a tree decomposition of width $n - 1$.
 - constraint: k \le n
   because: Every instance with $k \ge n$ is a yes-instance ($S = V$), answered in polynomial time.
 - constraint: m \le n(n - 1)/2

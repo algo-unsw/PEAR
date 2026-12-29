@@ -1,0 +1,21 @@
+id: kowalik-socala-2014
+title: "Assigning Channels via the Meet-in-the-Middle Approach"
+authors: [Łukasz Kowalik, Arkadiusz Socała]
+versions:
+  arxiv-v3:
+    kind: preprint
+    arxiv: 1407.7161v3
+    year: 2014
+    open_access: true
+  swat:
+    kind: conference
+    venue: "14th Scandinavian Symposium and Workshops on Algorithm Theory (SWAT 2014), LNCS 8503, pp. 282–293"
+    year: 2014
+    doi: "10.1007/978-3-319-08404-6_25"
+    open_access: false
+  journal:
+    kind: journal
+    venue: "Algorithmica 74(4), pp. 1435–1452"
+    year: 2016
+    doi: "10.1007/s00453-015-0004-z"
+    open_access: false
