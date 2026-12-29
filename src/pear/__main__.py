@@ -4,6 +4,7 @@
     python -m pear derive [DATA_DIR] [--out build/derived.json]
     python -m pear verify-list [DATA_DIR] [--out docs/to-verify.md]
     python -m pear site [DATA_DIR] [--out build/site] [--signals prominence/signals.yaml]
+    python -m pear sanity [DATA_DIR] [--all]
     python -m pear prominence fetch [DATA_DIR] [--out prominence/signals.yaml] [--only ID ...]
     python -m pear prominence show [DATA_DIR] [--signals prominence/signals.yaml]
 """
@@ -36,6 +37,12 @@ def main(argv: list[str] | None = None) -> int:
     todo.add_argument("--out", type=Path, default=Path("docs/to-verify.md"))
     site.add_argument("--signals", type=Path, default=Path("prominence/signals.yaml"))
     site.add_argument("--cache", type=Path, default=None, help="as for derive")
+    sane = sub.add_parser("sanity", help="look for contradictions and implausible things on the site")
+    sane.add_argument("data_dir", nargs="?", default="data", type=Path)
+    sane.add_argument("--reviewed", type=Path, default=Path("docs/sanity-reviewed.yaml"))
+    sane.add_argument("--all", action="store_true", help="also list the findings already looked at")
+    sane.add_argument("--signals", type=Path, default=Path("prominence/signals.yaml"))
+    sane.add_argument("--cache", type=Path, default=None, help="as for derive")
     prom = sub.add_parser("prominence", help="fetch or show the prominence signals (front page order)")
     prom.add_argument("action", choices=["fetch", "show"])
     prom.add_argument("data_dir", nargs="?", default="data", type=Path)
@@ -81,6 +88,8 @@ def main(argv: list[str] | None = None) -> int:
             cache.save(cache_dir)  # after the pages: they render bounds through the cache too
         print(f"OK: {len(site_data['pages'])} problem pages, written to {args.out}.")
         return 0
+    if args.command == "sanity":
+        return sanity(args, data, result, cache_dir)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(to_json(data, result), indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     if cache_dir is not None:
@@ -98,6 +107,30 @@ def main(argv: list[str] | None = None) -> int:
               f"listed under open_comparisons in {args.out}")
     print(f"OK: {kept} results kept ({derived} derived), written to {args.out}.")
     return 0
+
+
+def sanity(args: argparse.Namespace, data, result, cache_dir: Path | None) -> int:
+    """Findings not yet looked at; exit code 1 if there are any (docs/sanity-checks.md)."""
+    import tempfile
+
+    from . import sanity as sc
+    from .site import build
+
+    with tempfile.TemporaryDirectory() as tmp:
+        site = build(data, result, Path(tmp), signals_path=args.signals)
+    found = sc.check_site(site, sc.bases_of(data, result)) + sc.check_data(data)
+    if cache_dir is not None:
+        from .bounds import cache
+
+        cache.save(cache_dir)
+    new, stale = sc.split_reviewed(found, args.reviewed)
+    for f in (found if args.all else new):
+        print(f"{f.severity}: {f.key}\n    {f.text}")
+    for key in stale:
+        print(f"stale: no longer found, remove from {args.reviewed}: {key}")
+    errors = sum(f.severity == "error" for f in new)
+    print(f"{len(new)} new finding(s), {errors} of them contradictions; {len(found) - len(new)} already looked at.")
+    return 1 if new or stale else 0
 
 
 def prominence(args: argparse.Namespace, data) -> int:

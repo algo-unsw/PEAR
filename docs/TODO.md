@@ -139,6 +139,14 @@ Read on 27 November 2026 (arXiv v1 of each):
 - **Weighted Independent Set, Weighted Vertex Cover and Weighted Clique, by $n$** (done 27 November 2026): Wahlström (IWPEC 2008, Theorem 1) counts max-weight 2-SAT models in $O^*(1.2377^{n})$, and Weighted Independent Set is its special case with a clause $(\bar u \vee \bar v)$ per edge (`independent-set--n--wahlstrom-2008`, a simple step noted in the record). Weighted Vertex Cover and Weighted Clique now get $O^*(1.2377^{n})$ through it.
 - **Pathwidth by $m$ as a constraint**: the bound $pw \le 7m/48 + o(m)$ (Gaspers 2026, an unrefereed preprint) would let every problem with a $2^{O(pw)}$ algorithm project onto $m$. Constraints carry no source, so an unverified constraint would bring unverified bounds into the Overview untagged; it needs a sourced constraint (schema) first. For Weighted Vertex Cover the same bound comes through Max 2-CSP instead (25 November 2026).
 
+### Found by the first sanity checks (29 December 2026)
+
+- **Tree Deletion Set** (for Serge): the decision, optimisation and search versions do not share bounds, so the decision version's best bound by $n$ is $5^n$ (from $5^k$) although the optimisation version has $2^n$. Proposal: `shared_bounds` for all three (binary search on $k$ and self-reducibility: $v$ is in a solution of size at most $k$ if and only if $G - v$ has one of size at most $k - 1$).
+- **Papers entered twice**: `bjorklund-2012` and `bjorklund-2016-below-all-subsets`; `gomes-sau-2019` and `gomes-sau-2021-d-cut` (whose arXiv version read is not recorded). Merge each pair.
+- **Crossing Number** (for Serge): `crossing-number--k--grohe-2004` guesses polynomial space, while its note says the tables grow with $k$; exponential would fit the other records.
+- `edge-clique-cover--k--cygan-fomin-kowalik-2016`: the note tells readers about a text extraction; check the superscripts in the PDF and remove the sentence.
+- **Versions without any result**: the search versions of Edge Coloring, Equitable Coloring, Firefighter, Graph Burning, $k$-Cut, Minimum Linear Arrangement, Roman Domination and Target Set Selection; weighted Connected Vertex Cover; the weighted decision version of Longest Cycle.
+
 ### Rolling literature search: found, not entered (29 December 2026)
 
 - **Approved by Serge** (29 December 2026, pull request 79): the parameters added to Cactus Vertex Deletion ($\mathit{tw}$), Upper Domination ($\mathit{pw}$) and Target Set Selection ($\mathit{cw}$), and monotone local search applied to Cactus and Chordal Vertex Deletion.

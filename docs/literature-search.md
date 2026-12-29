@@ -1,6 +1,6 @@
 # Rolling literature search
 
-Every problem in PEAR gets a thorough literature search once in 30 days (Serge, 29 December 2026), as part of the daily run at 6 AM Sydney time.
+Every problem in PEAR gets a thorough literature search once in 30 days (Serge, 29 December 2026), as part of the daily run at 6 AM Sydney time. The same run checks the site for contradictions and implausible things, and reads the pages of the problems searched (`docs/sanity-checks.md`).
 
 ## Which problems, on which day
 
