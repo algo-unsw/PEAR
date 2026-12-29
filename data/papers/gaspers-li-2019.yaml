@@ -1,0 +1,15 @@
+id: gaspers-li-2019
+title: "Enumeration of Preferred Extensions in Almost Oriented Digraphs"
+authors: [Serge Gaspers, Ray Li]
+versions:
+  arxiv-v1:
+    kind: preprint
+    year: 2019
+    arxiv: "1907.01006v1"
+    open_access: true
+  mfcs:
+    kind: conference
+    venue: "44th International Symposium on Mathematical Foundations of Computer Science (MFCS 2019), LIPIcs 138, pp. 74:1–74:15"
+    year: 2019
+    doi: "10.4230/LIPIcs.MFCS.2019.74"
+    open_access: true

@@ -366,3 +366,7 @@ directed-bandwidth:
 numerical-3-dimensional-matching:
   phrases: ["numerical 3-dimensional matching", "numerical three-dimensional matching"]
   wikipedia: Numerical 3-dimensional matching
+kernel:
+  phrases: ["kernel of a digraph", "kernels in digraphs", "kernel in a directed graph"]
+  wikipedia: false
+  why: "Plain \"kernel\" is far too common; the Wikipedia article Kernel (set theory) is about something else, and the digraph notion is only a section of other articles."

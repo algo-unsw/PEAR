@@ -1,0 +1,23 @@
+id: kernel--n--gaspers-li-2019
+problem: kernel
+proved_for: decision
+bound:
+  as_stated: "O^*(3^{n/3})"
+  notation: O*
+  parameters: [n]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: "Not stated. Enumeration of preferred extensions by branching, with a polynomial-time stability test per extension, and nothing stored between them: polynomial space (educated guess)."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: gaspers-li-2019
+  statements:
+    arxiv-v1: { statement: "Section 1 (main result, the term $3^{1/3}$)" }
+  note: "Site-written step, approved by Serge on 29 December 2026. Section 1 of arXiv version 1 enumerates all preferred extensions of a digraph on $n$ vertices in time $O^*(\\min\\{\\dots, 3^{1/3}\\}^n)$, so in $O^*(3^{n/3})$ for every digraph (the bound $O(3^{n/3})$ on the number of preferred extensions is due to Dunne et al., building on Baumann and Strass). A kernel in Garey and Johnson's sense (independent, and every other vertex has an in-neighbour in it) is exactly a stable extension of the digraph read as an argumentation framework, an arc $(u, v)$ meaning that $u$ attacks $v$ (Section 1 notes this correspondence, with arcs reversed for kernels defined by absorption), and every stable extension is preferred (Dung 1995). So listing the preferred extensions and testing each for stability in polynomial time decides whether a kernel exists."
+formal: { status: informal }
+status: valid

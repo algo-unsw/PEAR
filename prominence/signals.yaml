@@ -1467,6 +1467,19 @@ problems:
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 0
+  kernel:
+    phrases:
+    - kernel of a digraph
+    - kernels in digraphs
+    - kernel in a directed graph
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 42
+    openlibrary_books: 12
+    google_books: 198
+    wikipedia_pageviews: 0
+    wikipedia_mentions: null
+    stackexchange_questions: 0
   kidney-exchange:
     phrases:
     - Kidney Exchange
