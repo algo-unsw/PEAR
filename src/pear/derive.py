@@ -1083,8 +1083,8 @@ class Engine:
 
     def reader_certificates(self) -> tuple[dict[str, list[dict]], dict[tuple[str, str], list[dict]]]:
         """Proofs and witnesses for readers (certificates on the site, 1 December 2026). A
-        result's proof that another beats it is the comparator's own: in O* form when the
-        other is better there, else on the exact forms (published constants)."""
+        result's proof that another beats it is the comparator's own, in the form the Overview
+        compares the two in (see mode), with published constants."""
         from .bounds.compare import explain, witness
 
         certs: dict[str, list[dict]] = {}
@@ -1095,11 +1095,8 @@ class Engine:
                 for sid in self.out.beaten_by.get(r.id, [])[:3]:
                     s = by_id[sid]
                     ctx = self.narrow(self.out.published[pid], r)
-                    proof = None
-                    if self.mode(s, r) == "ostar":
-                        proof = explain(self.analyse_ostar(s), self.analyse_ostar(r), ctx, "ostar")
-                    if proof is None or self.rel(s, r, ctx) == Relation.EQUAL:
-                        proof = explain(self.analyse(s), self.analyse(r), ctx, "exact")
+                    mode = self.mode(s, r)
+                    proof = explain(self.form(s, mode), self.form(r, mode), ctx, mode)
                     if proof is not None:
                         out.append({"by": sid, "proof": proof})
                 if out:
@@ -1370,7 +1367,9 @@ class Engine:
         return any(s.id == r.id for s in self.out.results.get((r.problem, r.node), []))
 
     def beaten_by(self) -> dict[str, list[str]]:
-        """For filters in the browser: which kept results have strictly better bounds."""
+        """Which kept results have strictly better bounds, compared as in the Overview (see
+        mode). Bounds equal in O* form tie, whatever polynomial factors their chains add: the
+        site shows them alike (29 December 2026)."""
         out: dict[str, list[str]] = {}
         for (pid, _), kept in self.out.results.items():
             ctx = self.out.published[pid]
@@ -1378,7 +1377,7 @@ class Engine:
                 out[r.id] = [
                     s.id for s in kept
                     if s is not r and covers(s, r)
-                    and compare(self.analyse(s), self.analyse(r), self.narrow(ctx, r), witnesses=False) == Relation.BETTER
+                    and self.rel(s, r, self.narrow(ctx, r)) == Relation.BETTER
                 ]
         return out
 

@@ -628,6 +628,21 @@ def test_derived_bound_beats_but_does_not_hide_direct_bound():
     assert got["a-slow"]["beaten_by"] == ["b-alg|a-to-b"]
 
 
+def test_bounds_equal_in_ostar_form_do_not_beat_each_other():
+    # 29 December 2026: the reduction's own n^2 made the exact form of the derived bound worse,
+    # so Details explained why a bound was "beaten" by another shown exactly the same
+    data = dataset(
+        problem("a"), problem("b"),
+        alg("a-alg", "a", r"O(2^{k})"),
+        alg("b-alg", "b", r"O(2^{k})"),
+        red("a-to-b", "a", "b", {"k": "k"}, time="O(n^{2})"),
+    )
+    got = {r["id"]: r for r in rows(data, "a")}
+    assert {"a-alg", "b-alg|a-to-b"} <= set(got)
+    assert got["a-alg"]["shown"] == got["b-alg|a-to-b"]["shown"]
+    assert got["a-alg"]["beaten_by"] == got["b-alg|a-to-b"]["beaten_by"] == []
+
+
 def test_equal_bounds_by_two_routes_are_kept_once():
     data = dataset(
         problem("a"), problem("b"), problem("c"),
