@@ -4,9 +4,9 @@ to: { problem: integer-linear-programming, version: decision-standard-form }
 type: polytime-deterministic
 calls: 1
 time: "O(N)"
-parameter_map: { n: "n + 1", m: "1" }
+parameter_map: { n: "n + 1", m: "1", D: "S" }
 source:
   folklore: true
-  note: "One variable $c(u) \\ge 0$ per item type and a slack variable $t \\ge 0$: the single constraint $\\sum_u s(u) c(u) + t = B$ and the objective $\\sum_u v(u) c(u) \\ge K$. So $n + 1$ variables and $m = 1$ constraint."
+  note: "One variable $c(u) \\ge 0$ per item type and a slack variable $t \\ge 0$: the single constraint $\\sum_u s(u) c(u) + t = B$ and the objective $\\sum_u v(u) c(u) \\ge K$. So $n + 1$ variables and $m = 1$ constraint. The entries of $A$ are the sizes $s(u)$ and the slack coefficient $1$, so $D = \\max(1, S) = S$ since sizes are positive integers."
 formal: { status: informal }
 status: valid

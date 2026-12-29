@@ -1,6 +1,6 @@
 id: sequencing-with-release-times-and-deadlines
 name: Sequencing with Release Times and Deadlines
-aliases: ["1|r_j|L_max", Single Machine Scheduling with Release Times and Deadlines]
+aliases: [Single Machine Scheduling with Release Times and Deadlines]
 category: scheduling
 complexity:
   class: NP-complete

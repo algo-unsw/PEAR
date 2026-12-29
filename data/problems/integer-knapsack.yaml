@@ -12,7 +12,8 @@ complexity:
 objects:
   n: "number of item types $|U|$"
   N: total encoding length of the input
-parameters: {}
+parameters:
+  S: { meaning: "the largest item size $\\max_{u \\in U} s(u)$", poly_bounded: false }
 constraints: []
 versions:
   decision:
