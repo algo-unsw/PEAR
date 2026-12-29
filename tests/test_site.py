@@ -513,6 +513,21 @@ def test_omega_at_its_claimed_value_in_chains_witnesses_and_certificates(real):
     assert wits and all(w["a_all"] and "\\omega" not in w["a_all"] for w in wits)
 
 
+def test_no_result_is_beaten_by_one_shown_the_same(real):
+    # Serge, 29 December 2026: on Independent Set by n and by n - k, one of several equal
+    # subexponential bounds had a "Why beaten", for a polynomial factor that O* hides
+    _, site, _ = real
+    for pid, page in site["pages"].items():
+        for node in page["nodes"].values():
+            for r in node["rows"]:
+                assert all(c["by_shown"] != r["shown"] for c in r["certificates"]), (pid, r["id"])
+            # and results shown the same are all beaten or none is (64 groups differed)
+            beaten: dict[tuple, bool] = {}
+            for r in node["rows"]:
+                key = (r["shown"], *r["parameters"])
+                assert beaten.setdefault(key, bool(r["certificates"])) == bool(r["certificates"]), (pid, r["id"])
+
+
 def test_galactic_results_are_marked_in_details_with_the_best_others_kept(real):
     # Serge, 22 December 2026: the "non-galactic" filter in Details
     _, site, _ = real
