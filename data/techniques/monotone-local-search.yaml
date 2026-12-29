@@ -323,4 +323,4 @@ applies_to:
 status: valid
 review:
   approved_by: Serge Gaspers
-  date: 2026-12-22  # entries for Interval, Proper Interval and Split Vertex Deletion (22 December 2026, pull request 61); Bounded-Degree Vertex Deletion, d-Path Vertex Cover and FVS in Tournaments (27 November 2026); earlier ones 22 November 2026
+  date: 2026-12-29  # entries for Cactus and Chordal Vertex Deletion (29 December 2026, pull request 79); entries for Interval, Proper Interval and Split Vertex Deletion (22 December 2026, pull request 61); Bounded-Degree Vertex Deletion, d-Path Vertex Cover and FVS in Tournaments (27 November 2026); earlier ones 22 November 2026

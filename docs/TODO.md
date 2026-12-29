@@ -141,7 +141,7 @@ Read on 27 November 2026 (arXiv v1 of each):
 
 ### Rolling literature search: found, not entered (29 December 2026)
 
-- **To confirm** (the pull request of the day): the parameters added to Cactus Vertex Deletion ($\mathit{tw}$), Upper Domination ($\mathit{pw}$) and Target Set Selection ($\mathit{cw}$), and monotone local search applied to Cactus and Chordal Vertex Deletion.
+- **Approved by Serge** (29 December 2026, pull request 79): the parameters added to Cactus Vertex Deletion ($\mathit{tw}$), Upper Domination ($\mathit{pw}$) and Target Set Selection ($\mathit{cw}$), and monotone local search applied to Cactus and Chordal Vertex Deletion.
 - **Need a parameter**:
   - Upward Planarity by treedepth in $2^{O(\mathit{td}^2)} n^2$ (Chaplick et al., [arXiv:2203.05364](https://arxiv.org/abs/2203.05364), Theorem 45): no shared treedepth parameter.
   - Target Set Selection by bandwidth in $(2\,\mathit{bw})^{O(\mathit{bw})} n$ (Chopin, Nichterlein, Niedermeier and Weller, [doi:10.1007/s00224-013-9499-3](https://doi.org/10.1007/s00224-013-9499-3), proof of Theorem 2).
