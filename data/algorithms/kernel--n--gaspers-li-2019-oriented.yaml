@@ -1,0 +1,23 @@
+id: kernel--n--gaspers-li-2019-oriented
+problem: kernel
+proved_for: decision-oriented
+bound:
+  as_stated: "O^*(1.23205^{n})"
+  notation: O*
+  parameters: [n]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: "Not stated. Theorem 6 is a branching algorithm, and the stability test needs no storage between extensions: polynomial space (educated guess)."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: gaspers-li-2019
+  statements:
+    arxiv-v1: { statement: "Theorem 6" }
+  note: "Site-written step, approved by Serge on 29 December 2026. Theorem 6 (arXiv version 1): \"Let G = (V, E) be an oriented graph. Then there is an algorithm that enumerates all preferred extensions of G with running time $O^*(\\varphi^{|V|})$ where $\\varphi$ is the unique positive root of $1 - x^{-1} - x^{-8} = 0$, $\\varphi \\approx 1.23205 < 1.2321$.\" A kernel in Garey and Johnson's sense is exactly a stable extension, an arc $(u, v)$ meaning that $u$ attacks $v$ (Section 1 notes the correspondence), and every stable extension is preferred (Dung 1995), so testing each preferred extension for stability decides whether a kernel exists."
+formal: { status: informal }
+status: valid

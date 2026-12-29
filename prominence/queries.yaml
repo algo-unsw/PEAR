@@ -356,3 +356,17 @@ cyclic-ordering:
 job-shop-scheduling:
   phrases: ["job shop scheduling", "job-shop scheduling", "job shop problem"]
   wikipedia: Job-shop scheduling
+directed-bandwidth:
+  phrases: ["directed bandwidth", "DAG bandwidth", "digraph bandwidth"]
+  wikipedia: false
+  why: "No article of its own; the Graph bandwidth article covers the undirected problem."
+3-partition:
+  phrases: ["3-partition problem", "3-partition"]
+  wikipedia: 3-partition problem
+numerical-3-dimensional-matching:
+  phrases: ["numerical 3-dimensional matching", "numerical three-dimensional matching"]
+  wikipedia: Numerical 3-dimensional matching
+kernel:
+  phrases: ["kernel of a digraph", "kernels in digraphs", "kernel in a directed graph"]
+  wikipedia: false
+  why: "Plain \"kernel\" is far too common; the Wikipedia article Kernel (set theory) is about something else, and the digraph notion is only a section of other articles."

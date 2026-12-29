@@ -1,0 +1,10 @@
+id: jain-kanesh-lochet-saurabh-sharma-2019
+title: "Exact and Approximate Digraph Bandwidth"
+authors: [Pallavi Jain, Lawqueen Kanesh, William Lochet, Saket Saurabh, Roohani Sharma]
+versions:
+  fsttcs:
+    kind: conference
+    venue: "39th IARCS Annual Conference on Foundations of Software Technology and Theoretical Computer Science (FSTTCS 2019), LIPIcs 150, pp. 18:1–18:15"
+    year: 2019
+    doi: "10.4230/LIPIcs.FSTTCS.2019.18"
+    open_access: true

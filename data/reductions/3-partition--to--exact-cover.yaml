@@ -1,0 +1,12 @@
+id: 3-partition--to--exact-cover
+from: { problem: 3-partition, version: decision }
+to: { problem: exact-cover, version: decision-set-size-3 }
+type: polytime-deterministic
+calls: 1
+time: "O(n^{3} + N)"
+parameter_map: { n: "n", m: "n^{3}" }
+source:
+  folklore: true
+  note: "The universe is $A$ ($n$ elements); the family consists of all 3-element subsets $\\{a, b, c\\} \\subseteq A$ with $s(a) + s(b) + s(c) = B$, fewer than $n^3$ of them. Since $B/4 < s(a) < B/2$, every set of the partition has exactly three elements, so the partitions are exactly the exact covers."
+formal: { status: informal }
+status: valid

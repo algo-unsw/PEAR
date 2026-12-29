@@ -41,6 +41,18 @@ problems:
     wikipedia_pageviews: 0
     wikipedia_mentions: 0
     stackexchange_questions: 7
+  3-partition:
+    phrases:
+    - 3-partition problem
+    - 3-partition
+    wikipedia_title: 3-partition problem
+    wikipedia_section: null
+    openalex_works: 581
+    openlibrary_books: 74
+    google_books: 1527
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 29
   3-sat:
     phrases:
     - 3-SAT
@@ -674,6 +686,19 @@ problems:
     wikipedia_pageviews: 0
     wikipedia_mentions: null
     stackexchange_questions: 0
+  directed-bandwidth:
+    phrases:
+    - directed bandwidth
+    - DAG bandwidth
+    - digraph bandwidth
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 32
+    openlibrary_books: 0
+    google_books: 1259
+    wikipedia_pageviews: 0
+    wikipedia_mentions: 0
+    stackexchange_questions: 1
   directed-feedback-vertex-set:
     phrases:
     - Directed Feedback Vertex Set
@@ -1442,6 +1467,19 @@ problems:
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 0
+  kernel:
+    phrases:
+    - kernel of a digraph
+    - kernels in digraphs
+    - kernel in a directed graph
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 42
+    openlibrary_books: 12
+    google_books: 198
+    wikipedia_pageviews: 0
+    wikipedia_mentions: null
+    stackexchange_questions: 0
   kidney-exchange:
     phrases:
     - Kidney Exchange
@@ -2020,6 +2058,18 @@ problems:
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 4
+  numerical-3-dimensional-matching:
+    phrases:
+    - numerical 3-dimensional matching
+    - numerical three-dimensional matching
+    wikipedia_title: Numerical 3-dimensional matching
+    wikipedia_section: null
+    openalex_works: 12
+    openlibrary_books: 7
+    google_books: 41
+    wikipedia_pageviews: null
+    wikipedia_mentions: 0
+    stackexchange_questions: 2
   odd-cycle-transversal:
     phrases:
     - Odd Cycle Transversal

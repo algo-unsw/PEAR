@@ -1,0 +1,25 @@
+id: numerical-3-dimensional-matching
+name: Numerical 3-Dimensional Matching
+aliases: [Numerical 3DM, N3DM]
+category: sets
+complexity:
+  class: NP-complete
+  source:
+    paper: garey-johnson-1979
+    statements:
+      book: { statement: "Appendix A3.2, problem [SP16]" }
+    note: "[SP16] Numerical 3-Dimensional Matching, by transformation from 3DM (proof of Theorem 4.4): \"NP-complete in the strong sense.\""
+objects:
+  n: "number of elements $|W| + |X| + |Y| = 3q$"
+  N: total encoding length of the input
+parameters: {}
+constraints: []
+versions:
+  decision:
+    kind: decision
+    input: "Disjoint sets $W$, $X$ and $Y$, each with $q$ elements ($n = 3q$), a size $s(a) \\in \\mathbb{Z}^+$ for each element $a$, and a bound $B \\in \\mathbb{Z}^+$."
+    question: "Can $W \\cup X \\cup Y$ be partitioned into $q$ disjoint sets $A_1, \\dots, A_q$, each with exactly one element of each of $W$, $X$ and $Y$, such that $\\sum_{a \\in A_i} s(a) = B$ for every $i$?"
+default_version: decision
+related:
+  - { problem: 3-dimensional-matching, relation: variant }
+  - { problem: 3-partition, relation: variant }

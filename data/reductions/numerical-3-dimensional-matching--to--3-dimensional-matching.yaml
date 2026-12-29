@@ -1,0 +1,12 @@
+id: numerical-3-dimensional-matching--to--3-dimensional-matching
+from: { problem: numerical-3-dimensional-matching, version: decision }
+to: { problem: 3-dimensional-matching, version: decision-perfect }
+type: polytime-deterministic
+calls: 1
+time: "O(n^{3} + N)"
+parameter_map: { n: "n", m: "n^{3}" }
+source:
+  folklore: true
+  note: "Keep $W$, $X$ and $Y$ as the three sets ($n = 3q$ elements) and take as triples all $(w, x, y) \\in W \\times X \\times Y$ with $s(w) + s(x) + s(y) = B$, at most $q^3 < n^3$ of them. A perfect matching of $q$ disjoint triples is exactly a partition of the required kind."
+formal: { status: informal }
+status: valid

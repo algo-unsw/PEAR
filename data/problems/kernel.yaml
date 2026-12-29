@@ -1,0 +1,32 @@
+id: kernel
+name: Kernel
+aliases: [Kernel in a Digraph, Stable Extension Existence]
+category: graphs
+subcategory: miscellaneous
+complexity:
+  class: NP-complete
+  source:
+    paper: garey-johnson-1979
+    statements:
+      book: { statement: "Appendix A1.5, problem [GT57]" }
+    note: "[GT57] Kernel, by transformation from 3SAT (Chvátal 1973)."
+objects:
+  n: number of vertices
+  m: number of arcs
+  N: total encoding length of the input
+parameters: {}
+constraints:
+  - { constraint: "m \\le n(n - 1)", because: "A digraph without loops or parallel arcs has at most $n(n-1)$ arcs." }
+versions:
+  decision:
+    kind: decision
+    input: "A directed graph $G = (V, A)$."
+    question: "Does $G$ have a kernel, i.e., a set $K \\subseteq V$ such that no two vertices of $K$ are joined by an arc and every vertex $v \\in V \\setminus K$ has an in-neighbour $u \\in K$, $(u, v) \\in A$?"
+    generalises: [decision-oriented]
+  decision-oriented:
+    kind: decision
+    input: "An oriented graph $G = (V, A)$: a directed graph with no 2-cycles (no pair of arcs $(u, v)$, $(v, u)$)."
+    question: "Does $G$ have a kernel, i.e., a set $K \\subseteq V$ such that no two vertices of $K$ are joined by an arc and every vertex $v \\in V \\setminus K$ has an in-neighbour $u \\in K$?"
+default_version: decision
+related:
+  - { problem: independent-dominating-set, relation: variant }
