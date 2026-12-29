@@ -1,0 +1,37 @@
+id: directed-bandwidth
+name: Directed Bandwidth
+aliases: [DAG Bandwidth, DAG-BW, Bandwidth of a DAG]
+category: graphs
+subcategory: vertex-ordering
+complexity:
+  class: NP-complete
+  source:
+    paper: garey-johnson-1979
+    statements:
+      book: { statement: "Appendix A1.3, problem [GT41]" }
+    note: "[GT41] Directed Bandwidth, by transformation from 3-Partition (Garey, Graham, Johnson and Knuth 1978); \"Remains NP-complete for rooted directed trees with maximum in-degree 1 and maximum out-degree at most 2.\""
+objects:
+  n: number of vertices
+  m: number of arcs
+  N: total encoding length of the input
+parameters:
+  k: { meaning: "the bandwidth bound: the integer $K$ in the input (decision), or the minimum bandwidth (optimisation)" }
+constraints:
+  - { constraint: "k \\le n", because: "Every topological ordering has bandwidth at most $n - 1$." }
+  - { constraint: "m \\le n(n - 1)/2", because: "A directed acyclic graph without parallel arcs has at most $n(n-1)/2$ arcs." }
+versions:
+  decision:
+    kind: decision
+    input: "A directed graph $G = (V, A)$ and an integer $K$."
+    question: "Is there a bijection $f : V \\to \\{1, \\dots, n\\}$ such that $f(u) < f(v)$ and $f(v) - f(u) \\le K$ for every arc $(u, v) \\in A$?"
+  optimisation:
+    kind: optimisation
+    input: "A directed acyclic graph $G = (V, A)$."
+    goal: "Find the minimum $K$ such that there is a bijection $f : V \\to \\{1, \\dots, n\\}$ with $f(u) < f(v)$ and $f(v) - f(u) \\le K$ for every arc $(u, v) \\in A$."
+default_version: decision
+shared_bounds:
+  - versions: [decision, optimisation]
+    because: "Binary search on $K \\le n - 1$; a graph with a directed cycle is a no-instance, checked in polynomial time."
+related:
+  - { problem: bandwidth, relation: variant }
+  - { problem: directed-optimal-linear-arrangement, relation: variant }

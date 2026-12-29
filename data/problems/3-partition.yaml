@@ -1,0 +1,26 @@
+id: 3-partition
+name: 3-Partition
+aliases: [Three-Partition]
+category: sets
+complexity:
+  class: NP-complete
+  source:
+    paper: garey-johnson-1979
+    statements:
+      book: { statement: "Appendix A3.2, problem [SP15]" }
+    note: "[SP15] 3-Partition, by transformation from 3DM (Garey and Johnson 1975): \"NP-complete in the strong sense.\""
+objects:
+  n: "number of input integers $|A| = 3q$"
+  N: total encoding length of the input
+parameters: {}
+constraints: []
+versions:
+  decision:
+    kind: decision
+    input: "A set $A$ of $n = 3q$ elements, a bound $B \\in \\mathbb{Z}^+$ and a size $s(a) \\in \\mathbb{Z}^+$ for each $a \\in A$, with $B/4 < s(a) < B/2$ and $\\sum_{a \\in A} s(a) = qB$."
+    question: "Can $A$ be partitioned into $q$ disjoint sets $A_1, \\dots, A_q$ with $\\sum_{a \\in A_i} s(a) = B$ for every $i$ (each $A_i$ then has exactly three elements)?"
+default_version: decision
+related:
+  - { problem: partition, relation: variant }
+  - { problem: numerical-3-dimensional-matching, relation: variant }
+  - { problem: exact-cover, relation: variant }
