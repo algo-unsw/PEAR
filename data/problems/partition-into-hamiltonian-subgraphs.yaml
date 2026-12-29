@@ -1,0 +1,25 @@
+id: partition-into-hamiltonian-subgraphs
+name: Partition into Hamiltonian Subgraphs
+aliases: []
+category: graphs
+subcategory: covering-and-partitioning
+complexity:
+  class: NP-complete
+  source:
+    paper: garey-johnson-1979
+    statements:
+      book: { statement: "Appendix A1.1, problem [GT13]" }
+    note: "[GT13] Partition into Hamiltonian Subgraphs, by transformation from 3SAT (Valiant 1977). The comment notes that the problem is polynomial if each part need only have at least 2 vertices, and that the undirected analogue is polynomial even with parts of at least 3 vertices."
+objects:
+  n: number of vertices
+  m: number of arcs
+  N: total encoding length of the input
+parameters: {}
+constraints:
+  - { constraint: "m \\le n(n - 1)", because: "A digraph without loops or parallel arcs has at most $n(n - 1)$ arcs." }
+versions:
+  decision:
+    kind: decision
+    input: "A directed graph $G = (V, A)$."
+    question: "Can $V$ be partitioned into sets $V_1, \\dots, V_k$, for some $k$, such that every $V_i$ has at least three vertices and $G[V_i]$ has a Hamiltonian cycle?"
+default_version: decision

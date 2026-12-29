@@ -1,0 +1,25 @@
+id: partition-into-forests
+name: Partition into Forests
+aliases: [Vertex Arboricity]
+category: graphs
+subcategory: covering-and-partitioning
+complexity:
+  class: NP-complete
+  source:
+    paper: garey-johnson-1979
+    statements:
+      book: { statement: "Appendix A1.1, problem [GT14]" }
+    note: "[GT14] Partition into Forests, by transformation from Graph 3-Colorability (Garey and Johnson)."
+objects:
+  n: number of vertices
+  m: number of edges
+  N: total encoding length of the input
+parameters: {}
+constraints:
+  - { constraint: "m \\le n(n - 1)/2", because: "A simple graph has at most $n(n - 1)/2$ edges." }
+versions:
+  decision:
+    kind: decision
+    input: "A graph $G = (V, E)$ and a positive integer $K \\le |V|$."
+    question: "Can $V$ be partitioned into $k \\le K$ sets $V_1, \\dots, V_k$ such that every $G[V_i]$ is a forest (contains no cycle)?"
+default_version: decision

@@ -378,3 +378,19 @@ sequencing-with-release-times-and-deadlines:
   phrases: ["sequencing with release times and deadlines", "scheduling with release times and deadlines"]
   wikipedia: false
   why: "No article of its own."
+partition-into-forests:
+  phrases: ["vertex arboricity", "partition into forests"]
+  wikipedia: false
+  why: "No article of its own (Arboricity covers the edge version)."
+partition-into-hamiltonian-subgraphs:
+  phrases: ["partition into hamiltonian subgraphs"]
+  wikipedia: false
+  why: "No article of its own."
+partition-into-perfect-matchings:
+  phrases: ["partition into perfect matchings"]
+  wikipedia: false
+  why: "No article of its own."
+bounded-component-spanning-forest:
+  phrases: ["bounded component spanning forest"]
+  wikipedia: false
+  why: "No article of its own."
