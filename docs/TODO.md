@@ -141,9 +141,8 @@ Read on 27 November 2026 (arXiv v1 of each):
 
 ### Found by the first sanity checks (29 December 2026)
 
-- **Tree Deletion Set** (for Serge): the decision, optimisation and search versions do not share bounds, so the decision version's best bound by $n$ is $5^n$ (from $5^k$) although the optimisation version has $2^n$. Proposal: `shared_bounds` for all three (binary search on $k$ and self-reducibility: $v$ is in a solution of size at most $k$ if and only if $G - v$ has one of size at most $k - 1$).
+- **Done, approved by Serge** (29 December 2026): the three versions of Tree Deletion Set share bounds, so the decision version has $2^n$; the space guess of `crossing-number--k--grohe-2004` is exponential.
 - **Papers entered twice**: `bjorklund-2012` and `bjorklund-2016-below-all-subsets`; `gomes-sau-2019` and `gomes-sau-2021-d-cut` (whose arXiv version read is not recorded). Merge each pair.
-- **Crossing Number** (for Serge): `crossing-number--k--grohe-2004` guesses polynomial space, while its note says the tables grow with $k$; exponential would fit the other records.
 - `edge-clique-cover--k--cygan-fomin-kowalik-2016`: the note tells readers about a text extraction; check the superscripts in the PDF and remove the sentence.
 - **Versions without any result**: the search versions of Edge Coloring, Equitable Coloring, Firefighter, Graph Burning, $k$-Cut, Minimum Linear Arrangement, Roman Domination and Target Set Selection; weighted Connected Vertex Cover; the weighted decision version of Longest Cycle.
 

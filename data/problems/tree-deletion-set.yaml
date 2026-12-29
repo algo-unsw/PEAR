@@ -39,6 +39,9 @@ versions:
     input: A graph $G = (V, E)$ and an integer $k$.
     goal: Find a set $S \subseteq V$ with $|S| \le k$ such that $G - S$ is a tree (connected and acyclic), or report that none exists.
 default_version: decision
+shared_bounds:
+- versions: [decision, optimisation, search]
+  because: "Binary search on $k$ and self-reducibility ($v$ is in a solution of size at most $k$ if and only if $G - v$ has one of size at most $k - 1$)."
 related:
 - problem: feedback-vertex-set
   relation: variant
