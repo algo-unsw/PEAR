@@ -145,9 +145,16 @@ Read on 27 November 2026 (arXiv v1 of each):
 ### Found by the first sanity checks (29 December 2026)
 
 - **Done, approved by Serge** (29 December 2026): the three versions of Tree Deletion Set share bounds, so the decision version has $2^n$; the space guess of `crossing-number--k--grohe-2004` is exponential.
-- **Papers entered twice**: `bjorklund-2012` and `bjorklund-2016-below-all-subsets`; `gomes-sau-2019` and `gomes-sau-2021-d-cut` (whose arXiv version read is not recorded). Merge each pair.
-- `edge-clique-cover--k--cygan-fomin-kowalik-2016`: the note tells readers about a text extraction; check the superscripts in the PDF and remove the sentence.
+- **Done** (30 December 2026): the duplicate papers were merged into `bjorklund-2012` and `gomes-sau-2019` (arXiv version 1, the only one, has the same theorem numbers), and the Edge Clique Cover note no longer mentions a text extraction ($O^*(2^{2^{O(k)}})$ checked on page 485 of the book).
 - **Versions without any result**: the search versions of Edge Coloring, Equitable Coloring, Firefighter, Graph Burning, $k$-Cut, Minimum Linear Arrangement, Roman Domination and Target Set Selection; weighted Connected Vertex Cover; the weighted decision version of Longest Cycle.
+
+### Rolling literature search: found, not entered (30 December 2026)
+
+- **Approved by Serge** (30 December 2026, pull request 84): the parameters $D$ (maximum number of deletions per string, $n - \ell$) and $d$ (minimum number) added to Longest Common Subsequence for Bulteau, Jones, Niedermeier and Tantau ([doi:10.4230/LIPIcs.CPM.2022.6](https://doi.org/10.4230/LIPIcs.CPM.2022.6), Corollary 2). Their Section 1 states $O((\Delta+1)^{\Delta+1} kn)$, which Corollary 2 does not give; the corollary is recorded.
+- **Not read** (TODO(verify)): Irving and Fraser (CPM 1992, LNCS 644, pp. 214–229), Longest Common Subsequence in $O(kn(n-\ell)^{k-1})$, as cited by Bulteau et al.
+- **No explicit running time**: $k$-Test Cover (brute force after $n \le 2^k$) and $(n-k)$-Test Cover (Crowston, Gutin, Jones, Saurabh and Yeo, [arXiv:1212.0117](https://arxiv.org/abs/1212.0117), Section 1 and Theorem 3).
+- **Graph classes only, not entered**: Paired Domination on circle and $k$-polygon graphs ([arXiv:2411.19473](https://arxiv.org/abs/2411.19473)) and on distance-hereditary graphs ([arXiv:2411.19476](https://arxiv.org/abs/2411.19476)).
+- **Checked, nothing new**: Directed Optimal Linear Arrangement ([arXiv:2502.10909](https://arxiv.org/abs/2502.10909) has approximations only and says $O^*(2^n)$ is still the best exact bound); Pre-Coloring Extension by distance to clique already follows from List Coloring ([arXiv:1907.12061](https://arxiv.org/abs/1907.12061), Theorem 2) through the existing reduction; Perfect Matching Cut, Proper Interval Edge Deletion and Test Cover by $n$ are already recorded.
 
 ### Rolling literature search: found, not entered (29 December 2026)
 

@@ -1,0 +1,10 @@
+id: bulteau-jones-niedermeier-tantau-2022
+title: "An FPT-Algorithm for Longest Common Subsequence Parameterized by the Maximum Number of Deletions"
+authors: [Laurent Bulteau, Mark Jones, Rolf Niedermeier, Till Tantau]
+versions:
+  cpm:
+    kind: conference
+    venue: "33rd Annual Symposium on Combinatorial Pattern Matching (CPM 2022), LIPIcs 223, pp. 6:1–6:11"
+    year: 2022
+    doi: "10.4230/LIPIcs.CPM.2022.6"
+    open_access: true
