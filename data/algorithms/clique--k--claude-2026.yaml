@@ -9,7 +9,8 @@ bound:
   - k
 conditions:
 - condition: k \ge 6
-  note: $k$ divisible by $3$, that is $k = 6, 9, 12, \dots$
+- condition: 3 \mid k
+  note: $k = 3K$ for an integer $K \ge 2$, that is $k = 6, 9, 12, \dots$
 properties:
   randomized: false
   space:
