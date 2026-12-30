@@ -24,7 +24,7 @@ Read the paper; record the theorem; check the bound, the problem version, random
 
 None.
 
-## 3. Marked unverified (34)
+## 3. Marked unverified (36)
 
 Shown in Details only, never in the Overview.
 
@@ -40,6 +40,8 @@ Shown in Details only, never in the Overview.
 - algorithm `vertex-cover--n--anthropic-2026-theorem-1`
 - paper `anthropic-2026-eth`: A $2^{o(n)}$ Time Algorithm for 3-SAT
 - paper `bhattacharjee-2026`: Subexponential Weighted Counting and Exact Optimisation
+- paper `claude-2026-clique-counting`: Counting Cliques Faster than One Matrix Product, if $\omega > 2$
+- paper `gajjala-2026`: Bounds on the exponent of exact planar k-means
 - paper `gao-hu-2026-cvp`: Breaking the $2^n$ Barrier for the Closest Vector Problem
 - paper `gaspers-2026-pathwidth`: Path Decompositions of Sparse Graphs via Gaussian Sweeps and Faster Exponential Algorithms
 - paper `gaspers-2026`: Monotone Local Search with Sample-Dependent Running Times

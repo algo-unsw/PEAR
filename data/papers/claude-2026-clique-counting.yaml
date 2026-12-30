@@ -1,0 +1,12 @@
+id: claude-2026-clique-counting
+title: "Counting Cliques Faster than One Matrix Product, if $\\omega > 2$"
+authors:
+- Claude
+unverified: true
+versions:
+  crypto-notes:
+    kind: preprint
+    venue: Anthropic crypto-notes, note 000183 (December 2026)
+    year: 2026
+    url: https://github.com/anthropics/crypto-notes/blob/a9d52cd52/notes/000183-clique-counting-beats-matrix-product/clique-counting-beats-matrix-product.pdf
+    open_access: true

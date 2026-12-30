@@ -1,0 +1,29 @@
+id: euclidean-k-means--n-k--gajjala-2026
+problem: euclidean-k-means
+proved_for: optimisation-plane
+bound:
+  as_stated: n^{O(k^{28/29})} N^{O(1)}
+  notation: O
+  parameters:
+  - n
+  - k
+  - N
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Not stated; educated guess: exponential, at most the running time. The algorithm keeps explicit catalogues of labels, built by enumerating the realizations of each block (Lemmas 3.6 and 3.7, $n^{O(D)}$ operations each) and stored for expansion along a separator recursion.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: gajjala-2026
+  statements:
+    hexagon-v1:
+      statement: 'Theorem 1.1: "There is a deterministic algorithm that, given $n$ points in the plane and a positive integer $k$, outputs an optimal partition for continuous $k$-means and its means using $n^{O(k^{28/29})}$ arithmetic operations and comparisons. On rational inputs of total bit length $\ell$ it uses $n^{O(k^{28/29})} \ell^{O(1)}$ bit operations."'
+      page: 2
+  note: 'The bit-model bound is recorded, with $N$ for $\ell$. The paper minimises over at most $k$ centers; this has the same optimum as PEAR''s partition into exactly $k$ nonempty clusters, since an optimum with more than $k$ distinct points uses $k$ distinct nonempty centers (Section 2.2), and otherwise both are $0$. The paper also shows that, under Almost ETH, no deterministic algorithm runs in $n^{O(k^\alpha)} \ell^{O(1)}$ for any fixed $\alpha < 0.69499958$ (Theorem 1.2). The Hexagon page labels the text "Primarily AI-generated text" with human understanding of "some parts"; the author writes that ChatGPT was used to develop the proofs and prepare the manuscript. Unrefereed preprint, read in Hexagon v1: the statement and the text around it, not the whole proof.'
+formal:
+  status: informal
+status: valid

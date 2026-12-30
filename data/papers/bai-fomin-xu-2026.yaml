@@ -1,0 +1,12 @@
+id: bai-fomin-xu-2026
+title: "Exact Euclidean $k$-Means: Faster in the Plane, Hard Beyond It"
+authors:
+- Tian Bai
+- Fedor V. Fomin
+- Xiaoyang Xu
+versions:
+  arxiv-v1:
+    kind: preprint
+    year: 2026
+    arxiv: 2612.26377v1
+    open_access: true
