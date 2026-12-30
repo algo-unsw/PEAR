@@ -149,7 +149,7 @@ Read on 27 November 2026 (arXiv v1 of each):
 
 ### Rolling literature search: found, not entered (30 December 2026)
 
-- **Needs Serge's approval**: the parameters $D$ (maximum number of deletions per string, $n - \ell$) and $d$ (minimum number) added to Longest Common Subsequence for Bulteau, Jones, Niedermeier and Tantau ([doi:10.4230/LIPIcs.CPM.2022.6](https://doi.org/10.4230/LIPIcs.CPM.2022.6), Corollary 2). Their Section 1 states $O((\Delta+1)^{\Delta+1} kn)$, which Corollary 2 does not give; the corollary is recorded.
+- **Approved by Serge** (30 December 2026, pull request 84): the parameters $D$ (maximum number of deletions per string, $n - \ell$) and $d$ (minimum number) added to Longest Common Subsequence for Bulteau, Jones, Niedermeier and Tantau ([doi:10.4230/LIPIcs.CPM.2022.6](https://doi.org/10.4230/LIPIcs.CPM.2022.6), Corollary 2). Their Section 1 states $O((\Delta+1)^{\Delta+1} kn)$, which Corollary 2 does not give; the corollary is recorded.
 - **Not read** (TODO(verify)): Irving and Fraser (CPM 1992, LNCS 644, pp. 214–229), Longest Common Subsequence in $O(kn(n-\ell)^{k-1})$, as cited by Bulteau et al.
 - **No explicit running time**: $k$-Test Cover (brute force after $n \le 2^k$) and $(n-k)$-Test Cover (Crowston, Gutin, Jones, Saurabh and Yeo, [arXiv:1212.0117](https://arxiv.org/abs/1212.0117), Section 1 and Theorem 3).
 - **Graph classes only, not entered**: Paired Domination on circle and $k$-polygon graphs ([arXiv:2411.19473](https://arxiv.org/abs/2411.19473)) and on distance-hereditary graphs ([arXiv:2411.19476](https://arxiv.org/abs/2411.19476)).
