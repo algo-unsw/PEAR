@@ -370,3 +370,11 @@ kernel:
   phrases: ["kernel of a digraph", "kernels in digraphs", "kernel in a directed graph"]
   wikipedia: false
   why: "Plain \"kernel\" is far too common; the Wikipedia article Kernel (set theory) is about something else, and the digraph notion is only a section of other articles."
+integer-knapsack:
+  phrases: ["integer knapsack", "unbounded knapsack"]
+  wikipedia: false
+  why: "Covered as a variant in the Knapsack problem article."
+sequencing-with-release-times-and-deadlines:
+  phrases: ["sequencing with release times and deadlines", "scheduling with release times and deadlines"]
+  wikipedia: false
+  why: "No article of its own."
