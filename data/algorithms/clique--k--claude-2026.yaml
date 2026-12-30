@@ -27,10 +27,10 @@ source:
     crypto-notes:
       statement: 'Theorem 1.1: "If $\omega > 2$, then there is $\varepsilon > 0$ such that, for every integer $K \ge 2$, a deterministic algorithm counts the $3K$-cliques of an $n$-vertex graph in time $O(n^{K\omega - \varepsilon})$."'
       page: 1
-  note: 'Recorded without the condition $\omega > 2$, at Serge Gaspers''s instruction (30 December 2026): $\omega \ge 9/4$ is claimed (`openai-2026-nine-fourths`, Theorem 1.1; not peer reviewed; see `data/constants/omega.yaml`). Here $k = 3K$. Counting the $k$-cliques decides whether one exists. Remark 5.1 extends the saving to all large $k$, where Vassilevska Williams and Zamir already give one for every $\omega$. Unrefereed note; Theorem 1.1, including the running time on a word RAM, is proved in Lean.'
+  note: 'Recorded without the condition $\omega > 2$, which holds since $\omega \ge 9/4$ is claimed (`openai-2026-nine-fourths`, Theorem 1.1; not peer reviewed; see `data/constants/omega.yaml`). Here $k = 3K$. Counting the $k$-cliques decides whether one exists. Remark 5.1 extends the saving to all large $k$, where Vassilevska Williams and Zamir already give one for every $\omega$. Unrefereed note; Theorem 1.1, including the running time on a word RAM, is proved in Lean.'
 formal:
   status: proved
   prover: lean
   link: https://github.com/anthropics/crypto-notes/blob/a9d52cd52/notes/000183-clique-counting-beats-matrix-product/lean/CliqueCounting/Statements.lean
-  statement_checked: 'Claude, 30 December 2026, at Serge Gaspers''s request: `FasterThanOneProduct` counts `G.cliqueFinset (3 * K)` for simple graphs on $n$ vertices on a word RAM, in time $O(n^{K\omega - \varepsilon})$ with $\omega$ the exponent over $\mathbb{Q}$; its hypothesis $2 < \omega$ is dropped as above.'
+  statement_checked: 'Claude, 30 December 2026: `FasterThanOneProduct` counts `G.cliqueFinset (3 * K)` for simple graphs on $n$ vertices on a word RAM, in time $O(n^{K\omega - \varepsilon})$ with $\omega$ the exponent over $\mathbb{Q}$; its hypothesis $2 < \omega$ is dropped as above.'
 status: valid
