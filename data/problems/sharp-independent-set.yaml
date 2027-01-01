@@ -33,4 +33,4 @@ versions:
     generalises: [counting-max-degree-3]
 default_version: counting
 related:
-  - { problem: independent-set, relation: counting }
+  - { problem: independent-set, relation: decision }

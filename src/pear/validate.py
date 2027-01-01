@@ -65,7 +65,8 @@ class Dataset:
 
 # what this problem is to the other one, where that differs from what the other is to this one
 INVERSE_RELATION = {"generalisation": "special-case", "special-case": "generalisation",
-                    "directed": "undirected", "undirected": "directed"}
+                    "directed": "undirected", "undirected": "directed",
+                    "counting": "decision", "decision": "counting"}
 
 
 def read_data_dir(data_dir: Path) -> tuple[dict[str, dict[str, Any]], Any, list[Issue]]:

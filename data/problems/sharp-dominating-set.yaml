@@ -34,5 +34,5 @@ versions:
     goal: "Find, for every $k \\in \\{0, \\dots, n\\}$, the number of sets $S \\subseteq V$ with $|S| = k$ such that every vertex is in $S$ or has a neighbour in $S$."
 default_version: counting
 related:
-  - { problem: dominating-set, relation: counting }
+  - { problem: dominating-set, relation: decision }
   - { problem: sharp-set-cover, relation: generalisation }

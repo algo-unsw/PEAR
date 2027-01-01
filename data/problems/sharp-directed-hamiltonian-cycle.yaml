@@ -27,4 +27,4 @@ versions:
     goal: "Find the number of directed cycles in $G$ that contain every vertex exactly once."
 default_version: counting
 related:
-  - { problem: directed-hamiltonian-cycle, relation: counting }
+  - { problem: directed-hamiltonian-cycle, relation: decision }

@@ -113,7 +113,7 @@ eleventyComputed:
 <h2><span class="label">Related problems</span><button type="button" class="disclose phone-toggle" aria-expanded="false">{{ tri14 | safe }}Related problems</button></h2>
 <div class="body">
 {%- if p.related.length %}
-<p>{% for r in p.related %}{{ r.relation | capitalize }}: <a href="{{ ('/problems/' + r.id + '/') | url }}">{{ r.name }}</a>.{% if not loop.last %} {% endif %}{% endfor %}</p>
+<p>{% for r in p.related %}{{ "Decision version" if r.relation == "decision" else r.relation | capitalize }}: <a href="{{ ('/problems/' + r.id + '/') | url }}">{{ r.name }}</a>.{% if not loop.last %} {% endif %}{% endfor %}</p>
 {%- else %}<p>None recorded yet.</p>{% endif %}
 </div>
 </section>
