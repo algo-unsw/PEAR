@@ -31,4 +31,4 @@ shared_bounds:
   - versions: [decision, optimisation, search]
     because: "Binary search on $B$ (at most $\\log_2(nW) + 1$ steps) and self-reducibility (raise the weight of an edge and test again)."
 related:
-  - { problem: hamiltonian-cycle, relation: generalisation }
+  - { problem: hamiltonian-cycle, relation: special-case }

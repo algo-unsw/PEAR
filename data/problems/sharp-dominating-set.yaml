@@ -35,4 +35,4 @@ versions:
 default_version: counting
 related:
   - { problem: dominating-set, relation: counting }
-  - { problem: sharp-set-cover, relation: special-case }
+  - { problem: sharp-set-cover, relation: generalisation }

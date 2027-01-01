@@ -38,6 +38,6 @@ shared_bounds:
   - versions: [decision, optimisation, search]
     because: "Binary search on $k$ and self-reducibility."
 related:
-  - { problem: hamiltonian-cycle, relation: generalisation }
+  - { problem: hamiltonian-cycle, relation: special-case }
 lean: { status: none }
 review: { approved_by: null, date: null }

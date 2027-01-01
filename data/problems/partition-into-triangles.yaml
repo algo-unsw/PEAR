@@ -41,7 +41,7 @@ shared_bounds:
   - versions: [decision, search]
     because: "Self-reducibility: delete an edge and test again; keep it deleted whenever the answer stays yes."
 related:
-  - { problem: triangle-packing, relation: special-case }
-  - { problem: exact-cover, relation: special-case }
-  - { problem: cycle-packing, relation: special-case }
+  - { problem: triangle-packing, relation: generalisation }
+  - { problem: exact-cover, relation: generalisation }
+  - { problem: cycle-packing, relation: generalisation }
 review: { approved_by: null, date: null }

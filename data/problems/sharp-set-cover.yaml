@@ -27,4 +27,4 @@ versions:
 default_version: counting
 related:
   - { problem: set-cover, relation: counting }
-  - { problem: sharp-dominating-set, relation: generalisation }
+  - { problem: sharp-dominating-set, relation: special-case }
