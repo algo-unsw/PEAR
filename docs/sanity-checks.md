@@ -1,6 +1,6 @@
 # Sanity checks of the site
 
-Part of the daily run at 6 AM Sydney time (Serge, 29 December 2026: "add sanity checks to the daily issues and literature search that would have caught this, and other things that look weird / not plausible / suspicious on the site"; "this" was a "Why beaten" on only one of several bounds shown the same, pull request 80). Two parts: a script over the whole site, and a reading of the day's pages.
+Part of the daily run at 1 PM Sydney time (6 AM until 1 January 2027) (Serge, 29 December 2026: "add sanity checks to the daily issues and literature search that would have caught this, and other things that look weird / not plausible / suspicious on the site"; "this" was a "Why beaten" on only one of several bounds shown the same, pull request 80). Two parts: a script over the whole site, and a reading of the day's pages.
 
 ## 1. The script, every day, whole site
 
