@@ -272,6 +272,9 @@ class Version(Model):
     # n \le 3m when every set has size 3 (review of 24 December 2026); the comparator uses them
     # for results on a node all of whose versions state them
     constraints: list[Constraint] = []
+    # the complexity of this version when it is known on its own, such as NP-completeness of a
+    # bounded-degree version (Serge, 1 January 2027); None: only the problem's complexity is known
+    complexity: Complexity | None = None
 
     def specials(self) -> list[tuple[str, dict[str, str]]]:
         """The special cases, each with its parameter map (empty: parameters unchanged)."""

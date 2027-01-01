@@ -1,6 +1,6 @@
 # Prominence signals, fetched by `python -m pear prominence fetch` (src/pear/prominence.py).
 # Generated: edit prominence/queries.yaml instead, then refetch.
-as_of: '2026-12-26'
+as_of: '2027-01-01'
 problems:
   3-coloring:
     phrases:
@@ -3202,20 +3202,20 @@ problems:
     wikipedia_pageviews: 0
     wikipedia_mentions: null
     stackexchange_questions: 0
+  bipartite-one-sided-vertex-explosion:
+    phrases:
+    - Bipartite One-sided Vertex Explosion
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 2
+    openlibrary_books: 0
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
 errors:
-- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Correlation+clustering&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
-- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Correlation+Clustering+problem&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
-- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Correlation+clustering+problem&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
-- 'openlibrary: unexpected response keys [''error''] for ''Correlation Clustering'''
-- 429 https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=%22Correlation+Clustering%22&srwhat=text&srinfo=totalhits&srlimit=1&format=json
-- 429 https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=%22vertex-weighted+Steiner+forest%22&srwhat=text&srinfo=totalhits&srlimit=1&format=json
-- skipped en.wikipedia.org after 5 failures in a row
-- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Bottleneck+traveling+salesman+problem&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
-- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Bottleneck+Travelling+Salesperson&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
-- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Bottleneck+travelling+salesperson&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
-- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Bottleneck+Travelling+Salesperson+problem&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
-- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Bottleneck+travelling+salesperson+problem&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
-- 'URLError: <urlopen error [Errno 104] Connection reset by peer> https://openlibrary.org/search/inside.json?q=%22bottleneck+traveling+salesman%22'
-- 'URLError: <urlopen error [Errno 104] Connection reset by peer> https://openlibrary.org/search/inside.json?q=%22bottleneck+travelling+salesman%22'
-- 'URLError: <urlopen error [Errno 104] Connection reset by peer> https://openlibrary.org/search/inside.json?q=%22single+machine+total+tardiness%22'
-- 'openlibrary: unexpected response keys [''error''] for ''single machine total weighted tardiness'''
+- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Bipartite+one-sided+vertex+explosion&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
+- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Bipartite+One-sided+Vertex+Explosion+problem&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
+- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Bipartite+one-sided+vertex+explosion+problem&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
+- 429 https://www.googleapis.com/books/v1/volumes?q=%22Bipartite+One-sided+Vertex+Explosion%22&maxResults=1
+- 429 https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=%22Bipartite+One-sided+Vertex+Explosion%22&srwhat=text&srinfo=totalhits&srlimit=1&format=json

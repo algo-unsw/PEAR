@@ -1187,6 +1187,8 @@ def problem_page(data: Dataset, d: Derivation, derived: dict[str, Any], pid: str
             "input": v.input,
             "question": v.question,
             "goal": v.goal,
+            # the version's own complexity, when recorded (1 January 2027)
+            "complexity": {"class": v.complexity.class_, **refs.source(v.complexity.source)} if v.complexity else None,
             "node": node_id,
             "default": vid == problem.default_version,
             # the parameters this version's results use that its definition does not define,

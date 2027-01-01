@@ -1,0 +1,14 @@
+id: co-path-set--to--bipartite-one-sided-vertex-explosion
+from: { problem: co-path-set, version: decision }
+to: { problem: bipartite-one-sided-vertex-explosion, version: decision }
+type: polytime-deterministic
+calls: 1
+time: "O(n + m)"
+parameter_map: { n: "n + m", m: "2m", k: "k" }
+source:
+  paper: tsur-2026-pove
+  statements:
+    arxiv-v1: { statement: "Lemma 3" }
+  note: "Subdivide every edge of $G$: $T = V(G)$ and $B$ is the set of subdivision vertices, so the bipartite graph has $n + m$ vertices and $2m$ edges, and $k$ is unchanged. Deleting an edge $e$ corresponds to exploding its subdivision vertex."
+formal: { status: informal }
+status: valid

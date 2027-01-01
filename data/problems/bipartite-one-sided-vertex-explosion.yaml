@@ -1,0 +1,36 @@
+id: bipartite-one-sided-vertex-explosion
+name: Bipartite One-sided Vertex Explosion
+aliases: [BOVE]
+category: graphs
+subcategory: subgraphs-and-supergraphs
+complexity:
+  class: NP-complete
+  source:
+    paper: tsur-2026-pove
+    statements:
+      arxiv-v1: { statement: "Section 1" }
+    note: 'Section 1 (arXiv version 1): "Ahmed et al. [1] introduced the BOVE problem, which has applications in graph visualization, and showed that BOVE is NP-complete" (the cited paper was not opened). Membership in NP: a graph of pathwidth at most one is a caterpillar forest (Theorem 1 of the same paper), which is checked in polynomial time.'
+objects:
+  n: number of vertices $|T| + |B|$
+  m: number of edges
+  N: total encoding length of the input
+parameters:
+  k: { meaning: "the number of exploded vertices: the integer $k$ in the input (decision), or the minimum (optimisation)" }
+constraints:
+  - { constraint: "k \\le n", because: "A solution is a set of vertices of $B$." }
+  - { constraint: "m \\le n^{2}/4", because: "A bipartite graph on $n$ vertices has at most $n^2/4$ edges." }
+versions:
+  decision:
+    kind: decision
+    input: "A bipartite graph $G = (T, B, E)$ and an integer $k$."
+    question: "Is there a set $S \\subseteq B$ with $|S| \\le k$ such that exploding every vertex of $S$ gives a graph of pathwidth at most one? Exploding a vertex $v$ removes $v$ and adds, for each former neighbour $u$ of $v$, a new vertex adjacent only to $u$."
+  optimisation:
+    kind: optimisation
+    input: "A bipartite graph $G = (T, B, E)$."
+    goal: "Find the minimum size of a set $S \\subseteq B$ such that exploding every vertex of $S$ gives a graph of pathwidth at most one. Exploding a vertex $v$ removes $v$ and adds, for each former neighbour $u$ of $v$, a new vertex adjacent only to $u$."
+default_version: decision
+shared_bounds:
+  - versions: [decision, optimisation]
+    because: "Binary search on $k$, since the optimum is an integer between $0$ and $|B|$."
+related:
+  - { problem: co-path-set, relation: variant }

@@ -38,6 +38,13 @@ versions:
     kind: decision
     input: "A connected graph $G = (V, E)$ of maximum degree at most $3$ and an integer $k$."
     question: "Is there a set $S \\subseteq V$ with $|S| \\le k$ such that $G - S$ has no cycle and $G[S]$ is connected?"
+    complexity:
+      class: NP-complete
+      source:
+        paper: bai-cao-xiao-2026
+        statements:
+          arxiv-v1: { statement: "Theorem 9", page: 10 }
+        note: 'Even on planar graphs. Theorem 9 (arXiv version 1): "The connected feedback vertex set problem remains NP-complete on undirected planar graphs of maximum degree three."'
   decision-max-degree-4:
     kind: decision
     input: "A connected graph $G = (V, E)$ of maximum degree at most $4$ and an integer $k$."

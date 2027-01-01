@@ -71,6 +71,8 @@ versions:
     input: "A graph $G = (V, E)$ and vertex weights $w \\colon V \\to \\mathbb{Q}_{\\ge 0}$."
     goal: "Find the minimum weight of a set $S \\subseteq V$ such that every edge has an endpoint in $S$."
     generalises: [optimisation]       # bounds flow from here to optimisation, never back
+  # a version may record its own complexity, like the problem's (1 January 2027), e.g.
+  # decision-max-degree-3: { ..., complexity: { class: NP-complete, source: { ... } } }
 default_version: decision
 
 shared_bounds:                        # versions that share one set of best bounds

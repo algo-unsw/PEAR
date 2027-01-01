@@ -65,6 +65,7 @@ eleventyComputed:
 </h2>
 <p><b>Input:</b> {{ v.input | lcfirst | mathtext | safe }}</p>
 {% if v.question %}<p style="margin-top: 2px"><b>Question:</b> {{ v.question | lcfirst | mathtext | safe }}</p>{% else %}<p style="margin-top: 2px"><b>Goal:</b> {{ v.goal | lcfirst | mathtext | safe }}</p>{% endif %}
+{% if v.complexity %}<p style="margin-top: 2px"><b>Complexity:</b> {{ v.complexity.class }} {{ v.complexity.refs | refs | safe }}{% if v.complexity.note %}. {{ v.complexity.note | mathtext | safe }}{% endif %}</p>{% endif %}
 {% if v.undefined_parameters.length %}<ul class="plain params-used">
 {%- for q in v.undefined_parameters %}
 <li>{{ q.tex | tex | safe }} is {{ q.meaning | mathtext | safe }}.</li>

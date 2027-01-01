@@ -678,3 +678,12 @@ def test_main_parameters_first_and_the_rest_folded(real):
     for node in knapsack.values():
         if node["overview"]:
             assert node["overview"][0]["parameters"] == ["n"]
+
+
+def test_version_complexity(real):
+    # a version may record its own complexity (1 January 2027)
+    _, site, _ = real
+    versions = {v["id"]: v for v in site["pages"]["connected-feedback-vertex-set"]["versions"]}
+    c = versions["decision-max-degree-3"]["complexity"]
+    assert c["class"] == "NP-complete" and c["refs"]
+    assert versions["decision"]["complexity"] is None

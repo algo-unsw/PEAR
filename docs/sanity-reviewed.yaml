@@ -8,6 +8,8 @@
   reason: "m^{O(sqrt m)} is no better than 2^{O(n log n)} on dense graphs; projected from the bound by k with k <= m."
 - key: "early-subexponential: maximum-edge-biclique decision-bipartite+optimisation-bipartite maximum-edge-biclique--k--feng-li-zhou-2016|special-case:maximum-edge-biclique:decision>decision-bipartite|projection:m"
   reason: "m^{O(sqrt m)} is no better than 2^{O(n log n)} on dense graphs; projected from the bound by k with k <= m."
+- key: "early-subexponential: book-embedding decision-k-2 book-embedding--n--ganian-et-al-2024-two-pages"
+  reason: "A graph with a two-page book embedding is planar, so it has treewidth O(sqrt n), and the 2^{O(tw)} algorithm gives 2^{O(sqrt n)} (Corollary 21)."
 - key: "early-subexponential: rectilinear-steiner-tree decision+optimisation rectilinear-steiner-tree--n--fomin-kolay-lokshtanov-panolan-saurabh-2020"
   reason: "A geometric problem in the plane, where 2^{O(sqrt n log n)} contradicts no hypothesis."
 - key: "big-jump: dominating-set weighted-max-degree-3 dominating-set--n--gaspers-2026-pathwidth-max-degree-3"
