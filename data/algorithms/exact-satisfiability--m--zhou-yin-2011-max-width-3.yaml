@@ -20,7 +20,8 @@ source:
   statements:
     arxiv-v2:
       statement: Theorem 7 (page 9)
-  note: 'Theorem 7: "Algorithm X3SAT runs in $O(1.15855^m)$ time, where $m$ is the number of the clauses." Deterministic. Unrefereed preprint (arXiv v2, 26 March 2011; no published version found); its case analysis was not checked.'
+    conference: { statement: Abstract }
+  note: 'Theorem 7: "Algorithm X3SAT runs in $O(1.15855^m)$ time, where $m$ is the number of the clauses." Deterministic. Read in arXiv v2 (26 March 2011); its case analysis was not checked. The FAW-AAIM 2012 abstract states the same bound; the full text of that version was not read.'
 formal:
   status: informal
 status: valid

@@ -19,6 +19,8 @@ source:
   paper: bazgan-et-al-2015-upper-domination
   statements:
     arxiv-v1: { statement: 'Proposition 3: "Upper Domination on graphs of pathwidth $p$ can be solved in time $O^*(7^p)$, given a corresponding path decomposition."' }
+    conference: { statement: Proposition 5 }
+    journal: { statement: Proposition 6 }
   note: 'Improved to $O^*(6^{pw})$ by Dublois, Lampis and Paschos.'
 formal: { status: informal }
 status: valid

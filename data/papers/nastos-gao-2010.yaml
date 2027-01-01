@@ -7,3 +7,17 @@ versions:
     arxiv: "1006.3020v2"
     year: 2011
     open_access: true
+  conference:
+    kind: conference
+    title: "A Novel Branching Strategy for Parameterized Graph Modification Problems"
+    venue: "Combinatorial Optimization and Applications (COCOA 2010), LNCS 6509, pp. 332–346"
+    year: 2010
+    doi: "10.1007/978-3-642-17461-2_27"
+    open_access: false
+  journal:
+    kind: journal
+    title: "Bounded Search Tree Algorithms for Parametrized Cograph Deletion: Efficient Branching Rules by Exploiting Structures of Special Graph Classes"
+    venue: "Discrete Mathematics, Algorithms and Applications 4(1), article 1250008"
+    year: 2012
+    doi: "10.1142/S1793830912500085"
+    open_access: false

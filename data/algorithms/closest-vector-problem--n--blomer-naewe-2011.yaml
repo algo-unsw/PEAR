@@ -21,6 +21,7 @@ source:
     arxiv-v4:
       statement: Theorem 3.2 with Theorem 3.3
       page: 5
+    thesis: { statement: Theorem 6.0.2, page: 130 }
   note: 'Theorem 3.2 with Theorem 3.3 and the abstract: CVP in $\ell_p$, $1 \le p < \infty$, and in $\ell_\infty$, deterministically in $p \cdot \log_2(r)^{O(1)} \cdot n^{(2+o(1))n}$ time and polynomial space; $p$ is fixed here, and $\log_2 r$ is polynomial in the input size.'
 formal:
   status: informal

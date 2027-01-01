@@ -8,3 +8,10 @@ versions:
     year: 2002
     url: https://www.brics.dk/RS/02/45/BRICS-RS-02-45.pdf
     open_access: true
+  journal:
+    kind: journal
+    title: "Enumerating maximal independent sets with applications to graph colouring"
+    venue: "Operations Research Letters 32(6), pp. 547–556"
+    year: 2004
+    doi: "10.1016/j.orl.2004.03.002"
+    open_access: false
