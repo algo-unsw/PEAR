@@ -22,3 +22,4 @@ source:
   editor_note: "TODO(verify): theorem number and that the algorithm is deterministic (the abstract does not mention randomization), in the WG 2012 or the Discrete Applied Mathematics 2013 version."
 formal: { status: informal }
 status: valid
+review: { approved_by: Serge Gaspers, date: 2027-01-01 }

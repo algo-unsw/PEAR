@@ -21,6 +21,7 @@ source:
     techreport:
       statement: 'Abstract: "we prove that the running time is $O(2.4023^n)$ ... The space usage for both algorithms is $O(2^n)$."'
       page: 1
+    journal: { statement: Theorem 23, page: 555 }
   note: Improves Eppsteins algorithm using a bound on the number of maximal independent sets of size $k$.
 formal:
   status: informal

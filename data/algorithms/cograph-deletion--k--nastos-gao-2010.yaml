@@ -18,6 +18,7 @@ source:
   paper: nastos-gao-2010
   statements:
     arxiv-v2: { statement: "Theorem 2", page: 10 }
+    conference: { statement: Theorem 2, page: 340 }
   note: "Theorem 2: \"Algorithm 2 correctly solves the cograph $k$-edge-deletion problem in $O(2.562^k (n + m))$ time.\" The first non-trivial bounded search tree for cograph edge deletion (abstract). Read in arXiv version 2."
 formal: { status: informal }
 status: valid

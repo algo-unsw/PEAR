@@ -18,4 +18,5 @@ source:
   paper: tale-2024
   statements:
     arxiv-v1: { statement: "Abstract and Section 1" }
+    journal: { statement: Section 1, page: 2 }
   note: 'A non-trivial instance has $n \le 2^t$, since the number of informed vertices at most doubles in each round; "the brute force algorithm that checks all the permutations of the vertices runs in time $2^{2^{O(t)}} \cdot n^{O(1)}$". Tale proves that no $2^{2^{o(t)}} \cdot n^{O(1)}$-time algorithm exists unless ETH fails (lower bound, not entered).'

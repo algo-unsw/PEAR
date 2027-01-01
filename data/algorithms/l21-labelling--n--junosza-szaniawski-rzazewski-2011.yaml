@@ -16,6 +16,6 @@ source:
   paper: junosza-szaniawski-rzazewski-2011
   statements:
     arxiv-v1: { statement: "Theorem 2" }
-  note: "Theorem 2: \"For a graph $G$ on $n$ vertices $\\lambda(G)$ can be found in the time $O((9 + \\epsilon)^n)$ and polynomial space, where $\\epsilon$ is an arbitrarily small positive constant.\" The first $O(c^n)$ polynomial-space algorithm; improved to $O^*(7.4922^n)$ in the published versions (WG 2012), with Kratochvíl and Liedloff; faster exponential-space algorithms exist, the best cited being $O^*(2.6488^n)$ (Junosza-Szaniawski, Kratochvíl, Liedloff, Rossmanith and Rzążewski, TAMC 2011, doi 10.1007/978-3-642-20877-5_9; not opened, not entered). Deterministic. Read in arXiv version 1."
+  note: "Theorem 2: \"For a graph $G$ on $n$ vertices $\\lambda(G)$ can be found in the time $O((9 + \\epsilon)^n)$ and polynomial space, where $\\epsilon$ is an arbitrarily small positive constant.\" The first $O(c^n)$ polynomial-space algorithm; improved to $O^*(7.4922^n)$ in the WG 2012 version (Junosza-Szaniawski, Kratochvíl, Liedloff and Rzążewski); faster exponential-space algorithms exist, the best cited being $O^*(2.6488^n)$ (Junosza-Szaniawski, Kratochvíl, Liedloff, Rossmanith and Rzążewski, TAMC 2011, doi 10.1007/978-3-642-20877-5_9; not opened, not entered). Deterministic. Read in arXiv version 1."
 formal: { status: informal }
 status: valid
