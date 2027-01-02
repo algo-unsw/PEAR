@@ -1,0 +1,27 @@
+id: sharp-odd-cycle-transversal
+name: "#Odd Cycle Transversal"
+aliases: ["#OCT", "Counting Odd Cycle Transversals", "#Induced Bipartite Subgraphs"]
+category: graphs
+subcategory: covering-and-partitioning
+complexity:
+  class: "#P-complete"
+  source:
+    paper: perrot-2022
+    statements:
+      arxiv-v2: { statement: "Theorem 1" }
+    note: 'Counting the vertex covers of size $k$ of a graph $G$ is #P-complete (Theorem 1 of Perrot, citing Garey and Johnson, p. 169). Let $G$ have $n$ vertices and $m$ edges, and add for every edge $n + 1$ new vertices adjacent to its two ends. An odd cycle transversal of size at most $n$ misses a new vertex at every edge, so its vertices in $V$ form a vertex cover of $G$. Conversely, if they do, the remaining graph is a forest, since every remaining new vertex has at most one remaining neighbour. So the number of size $s \le n$ is $\sum_k c_k \binom{m(n + 1)}{s - k}$, where $c_k$ is the number of vertex covers of size $k$, and these numbers determine all $c_k$. The reduction is a simple step written by PEAR. In #P: a set of the given size is checked in polynomial time.'
+objects:
+  n: number of vertices
+  m: number of edges
+  N: total encoding length of the input
+parameters: {}
+constraints:
+  - { constraint: 'm \le n(n - 1)/2', because: 'A simple graph has at most $n(n-1)/2$ edges.' }
+versions:
+  counting:
+    kind: counting
+    input: 'A graph $G = (V, E)$.'
+    goal: 'Find, for every $k \in \{0, \dots, n\}$, the number of sets $S \subseteq V$ with $|S| = k$ such that $G - S$ is bipartite.'
+default_version: counting
+related:
+  - { problem: odd-cycle-transversal, relation: counting }

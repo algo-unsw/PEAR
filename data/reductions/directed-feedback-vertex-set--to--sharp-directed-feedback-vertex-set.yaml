@@ -1,0 +1,12 @@
+id: directed-feedback-vertex-set--to--sharp-directed-feedback-vertex-set
+from: { problem: directed-feedback-vertex-set, version: optimisation }
+to: { problem: sharp-directed-feedback-vertex-set, version: counting }
+type: polytime-deterministic
+calls: 1
+time: "O(n)"
+parameter_map: { n: "n", m: "m" }
+source:
+  folklore: true
+  note: 'A counting algorithm answers the optimisation version (rulebook §2b, approved by Serge on 27 November 2026): on the same input, the minimum size of a directed feedback vertex set is the smallest $k$ with a nonzero count.'
+formal: { status: informal }
+status: valid

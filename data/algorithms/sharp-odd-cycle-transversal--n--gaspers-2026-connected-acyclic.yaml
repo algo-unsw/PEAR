@@ -1,0 +1,28 @@
+id: sharp-odd-cycle-transversal--n--gaspers-2026-connected-acyclic
+problem: sharp-odd-cycle-transversal
+proved_for: counting
+bound:
+  as_stated: '2^{O(n (\log\log n)^{2} / \sqrt{\log n})}'
+  notation: O
+  parameters: [n]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Stated: polynomial space.'
+  algebraic: true
+  fast_matrix_multiplication: false
+  constructive: false
+  quantum: false
+  impractical_constants: 'No better than brute force on its first $2^{370}$ operations (Serge Gaspers, 22 December 2026).'
+  galactic: true
+source:
+  paper: gaspers-2026-connected-acyclic
+  statements:
+    arxiv-v1:
+      statement: 'Corollary 4.9: "Let $G$ be a simple graph with $n$ vertices and vertex costs. For all integers $s$ and $h$, each of the following numbers can be computed in polynomial space and time $2^{O(\hat\tau(n))}$: the number of sets $U \subseteq V(G)$ with $|U| = s$ and $\kappa(U) = h$ for which $G - U$ is bipartite; [...]"'
+      page: 24
+  note: 'Section 2 defines $\hat\tau(S) = O(S (\log\log S)^2 / \sqrt{\log S})$. The first number of the corollary. Also counts by total vertex cost, for integer costs in $\{0, \dots, n^{C}\}$ with $C$ fixed; entered by size only. Deterministic. The correctness of the reductions is formalised in Lean, but not the running time, and the theorem on constraints that compare integers (Theorem 2.7, after Tandon) is a hypothesis there. Unrefereed preprint, read in arXiv v1.'
+formal:
+  status: informal
+status: valid

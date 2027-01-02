@@ -72,3 +72,4 @@ shared_bounds:
 related:
   - { problem: vertex-cover, relation: variant }
   - { problem: connected-dominating-set, relation: variant }
+  - { problem: sharp-connected-vertex-cover, relation: counting }

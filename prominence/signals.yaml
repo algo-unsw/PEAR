@@ -1,6 +1,6 @@
 # Prominence signals, fetched by `python -m pear prominence fetch` (src/pear/prominence.py).
 # Generated: edit prominence/queries.yaml instead, then refetch.
-as_of: '2026-12-26'
+as_of: '2027-01-02'
 problems:
   3-coloring:
     phrases:
@@ -3202,20 +3202,61 @@ problems:
     wikipedia_pageviews: 0
     wikipedia_mentions: null
     stackexchange_questions: 0
+  sharp-connected-dominating-set:
+    phrases:
+    - counting connected dominating sets
+    - number of connected dominating sets
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: null
+    openlibrary_books: 0
+    google_books: 2188
+    wikipedia_pageviews: 0
+    wikipedia_mentions: null
+    stackexchange_questions: null
+  sharp-connected-vertex-cover:
+    phrases:
+    - counting connected vertex covers
+    - number of connected vertex covers
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: null
+    openlibrary_books: 0
+    google_books: 507
+    wikipedia_pageviews: 0
+    wikipedia_mentions: 0
+    stackexchange_questions: null
+  sharp-directed-feedback-vertex-set:
+    phrases:
+    - counting feedback vertex sets
+    - number of feedback vertex sets
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: null
+    openlibrary_books: 0
+    google_books: 431
+    wikipedia_pageviews: 0
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  sharp-odd-cycle-transversal:
+    phrases:
+    - counting odd cycle transversals
+    - number of induced bipartite subgraphs
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: null
+    openlibrary_books: 0
+    google_books: 465
+    wikipedia_pageviews: 0
+    wikipedia_mentions: 0
+    stackexchange_questions: null
 errors:
-- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Correlation+clustering&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
-- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Correlation+Clustering+problem&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
-- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Correlation+clustering+problem&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
-- 'openlibrary: unexpected response keys [''error''] for ''Correlation Clustering'''
-- 429 https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=%22Correlation+Clustering%22&srwhat=text&srinfo=totalhits&srlimit=1&format=json
-- 429 https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=%22vertex-weighted+Steiner+forest%22&srwhat=text&srinfo=totalhits&srlimit=1&format=json
-- skipped en.wikipedia.org after 5 failures in a row
-- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Bottleneck+traveling+salesman+problem&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
-- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Bottleneck+Travelling+Salesperson&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
-- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Bottleneck+travelling+salesperson&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
-- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Bottleneck+Travelling+Salesperson+problem&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
-- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Bottleneck+travelling+salesperson+problem&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
-- 'URLError: <urlopen error [Errno 104] Connection reset by peer> https://openlibrary.org/search/inside.json?q=%22bottleneck+traveling+salesman%22'
-- 'URLError: <urlopen error [Errno 104] Connection reset by peer> https://openlibrary.org/search/inside.json?q=%22bottleneck+travelling+salesman%22'
-- 'URLError: <urlopen error [Errno 104] Connection reset by peer> https://openlibrary.org/search/inside.json?q=%22single+machine+total+tardiness%22'
-- 'openlibrary: unexpected response keys [''error''] for ''single machine total weighted tardiness'''
+- 403 https://api.openalex.org/works?filter=title_and_abstract.search:%22counting%20feedback%20vertex%20sets%22&per-page=1
+- 403 https://api.openalex.org/works?filter=title_and_abstract.search:%22number%20of%20feedback%20vertex%20sets%22&per-page=1
+- 429 https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=%22counting+feedback+vertex+sets%22&srwhat=text&srinfo=totalhits&srlimit=1&format=json
+- 429 https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=%22number+of+feedback+vertex+sets%22&srwhat=text&srinfo=totalhits&srlimit=1&format=json
+- 403 https://api.openalex.org/works?filter=title_and_abstract.search:%22counting%20odd%20cycle%20transversals%22&per-page=1
+- 403 https://api.openalex.org/works?filter=title_and_abstract.search:%22number%20of%20induced%20bipartite%20subgraphs%22&per-page=1
+- 'openlibrary: unexpected response keys [''error''] for ''counting odd cycle transversals'''
+- 429 https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=%22counting+odd+cycle+transversals%22&srwhat=text&srinfo=totalhits&srlimit=1&format=json
+- 400 https://api.stackexchange.com/2.3/search/advanced?q=%22counting+odd+cycle+transversals%22&site=math&filter=total
