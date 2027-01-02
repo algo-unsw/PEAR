@@ -1,0 +1,12 @@
+id: directed-multiway-cut--to--sharp-directed-multiway-cut
+from: { problem: directed-multiway-cut, version: optimisation }
+to: { problem: sharp-directed-multiway-cut, version: counting }
+type: polytime-deterministic
+calls: 1
+time: "O(n)"
+parameter_map: { n: "n", m: "m", p: "p" }
+source:
+  folklore: true
+  note: 'A counting algorithm answers the optimisation version (rulebook §2b, approved by Serge on 27 November 2026): on the same input, the minimum size of a directed multiway cut is the smallest $k$ with a nonzero count, and none exists if all counts are zero.'
+formal: { status: informal }
+status: valid

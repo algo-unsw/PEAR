@@ -39,3 +39,5 @@ default_version: decision
 shared_bounds:
   - versions: [decision, search]
     because: "Self-reducibility: delete a vertex whenever the instance stays a yes-instance (at most $n$ calls); the vertices left at the end form a solution."
+related:
+  - { problem: sharp-graph-motif, relation: counting }

@@ -59,3 +59,19 @@ def test_numeric_check_reads_big_o_as_a_range_of_constants():
     # c = 1000 makes the first larger at these sizes, c = 0.001 the second: no order either way
     assert dominates(sub, full, pts) is False and dominates(full, sub, pts) is False
     assert dominates(parse_expr(r"2^{(1 - \varepsilon) n}", SYMS), full, pts) is True
+
+
+def test_a_sum_is_at_most_a_termwise_larger_sum():
+    # (d) f(n + m) <= f(n + k m) for f nondecreasing, as k >= 1, though n and m are in both sums
+    f = r"O^*(2^{O((X) (\log \log(X))^{2}/\sqrt{\log(X)})})"
+    small, large = P(f.replace("X", "n + m")), P(f.replace("X", "n + k m"))
+    assert compare_ostar(small, large, CTX) == Relation.BETTER
+    from pear.bounds.compare import analyse, le
+    assert le(analyse(small), analyse(large), CTX, "ostar")
+    assert not le(analyse(large), analyse(small), CTX, "ostar")
+    # no term of n + m may pay for two terms: n + k is not termwise at most m + k^2
+    from pear.bounds.compare import _at_most_termwise
+    e = lambda s: parse_expr(s, SYMS)  # noqa: E731
+    assert _at_most_termwise(e("n + m"), e("n + k m"))
+    assert not _at_most_termwise(e("n + m"), e("n m + k"))
+    assert not _at_most_termwise(e("n + k m"), e("n + m"))

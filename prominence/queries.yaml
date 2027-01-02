@@ -414,3 +414,27 @@ sharp-odd-cycle-transversal:
   phrases: ["counting odd cycle transversals", "number of induced bipartite subgraphs"]
   wikipedia: false
   why: "Search engines drop the #; Wikipedia has no article of its own."
+sharp-connected-r-dominating-set:
+  phrases: ["counting connected r-dominating sets", "connected r-dominating set"]
+  wikipedia: false
+  why: "Search engines drop the #; Wikipedia has no article of its own."
+sharp-graph-motif:
+  phrases: ["counting graph motifs", "number of graph motifs"]
+  wikipedia: false
+  why: "Search engines drop the #; Wikipedia has no article of its own."
+sharp-group-steiner-vertex-set:
+  phrases: ["counting group Steiner trees", "number of group Steiner trees"]
+  wikipedia: false
+  why: "The name is PEAR's, so its own phrases find nothing; these are the nearest topic. Wikipedia has no article of its own."
+sharp-directed-steiner-vertex-set:
+  phrases: ["counting directed Steiner trees", "number of directed Steiner trees"]
+  wikipedia: false
+  why: "The name is PEAR's, so its own phrases find nothing; these are the nearest topic. Wikipedia has no article of its own."
+sharp-strongly-connected-steiner-vertex-set:
+  phrases: ["counting strongly connected subgraphs", "number of strongly connected subgraphs"]
+  wikipedia: false
+  why: "The name is PEAR's, so its own phrases find nothing; these are the nearest topic. Wikipedia has no article of its own."
+sharp-directed-multiway-cut:
+  phrases: ["counting multiway cuts", "number of multiway cuts"]
+  wikipedia: false
+  why: "Search engines drop the #; Wikipedia has no article of its own."

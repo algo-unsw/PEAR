@@ -1,0 +1,12 @@
+id: connected-r-dominating-set--to--sharp-connected-r-dominating-set
+from: { problem: connected-r-dominating-set, version: optimisation }
+to: { problem: sharp-connected-r-dominating-set, version: counting }
+type: polytime-deterministic
+calls: 1
+time: "O(n)"
+parameter_map: { n: "n", m: "m", r: "r" }
+source:
+  folklore: true
+  note: 'A counting algorithm answers the optimisation version (rulebook §2b, approved by Serge on 27 November 2026): on the same input, the minimum size of a connected $r$-dominating set is the smallest $k$ with a nonzero count.'
+formal: { status: informal }
+status: valid

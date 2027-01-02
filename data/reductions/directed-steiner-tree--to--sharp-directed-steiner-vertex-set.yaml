@@ -1,0 +1,12 @@
+id: directed-steiner-tree--to--sharp-directed-steiner-vertex-set
+from: { problem: directed-steiner-tree, version: optimisation }
+to: { problem: sharp-directed-steiner-vertex-set, version: counting }
+type: polytime-deterministic
+calls: 1
+time: "O(n)"
+parameter_map: { n: "n", m: "m" }
+source:
+  folklore: true
+  note: 'A counting algorithm answers the optimisation version (rulebook §2b, approved by Serge on 27 November 2026): on the same input, a set $S$ with $r \in S$ is the vertex set of an out-tree rooted at $r$ if and only if every vertex of $S$ is reachable from $r$ in $D[S]$, and such an out-tree has $|S| - 1$ arcs, so the minimum number of arcs is $k - 1$ for the smallest $k$ with a nonzero count, and no out-tree exists if all counts are zero.'
+formal: { status: informal }
+status: valid

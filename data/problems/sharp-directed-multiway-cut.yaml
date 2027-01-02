@@ -1,0 +1,30 @@
+id: sharp-directed-multiway-cut
+name: "#Directed Multiway Cut"
+aliases: ["Counting Directed Multiway Cuts", "Counting Directed Vertex Multiway Cuts"]
+category: networks
+complexity:
+  class: "#P-complete"
+  source:
+    paper: perrot-2022
+    statements:
+      journal: { statement: "Theorem 2.1" }
+      arxiv-v2: { statement: "Theorem 1" }
+    note: 'Counting the vertex covers of size $k$ of a graph $G$ is #P-complete (Theorem 2.1 of the journal version of Perrot, citing Garey and Johnson, p. 169). Replace every edge of $G$ by its two arcs, and add for every vertex $v$ a terminal $t_v$ with arcs from $t_v$ to $v$ and from $v$ to $t_v$. If both ends of an edge $uv$ of $G$ remain, there is a path $t_u, u, v, t_v$, and if no edge of $G$ remains, no terminal reaches another. So the directed multiway cuts are the vertex covers of $G$, with the same sizes. The reduction is a simple step written by PEAR. In #P: a set of the given size is checked in polynomial time.'
+objects:
+  n: number of vertices
+  m: number of arcs
+  N: total encoding length of the input
+parameters:
+  p: { meaning: 'the number of terminals $|T|$' }
+constraints:
+  - { constraint: 'm \le n(n - 1)', because: 'A directed graph without loops or parallel arcs has at most $n(n-1)$ arcs.' }
+  - { constraint: 'p \le n', because: 'The terminals are vertices.' }
+  - { constraint: 'p \ge 2', because: 'With at most one terminal every set of non-terminals is a solution, so the counts are binomial coefficients.' }
+versions:
+  counting:
+    kind: counting
+    input: 'A directed graph $G = (V, A)$ and a set $T \subseteq V$ of terminals.'
+    goal: 'Find, for every $k \in \{0, \dots, n\}$, the number of sets $S \subseteq V \setminus T$ with $|S| = k$ such that $G - S$ has no directed path from a terminal to another terminal.'
+default_version: counting
+related:
+  - { problem: directed-multiway-cut, relation: decision }

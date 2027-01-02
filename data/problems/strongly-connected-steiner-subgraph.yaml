@@ -42,3 +42,4 @@ shared_bounds:
 related:
   - { problem: directed-steiner-tree, relation: variant }
   - { problem: steiner-tree, relation: variant }
+  - { problem: sharp-strongly-connected-steiner-vertex-set, relation: variant }

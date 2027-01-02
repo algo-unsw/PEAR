@@ -1,0 +1,12 @@
+id: graph-motif--to--sharp-graph-motif
+from: { problem: graph-motif, version: decision }
+to: { problem: sharp-graph-motif, version: counting }
+type: polytime-deterministic
+calls: 1
+time: "O(n)"
+parameter_map: { n: "n", m: "m" }
+source:
+  folklore: true
+  note: 'A counting algorithm answers the decision version (rulebook §2b, approved by Serge on 27 November 2026): on the same input, the answer is yes exactly when the number of solutions is nonzero (an empty motif is trivial).'
+formal: { status: informal }
+status: valid

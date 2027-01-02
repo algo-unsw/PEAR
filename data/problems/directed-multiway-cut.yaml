@@ -49,3 +49,4 @@ shared_bounds:
 related:
   - { problem: multiway-cut, relation: variant }
   - { problem: directed-feedback-vertex-set, relation: variant }
+  - { problem: sharp-directed-multiway-cut, relation: counting }
