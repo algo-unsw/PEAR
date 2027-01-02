@@ -20,6 +20,8 @@ Rule (widened by Serge on 1 December 2026): a parameter gets a lower bound $c$ w
 
 ## To do
 
+- **Point Line Cover** (2 January 2027): Serge agreed to a version for points in the plane. Not added: the paper with the FPT bound by $k$ ([Afshani, Berglin, van Duijn and Nielsen](https://arxiv.org/abs/1603.07282), Theorem 25) notes on page 6 that its incidence bound holds for curves in any dimension (by projecting onto a random plane), so its bounds were entered for the existing version in $\mathbb{R}^d$. Add a plane version only if a result needs it.
+
 ### Published versions of preprint-only papers (26 December 2026)
 
 Added from Crossref and DataCite metadata for 28 papers (the review's list); their results now count as peer reviewed, still cited by the preprint version that was read. Left out:
