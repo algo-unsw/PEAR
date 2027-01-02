@@ -8,3 +8,9 @@ versions:
     year: 2026
     url: https://hexagonmath.org/2612.01896v1
     open_access: true
+ai_generated:
+  human_check: full
+  formalized: false
+  source: 'Hexagon page: "A mix of human-written and AI-generated text", "Human understanding: all parts".'
+  url: https://hexagonmath.org/2612.01896
+  as_of: 2027-01-02

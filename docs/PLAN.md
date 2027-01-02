@@ -325,6 +325,7 @@ Garey and Johnson's *Computers and Intractability* (1979) is the natural seed fo
 
 Open items and facts still to verify against sources: `docs/TODO.md`.
 
+- 2 January 2027 (Serge): a tag for AI-generated papers with no or only partial human checks and no formalization, and a tag legend on the front page. The name "AI-generated, not fully checked" and the criterion (`ai_generated`, schema.md §3) are proposed, for Serge to confirm. arXiv papers do not get the tag by default, only if the paper disclaims author checking (Serge).
 - 2 January 2027 (Serge): on Tuesdays, the daily run also checks for new versions of the arXiv, Hexagon and ECCC papers PEAR relies on and processes them (`tools/new_versions.py`).
 - 1 January 2027 (Serge): the daily run moves to 1 PM Sydney time and also checks arXiv cs.DS (and cs.CC, cs.DM, cs.CG, cs.LO, cs.AI and cs.GT on Mondays) and Hexagon for new relevant papers, recent conference accepted papers and proceedings on Saturdays, and recent issues of the about 50 journals most frequent in PEAR's references on Sundays, both to find new results and to update references (`docs/literature-search.md`, `docs/venue-calendar.md`, `tools/venues.py`).
 - 29 December 2026 (Serge): "add sanity checks to the daily issues and literature search that would have caught this [a 'Why beaten' on one of several bounds shown the same], and other things that look weird / not plausible / suspicious on the site" (`docs/sanity-checks.md`, `python -m pear sanity`).

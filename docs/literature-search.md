@@ -20,7 +20,7 @@ Search the web, arXiv and the papers citing the current best results. Before rea
 
 ## What to do with a find
 
-`CLAUDE.md` applies in full: read the source, record the exact statement, never enter a fact from memory or from a search snippet. Finds go into one data pull request per day. It says which best bounds change; those, new parameters that need a definition, new problems and new reduction types wait for Serge. Something that can't be read or needs a decision first goes to `docs/TODO.md`.
+`CLAUDE.md` applies in full: read the source, record the exact statement, never enter a fact from memory or from a search snippet. For a new paper, read its AI statement or Hexagon labels and record `ai_generated` where it applies (schema §3). Finds go into one data pull request per day. It says which best bounds change; those, new parameters that need a definition, new problems and new reduction types wait for Serge. Something that can't be read or needs a decision first goes to `docs/TODO.md`.
 
 ## New papers and venues (Serge, 1 January 2027)
 

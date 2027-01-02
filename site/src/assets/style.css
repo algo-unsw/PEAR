@@ -142,6 +142,14 @@ h2 .disclose svg path, .disclose svg path { fill: var(--accent); }
   background: var(--tagBg); color: var(--tagText); border-radius: 3px; cursor: help;
 }
 .tag.warn { background: var(--warnBg); color: var(--warnText); }
+/* the front page's tag legend (2 January 2027) */
+.legend { margin: 4px 0 0; padding: 12px 16px; background: var(--band); border: 1px solid var(--border); font-size: 15px; }
+.legend h2 { margin: 0 0 8px; padding: 0; border: 0; font-size: 16px; }
+.legend dl { margin: 0; display: grid; gap: 6px; }
+.legend dl > div { display: grid; grid-template-columns: 250px 1fr; gap: 12px; align-items: baseline; }
+.legend dd { margin: 0; }
+.legend .tag { cursor: default; }
+@media (max-width: 700px) { .legend dl > div { grid-template-columns: 1fr; gap: 2px; } }
 /* "Best non-galactic:" before the best non-galactic bound (26 December 2026) */
 .lead-in { color: var(--muted); cursor: help; }
 .bound { margin: 0; }

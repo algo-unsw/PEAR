@@ -11,3 +11,9 @@ versions:
     url: https://hexagonmath.org/2610.00577v1
     open_access: true
 unverified: true
+ai_generated:
+  human_check: partial
+  formalized: true
+  source: 'Hexagon page: "Primarily AI-generated text", "Human understanding: some parts"; the abstract says that the result has been formalized in Lean 4.'
+  url: https://hexagonmath.org/2610.00577
+  as_of: 2027-01-02

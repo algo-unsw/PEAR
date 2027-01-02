@@ -9,3 +9,9 @@ versions:
     url: https://hexagonmath.org/2612.03232v1
     open_access: true
 unverified: true
+ai_generated:
+  human_check: partial
+  formalized: true
+  source: 'Hexagon page: "A mix of human-written and AI-generated text", "Human understanding: some parts"; it names an end-to-end Lean 4 formalization of Theorem 1.2, the paper''s own contribution, from which Theorem 1.1 follows with cited algorithms.'
+  url: https://hexagonmath.org/2612.03232
+  as_of: 2027-01-02

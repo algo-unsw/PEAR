@@ -640,9 +640,42 @@ def test_one_tag_for_results_not_peer_reviewed(real):
         for node in page["nodes"].values():
             for r in node["rows"]:
                 texts = [t["text"] for t in r["review_tags"]]
-                assert ("not peer reviewed" in texts) == ("preprint" in r["flags"] or (
+                ai = "AI-generated, not fully checked" in texts
+                assert ai == ("ai-unchecked" in r["flags"]), r["id"]
+                assert ("not peer reviewed" in texts or ai) == ("preprint" in r["flags"] or (
                     "unverified" in r["flags"] and "unverified" not in texts)), r["id"]
+                assert not (ai and "not peer reviewed" in texts), r["id"]
                 assert all(t["title"] for t in r["review_tags"])
+
+
+def test_ai_generated_papers_not_fully_checked_are_tagged(real):
+    # Serge, 2 January 2027: AI-generated, no or only partial human checks, no formalization
+    _, site, _ = real
+    tags = {}
+    for page in site["pages"].values():
+        for node in page["nodes"].values():
+            for r in node["rows"]:
+                tags[r["algorithm"]] = tags.get(r["algorithm"], set()) | {t["text"] for t in r["review_tags"]}
+    ai = "AI-generated, not fully checked"
+    assert ai in tags["chordal-vertex-deletion--k--koana-kumabe-2026"]  # no human check
+    assert ai in tags["integer-linear-programming--n--letwin-reis-rothvoss-2026"]  # partial check
+    assert ai not in tags["edge-coloring--m--zamir-2026"]  # checked in full
+    assert ai not in tags["pseudoforest-deletion--k--gaspers-2026-pseudoforest"]  # formalized
+    refs = {r["id"]: r["review_tag"] for p in site["pages"].values() for r in p["references"]}
+    assert refs["koana-kumabe-2026-chordal"]["text"] == ai
+    assert refs["zamir-2026-edge-coloring"]["text"] == "not peer reviewed"
+    # integer programming in 2^{O(n)}: another cited paper gives the bound too, so no AI tag in front
+    front = {e["id"]: e["bounds"] for e in site["index"]}["integer-linear-programming"]
+    assert [t["text"] for b in front for t in b["review_tags"]] == ["not peer reviewed"]
+
+
+def test_front_page_legend_explains_every_tag_of_its_tables(real):
+    _, site, _ = real
+    bounds = [b for e in site["index"] for b in e["bounds"]]
+    shown = {t["text"] for b in bounds for t in b["review_tags"]}
+    shown |= {"randomized"} if any(not b["deterministic"] for b in bounds) else set()
+    shown |= {"galactic"} if any(b["galactic"] for b in bounds) else set()
+    assert shown <= {t["text"] for t in site["tag_legend"]}
 
 
 def test_pages_leave_out_decisions_and_open_work(real):
