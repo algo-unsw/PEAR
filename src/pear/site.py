@@ -442,16 +442,18 @@ def review_tags(data: Dataset, alg: Algorithm, flags: list[str]) -> list[dict[st
     AI-generated paper that is not fully checked; else "not peer reviewed" if it relies on a
     preprint, a paper marked unverified or a result marked unverified one by one. The last had a
     tag of its own, "unverified", from 26 December 2026 to 2 January 2027."""
-    if "ai-unchecked" in flags:
-        return [{"text": AI_TAG, "title": AI_TEXT["result"]}]
+    marked = "unverified" in flags and _marked_unverified(data, alg)
+    ai = "ai-unchecked" in flags
     reasons = []
-    if "preprint" in flags:
+    if ai:
+        reasons.append(AI_TEXT["result"])
+    elif "preprint" in flags:
         reasons.append("Relies on a preprint: a paper with no peer-reviewed version yet.")
-    if "unverified" in flags and _marked_unverified(data, alg):
-        reasons.append("The statement of this result, or of a result it uses, is in no peer-reviewed paper; the source note says more.")
-    elif "unverified" in flags and not reasons:
+    elif "unverified" in flags and not marked:
         reasons.append("Relies on a paper that is not peer reviewed, such as an unrefereed technical report.")
-    return [{"text": "not peer reviewed", "title": " ".join(reasons)}] if reasons else []
+    if marked:
+        reasons.append("The statement of this result, or of a result it uses, is in no peer-reviewed paper; the source note says more.")
+    return [{"text": AI_TAG if ai else "not peer reviewed", "title": " ".join(reasons)}] if reasons else []
 
 
 # --- history ------------------------------------------------------------------------------------
