@@ -3324,7 +3324,7 @@ problems:
     - connected r-dominating set
     wikipedia_title: null
     wikipedia_section: null
-    openalex_works: null
+    openalex_works: 9
     openlibrary_books: null
     google_books: 1988
     wikipedia_pageviews: 0
@@ -3336,7 +3336,7 @@ problems:
     - number of graph motifs
     wikipedia_title: null
     wikipedia_section: null
-    openalex_works: null
+    openalex_works: 1
     openlibrary_books: null
     google_books: 2
     wikipedia_pageviews: 0
@@ -3348,7 +3348,7 @@ problems:
     - number of group Steiner trees
     wikipedia_title: null
     wikipedia_section: null
-    openalex_works: null
+    openalex_works: 0
     openlibrary_books: null
     google_books: 947
     wikipedia_pageviews: 0
@@ -3360,7 +3360,7 @@ problems:
     - number of directed Steiner trees
     wikipedia_title: null
     wikipedia_section: null
-    openalex_works: null
+    openalex_works: 0
     openlibrary_books: null
     google_books: 542
     wikipedia_pageviews: 0
@@ -3372,7 +3372,7 @@ problems:
     - number of strongly connected subgraphs
     wikipedia_title: null
     wikipedia_section: null
-    openalex_works: null
+    openalex_works: 0
     openlibrary_books: null
     google_books: 444
     wikipedia_pageviews: 0
@@ -3384,7 +3384,7 @@ problems:
     - number of multiway cuts
     wikipedia_title: null
     wikipedia_section: null
-    openalex_works: null
+    openalex_works: 0
     openlibrary_books: null
     google_books: 547
     wikipedia_pageviews: 0

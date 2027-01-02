@@ -86,7 +86,7 @@ Serge, 2 January 2027: "yes to counting versions", for the problems of Table 1 o
 - **Not in PEAR, so left out of batch 2**: connected and independent odd cycle transversals, connected vertex separators, and directed feedback vertex sets that are connected or independent.
 - **Batch 3, not started** (edge sets, orders and partitions, in $n + m$; the bounds have $\log\log\log$ in the exponent, which is outside the comparator's normal form): #Feedback Arc Set (#P-complete by Perrot, Theorems 3.1 and 3.2 of the [journal version](https://doi.org/10.4086/cjtcs.2022.001)), Multiway Cut, Multicut, $k$-Cut, Correlation Clustering, Connected Feedback Vertex Set, induced paths, Steiner Forest.
 - **Left out**: counts by total vertex cost. The paper allows integer costs in $\{0, \dots, n^C\}$ only, so a weighted version would need weights bounded that way.
-- **Prominence**: the OpenAlex counts of batch 1 in `prominence/signals.yaml` were not written by the fetcher. They were looked up separately on 2 January 2027 with the fetcher's queries (largest count over each problem's phrases), because the session that ran the fetcher could not reach OpenAlex; entered with Serge's approval.
+- **Prominence**: the OpenAlex counts of batches 1 and 2 in `prominence/signals.yaml` were not written by the fetcher. They were looked up separately on 2 January 2027 with the fetcher's queries (largest count over each problem's phrases), because the session that ran the fetcher could not reach OpenAlex; entered with Serge's approval.
 
 ### Eight papers of 17 December 2026 and their prior results
 
