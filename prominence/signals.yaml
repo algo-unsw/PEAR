@@ -3213,7 +3213,7 @@ problems:
     google_books: 2188
     wikipedia_pageviews: 0
     wikipedia_mentions: null
-    stackexchange_questions: null
+    stackexchange_questions: 0
   sharp-connected-vertex-cover:
     phrases:
     - counting connected vertex covers
@@ -3225,7 +3225,7 @@ problems:
     google_books: 507
     wikipedia_pageviews: 0
     wikipedia_mentions: 0
-    stackexchange_questions: null
+    stackexchange_questions: 0
   sharp-directed-feedback-vertex-set:
     phrases:
     - counting feedback vertex sets
@@ -3249,7 +3249,19 @@ problems:
     google_books: 465
     wikipedia_pageviews: 0
     wikipedia_mentions: 0
-    stackexchange_questions: null
+    stackexchange_questions: 0
+  sharp-steiner-vertex-set:
+    phrases:
+    - counting Steiner trees
+    - number of Steiner trees
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: null
+    openlibrary_books: 11
+    google_books: 14
+    wikipedia_pageviews: 0
+    wikipedia_mentions: null
+    stackexchange_questions: 0
 errors:
 - 403 https://api.openalex.org/works?filter=title_and_abstract.search:%22counting%20feedback%20vertex%20sets%22&per-page=1
 - 403 https://api.openalex.org/works?filter=title_and_abstract.search:%22number%20of%20feedback%20vertex%20sets%22&per-page=1
