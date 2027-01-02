@@ -29,3 +29,4 @@ default_version: counting
 related:
   - { problem: connected-r-dominating-set, relation: decision }
   - { problem: sharp-connected-dominating-set, relation: special-case }
+review: { approved_by: Serge Gaspers, date: 2027-01-02 }

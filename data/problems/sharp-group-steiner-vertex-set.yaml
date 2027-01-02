@@ -27,3 +27,4 @@ default_version: counting
 related:
   - { problem: group-steiner-tree, relation: decision }
   - { problem: sharp-steiner-vertex-set, relation: special-case }
+review: { approved_by: Serge Gaspers, date: 2027-01-02 }
