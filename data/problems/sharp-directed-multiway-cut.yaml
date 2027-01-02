@@ -28,3 +28,4 @@ versions:
 default_version: counting
 related:
   - { problem: directed-multiway-cut, relation: decision }
+review: { approved_by: Serge Gaspers, date: 2027-01-02 }

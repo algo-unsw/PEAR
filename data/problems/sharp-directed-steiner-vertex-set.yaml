@@ -27,3 +27,4 @@ related:
   - { problem: directed-steiner-tree, relation: decision }
   - { problem: sharp-steiner-vertex-set, relation: undirected }
   - { problem: sharp-strongly-connected-steiner-vertex-set, relation: variant }
+review: { approved_by: Serge Gaspers, date: 2027-01-02 }

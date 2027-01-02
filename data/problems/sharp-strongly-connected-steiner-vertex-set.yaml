@@ -26,3 +26,4 @@ default_version: counting
 related:
   - { problem: strongly-connected-steiner-subgraph, relation: variant }
   - { problem: sharp-directed-steiner-vertex-set, relation: variant }
+review: { approved_by: Serge Gaspers, date: 2027-01-02 }
