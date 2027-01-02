@@ -356,6 +356,10 @@ cyclic-ordering:
 job-shop-scheduling:
   phrases: ["job shop scheduling", "job-shop scheduling", "job shop problem"]
   wikipedia: Job-shop scheduling
+directed-pathwidth:
+  phrases: ["directed pathwidth", "directed path-width"]
+  wikipedia: false
+  why: "No article of its own; the Pathwidth article covers the undirected problem."
 directed-bandwidth:
   phrases: ["directed bandwidth", "DAG bandwidth", "digraph bandwidth"]
   wikipedia: false

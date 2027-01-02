@@ -1,0 +1,30 @@
+id: travelling-salesperson--n--meng-2026-tsp-quantum
+problem: travelling-salesperson
+proved_for: optimisation
+bound:
+  as_stated: 'O^*(2^{0.995399213 n})'
+  notation: O*
+  parameters:
+  - n
+properties:
+  randomized:
+    error: one-sided
+  space:
+    class: polynomial
+    note: 'Stated: polynomial space, without quantum random-access memory (Theorem 2).'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: true
+  impractical_constants: 'The factor hidden by $O^*$ is a polynomial of degree $O(mt)$ with $mt > 2 \cdot 10^{10}$ (Section 8), and the author knows of no practical crossover with balanced recursion (Section 1).'
+  galactic: true
+source:
+  paper: meng-2026-tsp
+  statements:
+    arxiv-v1:
+      statement: 'Theorem 2'
+      page: 2
+  note: 'Quantum: $O^*(2^{0.995399213 n}) \subseteq O^*(1.993633^n)$; the more precise form is stored. The paper writes $k$ for the number of cities. The input is a directed multigraph with signed integer arc costs in binary, and $O^*$ hides factors polynomial in the input length and in the confidence parameter, so the largest weight enters only through its bit length. Infeasible instances are always rejected and an optimal tour is returned with probability at least $1 - 2^{-e}$; a returned tour may fail to be optimal, never to be a tour. The result does not rely on the 2026 algorithms for 3-SAT (Section 1). The Lean development covers the warm-up (Theorem 1) in part, and no time or space bound (Section 8). Unrefereed preprint, read in arXiv v1 (30 December 2026).'
+formal:
+  status: informal
+status: valid

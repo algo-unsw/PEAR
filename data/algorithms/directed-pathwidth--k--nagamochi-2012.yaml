@@ -1,0 +1,31 @@
+id: directed-pathwidth--k--nagamochi-2012
+problem: directed-pathwidth
+proved_for: search
+bound:
+  as_stated: 'O(k m n^{2k})'
+  notation: O
+  parameters:
+  - n
+  - m
+  - k
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Stated: $O(n + m)$ space (Theorem 7; Theorem 4 of the ISAAC version).'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: nagamochi-2012
+  statements:
+    techreport:
+      statement: 'Theorem 7'
+      page: 8
+    isaac:
+      statement: 'Theorem 4'
+  note: 'Theorem 7, for an integer $k \ge 1$: whether there is a vertex sequence of pathwidth at most $k$ can be tested in this time, and such a sequence is found in the same time and space. The ISAAC 2012 version states the same as Theorem 4.'
+formal:
+  status: informal
+status: valid

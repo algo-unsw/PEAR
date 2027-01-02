@@ -325,6 +325,7 @@ Garey and Johnson's *Computers and Intractability* (1979) is the natural seed fo
 
 Open items and facts still to verify against sources: `docs/TODO.md`.
 
+- 2 January 2027 (Serge): the site does not show the planar version of Treewidth, which a preprint (van der Zanden, [Hexagon 2612.13463](https://hexagonmath.org/2612.13463v2)) solves in polynomial time. Its records stay in `data/`; a version with `hidden: true` is left off the site (schema.md §2).
 - 2 January 2027 (Serge): "merge all PRs" (85 to 98). This general request is the approval for what they left to confirm, not an item-by-item confirmation: the four definitions of 85, the tag name and the `ai_generated` field of 94, and the derived best bounds that 98 changes when results not peer reviewed are included (Directed Feedback Vertex Set by $n$, through its new reduction to #Directed Feedback Vertex Set; from it, Feedback Arc Set by $m$ and the bounded-degree versions of both).
 - 2 January 2027 (Serge): a tag for AI-generated papers with no or only partial human checks and no formalization, and a tag legend on the front page. The name "AI-generated, not fully checked" and the criterion (`ai_generated`, schema.md §3) were proposed in PR 94 and went in with the request to merge all PRs (entry above). arXiv papers do not get the tag by default, only if the paper disclaims author checking (Serge).
 - 2 January 2027 (Serge): on Tuesdays, the daily run also checks for new versions of the arXiv, Hexagon and ECCC papers PEAR relies on and processes them (`tools/new_versions.py`).

@@ -41,14 +41,17 @@ versions:
     generalises: [search-planar]
   decision-planar:
     kind: decision
+    hidden: true
     input: "A planar graph $G = (V, E)$ and an integer $k$."
     question: "Is there a tree decomposition of $G$ of width at most $k$?"
   optimisation-planar:
     kind: optimisation
+    hidden: true
     input: "A planar graph $G = (V, E)$."
     goal: "Find the treewidth of $G$, the minimum width of a tree decomposition of $G$."
   search-planar:
     kind: search
+    hidden: true
     input: "A planar graph $G = (V, E)$ and an integer $k$."
     goal: "Find a tree decomposition of $G$ of width at most $k$, or report that none exists."
 default_version: decision

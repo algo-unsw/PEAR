@@ -1,0 +1,34 @@
+id: set-cover--n--meng-tupker-2026-quantum
+problem: set-cover
+proved_for: weighted
+bound:
+  as_stated: O^*(1.742^{n})
+  notation: O*
+  parameters:
+  - n
+properties:
+  randomized:
+    error: one-sided
+  space:
+    class: exponential
+    bound: 'O^*(2^{0.554 n})'
+    note: 'Stated: space $O^*(2^{0.554k})$, counting classical bits and qubits together (Theorem 1.1, row (c)).'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: true
+  impractical_constants: 'The only implementation with worked-out constants, the one formalized in Lean, saves nothing against $2^k$ unless $k$ is more than about $2 \cdot 10^{17}$ (Appendix E, Thresholds). The paper states no threshold for other implementations of the algorithm.'
+  galactic: true
+source:
+  paper: meng-tupker-2026
+  statements:
+    arxiv-v1:
+      statement: 'Theorem 1.1, row (c)'
+      page: 1
+  note: 'Row (c) of Theorem 1.1, quantum with exponential space, without quantum random-access memory. The paper writes $k$ for the number of elements of the universe, $n$ here. Set prices are nonnegative integers in binary, and $O^*$ hides factors polynomial in the input length and in the confidence parameter, so in the number of sets. Infeasibility is decided without error; on a feasible instance every run returns a feasible solution, optimal with probability at least $1 - 2^{-e}$. Set Cover is solved as a Steiner Tree instance with one more terminal than the universe has elements (Corollary 3.5). The authors report a Lean proof of Theorem 1.1 for prices in binary, with the scope stated in Section 7 and Appendix E; PEAR has neither rebuilt it nor checked its statement against the canonical definition. Unrefereed preprint, read in arXiv v1 (30 December 2026).'
+formal:
+  status: proved
+  prover: lean
+  link: https://arxiv.org/src/2612.49395v1/anc
+  model: 'A bill of charges defined in the development, not the steps of a universal machine: the quantum part is at least the length of the instruction stream, the host part consists of charges attached to operations (Section 7, Appendix E).'
+status: valid

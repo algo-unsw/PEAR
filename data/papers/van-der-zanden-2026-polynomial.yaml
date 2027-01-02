@@ -1,0 +1,23 @@
+id: van-der-zanden-2026-polynomial
+title: 'A polynomial-time algorithm for treewidth of planar graphs'
+authors:
+- 'Tom C. van der Zanden'
+versions:
+  hexagon-v1:
+    kind: preprint
+    venue: 'Hexagon preprint 2612.13463v1 (31 December 2026)'
+    year: 2026
+    url: https://hexagonmath.org/2612.13463v1
+    open_access: true
+  hexagon-v2:
+    kind: preprint
+    venue: 'Hexagon preprint 2612.13463v2 (1 January 2027)'
+    year: 2027
+    url: https://hexagonmath.org/2612.13463v2
+    open_access: true
+ai_generated:
+  human_check: none
+  formalized: true
+  source: 'Hexagon page: "Primarily AI-generated text", "Human understanding: no parts". AI-use statement of version 2: "The proof was verified in Lean 4 using ChatGPT 6.3 Astra."'
+  url: https://hexagonmath.org/2612.13463v2
+  as_of: 2027-01-02

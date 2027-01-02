@@ -1,0 +1,33 @@
+id: treewidth--n--van-der-zanden-2026-polynomial-planar
+problem: treewidth
+proved_for: optimisation-planar
+bound:
+  as_stated: n^{O(1)}
+  notation: O
+  parameters:
+  - n
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated; polynomial, as the running time is.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+  impractical_constants: 'The exponent of the running time is "a large constant" (Section 1).'
+source:
+  paper: van-der-zanden-2026-polynomial
+  statements:
+    hexagon-v1:
+      statement: 'Theorem 1.1'
+      page: 1
+    hexagon-v2:
+      statement: 'Theorem 1.1'
+      page: 1
+  note: 'Theorem 1.1: "There is a deterministic algorithm that, given a planar graph $G$ on $n$ vertices, computes $\mathrm{tw}(G)$ and constructs a tree decomposition of minimum width in time $n^{O(1)}$." The exponent "is a large constant" (Section 1). The source files of version 2 hold a Lean development whose theorems `exact_width` and `optimal_decomposition` state this for one fixed multitape Turing machine with a polynomial clock; the empty graph has width $-1$ there and $0$ in the paper. PEAR read these statements and has not rebuilt the proof. Unrefereed preprint, primarily AI-generated, read in versions 1 and 2, which state the same theorem.'
+formal:
+  status: proved
+  prover: lean
+  link: https://hexagonmath.org/src/2612.13463v2
+status: valid

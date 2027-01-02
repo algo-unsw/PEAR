@@ -78,3 +78,5 @@
   reason: "The tables depend on the fixed family F only."
 - key: "same-paper: fomin-grandoni-kratsch-2005-domination fomin-grandoni-kratsch-2006-mis"
   reason: "Two conference papers (ICALP 2005 and SODA 2006) merged into one journal version."
+- key: "quantum-speedup: steiner-tree weighted steiner-tree--t--meng-tupker-2026-quantum"
+  reason: "The check compares with 4^{9600t/9601} only, since it skips the family (2 + delta)^t; 1.742 is above sqrt(2)."

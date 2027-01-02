@@ -1,0 +1,30 @@
+id: directed-pathwidth--k--tamaki-2011
+problem: directed-pathwidth
+proved_for: search
+bound:
+  as_stated: 'O(m n^{k + 1})'
+  notation: O
+  parameters:
+  - n
+  - m
+  - k
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Not stated; educated guess: exponential in $k$. The algorithm keeps the sequences of each length in a search tree with $O(n^{k + 1})$ nodes.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: tamaki-2011
+  statements:
+    wg:
+      statement: 'Theorem 1'
+      page: 332
+  note: 'Theorem 1, for a positive integer $k$: deciding whether the directed pathwidth is at most $k$, and constructing a decomposition if so.'
+formal:
+  status: informal
+status: flagged
+status_note: 'Kitsunai, Kobayashi, Komuro, Tamaki and Tano (Algorithmica 2016, https://doi.org/10.1007/s00453-015-0015-9, Section 1), with the same author among them, write that this algorithm "as presented" is flawed, and give a corrected version that runs in $O(m n^{2k} / (k - 1)!)$ time (their Theorem 2).'

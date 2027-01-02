@@ -984,7 +984,10 @@ def problem_page(data: Dataset, d: Derivation, derived: dict[str, Any], pid: str
 
     # Overview first, so its citations get the low numbers.
     nodes = {}
+    hidden = {v for v, version in problem.versions.items() if version.hidden}
     for node in sorted(set(nodes_rows) | {node_key(problem, v)[1] for v in problem.versions}):
+        if hidden and set(node_versions(node)) <= hidden:
+            continue  # versions the site does not show (Serge, 2 January 2027)
         rows = nodes_rows.get(node, [])
         enriched_by_id: dict[str, dict] = {}
         groups: dict[tuple[str, ...], list[dict]] = {}
@@ -1154,7 +1157,8 @@ def problem_page(data: Dataset, d: Derivation, derived: dict[str, Any], pid: str
                         f"({_sentence_fragment(group.because)}) and share these bounds; "
                         "each result names the version its paper proved.")
         else:
-            specials = [w for v in members if v in problem.versions for w, _ in problem.versions[v].specials()]
+            specials = [w for v in members if v in problem.versions for w, _ in problem.versions[v].specials()
+                        if w not in hidden]
             if specials:
                 names = _join([version_label(w).lower() for w in specials])
                 note = f"Bounds for this version also hold for its special case ({names}), never the reverse."
@@ -1196,6 +1200,8 @@ def problem_page(data: Dataset, d: Derivation, derived: dict[str, Any], pid: str
 
     versions = []
     for vid, v in problem.versions.items():
+        if v.hidden:
+            continue
         # a bounded-degree version is chosen with the "Maximum degree" menu next to the tab of
         # its general version, not with a tab of its own (21 November 2026)
         m = re.fullmatch(r"(.+)-max-degree-(\d+)", vid)

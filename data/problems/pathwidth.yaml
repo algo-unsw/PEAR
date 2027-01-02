@@ -43,3 +43,4 @@ shared_bounds:
 related:
   - { problem: treewidth, relation: variant }
   - { problem: treedepth, relation: variant }
+  - { problem: directed-pathwidth, relation: directed }
