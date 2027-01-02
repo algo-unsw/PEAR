@@ -634,17 +634,17 @@ def test_one_tag_for_results_not_peer_reviewed(real):
     _, site, _ = real
     rows = {r["algorithm"]: r for r in site["pages"]["vertex-cover"]["nodes"]["decision+optimisation+search"]["rows"]}
     # a site-written composition marked unverified one by one; the Lean-checked result it uses counts as verified
-    assert [t["text"] for t in rows["vertex-cover--n--anthropic-2026-theorem-1"]["review_tags"]] == ["unverified"]
+    assert [t["text"] for t in rows["vertex-cover--n--anthropic-2026-theorem-1"]["review_tags"]] == ["not peer reviewed"]
+    assert "in no peer-reviewed paper" in rows["vertex-cover--n--anthropic-2026-theorem-1"]["review_tags"][0]["title"]
     assert [t["text"] for t in rows["vertex-cover--k--clinch-gaspers-he-2025"]["review_tags"]] == ["not peer reviewed"]
     for page in site["pages"].values():
         for node in page["nodes"].values():
             for r in node["rows"]:
                 texts = [t["text"] for t in r["review_tags"]]
-                ai = "AI-generated, not fully checked" in texts
+                ai = "AI-draft" in texts
                 assert ai == ("ai-unchecked" in r["flags"]), r["id"]
-                assert ("not peer reviewed" in texts or ai) == ("preprint" in r["flags"] or (
-                    "unverified" in r["flags"] and "unverified" not in texts)), r["id"]
-                assert not (ai and "not peer reviewed" in texts), r["id"]
+                assert len(texts) == (1 if {"preprint", "unverified", "ai-unchecked"} & set(r["flags"]) else 0), r["id"]
+                assert ai or set(texts) <= {"not peer reviewed"}, r["id"]
                 assert all(t["title"] for t in r["review_tags"])
 
 
@@ -656,7 +656,7 @@ def test_ai_generated_papers_not_fully_checked_are_tagged(real):
         for node in page["nodes"].values():
             for r in node["rows"]:
                 tags[r["algorithm"]] = tags.get(r["algorithm"], set()) | {t["text"] for t in r["review_tags"]}
-    ai = "AI-generated, not fully checked"
+    ai = "AI-draft"
     assert ai in tags["chordal-vertex-deletion--k--koana-kumabe-2026"]  # no human check
     assert ai in tags["integer-linear-programming--n--letwin-reis-rothvoss-2026"]  # partial check
     assert ai not in tags["edge-coloring--m--zamir-2026"]  # checked in full

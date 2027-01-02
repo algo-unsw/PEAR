@@ -17,7 +17,7 @@
 {%- else -%}{{ shownBound(r.shown, r.hover) }}{%- endif -%}
 {%- if r.conditions and r.conditions.length %}<span class="cellnote" title="The result holds only for these instances.">{% for c in r.conditions %}{{ ("when $" + c + "$") | mathtext | safe }}{% if not loop.last %}, {% endif %}{% endfor %}</span>{% endif -%}
 {%- endmacro -%}
-{#- review status: one tag, "not peer reviewed", with the reason on hover; "unverified" only for results marked one by one (Serge, 26 December 2026) #}
+{#- review status: one tag, with the reason on hover (26 December 2026, 2 January 2027) #}
 {%- macro reviewTags(r) -%}
 {%- for t in r.review_tags %} <span class="tag warn" title="{{ t.title }}">{{ t.text }}</span>{% endfor -%}
 {%- endmacro -%}
@@ -102,7 +102,7 @@
 
 <div class="overview-only">
 {%- if node.has_optional %}
-<label class="include-all"><input type="checkbox" data-include-all> Include results not peer reviewed and unverified results</label>
+<label class="include-all"><input type="checkbox" data-include-all> Include results not peer reviewed</label>
 {%- endif %}
 {%- for g in node.overview %}
 {%- if not g.main and (loop.first or node.overview[loop.index0 - 1].main) %}{% set fid = "more-params-" + nid %}
@@ -214,7 +214,7 @@
 <h3>History</h3>
 {%- for view, hs in [["default", node.history], ["all", node.history_all]] %}
 <div data-history="{{ view }}"{% if view == "all" %} hidden{% endif %}>
-{%- if view == "all" %}<p class="small muted">{{ "With results not peer reviewed and unverified results, and $\\omega$ at its best claimed value." | mathtext | safe }}</p>{% endif %}
+{%- if view == "all" %}<p class="small muted">{{ "With results not peer reviewed, and $\\omega$ at its best claimed value." | mathtext | safe }}</p>{% endif %}
 {%- for param, h in hs %}
 <div class="history" role="region" id="hist-{{ view }}-{{ nid }}-{{ param }}" aria-label="History of the best bound in {{ param }}">
 <p><b>Best base {{ "c" | tex | safe }} in {{ ("O^*(c^{" + h.param_tex + "})") | tex | safe }} over time</b></p>
