@@ -300,6 +300,15 @@ def value_growth(node: Node, upper: bool | None = None) -> Growth:
             return _tower_value(node, e)
         return _power(value_growth(node.base), Fraction(s[1].value).limit_denominator(10**6))
     if isinstance(node, Log):  # the value log_b(arg)^p
+        x = triple_log_of(node)
+        if x is not None:
+            # log log log x, as in 2^{O(x (log log x)^2/(sqrt(log x) log log log x))} (proposed
+            # 2 January 2027; bounds §2): 1 <= log log log x <= log log x for x >= 16, so only
+            # its order below log log x is lost. Smaller x change a bound by a constant factor.
+            if upper is None:
+                raise UnsupportedBound("\\log\\log\\log needs a side for its estimate")
+            p = _log_power(node)
+            return _power(mono(x, (ZERO, ZERO, ONE)), p) if upper == (p > 0) else const(exact(1))
         g = log_growth(node.arg, True).scale(exact(_log_base_scale(node)))
         return _power(g, _log_power(node))
     if isinstance(node, LogStar):
@@ -532,6 +541,20 @@ def _log_power(node: Log) -> Fraction:
     if p is None or p[0] != () or p[1].kind != "exact" or p[1].shift:
         raise UnsupportedBound("log powers must be constants")
     return Fraction(p[1].value).limit_denominator(10**6)
+
+
+def triple_log_of(node: Node) -> str | None:
+    """x when node is (log log log x)^p for a variable x, all logarithms in base 2."""
+    if not (isinstance(node, Log) and node.base is None):
+        return None
+    for _ in range(2):
+        arg = node.arg
+        if not (isinstance(arg, Log) and arg.base is None and arg.power is None):
+            return None
+        node = arg
+    if not isinstance(node.arg, Var):
+        return None
+    return node.arg.name
 
 
 def _log_of(g: Growth) -> Growth:
