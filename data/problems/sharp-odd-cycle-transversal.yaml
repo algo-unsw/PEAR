@@ -25,5 +25,5 @@ versions:
     goal: 'Find, for every $k \in \{0, \dots, n\}$, the number of sets $S \subseteq V$ with $|S| = k$ such that $G - S$ is bipartite.'
 default_version: counting
 related:
-  - { problem: odd-cycle-transversal, relation: counting }
+  - { problem: odd-cycle-transversal, relation: decision }
 review: { approved_by: Serge Gaspers, date: 2027-01-02 }

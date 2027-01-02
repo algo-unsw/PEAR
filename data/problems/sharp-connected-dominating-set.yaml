@@ -25,5 +25,5 @@ versions:
     goal: 'Find, for every $k \in \{1, \dots, n\}$, the number of sets $S \subseteq V$ with $|S| = k$ such that $G[S]$ is connected and every vertex is in $S$ or has a neighbour in $S$.'
 default_version: counting
 related:
-  - { problem: connected-dominating-set, relation: counting }
+  - { problem: connected-dominating-set, relation: decision }
 review: { approved_by: Serge Gaspers, date: 2027-01-02 }

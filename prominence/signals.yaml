@@ -180,6 +180,17 @@ problems:
     wikipedia_pageviews: 2135
     wikipedia_mentions: 8
     stackexchange_questions: 2
+  bipartite-one-sided-vertex-explosion:
+    phrases:
+    - Bipartite One-sided Vertex Explosion
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 2
+    openlibrary_books: 0
+    google_books: null
+    wikipedia_pageviews: null
+    wikipedia_mentions: null
+    stackexchange_questions: 0
   bipartite-permutation-vertex-deletion:
     phrases:
     - Bipartite Permutation Vertex Deletion
@@ -2655,6 +2666,42 @@ problems:
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 61
+  sharp-connected-dominating-set:
+    phrases:
+    - counting connected dominating sets
+    - number of connected dominating sets
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 4
+    openlibrary_books: 0
+    google_books: 2188
+    wikipedia_pageviews: 0
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  sharp-connected-vertex-cover:
+    phrases:
+    - counting connected vertex covers
+    - number of connected vertex covers
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 4
+    openlibrary_books: 0
+    google_books: 507
+    wikipedia_pageviews: 0
+    wikipedia_mentions: 0
+    stackexchange_questions: 0
+  sharp-directed-feedback-vertex-set:
+    phrases:
+    - counting feedback vertex sets
+    - number of feedback vertex sets
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 1
+    openlibrary_books: 0
+    google_books: 431
+    wikipedia_pageviews: 0
+    wikipedia_mentions: null
+    stackexchange_questions: 0
   sharp-directed-hamiltonian-cycle:
     phrases:
     - counting Hamiltonian cycles
@@ -2711,6 +2758,18 @@ problems:
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 99
+  sharp-odd-cycle-transversal:
+    phrases:
+    - counting odd cycle transversals
+    - number of induced bipartite subgraphs
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 0
+    openlibrary_books: 0
+    google_books: 465
+    wikipedia_pageviews: 0
+    wikipedia_mentions: 0
+    stackexchange_questions: 0
   sharp-perfect-matching:
     phrases:
     - counting perfect matchings
@@ -2734,6 +2793,18 @@ problems:
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 387
+  sharp-steiner-vertex-set:
+    phrases:
+    - counting Steiner trees
+    - number of Steiner trees
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 8
+    openlibrary_books: 11
+    google_books: 14
+    wikipedia_pageviews: 0
+    wikipedia_mentions: null
+    stackexchange_questions: 0
   shortest-common-superstring:
     phrases:
     - shortest common superstring
@@ -3244,77 +3315,6 @@ problems:
     openalex_works: 215
     openlibrary_books: 41
     google_books: 669
-    wikipedia_pageviews: 0
-    wikipedia_mentions: null
-    stackexchange_questions: 0
-  bipartite-one-sided-vertex-explosion:
-    phrases:
-    - Bipartite One-sided Vertex Explosion
-    wikipedia_title: null
-    wikipedia_section: null
-    openalex_works: 2
-    openlibrary_books: 0
-    google_books: null
-    wikipedia_pageviews: null
-    wikipedia_mentions: null
-    stackexchange_questions: 0
-  sharp-connected-dominating-set:
-    phrases:
-    - counting connected dominating sets
-    - number of connected dominating sets
-    wikipedia_title: null
-    wikipedia_section: null
-    openalex_works: 4
-    openlibrary_books: 0
-    google_books: 2188
-    wikipedia_pageviews: 0
-    wikipedia_mentions: null
-    stackexchange_questions: 0
-  sharp-connected-vertex-cover:
-    phrases:
-    - counting connected vertex covers
-    - number of connected vertex covers
-    wikipedia_title: null
-    wikipedia_section: null
-    openalex_works: 4
-    openlibrary_books: 0
-    google_books: 507
-    wikipedia_pageviews: 0
-    wikipedia_mentions: 0
-    stackexchange_questions: 0
-  sharp-directed-feedback-vertex-set:
-    phrases:
-    - counting feedback vertex sets
-    - number of feedback vertex sets
-    wikipedia_title: null
-    wikipedia_section: null
-    openalex_works: 1
-    openlibrary_books: 0
-    google_books: 431
-    wikipedia_pageviews: 0
-    wikipedia_mentions: null
-    stackexchange_questions: 0
-  sharp-odd-cycle-transversal:
-    phrases:
-    - counting odd cycle transversals
-    - number of induced bipartite subgraphs
-    wikipedia_title: null
-    wikipedia_section: null
-    openalex_works: 0
-    openlibrary_books: 0
-    google_books: 465
-    wikipedia_pageviews: 0
-    wikipedia_mentions: 0
-    stackexchange_questions: 0
-  sharp-steiner-vertex-set:
-    phrases:
-    - counting Steiner trees
-    - number of Steiner trees
-    wikipedia_title: null
-    wikipedia_section: null
-    openalex_works: 8
-    openlibrary_books: 11
-    google_books: 14
     wikipedia_pageviews: 0
     wikipedia_mentions: null
     stackexchange_questions: 0

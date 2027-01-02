@@ -24,6 +24,6 @@ versions:
     goal: 'Find, for every $k \in \{1, \dots, n\}$, the number of sets $S \subseteq V$ with $|S| = k$ such that $T \subseteq S$ and $G[S]$ is connected.'
 default_version: counting
 related:
-  - { problem: steiner-tree, relation: counting }
+  - { problem: steiner-tree, relation: decision }
   - { problem: node-weighted-steiner-tree, relation: variant }
 review: { approved_by: Serge Gaspers, date: 2027-01-02 }
