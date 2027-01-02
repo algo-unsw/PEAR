@@ -3208,7 +3208,7 @@ problems:
     - number of connected dominating sets
     wikipedia_title: null
     wikipedia_section: null
-    openalex_works: null
+    openalex_works: 4
     openlibrary_books: 0
     google_books: 2188
     wikipedia_pageviews: 0
@@ -3220,7 +3220,7 @@ problems:
     - number of connected vertex covers
     wikipedia_title: null
     wikipedia_section: null
-    openalex_works: null
+    openalex_works: 4
     openlibrary_books: 0
     google_books: 507
     wikipedia_pageviews: 0
@@ -3232,7 +3232,7 @@ problems:
     - number of feedback vertex sets
     wikipedia_title: null
     wikipedia_section: null
-    openalex_works: null
+    openalex_works: 1
     openlibrary_books: 0
     google_books: 431
     wikipedia_pageviews: 0
@@ -3244,7 +3244,7 @@ problems:
     - number of induced bipartite subgraphs
     wikipedia_title: null
     wikipedia_section: null
-    openalex_works: null
+    openalex_works: 0
     openlibrary_books: 0
     google_books: 465
     wikipedia_pageviews: 0
@@ -3256,7 +3256,7 @@ problems:
     - number of Steiner trees
     wikipedia_title: null
     wikipedia_section: null
-    openalex_works: null
+    openalex_works: 8
     openlibrary_books: 11
     google_books: 14
     wikipedia_pageviews: 0
