@@ -1,0 +1,11 @@
+id: tamaki-2011
+title: 'A Polynomial Time Algorithm for Bounded Directed Pathwidth'
+authors:
+- 'Hisao Tamaki'
+versions:
+  wg:
+    kind: conference
+    venue: 'Graph-Theoretic Concepts in Computer Science (WG 2011), LNCS 6986, pp. 331–342'
+    year: 2011
+    doi: 10.1007/978-3-642-25870-1_30
+    open_access: false

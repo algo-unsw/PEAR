@@ -1,0 +1,28 @@
+id: directed-pathwidth--vc--kobayashi-2015
+problem: directed-pathwidth
+proved_for: optimisation
+bound:
+  as_stated: '3^{vc} n^{O(1)}'
+  notation: O
+  parameters:
+  - vc
+  - n
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Not stated; educated guess: exponential. The algorithm is dynamic programming that stores the relevant feasible vertex subsets, at most $6 \cdot 3^{vc}$ of them (Algorithm 1, Lemma 3).'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: kobayashi-2015
+  statements:
+    journal:
+      statement: 'Theorem 2'
+      page: 310
+  note: 'Theorem 2: the pathwidth of a directed graph $D$ can be computed in $3^{\tau(D)} n^{O(1)}$ time, where $\tau(D)$, written $vc$ here, is the size of a minimum vertex cover of the underlying undirected graph. It extends the bound of Chapelle, Liedloff, Todinca and Villanger for undirected graphs, and does not need to compute a vertex cover.'
+formal:
+  status: informal
+status: valid

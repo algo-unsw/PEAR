@@ -1,0 +1,11 @@
+id: kobayashi-2015
+title: 'Computing the pathwidth of directed graphs with small vertex cover'
+authors:
+- 'Yasuaki Kobayashi'
+versions:
+  journal:
+    kind: journal
+    venue: 'Information Processing Letters 115(2), pp. 310–312'
+    year: 2015
+    doi: 10.1016/j.ipl.2014.10.002
+    open_access: false

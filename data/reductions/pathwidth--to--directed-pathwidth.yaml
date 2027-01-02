@@ -12,12 +12,13 @@ parameter_map:
   n: n
   m: 2m
   k: k
+  vc: vc
 source:
   paper: kitsunai-kobayashi-komuro-tamaki-tano-2012
   statements:
     journal:
       statement: 'Section 1'
-  note: 'Section 1: replacing each edge $\{u, v\}$ by the arcs $(u, v)$ and $(v, u)$ gives a digraph whose directed path decompositions are exactly the path decompositions of the graph, so the width is the same.'
+  note: 'Section 1: replacing each edge $\{u, v\}$ by the arcs $(u, v)$ and $(v, u)$ gives a digraph whose directed path decompositions are exactly the path decompositions of the graph, so the width is the same. The underlying undirected graph is the input graph, so the vertex cover number is the same too.'
 formal:
   status: informal
 status: valid

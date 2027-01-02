@@ -20,11 +20,16 @@ objects:
 parameters:
   k:
     meaning: 'the width: the integer $k$ in the input (decision, search), or the directed pathwidth of $G$ (optimisation)'
+  vc:
+    shared: vertex-cover-number
+    of: 'the underlying undirected graph'
 constraints:
 - constraint: 'k \le n'
   because: 'Every instance with $k \ge n - 1$ is a yes-instance (a single bag containing $V$ has width $n - 1$), answered in polynomial time.'
 - constraint: 'm \le n(n - 1)'
   because: 'A directed graph without loops and parallel arcs has at most $n(n-1)$ arcs.'
+- constraint: 'vc \le n'
+  because: '$V$ itself is a vertex cover.'
 versions:
   decision:
     kind: decision
