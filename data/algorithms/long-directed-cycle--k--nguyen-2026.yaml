@@ -1,0 +1,27 @@
+id: long-directed-cycle--k--nguyen-2026
+problem: long-directed-cycle
+proved_for: decision
+bound:
+  as_stated: 2^{2k + O(\sqrt{k} \log^{2} k)} n^{O(1)}
+  notation: O
+  parameters:
+  - k
+  - n
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Not stated; educated guess: exponential. Cycles of $k$ to $2k$ vertices are found with Nederlof''s deterministic Weighted Directed Path algorithm (dynamic representative sets), longer ones with the representative families of Zehavi''s framework; no polynomial-space claim.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: nguyen-2026-kidney
+  statements:
+    arxiv-v1:
+      statement: 'Theorem 3 (Shortest Long Directed Cycle), page 5: "Given a directed graph $G$ and an integer $k \ge 2$, $\lambda_k(G)$ can be computed deterministically in $2^{2k+O(\sqrt{k}\log^2 k)} n^{O(1)} = O^*(4^{k+o(k)})$ time."'
+  note: '$\lambda_k(G)$ is the minimum number of vertices of a simple directed cycle with at least $k$ vertices, or $\infty$ if there is none (Definition 2), so computing it decides Long Directed Cycle. The paper also notes that Zehavi''s reduction with Nederlof''s path algorithm already gives the $O^*(4^{k+o(k)})$ decision bound (Section 4, after the proof of Theorem 3). Deterministic; beats Zehavi''s deterministic $O^*(6.73953^k)$. Unrefereed preprint.'
+formal:
+  status: informal
+status: valid
