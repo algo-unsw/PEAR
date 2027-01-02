@@ -6,6 +6,10 @@ Besides this list, `TODO(verify)` markers flag individual facts. Those in `data/
 
 ## To verify against sources
 
+### Venues (1 January 2027)
+
+- **Journals that no longer publish** (`docs/venue-calendar.md`, 1 January 2027): confirm that Journal of Algorithms, Journal of Discrete Algorithms, SIAM Journal on Algebraic and Discrete Methods and the Journal of the Society for Industrial and Applied Mathematics have ceased, with their last volumes, before the first Sunday journal check (3 January 2027).
+
 ### Lower bounds of parameters (bounds §2, decided 21 November 2026)
 
 Rule (widened by Serge on 1 December 2026): a parameter gets a lower bound $c$ when the problem is polynomial for every value below $c$ and polynomial time is not known for $c$.

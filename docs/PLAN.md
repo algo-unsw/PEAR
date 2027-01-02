@@ -325,6 +325,8 @@ Garey and Johnson's *Computers and Intractability* (1979) is the natural seed fo
 
 Open items and facts still to verify against sources: `docs/TODO.md`.
 
+- 2 January 2027 (Serge): on Tuesdays, the daily run also checks for new versions of the arXiv, Hexagon and ECCC papers PEAR relies on and processes them (`tools/new_versions.py`).
+- 1 January 2027 (Serge): the daily run moves to 1 PM Sydney time and also checks arXiv cs.DS (and cs.CC, cs.DM, cs.CG, cs.LO, cs.AI and cs.GT on Mondays) and Hexagon for new relevant papers, recent conference accepted papers and proceedings on Saturdays, and recent issues of the about 50 journals most frequent in PEAR's references on Sundays, both to find new results and to update references (`docs/literature-search.md`, `docs/venue-calendar.md`, `tools/venues.py`).
 - 29 December 2026 (Serge): "add sanity checks to the daily issues and literature search that would have caught this [a 'Why beaten' on one of several bounds shown the same], and other things that look weird / not plausible / suspicious on the site" (`docs/sanity-checks.md`, `python -m pear sanity`).
 - 29 December 2026 (Serge): each problem gets a hash mod 30 giving the day of "a thorough literature search for additional parameters, running times, and reductions", value 0 on 29 December 2026, value 1 on 30 December, and so on, "on a rolling basis". The hash is SHA-256 of the problem id (`docs/literature-search.md`).
 - 29 December 2026 (Serge): "merge all open PRs" (69, 70, 71, 72, 74, 75 and 76), including the best-bound changes of 72 and 74 and the new definitions of 69 and 75.
