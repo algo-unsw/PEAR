@@ -225,6 +225,17 @@ problems:
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 1
+  bounded-component-spanning-forest:
+    phrases:
+    - bounded component spanning forest
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 1
+    openlibrary_books: null
+    google_books: 18
+    wikipedia_pageviews: 0
+    wikipedia_mentions: null
+    stackexchange_questions: 0
   bounded-degree-vertex-deletion:
     phrases:
     - Bounded-Degree Vertex Deletion
@@ -2173,6 +2184,40 @@ problems:
     wikipedia_pageviews: null
     wikipedia_mentions: null
     stackexchange_questions: 257
+  partition-into-forests:
+    phrases:
+    - vertex arboricity
+    - partition into forests
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 112
+    openlibrary_books: null
+    google_books: 329
+    wikipedia_pageviews: 0
+    wikipedia_mentions: null
+    stackexchange_questions: 3
+  partition-into-hamiltonian-subgraphs:
+    phrases:
+    - partition into hamiltonian subgraphs
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 2
+    openlibrary_books: null
+    google_books: 16
+    wikipedia_pageviews: 0
+    wikipedia_mentions: null
+    stackexchange_questions: 1
+  partition-into-perfect-matchings:
+    phrases:
+    - partition into perfect matchings
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 4
+    openlibrary_books: 5
+    google_books: 29
+    wikipedia_pageviews: 0
+    wikipedia_mentions: null
+    stackexchange_questions: 0
   partition-into-triangles:
     phrases:
     - Partition into Triangles

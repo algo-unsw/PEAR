@@ -1,0 +1,24 @@
+id: bounded-component-spanning-forest
+name: Bounded Component Spanning Forest
+aliases: []
+category: networks
+complexity:
+  class: NP-complete
+  source:
+    paper: garey-johnson-1979
+    statements:
+      book: { statement: "Appendix A2.1, problem [ND10]" }
+    note: "[ND10] Bounded Component Spanning Forest, by transformation from Partition into Paths of Length 2 (Hadlock 1974): \"Remains NP-complete even if all weights equal 1 and $B$ is any fixed integer larger than 2.\""
+objects:
+  n: number of vertices
+  m: number of edges
+  N: total encoding length of the input
+parameters: {}
+constraints:
+  - { constraint: "m \\le n(n - 1)/2", because: "A simple graph has at most $n(n - 1)/2$ edges." }
+versions:
+  decision:
+    kind: decision
+    input: "A graph $G = (V, E)$, a weight $w(v) \\in \\mathbb{Z}_{\\ge 0}$ for each $v \\in V$, and positive integers $K \\le |V|$ and $B$."
+    question: "Can $V$ be partitioned into $k \\le K$ sets $V_1, \\dots, V_k$ such that every $G[V_i]$ is connected and $\\sum_{v \\in V_i} w(v) \\le B$?"
+default_version: decision
