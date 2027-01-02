@@ -9,3 +9,9 @@ versions:
     url: "https://github.com/openai/math/blob/main/preprints/Matrix-Multiplication-Nine-Fourths-October-2-2026/paper.pdf"
     open_access: true
 review: { approved_by: Serge Gaspers, date: 2026-11-08 }
+ai_generated:
+  human_check: none
+  formalized: true
+  source: 'The repository''s README: manuscripts "produced by an unnamed internal OpenAI model", "best understood as a form of raw research data"; no human check of the proofs is stated. The repository''s catalogue of papers with a formalized main result (https://github.com/openai/math/blob/main/lean/formalization.yaml) lists it.'
+  url: https://github.com/openai/math
+  as_of: 2027-01-02

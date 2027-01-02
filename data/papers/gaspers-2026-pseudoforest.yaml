@@ -9,3 +9,9 @@ versions:
     year: 2026
     url: https://hexagonmath.org/2612.07751v1
     open_access: true
+ai_generated:
+  human_check: partial
+  formalized: true
+  source: 'Hexagon page: "Primarily AI-generated text", "Human understanding: some parts"; it links a Lean formalization that Palomar has checked.'
+  url: https://hexagonmath.org/2612.07751
+  as_of: 2027-01-02

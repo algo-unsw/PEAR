@@ -325,6 +325,7 @@ Garey and Johnson's *Computers and Intractability* (1979) is the natural seed fo
 
 Open items and facts still to verify against sources: `docs/TODO.md`.
 
+- 2 January 2027 (Serge): a tag for AI-generated papers with no or only partial human checks and no formalization, and a tag legend on the front page. The name "AI-generated, not fully checked" and the criterion (`ai_generated`, schema.md §3) are proposed, for Serge to confirm.
 - 29 December 2026 (Serge): "add sanity checks to the daily issues and literature search that would have caught this [a 'Why beaten' on one of several bounds shown the same], and other things that look weird / not plausible / suspicious on the site" (`docs/sanity-checks.md`, `python -m pear sanity`).
 - 29 December 2026 (Serge): each problem gets a hash mod 30 giving the day of "a thorough literature search for additional parameters, running times, and reductions", value 0 on 29 December 2026, value 1 on 30 December, and so on, "on a rolling basis". The hash is SHA-256 of the problem id (`docs/literature-search.md`).
 - 29 December 2026 (Serge): "merge all open PRs" (69, 70, 71, 72, 74, 75 and 76), including the best-bound changes of 72 and 74 and the new definitions of 69 and 75.

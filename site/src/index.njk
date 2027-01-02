@@ -11,6 +11,14 @@ permalink: /
 
 <p class="note">Problems by category, following the sections of Garey and Johnson’s <i>Computers and Intractability</i>, with their best classical bounds for the default version: randomized and non-constructive algorithms allowed, quantum algorithms left out, and results not peer reviewed and unverified results included unless you switch them off.</p>
 <label class="include-all"><input type="checkbox" data-include-all> Include results not peer reviewed and unverified results</label>
+<section class="legend" aria-labelledby="tag-legend">
+<h2 id="tag-legend">Tags</h2>
+<dl>
+{%- for t in pear.tag_legend %}
+<div><dt><span class="tag{% if t.warn %} warn{% endif %}">{{ t.text }}</span></dt><dd>{{ t.meaning }}</dd></div>
+{%- endfor %}
+</dl>
+</section>
 {%- for c in pear.categories %}
 <section class="category" aria-labelledby="cat-{{ c.id }}">
 <h2 id="cat-{{ c.id }}"><a class="plain" href="{{ ('/categories/' + c.id + '/') | url }}">{{ c.plural }}</a></h2>
