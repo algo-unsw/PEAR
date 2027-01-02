@@ -33,3 +33,5 @@ related:
   relation: variant
 - problem: connected-dominating-set
   relation: variant
+- problem: sharp-steiner-vertex-set
+  relation: variant

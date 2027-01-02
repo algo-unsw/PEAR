@@ -105,3 +105,4 @@ related:
   - { problem: feedback-vertex-set, relation: undirected }
   - { problem: feedback-arc-set, relation: variant }
   - { problem: vertex-cover, relation: special-case }
+  - { problem: sharp-directed-feedback-vertex-set, relation: counting }

@@ -1,0 +1,12 @@
+id: steiner-tree--to--sharp-steiner-vertex-set
+from: { problem: steiner-tree, version: optimisation }
+to: { problem: sharp-steiner-vertex-set, version: counting }
+type: polytime-deterministic
+calls: 1
+time: "O(n)"
+parameter_map: { n: "n", m: "m" }
+source:
+  folklore: true
+  note: 'A counting algorithm answers the optimisation version (rulebook §2b, approved by Serge on 27 November 2026): on the same input, a nonempty set $S$ is the vertex set of a tree in $G$ if and only if $G[S]$ is connected, and such a tree has $|S| - 1$ edges, so the minimum number of edges is $k - 1$ for the smallest $k$ with a nonzero count, and no tree exists if all counts are zero.'
+formal: { status: informal }
+status: valid

@@ -1,0 +1,29 @@
+id: sharp-steiner-vertex-set
+name: "#Steiner Vertex Set"
+aliases: ["Counting Steiner Vertex Sets", "Counting Connected Vertex Sets with Terminals"]
+category: networks
+complexity:
+  class: "#P-complete"
+  source:
+    paper: perrot-2022
+    statements:
+      journal: { statement: "Theorem 2.1" }
+      arxiv-v2: { statement: "Theorem 1" }
+    note: 'Counting the vertex covers of size $k$ of a graph $G$ is #P-complete (Theorem 2.1 of the journal version of Perrot, citing Garey and Johnson, p. 169). Subdivide every edge of $G$, add a vertex $u$ adjacent to all of $V$, and let the terminals be $u$ and the $m$ subdivision vertices. A set that contains the terminals induces a connected subgraph if and only if its vertices in $V$ form a vertex cover of $G$, so the number of these sets of size $k + m + 1$ is the number of vertex covers of size $k$. The reduction is a simple step written by PEAR. In #P: a set of the given size is checked in polynomial time.'
+objects:
+  n: number of vertices
+  m: number of edges
+  N: total encoding length of the input
+parameters: {}
+constraints:
+  - { constraint: 'm \le n(n - 1)/2', because: 'A simple graph has at most $n(n-1)/2$ edges.' }
+versions:
+  counting:
+    kind: counting
+    input: 'A graph $G = (V, E)$ and a set $T \subseteq V$ of terminals.'
+    goal: 'Find, for every $k \in \{1, \dots, n\}$, the number of sets $S \subseteq V$ with $|S| = k$ such that $T \subseteq S$ and $G[S]$ is connected.'
+default_version: counting
+related:
+  - { problem: steiner-tree, relation: counting }
+  - { problem: node-weighted-steiner-tree, relation: variant }
+review: { approved_by: Serge Gaspers, date: 2027-01-02 }

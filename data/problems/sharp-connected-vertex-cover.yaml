@@ -1,0 +1,29 @@
+id: sharp-connected-vertex-cover
+name: "#Connected Vertex Cover"
+aliases: ["#CVC", "Counting Connected Vertex Covers"]
+category: graphs
+subcategory: covering-and-partitioning
+complexity:
+  class: "#P-complete"
+  source:
+    paper: perrot-2022
+    statements:
+      journal: { statement: "Theorem 2.1" }
+      arxiv-v2: { statement: "Theorem 1" }
+    note: 'Counting the vertex covers of size $k$ of a graph $G$ is #P-complete (Theorem 2.1 of the journal version of Perrot, citing Garey and Johnson, p. 169). Add to $G$ a vertex $u$ adjacent to all of $V$ and a vertex $\ell$ adjacent only to $u$. A connected vertex cover of the new graph contains $u$ (otherwise it contains $V$ and the isolated $\ell$), so these sets are $C \cup \{u\}$ and $C \cup \{u, \ell\}$ for the vertex covers $C$ of $G$, and their numbers by size determine the numbers of vertex covers by size. The reduction is a simple step written by PEAR. In #P: a set of the given size is checked in polynomial time.'
+objects:
+  n: number of vertices
+  m: number of edges
+  N: total encoding length of the input
+parameters: {}
+constraints:
+  - { constraint: 'm \le n(n - 1)/2', because: 'A simple graph has at most $n(n-1)/2$ edges.' }
+versions:
+  counting:
+    kind: counting
+    input: 'A connected graph $G = (V, E)$.'
+    goal: 'Find, for every $k \in \{1, \dots, n\}$, the number of sets $S \subseteq V$ with $|S| = k$ such that every edge has an endpoint in $S$ and $G[S]$ is connected.'
+default_version: counting
+related:
+  - { problem: connected-vertex-cover, relation: counting }
+review: { approved_by: Serge Gaspers, date: 2027-01-02 }
