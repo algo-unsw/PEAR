@@ -14,8 +14,6 @@
   reason: "A geometric problem in the plane, where 2^{O(sqrt n log n)} contradicts no hypothesis."
 - key: "big-jump: dominating-set weighted-max-degree-3 dominating-set--n--gaspers-2026-pathwidth-max-degree-3"
   reason: "The earlier record is a bound for general graphs; the new one uses the small pathwidth of subcubic graphs."
-- key: "big-jump: exact-satisfiability decision-max-width-3+search-max-width-3 exact-satisfiability--m--zhou-yin-2011-max-width-3"
-  reason: "The earlier record is the trivial 2^m."
 - key: "big-jump: longest-cycle decision+optimisation longest-cycle--k--eiben-koana-wahlstrom-2025"
   reason: "The same step as for Longest Path in 2010 (4^k to 1.66^k), made for cycles of length at least k in 2025."
 - key: "no-results: connected-vertex-cover weighted"
