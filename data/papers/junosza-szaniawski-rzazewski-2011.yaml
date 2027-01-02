@@ -7,3 +7,19 @@ versions:
     arxiv: "1104.4506v1"
     year: 2011
     open_access: true
+  conference:
+    kind: conference
+    title: "Determining the L(2,1)-Span in Polynomial Space"
+    authors: [Konstanty Junosza-Szaniawski, Jan Kratochvíl, Mathieu Liedloff, Paweł Rzążewski]
+    venue: "Graph-Theoretic Concepts in Computer Science (WG 2012), LNCS 7551, pp. 126–137"
+    year: 2012
+    doi: "10.1007/978-3-642-34611-8_15"
+    open_access: false
+  journal:
+    kind: journal
+    title: "Determining the L(2,1)-span in polynomial space"
+    authors: [Konstanty Junosza-Szaniawski, Jan Kratochvíl, Mathieu Liedloff, Paweł Rzążewski]
+    venue: "Discrete Applied Mathematics 161(13–14), pp. 2052–2061"
+    year: 2013
+    doi: "10.1016/j.dam.2013.03.027"
+    open_access: false

@@ -9,3 +9,11 @@ versions:
     year: 2011
     arxiv: 1104.3720v4
     open_access: true
+  thesis:
+    kind: thesis
+    title: "Algorithms for lattice problems with respect to general norms"
+    authors: [Stefanie Naewe]
+    venue: "PhD thesis, University of Paderborn"
+    year: 2011
+    url: "https://digital.ub.uni-paderborn.de/hsx/content/titleinfo/271003"
+    open_access: true

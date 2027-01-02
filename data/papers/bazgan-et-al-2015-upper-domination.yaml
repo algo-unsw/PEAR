@@ -16,3 +16,19 @@ versions:
     arxiv: 1506.07260v1
     year: 2015
     open_access: true
+  conference:
+    kind: conference
+    title: "Algorithmic Aspects of Upper Domination: A Parameterised Perspective"
+    authors: [Cristina Bazgan, Ljiljana Brankovic, Katrin Casel, Henning Fernau, Klaus Jansen, Kim-Manuel Klein, Michael Lampis, Mathieu Liedloff, Jérôme Monnot, Vangelis Th. Paschos]
+    venue: "Algorithmic Aspects in Information and Management (AAIM 2016), LNCS 9778, pp. 113–124"
+    year: 2016
+    doi: "10.1007/978-3-319-41168-2_10"
+    open_access: false
+  journal:
+    kind: journal
+    title: "The many facets of upper domination"
+    authors: [Cristina Bazgan, Ljiljana Brankovic, Katrin Casel, Henning Fernau, Klaus Jansen, Kim-Manuel Klein, Michael Lampis, Mathieu Liedloff, Jérôme Monnot, Vangelis Th. Paschos]
+    venue: "Theoretical Computer Science 717, pp. 2–25"
+    year: 2018
+    doi: "10.1016/j.tcs.2017.05.042"
+    open_access: false

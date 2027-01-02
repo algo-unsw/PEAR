@@ -20,6 +20,7 @@ source:
   statements:
     arxiv-v1:
       statement: 'Proposition 4: "Fix $\Delta > 2$. Upper Domination, restricted to graphs of maximum degree $\Delta$, can be solved in time $O^*((\Delta+1)^{2k})$."'
+    journal: { statement: Proposition 31 }
   note: 'With $\Delta = 3$: $(\Delta + 1)^{2k} = 16^k$.'
 formal:
   status: informal

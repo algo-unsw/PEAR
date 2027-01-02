@@ -26,10 +26,18 @@ Rule (widened by Serge on 1 December 2026): a parameter gets a lower bound $c$ w
 
 ### Published versions of preprint-only papers (26 December 2026)
 
-Added from Crossref and DataCite metadata for 28 papers (the review's list); their results now count as peer reviewed, still cited by the preprint version that was read. Left out:
-- `bazgan-et-al-2015-upper-domination`: the match (TCS 2021) is another paper, on upper *edge* domination. The published versions of upper domination were not looked up.
-- `zhou-yin-2011`: the match is a link to Journal of Computer Research and Development 51(3), 2014, p. 598, not checked.
-- `junosza-szaniawski-rzazewski-2011`: Discrete Applied Mathematics 161(13–14), 2013, pp. 2052–2061 ([doi:10.1016/j.dam.2013.03.027](https://doi.org/10.1016/j.dam.2013.03.027)) merges it with Kratochvíl and Liedloff's work under the title "Determining the L(2,1)-span in polynomial space"; found by the first run of `tools/published_versions.py`. Its bound may be better than the arXiv one: read it before adding.
+Added from Crossref and DataCite metadata for 28 papers (the review's list); their results now count as peer reviewed, still cited by the preprint version that was read.
+
+**Second pass, 1 January 2027**, for every unverified or not peer-reviewed result from 2024 or before. Of the 33 papers left, 8 have a conference or journal version, most under another title, and one has its results in a PhD thesis; these were added. Still open:
+- `junosza-szaniawski-rzazewski-2011`: the published versions (WG 2012; Discrete Applied Mathematics 2013) improve the bound to $O^*(7.4922^n)$ in polynomial space, entered from the WG abstract. Read one of them for the theorem number.
+- `jin-2023-l0`: never published; its author says on arXiv that it is superseded by [arXiv:2308.04093](https://arxiv.org/abs/2308.04093), which PEAR has.
+- `nederlof-swennenhuis-wegrzycki-2022`: no published version of the $O(1.995^n)$ algorithm found; the same authors published a faster, subexponential one ([SODA 2025](https://doi.org/10.1137/1.9781611978322.16), [ACM TALG 2026](https://doi.org/10.1145/3785365)).
+- `meijer-2023`: only a master's thesis ([Utrecht University, 2022](https://studenttheses.uu.nl/handle/20.500.12932/43232)), not read and not added as a reviewed version. Yamano and Shibuya ([arXiv:2611.03115](https://arxiv.org/abs/2611.03115), Appendix F) could not reproduce the bound; the result is flagged.
+- No published version found for the other 21 papers (Crossref, DataCite, Semantic Scholar, arXiv metadata and web search; DBLP and OpenAlex could not be searched).
+
+The best-bound changes that follow (L(2,1)-Labelling in polynomial space, Exact Satisfiability by clauses for width 3, and the Overview entries of Line Distortion, Upper Domination and Minimum Broadcast Time) were approved by Serge on 1 January 2027.
+
+**Preprints from 2025** (1 January 2027): two are left, and no published version was found for either: `tsur-2025` ([arXiv:2501.06452](https://arxiv.org/abs/2501.06452); Tsur's [J. Comb. Optim. 2025](https://doi.org/10.1007/s10878-025-01300-8) paper on variants of 3-Hitting Set is another paper, which cites it as a preprint) and `clinch-gaspers-he-2025` ([arXiv:2510.09027](https://arxiv.org/abs/2510.09027)).
 
 `tools/published_versions.py` runs monthly (`.github/workflows/published-versions.yml`) and keeps one issue open with its matches.
 

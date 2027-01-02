@@ -13,3 +13,17 @@ versions:
     arxiv: 0804.3028v1
     year: 2008
     open_access: true
+  conference:
+    kind: conference
+    title: "Distortion Is Fixed Parameter Tractable"
+    venue: "Automata, Languages and Programming (ICALP 2009), LNCS 5555, pp. 463–474"
+    year: 2009
+    doi: "10.1007/978-3-642-02927-1_39"
+    open_access: false
+  journal:
+    kind: journal
+    title: "Distortion is Fixed Parameter Tractable"
+    venue: "ACM Transactions on Computation Theory 5(4), pp. 1–20"
+    year: 2013
+    doi: "10.1145/2489789"
+    open_access: false

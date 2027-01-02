@@ -1,0 +1,25 @@
+id: l21-labelling--n--junosza-szaniawski-rzazewski-2011-wg
+problem: l21-labelling
+proved_for: optimisation
+bound:
+  as_stated: "O^*(7.4922^{n})"
+  notation: O*
+  parameters: [n]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: "Stated (abstract): polynomial space."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: junosza-szaniawski-rzazewski-2011
+  statements:
+    conference: { statement: "Abstract" }
+  note: "Abstract (WG 2012): \"an algorithm finding an optimal L(2,1)-labeling of a graph (i.e. an L(2,1)-labeling in which the largest label is the least possible) in time $O^*(7.4922^n)$ and polynomial space\". Improves the $O((9 + \\epsilon)^n)$ of the arXiv version (Junosza-Szaniawski and Rzążewski). Entered from the abstract; the full text was not read."
+  editor_note: "TODO(verify): theorem number and that the algorithm is deterministic (the abstract does not mention randomization), in the WG 2012 or the Discrete Applied Mathematics 2013 version."
+formal: { status: informal }
+status: valid
+review: { approved_by: Serge Gaspers, date: 2027-01-01 }
