@@ -1,0 +1,11 @@
+{#- Which results the bounds come from (2 January 2027): three steps, each including the ones
+    before it. Without JavaScript the pages show the first step, where the slider stands. -#}
+{%- macro levelSlider(id) -%}
+<div class="level" role="group" aria-label="Results included">
+<label class="level-name" for="level-{{ id }}">Include</label>
+<div class="level-track">
+<input type="range" id="level-{{ id }}" min="0" max="2" step="1" value="0" autocomplete="off" data-level aria-valuetext="peer-reviewed">
+<div class="level-steps" aria-hidden="true"><span data-level-step="0">peer-reviewed</span><span data-level-step="1">not peer-reviewed</span><span data-level-step="2">AI-draft</span></div>
+</div>
+</div>
+{%- endmacro -%}

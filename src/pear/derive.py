@@ -94,6 +94,7 @@ class Props:
     verified: bool = True  # False if any paper along the chain is marked unverified
     reviewed: bool = True  # False if any paper along the chain is a preprint
     galactic: bool = False  # the algorithm, or a result it uses, is galactic (rulebook §8)
+    ai_draft: bool = False  # a paper along the chain is AI-generated and not fully checked (schema §3)
 
     def at_least(self, other: Props) -> bool:
         """Does self satisfy every filter that `other` satisfies?"""
@@ -109,6 +110,7 @@ class Props:
             and self.conditional_on <= other.conditional_on
             and (self.verified or not other.verified)
             and (self.reviewed or not other.reviewed)
+            and (not self.ai_draft or other.ai_draft)
         )
 
 
@@ -183,11 +185,14 @@ class Derivation:
     overview: dict[tuple[str, str], list[dict]] = field(default_factory=dict)  # (problem, node) -> groups
     # the Overview with preprints and unverified results included (claimed constants)
     overview_all: dict[tuple[str, str], list[dict]] = field(default_factory=dict)
+    # the same without AI drafts: the middle step of the reader's slider (2 January 2027)
+    overview_no_ai: dict[tuple[str, str], list[dict]] = field(default_factory=dict)
     # the best non-galactic bounds, shown below galactic ones (26 December 2026), without and
     # with preprints and unverified results; named constants at their practical value; only
     # where some kept result is galactic
     overview_nongalactic: dict[tuple[str, str], list[dict]] = field(default_factory=dict)
     overview_nongalactic_all: dict[tuple[str, str], list[dict]] = field(default_factory=dict)
+    overview_nongalactic_no_ai: dict[tuple[str, str], list[dict]] = field(default_factory=dict)
     # unverified results a reader may add to the Overview (decided 12 November 2026), with the
     # Overview members each one beats in O* form
     optional: dict[tuple[str, str], list[dict]] = field(default_factory=dict)
@@ -356,6 +361,7 @@ class Engine:
             props = replace(props, reviewed=False)
             flags.add("preprint")
         if self.ai_unchecked(alg) or any(self.ai_unchecked(u) for u in used):
+            props = replace(props, ai_draft=True)
             flags.add("ai-unchecked")
         space = None
         if p.space.class_ == "exponential" and p.space.bound is not None:
@@ -605,6 +611,7 @@ class Engine:
             props = replace(props, reviewed=False)
             flags.add("preprint")
         if red.formal.status != "proved" and any(ai_unchecked(self.data.papers[p]) for p in red_papers):
+            props = replace(props, ai_draft=True)
             flags.add("ai-unchecked")
         out = Result(
             source.id, a_node[1], bound, props, r.origin, chain, frozenset(flags),
@@ -1087,8 +1094,10 @@ class Engine:
         self.out.beaten_by = self.beaten_by()
         self.out.overview = self.overview()
         self.out.overview_all = self.overview(include_all=True)
+        self.out.overview_no_ai = self.overview(include_all=True, ai_drafts=False)
         self.out.overview_nongalactic = self.overview(nongalactic=True)
         self.out.overview_nongalactic_all = self.overview(include_all=True, nongalactic=True)
+        self.out.overview_nongalactic_no_ai = self.overview(include_all=True, nongalactic=True, ai_drafts=False)
         self.out.optional = self.optional_overview()
         self.out.undecided = self.undecided()
         self.out.open = self.open_comparisons()
@@ -1204,11 +1213,12 @@ class Engine:
         """Pairs of Overview bounds that the comparator leaves undecided: no proof either way and
         no witness of incomparability (bounds §5). Every view is checked (review of 24 December
         2026, approved 26 December): the verified results with the optional ones (published
-        constants), and the view with all results (claimed constants), the site's default.
+        constants), and the views with all results, with and without AI drafts (claimed constants).
         Each pair is listed once, with the views it occurs in."""
         found: dict[tuple[str, str, str, str], list[str]] = {}
         views = [("verified", key, entries, False) for key, entries in sorted(self.out.overview.items())]
         views += [("all", key, entries, True) for key, entries in sorted(self.out.overview_all.items())]
+        views += [("no-ai", key, entries, True) for key, entries in sorted(self.out.overview_no_ai.items())]
         for view, key, entries, include_all in views:
             pid, node = key
             ctx = (self.out.claimed if include_all else self.out.published)[pid]
@@ -1235,6 +1245,7 @@ class Engine:
         out: list[dict] = []
         views = [(key, entries, False) for key, entries in sorted(self.out.overview.items())]
         views += [(key, entries, True) for key, entries in sorted(self.out.overview_all.items())]
+        views += [(key, entries, True) for key, entries in sorted(self.out.overview_no_ai.items())]
         for key, entries, include_all in views:
             pid, node = key
             problem = self.data.problems[pid]
@@ -1280,7 +1291,7 @@ class Engine:
         rel = self.rel(s, r, self.narrow(ctx, r))
         return rel == Relation.BETTER or (rel in (Relation.EQUAL, Relation.TIE) and stronger(s.props, r.props))
 
-    def overview(self, include_all: bool = False, nongalactic: bool = False) -> dict[tuple[str, str], list[dict]]:
+    def overview(self, include_all: bool = False, nongalactic: bool = False, ai_drafts: bool = True) -> dict[tuple[str, str], list[dict]]:
         """What the Overview tab (the default view) shows: the best non-quantum bounds
         obtained by any means, compared in O* form. Bounds equal in O* form are grouped;
         the earliest by year are cited, all of them on a tie (decided 7 November 2026).
@@ -1288,7 +1299,8 @@ class Engine:
         from preprints and unverified papers count too, and named constants take their best
         claimed value instead of the best published one (18 November 2026). With nongalactic,
         the best bounds of non-galactic results, with named constants at their practical
-        value, for the cells where some kept result is galactic (26 December 2026)."""
+        value, for the cells where some kept result is galactic (26 December 2026). Without
+        ai_drafts, results that rely on an AI draft are left out (2 January 2027)."""
         out: dict[tuple[str, str], list[dict]] = {}
         for key, kept in sorted(self.out.results.items()):
             if nongalactic and not any(r.props.galactic for r in kept):
@@ -1298,7 +1310,7 @@ class Engine:
             # the Overview leaves out quantum results and results from unverified papers or
             # preprints; readers can include those (optional_overview, overview_all)
             cands = [r for r in kept if not r.props.quantum and (include_all or (r.props.verified and r.props.reviewed))
-                     and not (nongalactic and r.props.galactic)]
+                     and not (nongalactic and r.props.galactic) and (ai_drafts or not r.props.ai_draft)]
             best = [
                 r for r in cands
                 if not any(
@@ -1526,8 +1538,10 @@ def to_json(data: Dataset, d: Derivation) -> dict:
         "problems": nodes,
         "overview": overview,
         "overview_all": overview_all,
+        "overview_no_ai": _by_problem(d.overview_no_ai),
         "overview_nongalactic": _by_problem(d.overview_nongalactic),
         "overview_nongalactic_all": _by_problem(d.overview_nongalactic_all),
+        "overview_nongalactic_no_ai": _by_problem(d.overview_nongalactic_no_ai),
         "overview_optional": {
             pid: {node: e for (p2, node), e in sorted(d.optional.items()) if p2 == pid}
             for pid in sorted({p for p, _ in d.optional})

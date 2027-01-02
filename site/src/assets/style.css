@@ -146,7 +146,7 @@ h2 .disclose svg path, .disclose svg path { fill: var(--accent); }
 .legend { margin: 4px 0 0; padding: 12px 16px; background: var(--band); border: 1px solid var(--border); font-size: 15px; }
 .legend h2 { margin: 0 0 8px; padding: 0; border: 0; font-size: 16px; }
 .legend dl { margin: 0; display: grid; gap: 6px; }
-.legend dl > div { display: grid; grid-template-columns: 250px 1fr; gap: 12px; align-items: baseline; }
+.legend dl > div { display: grid; grid-template-columns: 160px 1fr; gap: 12px; align-items: baseline; }
 .legend dd { margin: 0; }
 .legend .tag { cursor: default; }
 @media (max-width: 700px) { .legend dl > div { grid-template-columns: 1fr; gap: 2px; } }
@@ -262,8 +262,22 @@ body[data-view="details"] .overview-only { display: none !important; }
   .collapsible > h2:has(.phone-toggle[aria-expanded="false"]) + .body { display: none; }
 }
 
-/* One switch for the whole site: include results from preprints and unverified papers */
-.include-all { display: inline-flex; gap: 6px; align-items: center; margin: 4px 0 10px; font-size: 0.92em; }
+/* One slider for the whole site: peer-reviewed, not peer-reviewed, AI-draft (2 January 2027).
+   The labels sit under the three stops, which are at the track's ends and middle. */
+.level { display: flex; gap: 14px; align-items: flex-start; margin: 10px 0 14px; font-size: 16px; }
+.level-name { line-height: 24px; }
+.level-track { flex: 0 1 380px; min-width: 0; }
+.level input { display: block; width: 100%; height: 24px; margin: 0; appearance: none; background: transparent; cursor: pointer; }
+.level input::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(to right, var(--accent) var(--done, 0%), var(--border) var(--done, 0%)); }
+.level input::-moz-range-track { height: 6px; border-radius: 3px; background: var(--border); }
+.level input::-moz-range-progress { height: 6px; border-radius: 3px; background: var(--accent); }
+.level input::-webkit-slider-thumb { appearance: none; width: 20px; height: 20px; margin-top: -7px; border: 0; border-radius: 50%; background: var(--accent); }
+.level input::-moz-range-thumb { width: 20px; height: 20px; border: 0; border-radius: 50%; background: var(--accent); }
+.level-steps { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; font-size: 15px; color: var(--muted); }
+.level-steps span { cursor: pointer; padding: 2px 0; white-space: nowrap; }
+.level-steps span:nth-child(3) { text-align: right; }
+.level-steps .on { color: var(--text); font-weight: 600; }
+@media (max-width: 480px) { .level { display: block; } }
 
 /* front page by category, category pages (21 November 2026) */
 .category h2 a.plain { color: var(--text); text-decoration: none; }

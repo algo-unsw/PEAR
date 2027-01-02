@@ -4,13 +4,14 @@ title: Fastest known algorithms for NP-hard problems
 description: "PEAR catalogues NP-hard problems, the reductions between them and the fastest known exact and parameterized algorithms, including bounds derived by chaining reductions."
 permalink: /
 ---
+{%- from "level-slider.njk" import levelSlider -%}
 {%- from "problems-table.njk" import problemsTable -%}
 <main class="page">
 <h1>Parameterized and Exact Algorithms and Reductions</h1>
 <p style="margin-top: 12px; max-width: 760px">PEAR catalogues NP-hard problems, the reductions between them and the fastest known exact and parameterized algorithms, including bounds derived automatically by chaining reductions.</p>
 
-<p class="note">Problems by category, following the sections of Garey and Johnson’s <i>Computers and Intractability</i>, with their best classical bounds for the default version: randomized and non-constructive algorithms allowed, quantum algorithms left out, and results not peer reviewed and unverified results included unless you switch them off.</p>
-<label class="include-all"><input type="checkbox" data-include-all> Include results not peer reviewed and unverified results</label>
+<p class="note">Problems by category, following the sections of Garey and Johnson’s <i>Computers and Intractability</i>, with their best classical bounds for the default version: randomized and non-constructive algorithms allowed, quantum algorithms left out, and results not peer-reviewed and AI drafts included unless you move the slider.</p>
+{{ levelSlider("page") }}
 <section class="legend" aria-labelledby="tag-legend">
 <h2 id="tag-legend">Tags</h2>
 <dl>
