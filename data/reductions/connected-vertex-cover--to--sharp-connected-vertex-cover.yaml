@@ -1,0 +1,12 @@
+id: connected-vertex-cover--to--sharp-connected-vertex-cover
+from: { problem: connected-vertex-cover, version: optimisation }
+to: { problem: sharp-connected-vertex-cover, version: counting }
+type: polytime-deterministic
+calls: 1
+time: "O(n)"
+parameter_map: { n: "n", m: "m" }
+source:
+  folklore: true
+  note: 'A counting algorithm answers the optimisation version (rulebook §2b, approved by Serge on 27 November 2026): on the same input, the minimum size of a connected vertex cover is the smallest $k$ with a nonzero count.'
+formal: { status: informal }
+status: valid

@@ -5,7 +5,7 @@ Generated from `data/` by `python -m pear verify-list`; do not edit by hand (a t
 Papers we tried and failed to read, and that have no record yet, are listed in the research notes (`unreachable/` ledger), not here.
 
 
-## 1. Entered from an abstract or title only (8)
+## 1. Entered from an abstract or title only (9)
 
 Read the paper; record the theorem; check the bound, the problem version, randomness and space; drop the `TODO(verify)` markers.
 
@@ -14,6 +14,7 @@ Read the paper; record the theorem; check the bound, the problem version, random
 | `directed-feedback-vertex-set--n--razgon-2007` | title | Computing Minimum Directed Feedback Vertex Set in O*(1.9977^n) ([Theoretical Computer Science, 10th Italian Conference (ICTCS 2007), World Scientific, pp. 70–81](https://doi.org/10.1142/9789812770998_0010)) | approved 2026-11-22 |
 | `hamiltonian-cycle--n--bax-1993` | abstract | Inclusion and exclusion algorithm for the Hamiltonian path problem ([Information Processing Letters 47(4), pp. 203–207](https://doi.org/10.1016/0020-0190(93)90033-6)) | not yet approved |
 | `integer-linear-programming--n--kannan-1987` | abstract | Minkowski's Convex Body Theorem and Integer Programming ([Mathematics of Operations Research 12(3), pp. 415–440](https://doi.org/10.1287/moor.12.3.415)) | not yet approved |
+| `l21-labelling--n--junosza-szaniawski-rzazewski-2011-wg` | abstract | Determining L(2,1)-Span in Polynomial Space ([arXiv:1104.4506v1](https://arxiv.org/abs/1104.4506v1); [Graph-Theoretic Concepts in Computer Science (WG 2012), LNCS 7551, pp. 126–137](https://doi.org/10.1007/978-3-642-34611-8_15); [Discrete Applied Mathematics 161(13–14), pp. 2052–2061](https://doi.org/10.1016/j.dam.2013.03.027)) | approved 2027-01-01 |
 | `maximum-agreement-forest--k--chen-fan-wang-2015-rspr` | abstract | Faster exact computation of rSPR distance ([Journal of Combinatorial Optimization 29(3), pp. 605–635](https://doi.org/10.1007/s10878-013-9695-8)) | not yet approved |
 | `shortest-vector-problem--n--gao-feng-hu-2026-bdgl` | abstract | Discrete Gaussian Sampling Meets BDGL Decoding: Solving the Shortest Vector Problem in 2^{0.5596n+o(n)} Time ([Cryptology ePrint Archive, Paper 2026/1844](https://eprint.iacr.org/2026/1844)) | not yet approved |
 | `shortest-vector-problem--n--gao-feng-hu-2026-superlattices` | abstract | Solving the Shortest Vector Problem in 2^{0.7314n+o(n)} Time via Discrete Gaussian Sampling on Superlattices ([Cryptology ePrint Archive, Paper 2026/1587](https://eprint.iacr.org/2026/1587)) | not yet approved |
@@ -24,7 +25,7 @@ Read the paper; record the theorem; check the bound, the problem version, random
 
 None.
 
-## 3. Marked unverified (34)
+## 3. Marked unverified (36)
 
 Shown in Details only, never in the Overview.
 
@@ -40,6 +41,8 @@ Shown in Details only, never in the Overview.
 - algorithm `vertex-cover--n--anthropic-2026-theorem-1`
 - paper `anthropic-2026-eth`: A $2^{o(n)}$ Time Algorithm for 3-SAT
 - paper `bhattacharjee-2026`: Subexponential Weighted Counting and Exact Optimisation
+- paper `claude-2026-clique-counting`: Counting Cliques Faster than One Matrix Product, if $\omega > 2$
+- paper `gajjala-2026`: Bounds on the exponent of exact planar k-means
 - paper `gao-hu-2026-cvp`: Breaking the $2^n$ Barrier for the Closest Vector Problem
 - paper `gaspers-2026-pathwidth`: Path Decompositions of Sparse Graphs via Gaussian Sweeps and Faster Exponential Algorithms
 - paper `gaspers-2026`: Monotone Local Search with Sample-Dependent Running Times
@@ -63,7 +66,7 @@ Shown in Details only, never in the Overview.
 - paper `yamano-shibuya-2026`: Faster Exact Algorithms for 3- and 4-Coloring: Deterministic Improvements and Further Randomized Speedups
 - paper `zamir-2026`: k-Coloring is Faster than Computing the Chromatic Number
 
-## 4. `TODO(verify)` markers (128)
+## 4. `TODO(verify)` markers (129)
 
 | Record | Field | Text |
 | --- | --- | --- |
@@ -111,6 +114,7 @@ Shown in Details only, never in the Overview.
 | `k-path-vertex-cover--k--cerveny-suchy-2021-d-6` | `source.editor_note` | TODO(verify): the WG 2023 version was not opened (paywalled); its numbers may differ. |
 | `k-path-vertex-cover--k--cerveny-suchy-2021-d-7` | `source.editor_note` | TODO(verify): the WG 2023 version was not opened (paywalled); its numbers may differ. |
 | `k-path-vertex-cover--k--cerveny-suchy-2021-d-8` | `source.editor_note` | TODO(verify): the WG 2023 version was not opened (paywalled); its numbers may differ. |
+| `l21-labelling--n--junosza-szaniawski-rzazewski-2011-wg` | `source.editor_note` | TODO(verify): theorem number and that the algorithm is deterministic (the abstract does not mention randomization), in the WG 2012 or the Discrete Applied Mathematics 2013 version. |
 | `matching-cut--k--aravind-saxena-2021` | `source.editor_note` | …s et al.) is stated as a construction with a running time and no error probability, so it is recorded as deterministic (TODO(verify)). |
 | `matching-cut--n--komusiewicz-kratsch-le-2018-2` | `properties.space.editor_note` | TODO(verify) the space of Liu's algorithm. |
 | `matching-cut--nd--aravind-kalyanasundaram-kare-2017` | `properties.space.editor_note` | TODO(verify). |

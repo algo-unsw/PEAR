@@ -1,0 +1,23 @@
+id: bounded-component-spanning-forest--n--bjorklund-husfeldt-koivisto-2009-polyspace
+problem: bounded-component-spanning-forest
+proved_for: decision
+bound:
+  as_stated: "O^*(3^{n})"
+  notation: O*
+  parameters: [n]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: "Stated: polynomial space (Theorem 5.1)."
+  algebraic: true
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: bjorklund-husfeldt-koivisto-2009
+  statements:
+    journal: { statement: "Theorem 5.1 with Section 4.2 (Bounded Component Spanning Forest in Table 1.1)" }
+  note: "Theorem 5.1: \"If membership in F can be decided in $n^{O(1)}$ space and time then Counting Set Covers and Counting Set Partitions can be solved $n^{O(1)}$ space and $O^*(3^n)$ time.\" Table 1.1 lists Bounded Component Spanning Forest with $S \\in \\mathcal{F}$ iff $G[S]$ is connected and $\\sum_{v \\in S} w(v) \\le B$, which Section 4.2 notes is polynomial-time checkable."
+formal: { status: informal }
+status: valid

@@ -1,0 +1,23 @@
+id: partition-into-forests--n--bjorklund-husfeldt-koivisto-2009
+problem: partition-into-forests
+proved_for: decision
+bound:
+  as_stated: "2^{n} n^{O(1)}"
+  notation: O
+  parameters: [n]
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: "Exponential: Theorem 2 builds, with the fast zeta transform, a table with an entry for every subset of $V$ (Section 3.2)."
+  algebraic: true
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: bjorklund-husfeldt-koivisto-2009
+  statements:
+    journal: { statement: "Theorem 2 with Section 4.2 (Partition into Forests in Table 1.1)" }
+  note: "Table 1.1 lists Partition into Forests (citing Garey and Johnson) as partitioning $V$ into sets $S$ from $\\mathcal{F}$ where $G[S]$ is a forest; Section 4.2: \"The properties in Table 1.1 are all polynomial time checkable given G\", so Theorem 2 (Counting Set Partitions in $O^*(2^n)$ time) applies: $G$ is a yes-instance if and only if the count of partitions into $k$ sets of $\\mathcal{F}$ is positive for some $k \\le K$."
+formal: { status: informal }
+status: valid

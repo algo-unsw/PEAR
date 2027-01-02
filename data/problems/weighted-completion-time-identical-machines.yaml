@@ -25,6 +25,31 @@ versions:
     kind: optimisation
     input: "$n$ jobs with processing times $p_j$ and weights $w_j$ (nonnegative integers), and a number $M$ of identical machines."
     goal: "Find an assignment of the jobs to the machines and an order on each machine (no preemption) that minimises the total weighted completion time $\\sum_j w_j C_j$."
+    generalises: [optimisation-machines-6]
+  optimisation-machines-6:
+    kind: optimisation
+    input: "$n$ jobs with processing times $p_j$ and weights $w_j$ (nonnegative integers), to be scheduled on $6$ identical machines."
+    goal: "Find an assignment of the jobs to the $6$ machines and an order on each machine (no preemption) that minimises the total weighted completion time $\\sum_j w_j C_j$."
+    generalises: [optimisation-machines-5]
+  optimisation-machines-5:
+    kind: optimisation
+    input: "$n$ jobs with processing times $p_j$ and weights $w_j$ (nonnegative integers), to be scheduled on $5$ identical machines."
+    goal: "Find an assignment of the jobs to the $5$ machines and an order on each machine (no preemption) that minimises the total weighted completion time $\\sum_j w_j C_j$."
+    generalises: [optimisation-machines-4]
+  optimisation-machines-4:
+    kind: optimisation
+    input: "$n$ jobs with processing times $p_j$ and weights $w_j$ (nonnegative integers), to be scheduled on $4$ identical machines."
+    goal: "Find an assignment of the jobs to the $4$ machines and an order on each machine (no preemption) that minimises the total weighted completion time $\\sum_j w_j C_j$."
+    generalises: [optimisation-machines-3]
+  optimisation-machines-3:
+    kind: optimisation
+    input: "$n$ jobs with processing times $p_j$ and weights $w_j$ (nonnegative integers), to be scheduled on $3$ identical machines."
+    goal: "Find an assignment of the jobs to the $3$ machines and an order on each machine (no preemption) that minimises the total weighted completion time $\\sum_j w_j C_j$."
+    generalises: [optimisation-machines-2]
+  optimisation-machines-2:
+    kind: optimisation
+    input: "$n$ jobs with processing times $p_j$ and weights $w_j$ (nonnegative integers), to be scheduled on $2$ identical machines."
+    goal: "Find an assignment of the jobs to the $2$ machines and an order on each machine (no preemption) that minimises the total weighted completion time $\\sum_j w_j C_j$."
 default_version: optimisation
 shared_bounds:
   - versions: [decision, optimisation]

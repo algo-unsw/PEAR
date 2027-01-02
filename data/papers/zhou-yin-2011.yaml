@@ -9,3 +9,10 @@ versions:
     arxiv: 1102.4926v2
     year: 2011
     open_access: true
+  conference:
+    kind: conference
+    title: "The Worst-Case Upper Bound for Exact 3-Satisfiability with the Number of Clauses as the Parameter"
+    venue: "Frontiers in Algorithmics and Algorithmic Aspects in Information and Management (FAW-AAIM 2012), LNCS 7285, pp. 212–223"
+    year: 2012
+    doi: "10.1007/978-3-642-29700-7_20"
+    open_access: false

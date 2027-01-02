@@ -1,0 +1,15 @@
+id: afshani-berglin-van-duijn-nielsen-2016
+title: Applications of incidence bounds in point covering problems
+authors: [Peyman Afshani, Edvin Berglin, Ingo van Duijn, Jesper Sindahl Nielsen]
+versions:
+  arxiv-v1:
+    kind: preprint
+    arxiv: "1603.07282v1"
+    year: 2016
+    open_access: true
+  socg:
+    kind: conference
+    venue: "32nd International Symposium on Computational Geometry (SoCG 2016), LIPIcs 51, 60:1–60:15"
+    year: 2016
+    doi: 10.4230/LIPIcs.SoCG.2016.60
+    open_access: true

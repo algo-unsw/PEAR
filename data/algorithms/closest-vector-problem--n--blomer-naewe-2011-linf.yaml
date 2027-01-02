@@ -21,6 +21,7 @@ source:
     arxiv-v4:
       statement: Theorem 3.2 with Theorem 3.3
       page: 5
+    thesis: { statement: Theorem 6.0.2, page: 130 }
   note: 'Theorem 3.2 with Theorem 3.3 and the abstract: the same algorithm in the $\ell_\infty$ norm (a polyhedral norm), deterministically in $\log_2(r)^{O(1)} \cdot n^{(2+o(1))n}$ time and polynomial space.'
 formal:
   status: informal

@@ -65,6 +65,7 @@ eleventyComputed:
 </h2>
 <p><b>Input:</b> {{ v.input | lcfirst | mathtext | safe }}</p>
 {% if v.question %}<p style="margin-top: 2px"><b>Question:</b> {{ v.question | lcfirst | mathtext | safe }}</p>{% else %}<p style="margin-top: 2px"><b>Goal:</b> {{ v.goal | lcfirst | mathtext | safe }}</p>{% endif %}
+{% if v.complexity %}<p style="margin-top: 2px"><b>Complexity:</b> {{ v.complexity.class }} {{ v.complexity.refs | refs | safe }}{% if v.complexity.note %}. {{ v.complexity.note | mathtext | safe }}{% endif %}</p>{% endif %}
 {% if v.undefined_parameters.length %}<ul class="plain params-used">
 {%- for q in v.undefined_parameters %}
 <li>{{ q.tex | tex | safe }} is {{ q.meaning | mathtext | safe }}.</li>
@@ -113,7 +114,7 @@ eleventyComputed:
 <h2><span class="label">Related problems</span><button type="button" class="disclose phone-toggle" aria-expanded="false">{{ tri14 | safe }}Related problems</button></h2>
 <div class="body">
 {%- if p.related.length %}
-<p>{% for r in p.related %}{{ r.relation | capitalize }}: <a href="{{ ('/problems/' + r.id + '/') | url }}">{{ r.name }}</a>.{% if not loop.last %} {% endif %}{% endfor %}</p>
+<p>{% for r in p.related %}{{ "Decision version" if r.relation == "decision" else r.relation | capitalize }}: <a href="{{ ('/problems/' + r.id + '/') | url }}">{{ r.name }}</a>.{% if not loop.last %} {% endif %}{% endfor %}</p>
 {%- else %}<p>None recorded yet.</p>{% endif %}
 </div>
 </section>
@@ -146,7 +147,7 @@ eleventyComputed:
 <div class="body">
 <ol class="refs">
 {%- for r in p.references %}
-<li id="ref-{{ r.n }}">{{ r.authors }}. {{ r.title | mathtext | safe }}. {{ r.primary | mathtext | safe }}.{% if r.cited.length %} Cited: {{ r.cited | join("; ") | mathtext | safe }}.{% endif %}{% if r.others.length %} <span class="small">Also: {{ r.others | join("; ") | mathtext | safe }}.</span>{% endif %}{% for l in r.links %} <a href="{{ l.url }}">{{ "Open access" if l.label == "open access" else l.label }}</a>{% endfor %}{% if r.not_reviewed %} <span class="tag warn" title="{{ r.not_reviewed }}">not peer reviewed</span>{% endif %}</li>
+<li id="ref-{{ r.n }}">{{ r.authors }}. {{ r.title | mathtext | safe }}. {{ r.primary | mathtext | safe }}.{% if r.cited.length %} Cited: {{ r.cited | join("; ") | mathtext | safe }}.{% endif %}{% if r.others.length %} <span class="small">Also: {{ r.others | join("; ") | mathtext | safe }}.</span>{% endif %}{% for l in r.links %} <a href="{{ l.url }}">{{ "Open access" if l.label == "open access" else l.label }}</a>{% endfor %}{% if r.review_tag %} <span class="tag warn" title="{{ r.review_tag.title }}">{{ r.review_tag.text }}</span>{% endif %}</li>
 {%- endfor %}
 </ol>
 </div>

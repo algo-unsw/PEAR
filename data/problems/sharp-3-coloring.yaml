@@ -28,4 +28,4 @@ versions:
     goal: "Find the number of maps $c \\colon V \\to \\{1, 2, 3\\}$ such that $c(u) \\ne c(v)$ for every edge $uv$."
 default_version: counting
 related:
-  - { problem: 3-coloring, relation: counting }
+  - { problem: 3-coloring, relation: decision }

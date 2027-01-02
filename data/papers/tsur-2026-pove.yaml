@@ -1,0 +1,9 @@
+id: tsur-2026-pove
+title: "Pathwidth-One Vertex Explosion and Co-Path Problems"
+authors: [Dekel Tsur]
+versions:
+  arxiv-v1:
+    kind: preprint
+    arxiv: "2609.31962v1"
+    year: 2026
+    open_access: true

@@ -54,7 +54,7 @@ shared_bounds:
   - versions: [decision, search]
     because: "Self-reducibility: fix variables one at a time."
 related:
-  - { problem: sharp-3-sat, relation: counting }
+  - { problem: sharp-3-sat, relation: variant }
   - { problem: max-sat, relation: variant }
   - { problem: nae-sat, relation: variant }
   - { problem: exact-satisfiability, relation: variant }

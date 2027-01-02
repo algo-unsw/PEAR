@@ -42,4 +42,4 @@ shared_bounds:
   - versions: [decision, optimisation, search]
     because: "Binary search on $k$ and self-reducibility (merge two non-adjacent vertices or add an edge, and test again)."
 related:
-  - { problem: 3-coloring, relation: generalisation }
+  - { problem: 3-coloring, relation: special-case }

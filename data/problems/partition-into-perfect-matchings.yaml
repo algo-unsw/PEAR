@@ -1,0 +1,25 @@
+id: partition-into-perfect-matchings
+name: Partition into Perfect Matchings
+aliases: []
+category: graphs
+subcategory: covering-and-partitioning
+complexity:
+  class: NP-complete
+  source:
+    paper: garey-johnson-1979
+    statements:
+      book: { statement: "Appendix A1.1, problem [GT16]" }
+    note: "[GT16] Partition into Perfect Matchings, by transformation from Not-All-Equal 3SAT (Schaefer 1978): \"Remains NP-complete for $K = 2$ and for planar cubic graphs.\""
+objects:
+  n: number of vertices
+  m: number of edges
+  N: total encoding length of the input
+parameters: {}
+constraints:
+  - { constraint: "m \\le n(n - 1)/2", because: "A simple graph has at most $n(n - 1)/2$ edges." }
+versions:
+  decision:
+    kind: decision
+    input: "A graph $G = (V, E)$ and a positive integer $K \\le |V|$."
+    question: "Can $V$ be partitioned into $k \\le K$ sets $V_1, \\dots, V_k$ such that every vertex of $G[V_i]$ has degree exactly one in $G[V_i]$, for every $i$?"
+default_version: decision

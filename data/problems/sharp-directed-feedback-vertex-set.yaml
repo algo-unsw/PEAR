@@ -1,0 +1,29 @@
+id: sharp-directed-feedback-vertex-set
+name: "#Directed Feedback Vertex Set"
+aliases: ["#DFVS", "Counting Directed Feedback Vertex Sets"]
+category: graphs
+subcategory: covering-and-partitioning
+complexity:
+  class: "#P-complete"
+  source:
+    paper: perrot-2022
+    statements:
+      journal: { statement: "Theorem 3.1 and Section 5" }
+      arxiv-v2: { statement: "Theorem 4 and Section 5" }
+    note: 'Theorem 3.1 of the journal version: counting the feedback arc sets of size $k$ of a directed graph is #P-complete. Section 5: the feedback arc sets of a directed graph are the feedback vertex sets of its line digraph, so the results of the paper also apply to counting feedback vertex sets. In #P: a set of the given size is checked in polynomial time.'
+objects:
+  n: number of vertices
+  m: number of arcs
+  N: total encoding length of the input
+parameters: {}
+constraints:
+  - { constraint: 'm \le n(n - 1)', because: 'A directed graph without loops or parallel arcs has at most $n(n-1)$ arcs.' }
+versions:
+  counting:
+    kind: counting
+    input: 'A directed graph $D = (V, A)$.'
+    goal: 'Find, for every $k \in \{0, \dots, n\}$, the number of sets $S \subseteq V$ with $|S| = k$ such that $D - S$ has no directed cycle.'
+default_version: counting
+related:
+  - { problem: directed-feedback-vertex-set, relation: decision }
+review: { approved_by: Serge Gaspers, date: 2027-01-02 }

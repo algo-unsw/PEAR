@@ -23,5 +23,5 @@ versions:
     question: "Is there a bijection $f : A \\to \\{1, \\dots, n\\}$ such that for each $(a, b, c) \\in C$, either $f(a) < f(b) < f(c)$ or $f(c) < f(b) < f(a)$?"
 default_version: decision
 related:
-  - { problem: permutation-csp, relation: variant }
+  - { problem: permutation-csp, relation: generalisation }
   - { problem: cyclic-ordering, relation: variant }

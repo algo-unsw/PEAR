@@ -22,4 +22,9 @@ versions:
     kind: optimisation
     input: "A set $P$ of $n$ points in $\\mathbb{Q}^d$ and an integer $k$ with $1 \\le k \\le n$."
     goal: "Find a partition of $P$ into $k$ nonempty clusters $C_1, \\dots, C_k$ minimising $\\sum_{i=1}^{k} \\sum_{x \\in C_i} \\lVert x - \\mu_i \\rVert_2^2$, where $\\mu_i$ is the mean of $C_i$."
+    generalises: [{ version: optimisation-plane, parameter_map: { d: "2" } }]
+  optimisation-plane:
+    kind: optimisation
+    input: "A set $P$ of $n$ points in $\\mathbb{Q}^2$ and an integer $k$ with $1 \\le k \\le n$ ($d = 2$ is fixed)."
+    goal: "Find a partition of $P$ into $k$ nonempty clusters $C_1, \\dots, C_k$ minimising $\\sum_{i=1}^{k} \\sum_{x \\in C_i} \\lVert x - \\mu_i \\rVert_2^2$, where $\\mu_i$ is the mean of $C_i$."
 default_version: optimisation

@@ -1,0 +1,9 @@
+id: ganian-muller-ordyniak-paesani-rychlicki-2024
+title: "A Tight Subexponential-time Algorithm for Two-Page Book Embedding"
+authors: [Robert Ganian, Haiko Müller, Sebastian Ordyniak, Giacomo Paesani, Mateusz Rychlicki]
+versions:
+  arxiv-v1:
+    kind: preprint
+    year: 2024
+    arxiv: "2404.14087v1"
+    open_access: true

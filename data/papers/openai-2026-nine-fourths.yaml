@@ -8,3 +8,9 @@ versions:
     year: 2026
     url: "https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf"
     open_access: true
+ai_generated:
+  human_check: none
+  formalized: true
+  source: 'The repository''s README: manuscripts "produced by an unnamed internal OpenAI model", "best understood as a form of raw research data"; no human check of the proofs is stated. The repository''s catalogue of papers with a formalized main result (https://github.com/openai/math/blob/main/lean/formalization.yaml) lists it.'
+  url: https://github.com/openai/math
+  as_of: 2027-01-02

@@ -19,15 +19,18 @@ objects:
 parameters:
   k: { meaning: "the number of pages: the integer $k$ in the input (decision, search), or the book thickness of $G$ (optimisation)" }
   vc: { shared: vertex-cover-number }
+  tw: { shared: treewidth }
 constraints:
   - { constraint: "k \\le m", because: "Every instance with $k \\ge m$ is a yes-instance (any vertex order, each edge on its own page), answered in polynomial time." }
   - { constraint: "m \\le n(n - 1)/2", because: "A simple graph has at most $n(n-1)/2$ edges." }
   - { constraint: "vc \\le n", because: "The whole vertex set is a vertex cover." }
+  - { constraint: "tw \\le n", because: "A single bag containing all vertices is a tree decomposition of width $n - 1$." }
 versions:
   decision:
     kind: decision
     input: "A graph $G = (V, E)$ and an integer $k$."
     question: "Is there a linear order $\\prec$ of $V$ and an assignment of the edges to $k$ pages such that no two edges $uv$, $wx$ on the same page have $u \\prec w \\prec v \\prec x$?"
+    generalises: [decision-k-2]
   optimisation:
     kind: optimisation
     input: "A graph $G = (V, E)$."
@@ -36,6 +39,10 @@ versions:
     kind: search
     input: "A graph $G = (V, E)$ and an integer $k$."
     goal: "Find a linear order $\\prec$ of $V$ and an assignment of the edges to $k$ pages such that no two edges $uv$, $wx$ on the same page have $u \\prec w \\prec v \\prec x$, or report that none exists."
+  decision-k-2:
+    kind: decision
+    input: "A graph $G = (V, E)$."
+    question: "Is there a linear order $\\prec$ of $V$ and an assignment of the edges to $2$ pages such that no two edges $uv$, $wx$ on the same page have $u \\prec w \\prec v \\prec x$?"
 default_version: decision
 shared_bounds:
   - versions: [decision, optimisation, search]

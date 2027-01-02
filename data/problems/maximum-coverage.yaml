@@ -41,6 +41,6 @@ shared_bounds:
   - versions: [decision, optimisation, search]
     because: "Binary search on $t$ and self-reducibility (delete a set whenever the answer stays yes)."
 related:
-  - { problem: set-cover, relation: generalisation }
+  - { problem: set-cover, relation: special-case }
   - { problem: proportional-approval-voting, relation: variant }
 review: { approved_by: null, date: null }

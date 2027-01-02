@@ -873,6 +873,29 @@ def test_unverified_results_stay_out_of_the_overview():
     assert [g["cite"] for g in overview(data, "b")] == [["a-ok|b-to-a"]]
 
 
+def test_ai_unchecked_flag_is_inherited_and_lifted_by_a_proof_or_review():
+    # Serge, 2 January 2027
+    def ai(pid, check, formalized=False, kind="preprint"):
+        p = paper(pid, 2026)
+        for v in p["versions"].values():
+            v["kind"] = kind
+        return p | {"ai_generated": {"human_check": check, "formalized": formalized, "source": "its page",
+                                     "url": "https://example.org", "as_of": "2027-01-02"}}
+    def flagged(p, **extra):
+        data = dataset(problem("a"), problem("b"), p, paper("p-ok", 2010),
+                       alg("a-ai", "a", r"O^*(1.1^{k})", paper="p-ai") | extra,
+                       alg("a-uses", "a", r"O^*(1.05^{k})", paper="p-ok") | {"uses": ["a-ai"]},
+                       red("b-to-a", "b", "a", {"k": "k"}))
+        got = [*rows(data, "a"), *rows(data, "b")]
+        assert len(got) >= 2
+        return {("ai-unchecked" in r["flags"]) for r in got}
+    assert flagged(ai("p-ai", "none")) == flagged(ai("p-ai", "partial")) == {True}
+    assert flagged(ai("p-ai", "full")) == flagged(ai("p-ai", "none", formalized=True)) == {False}
+    assert flagged(ai("p-ai", "none", kind="journal")) == {False}
+    proved = {"status": "proved", "prover": "lean", "link": "https://example.org"}
+    assert flagged(ai("p-ai", "none"), formal=proved) == {False}
+
+
 def test_given_tree_decomposition_is_carried_along():
     data = dataset(
         problem("a", params=("k", "tw")), problem("b", params=("k", "tw")),

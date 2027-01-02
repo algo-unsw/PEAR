@@ -9,3 +9,9 @@ versions:
     url: https://hexagonmath.org/2612.02195v1
     open_access: true
 unverified: true
+ai_generated:
+  human_check: full
+  formalized: false
+  source: 'Hexagon page: "A mix of human-written and AI-generated text", "Human understanding: all parts".'
+  url: https://hexagonmath.org/2612.02195
+  as_of: 2027-01-02

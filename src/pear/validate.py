@@ -63,6 +63,11 @@ class Dataset:
 
 # --- loading -----------------------------------------------------------------
 
+# what this problem is to the other one, where that differs from what the other is to this one
+INVERSE_RELATION = {"generalisation": "special-case", "special-case": "generalisation",
+                    "directed": "undirected", "undirected": "directed",
+                    "counting": "decision", "decision": "counting"}
+
 
 def read_data_dir(data_dir: Path) -> tuple[dict[str, dict[str, Any]], Any, list[Issue]]:
     """Read every YAML file into {folder: {file stem: raw}}, plus raw redirects."""
@@ -247,6 +252,12 @@ def check_references(data: Dataset) -> list[Issue]:
                 issues.append(Issue(f"{where}: related", "a problem cannot be related to itself"))
             elif rel.problem not in data.problems:
                 issues.append(Issue(f"{where}: related", f"unknown problem '{rel.problem}'"))
+            else:  # `relation` says what the other problem is to this one (schema §2)
+                inverse = INVERSE_RELATION.get(rel.relation, rel.relation)
+                for back in data.problems[rel.problem].related:
+                    if back.problem == pid and back.relation != inverse:
+                        issues.append(Issue(f"{where}: related", f"'{rel.problem}' is listed as its {rel.relation}, but lists "
+                                                                 f"'{pid}' as its {back.relation}, not {inverse}"))
         if problem.implementations is not None:
             ranked = problem.implementations.ranked
             if len(ranked) != len(set(ranked)):
@@ -279,9 +290,17 @@ def check_references(data: Dataset) -> list[Issue]:
             if u == aid or u not in data.entries["algorithms"]:
                 issues.append(Issue(f"{where}: uses", f"unknown or self reference '{u}'"))
         for i, cond in enumerate(alg.conditions):
+            # divisibility `a \mid e` with a positive integer a (Serge, 30 December 2026): shown only
+            div = re.fullmatch(r"\s*([1-9][0-9]*)\s*\\mid\s*(.+)", cond.condition)
+            if div:
+                try:
+                    parse_expr(div.group(2), problem.symbols() if problem else [])
+                except Exception as exc:  # noqa: BLE001
+                    issues.append(Issue(f"{where}: conditions.{i}", f"{div.group(2).strip()!r}: {exc}"))
+                continue
             sides = re.split(r"\\leq|\\geq|\\le|\\ge|<|>|=", cond.condition)
             if len(sides) != 2:
-                issues.append(Issue(f"{where}: conditions.{i}", "a condition is one relation (\\le, \\ge, <, >, =)"))
+                issues.append(Issue(f"{where}: conditions.{i}", "a condition is one relation (\\le, \\ge, <, >, =) or a divisibility a \\mid e"))
                 continue
             for side in sides:
                 try:

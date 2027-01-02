@@ -1,0 +1,14 @@
+id: bipartite-one-sided-vertex-explosion--to--co-path-set
+from: { problem: bipartite-one-sided-vertex-explosion, version: decision }
+to: { problem: co-path-set, version: decision }
+type: polytime-deterministic
+calls: 1
+time: "(n + m)^{O(1)}"
+parameter_map: { n: "n", m: "n", k: "k" }
+source:
+  paper: tsur-2026-pove
+  statements:
+    arxiv-v1: { statement: "Lemma 2" }
+  note: "Apply the rules of Liu et al. and Ahmed et al. (R1 removes the vertices of $B$ of degree at most one and those with at least three neighbours of degree at least two, decreasing $k$ by the latter; R2 removes a degree-1 vertex of $T$ whose neighbour has degree at least 3), so that every vertex of $B$ has degree 2. The Co-Path Set instance has vertex set $T$ and one edge per vertex of $B$, joining its two neighbours; parallel edges are removed one at a time, decreasing $k$ (R3). So the new graph has at most $n$ vertices, at most $|B| \\le n$ edges, and parameter at most $k$ (a parameter-preserving reduction, Section 2)."
+formal: { status: informal }
+status: valid

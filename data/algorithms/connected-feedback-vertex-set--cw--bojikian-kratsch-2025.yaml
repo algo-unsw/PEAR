@@ -1,0 +1,25 @@
+id: connected-feedback-vertex-set--cw--bojikian-kratsch-2025
+problem: connected-feedback-vertex-set
+proved_for: decision
+bound:
+  as_stated: 'O(18^{cw} n^{O(1)})'
+  notation: O
+  parameters: [cw, n]
+properties:
+  randomized: { error: one-sided }
+  space:
+    class: exponential
+    note: 'Not stated; educated guess: exponential, $18^{cw} n^{O(1)}$: dynamic programming over the clique-width expression with tables indexed by acyclicity representations of the labels, combined with the isolation of a representative for connectivity (Section 7), as for Feedback Vertex Set in the same paper.'
+  algebraic: true
+  fast_matrix_multiplication: false
+  constructive: false
+  quantum: false
+given: [clique-width-expression]
+source:
+  paper: bojikian-kratsch-2025
+  statements:
+    arxiv-v1: { statement: 'Theorem 5: "There exists a one-sided error Monte-Carlo algorithm that given a graph $G$ together with a $k$-clique expression of $G$ for some value $k \in \mathbb{N}$, and a positive integer $t \in \mathbb{N}$, decides whether $G$ contains a connected feedback vertex set of size $t$ in time $O(18^k n^c)$. Errors are limited to false negatives, and the correct answer is output with probability at least 1/2."', page: 4 }
+  note: 'The $k$-clique expression is part of the input. SETH-tight: no $O((18-\varepsilon)^k n^c)$ algorithm, even given a linear $k$-expression (Theorem 6). Asks for a set of size exactly $t$; at most $k$ follows by trying every $t \le k$. Read in arXiv v1.'
+formal:
+  status: informal
+status: valid

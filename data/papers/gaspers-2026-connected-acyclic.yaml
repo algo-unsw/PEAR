@@ -1,0 +1,9 @@
+id: gaspers-2026-connected-acyclic
+title: "Counting Connected and Acyclic Sets in Subexponential Time via Ring CSPs"
+authors: [Serge Gaspers]
+versions:
+  arxiv-v1:
+    kind: preprint
+    arxiv: 2612.51118v1
+    year: 2026
+    open_access: true

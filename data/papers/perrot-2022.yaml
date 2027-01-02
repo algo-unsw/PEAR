@@ -1,0 +1,16 @@
+id: perrot-2022
+title: "On the complexity of counting feedback arc sets"
+authors: [Kévin Perrot]
+versions:
+  arxiv-v2:
+    kind: preprint
+    arxiv: 1909.03339v2
+    year: 2022
+    open_access: true
+  journal:
+    kind: journal
+    venue: "Chicago Journal of Theoretical Computer Science 2022, Article 1, pp. 1–8"
+    year: 2022
+    doi: "10.4086/cjtcs.2022.001"
+    url: https://cjtcs.cs.uchicago.edu/articles/2022/1/cj22-01.pdf
+    open_access: true

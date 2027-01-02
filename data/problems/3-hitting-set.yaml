@@ -40,5 +40,5 @@ shared_bounds:
   - versions: [decision, optimisation, search]
     because: "Binary search on $k$ and self-reducibility."
 related:
-  - { problem: hitting-set, relation: special-case }
-  - { problem: vertex-cover, relation: generalisation }
+  - { problem: hitting-set, relation: generalisation }
+  - { problem: vertex-cover, relation: special-case }

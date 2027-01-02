@@ -1,0 +1,12 @@
+id: odd-cycle-transversal--to--sharp-odd-cycle-transversal
+from: { problem: odd-cycle-transversal, version: optimisation }
+to: { problem: sharp-odd-cycle-transversal, version: counting }
+type: polytime-deterministic
+calls: 1
+time: "O(n)"
+parameter_map: { n: "n", m: "m" }
+source:
+  folklore: true
+  note: 'A counting algorithm answers the optimisation version (rulebook §2b, approved by Serge on 27 November 2026): on the same input, the minimum size of an odd cycle transversal is the smallest $k$ with a nonzero count.'
+formal: { status: informal }
+status: valid

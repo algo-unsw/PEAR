@@ -9,3 +9,9 @@ versions:
     year: 2026
     url: https://github.com/openai/math/blob/main/preprints/Subset-Sum-in-Time-2-power-0-49n-October-4-2026/subset-sum.pdf
     open_access: true
+ai_generated:
+  human_check: none
+  formalized: false
+  source: 'The repository''s README: manuscripts "produced by an unnamed internal OpenAI model", "best understood as a form of raw research data"; no human check of the proofs is stated. The repository''s catalogue of papers with a formalized main result (https://github.com/openai/math/blob/main/lean/formalization.yaml) does not list it.'
+  url: https://github.com/openai/math
+  as_of: 2027-01-02

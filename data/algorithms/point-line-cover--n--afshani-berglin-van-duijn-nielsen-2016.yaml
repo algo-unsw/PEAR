@@ -1,0 +1,23 @@
+id: point-line-cover--n--afshani-berglin-van-duijn-nielsen-2016
+problem: point-line-cover
+proved_for: decision
+bound:
+  as_stated: "O(2^{n} n^{3})"
+  notation: O
+  parameters: [n]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: "Stated: polynomial space (Section 3: $O(nk)$ bits)."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: afshani-berglin-van-duijn-nielsen-2016
+  statements:
+    arxiv-v1: { statement: "Theorem 14 (page 5)" }
+  note: "Theorem 14 decides whether a $k$-cover by $(d, s)$-curves exists by inclusion–exclusion, $\\sum_{X \\subseteq P} (-1)^{|X|} c(P \\setminus X)^k \\ge 1$, in \"$O(2^n n^{s+2})$ time and $O(nk)$ bits of space\". Lines in any dimension are $(2, 1)$-curves (two lines meet in at most one point, and one line passes through two points; Definition 2 allows points in any dimension), so $s = 1$ gives $O(2^n n^3)$. Assumes the geometric predicates of Section 2 (real RAM). Section 3 says the method decides the size of a minimum cover; it counts tuples, not covers, and outputs no cover (constructive in PEAR's sense, which covers decision algorithms). Deterministic. Read in arXiv version 1."
+formal: { status: informal }
+status: valid

@@ -378,3 +378,39 @@ sequencing-with-release-times-and-deadlines:
   phrases: ["sequencing with release times and deadlines", "scheduling with release times and deadlines"]
   wikipedia: false
   why: "No article of its own."
+partition-into-forests:
+  phrases: ["vertex arboricity", "partition into forests"]
+  wikipedia: false
+  why: "No article of its own (Arboricity covers the edge version)."
+partition-into-hamiltonian-subgraphs:
+  phrases: ["partition into hamiltonian subgraphs"]
+  wikipedia: false
+  why: "No article of its own."
+partition-into-perfect-matchings:
+  phrases: ["partition into perfect matchings"]
+  wikipedia: false
+  why: "No article of its own."
+bounded-component-spanning-forest:
+  phrases: ["bounded component spanning forest"]
+  wikipedia: false
+  why: "No article of its own."
+sharp-connected-vertex-cover:
+  phrases: ["counting connected vertex covers", "number of connected vertex covers"]
+  wikipedia: false
+  why: "Search engines drop the #; Wikipedia has no article of its own."
+sharp-connected-dominating-set:
+  phrases: ["counting connected dominating sets", "number of connected dominating sets"]
+  wikipedia: false
+  why: "Search engines drop the #; Wikipedia has no article of its own."
+sharp-steiner-vertex-set:
+  phrases: ["counting Steiner trees", "number of Steiner trees"]
+  wikipedia: false
+  why: "The name is PEAR's, so its own phrases find nothing; counting Steiner trees is the nearest topic with a literature. Wikipedia has no article of its own."
+sharp-directed-feedback-vertex-set:
+  phrases: ["counting feedback vertex sets", "number of feedback vertex sets"]
+  wikipedia: false
+  why: "Search engines drop the #; Wikipedia has no article of its own."
+sharp-odd-cycle-transversal:
+  phrases: ["counting odd cycle transversals", "number of induced bipartite subgraphs"]
+  wikipedia: false
+  why: "Search engines drop the #; Wikipedia has no article of its own."

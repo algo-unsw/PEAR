@@ -78,3 +78,4 @@ shared_bounds:
     because: "Binary search on $k$ and self-reducibility; the self-reduction only deletes vertices, so the maximum degree stays at most $5$."
 related:
   - { problem: feedback-vertex-set, relation: variant }
+  - { problem: sharp-odd-cycle-transversal, relation: counting }

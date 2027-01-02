@@ -35,7 +35,8 @@ versions:
     goal: "Find the number of assignments of the variables that satisfy every clause of $\\varphi$."
 default_version: counting
 related:
-  - { problem: sat, relation: counting }
+  - { problem: 3-sat, relation: decision }
+  - { problem: sat, relation: variant }
 implementations:
   as_of: 2026-11-13
   ranked: [sharpsat-td]

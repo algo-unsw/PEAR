@@ -39,4 +39,4 @@ shared_bounds:
   - versions: [decision, optimisation, search]
     because: "Binary search on $k$; a solution set $S$ yields $f$ by maximum matching (or max flow) in polynomial time."
 related:
-  - { problem: dominating-set, relation: generalisation }
+  - { problem: dominating-set, relation: special-case }
