@@ -39,4 +39,4 @@ shared_bounds:
   - versions: [decision, optimisation]
     because: "The optimum is the least $k \\le n$ for which the decision version answers yes (binary search on $k$), and it answers the decision version directly."
 related:
-  - { problem: chromatic-number, relation: generalisation }
+  - { problem: chromatic-number, relation: special-case }

@@ -26,5 +26,5 @@ versions:
     goal: "Find the minimum weight $\\sum_{C \\in \\mathcal{C}} w(C)$ of a subfamily $\\mathcal{C} \\subseteq \\mathcal{F}$ whose union is $U$, and the number of such subfamilies of that weight."
 default_version: counting
 related:
-  - { problem: set-cover, relation: counting }
-  - { problem: sharp-dominating-set, relation: generalisation }
+  - { problem: set-cover, relation: decision }
+  - { problem: sharp-dominating-set, relation: special-case }

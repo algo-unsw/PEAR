@@ -152,6 +152,7 @@ CASES = [
     ("unknown shared parameter", PA, _set("parameters.w", {"shared": "nope"}), "unknown shared parameter 'nope'"),
     ("shared parameter symbol mismatch", PARAM, _set("symbol", "z"), "uses the symbol 'z'"),
     ("unknown related problem", PA, _set("related.0.problem", "nope"), "unknown problem 'nope'"),
+    ("related both ways the same", PB, _set("related", [{"problem": "problem-a", "relation": "generalisation"}]), "not special-case"),
     ("related to itself", PB, _set("related", [{"problem": "problem-b", "relation": "variant"}]), "related to itself"),
     ("unknown problem", ALG, _set("problem", "nope"), "unknown problem 'nope'"),
     ("unknown proved_for version", ALG, _set("proved_for", "counting"), "has no version 'counting'"),

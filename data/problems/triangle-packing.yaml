@@ -41,4 +41,4 @@ shared_bounds:
     because: "Binary search on $k$ and self-reducibility (delete a vertex and test again)."
 related:
   - { problem: cycle-packing, relation: variant }
-  - { problem: subgraph-isomorphism, relation: special-case }
+  - { problem: subgraph-isomorphism, relation: generalisation }

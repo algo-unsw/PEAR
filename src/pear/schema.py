@@ -191,6 +191,7 @@ Relation = Literal[
     "generalisation",
     "special-case",
     "counting",
+    "decision",  # of a counting problem: the problem whose solutions it counts
     "enumeration",
     "weighted",
     "directed",
