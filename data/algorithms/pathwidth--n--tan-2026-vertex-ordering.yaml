@@ -15,7 +15,7 @@ properties:
   fast_matrix_multiplication: false
   constructive: true
   quantum: false
-  impractical_constants: 'No better than brute force on its first $2^{370}$ operations (Serge Gaspers, 22 December 2026, for algorithms that rest on the subexponential algorithms for 3-SAT of 2026).'
+  impractical_constants: 'The paper states no constants. The algorithm rests on Theorem D.1 (Boolean tensor contraction) of the preprint behind the subexponential algorithms for 3-SAT of 2026, and algorithms that rest on that work are no better than brute force on their first $2^{370}$ operations (Serge Gaspers, 22 December 2026).'
   galactic: true
 source:
   paper: tan-2026-vertex-ordering
@@ -23,7 +23,7 @@ source:
     arxiv-v1:
       statement: 'Theorem 1'
       page: 3
-  note: 'Theorem 1 covers Bandwidth, Pathwidth, Directed Pathwidth and Interval Completion. The exponent of $\log\log n$ is $2 + \gamma$ with $\gamma = 1/\log_2((1 + \sqrt 5)/2) \approx 1.44042$, stored rounded up as $3.440421$. The abstract gives the shorter form $2^{n/(\log n)^{1/2 - o(1)}}$. Pathwidth is solved as Vertex Separation, by one instance of Theorem 2 with $2n$ elements (Section 3.1, Lemma 3); the ordering found gives a path decomposition. Theorem 2 rests on Theorem D.1 (Boolean tensor contraction) of OpenAI''s unrefereed ETH preprint (`openai-2026-eth`); recorded in this note only, hence galactic. Algebraic: it counts valid descriptions modulo a power of two, with inclusion–exclusion and parity tests. Unrefereed preprint, read in arXiv v1 (30 December 2026).'
+  note: 'Theorem 1 covers Bandwidth, Pathwidth, Directed Pathwidth and Interval Completion. The exponent of $\log\log n$ is $2 + \gamma$ with $\gamma = 1/\log_2((1 + \sqrt 5)/2) \approx 1.44042$, stored rounded up as $3.440421$. The abstract gives the shorter form $2^{n/(\log n)^{1/2 - o(1)}}$. Pathwidth is solved as Vertex Separation, by one instance of Theorem 2 with $2n$ elements (Section 3.1, Lemma 3); the ordering found gives a path decomposition. Theorem 2 rests on Theorem D.1 (Boolean tensor contraction) of OpenAI''s unrefereed ETH preprint (`openai-2026-eth`), which is not an entry of its own in PEAR, so the galactic tag is set here. Algebraic: it counts valid descriptions modulo a power of two, with inclusion–exclusion and parity tests. Unrefereed preprint, read in arXiv v1 (30 December 2026).'
 formal:
   status: informal
 status: valid

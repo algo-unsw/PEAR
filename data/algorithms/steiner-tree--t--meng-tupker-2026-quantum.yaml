@@ -17,7 +17,8 @@ properties:
   fast_matrix_multiplication: false
   constructive: true
   quantum: true
-  impractical_constants: 'The implementation formalized in Lean saves nothing against $2^k$ unless $k$ is more than about $2 \cdot 10^{17}$; this is a statement about that implementation only (Appendix E, Thresholds).'
+  impractical_constants: 'The only implementation with worked-out constants, the one formalized in Lean, saves nothing against $2^k$ unless $k$ is more than about $2 \cdot 10^{17}$ (Appendix E, Thresholds). The paper states no threshold for other implementations of the algorithm.'
+  galactic: true
 source:
   paper: meng-tupker-2026
   statements:

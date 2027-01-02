@@ -724,10 +724,15 @@ def test_version_complexity(real):
 
 def test_hidden_versions_are_left_off_the_site(real):
     # Serge, 2 January 2027: planar Treewidth, claimed to be polynomial, stays in the data only
-    data, site, _ = real
+    data, site, out = real
     assert data.problems["treewidth"].versions["optimisation-planar"].hidden
     page = site["pages"]["treewidth"]
     assert [v["id"] for v in page["versions"]] == ["decision", "optimisation", "search"]
     assert list(page["nodes"]) == ["decision+optimisation+search"]
     text = json.dumps(page).lower()
     assert "planar" not in text and "van der zanden" not in text
+    # the search list and front page leave it out too
+    assert "planar" not in json.dumps([e for e in site["index"] if e["id"] == "treewidth"]).lower()
+    # the JSON export copies the data, so it keeps the version, marked as hidden (schema.md §2)
+    exported = json.loads((out / "entries" / "problems" / "treewidth.json").read_text())
+    assert exported["versions"]["optimisation-planar"]["hidden"] is True
