@@ -132,7 +132,8 @@ def test_conditional_results_are_not_transferred():
     assert out["problems"].get("q", {}).get("decision", []) == []
 
 
-@pytest.mark.parametrize(("condition", "message"), [(r"d \ge 4 \le 5", "one relation"), (r"z \ge 4", "z")])
+@pytest.mark.parametrize(("condition", "message"), [(r"d \ge 4 \le 5", "one relation"), (r"z \ge 4", "z"),
+                                                  (r"3 \mid z", "z"), (r"x \mid d", "one relation")])
 def test_conditions_are_validated(condition, message):
     from pear.schema import ENTITY_TYPES
     from pear.validate import validate_raw
@@ -142,6 +143,19 @@ def test_conditions_are_validated(condition, message):
     raw["algorithms"]["a"] = _conditional("a", "p", r"O^*(d^{n})", condition)
     _, issues = validate_raw(raw)
     assert any("conditions.0" in str(i) and message in str(i) for i in issues), [str(i) for i in issues]
+
+
+def test_a_divisibility_condition_is_valid_and_shown_only():
+    # Serge, 30 December 2026: `a \mid e` with a positive integer a, shown only
+    from pear.schema import ENTITY_TYPES
+    from pear.validate import usable_condition, validate_raw
+
+    raw = {folder: {} for folder in ENTITY_TYPES}
+    raw["problems"]["p"] = problem("p", params=("d",))
+    raw["algorithms"]["a"] = _conditional("a", "p", r"O^*(d^{n})", r"3 \mid d")
+    data, issues = validate_raw(raw)
+    assert not [i for i in issues if "conditions" in str(i)], [str(i) for i in issues]
+    assert not usable_condition(data.entries["problems"]["p"], r"3 \mid d")
 
 
 # --- certificates for readers ---------------------------------------------------------------------

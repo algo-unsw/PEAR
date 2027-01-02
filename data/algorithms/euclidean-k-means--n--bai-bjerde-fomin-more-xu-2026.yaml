@@ -1,0 +1,28 @@
+id: euclidean-k-means--n--bai-bjerde-fomin-more-xu-2026
+problem: euclidean-k-means
+proved_for: optimisation-plane
+bound:
+  as_stated: 2^{O(n^{1/2} (\log n)^{3})} N^{O(1)}
+  notation: O
+  parameters:
+  - n
+  - N
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: Stated (Corollary 4.1).
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: bai-bjerde-fomin-more-xu-2026
+  statements:
+    arxiv-v1:
+      statement: 'Corollary 4.1 (Bit complexity), with $d = 2$: "For every fixed integer $d \ge 2$, there is a deterministic algorithm that, given a nonempty set $X \subseteq \mathbb{Q}^d$ of $n$ points and a positive integer $k$, computes an optimal solution to continuous Euclidean $k$-means in $2^{O_d(n^{1-1/d}(\log n)^{2+2/d})} L^{O(1)}$ bit operations using polynomial space, where $L$ is the total binary encoding length of the input."'
+      page: 24
+  note: 'With $d = 2$ the exponent is $O(n^{1/2} (\log n)^{3})$; $N$ stands for $L$. Gajjala (Hexagon 2612.08942v1, Section 1.1) cites it in this form. The bounds for other fixed $d$ need a version for each $d$. Unrefereed preprint, read in arXiv v1: the statement and the text around it, not the whole proof.'
+formal:
+  status: informal
+status: valid

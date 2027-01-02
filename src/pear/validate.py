@@ -279,9 +279,17 @@ def check_references(data: Dataset) -> list[Issue]:
             if u == aid or u not in data.entries["algorithms"]:
                 issues.append(Issue(f"{where}: uses", f"unknown or self reference '{u}'"))
         for i, cond in enumerate(alg.conditions):
+            # divisibility `a \mid e` with a positive integer a (Serge, 30 December 2026): shown only
+            div = re.fullmatch(r"\s*([1-9][0-9]*)\s*\\mid\s*(.+)", cond.condition)
+            if div:
+                try:
+                    parse_expr(div.group(2), problem.symbols() if problem else [])
+                except Exception as exc:  # noqa: BLE001
+                    issues.append(Issue(f"{where}: conditions.{i}", f"{div.group(2).strip()!r}: {exc}"))
+                continue
             sides = re.split(r"\\leq|\\geq|\\le|\\ge|<|>|=", cond.condition)
             if len(sides) != 2:
-                issues.append(Issue(f"{where}: conditions.{i}", "a condition is one relation (\\le, \\ge, <, >, =)"))
+                issues.append(Issue(f"{where}: conditions.{i}", "a condition is one relation (\\le, \\ge, <, >, =) or a divisibility a \\mid e"))
                 continue
             for side in sides:
                 try:

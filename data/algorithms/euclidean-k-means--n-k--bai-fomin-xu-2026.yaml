@@ -1,0 +1,29 @@
+id: euclidean-k-means--n-k--bai-fomin-xu-2026
+problem: euclidean-k-means
+proved_for: optimisation-plane
+bound:
+  as_stated: n^{O(k / (\log k)^{2/3})} N^{O(1)}
+  notation: O
+  parameters:
+  - n
+  - k
+  - N
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Not stated; educated guess: exponential, at most the running time. For each part the algorithm computes and keeps a representative set of assignments (Section 4.3), listed through the regions of hyperplane arrangements (Lemma 6), and then combines one assignment from each set.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: bai-fomin-xu-2026
+  statements:
+    arxiv-v1:
+      statement: 'Theorem 1: "Planar Euclidean $k$-means can be solved exactly by a deterministic algorithm in time $n^{O(k/(\log k)^{2/3})}$ in the real-RAM model; for rational inputs of total binary encoding length $L$, the algorithm runs in time $n^{O(k/(\log k)^{2/3})} L^{O(1)}$ in the bit-RAM model. In both models, the algorithm returns an optimal partition and its cluster means."'
+      page: 4
+  note: 'The bit-model bound is recorded, with $N$ for $L$. A clustering is a partition into at most $k$ nonempty clusters (Section 2); this has the same optimum as PEAR''s partition into exactly $k$ nonempty clusters. Unrefereed preprint, read in arXiv v1: the statement and the outline of Section 4, not the whole proof.'
+formal:
+  status: informal
+status: valid
