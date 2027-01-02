@@ -8,9 +8,3 @@ versions:
     arxiv: 2612.36006v1
     year: 2026
     open_access: true
-ai_generated:
-  human_check: none
-  formalized: false
-  source: 'The paper''s "AI methodology" statement (arXiv v1): AI systems "developed the arguments, wrote the manuscript and code"; "Full Lean formalization of the current theorem and independent human review remain pending."'
-  url: https://arxiv.org/abs/2612.36006v1
-  as_of: 2027-01-02
