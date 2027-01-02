@@ -184,46 +184,64 @@
     setTimeout(apply, 0);
   }
 
-  // Results from preprints and unverified papers are included in the Overview and on the front
-  // page by default (Serge, 7 December 2026): one switch for the whole site, in the Overview and
-  // on the front page, which the reader can turn off; with it off, unverified results can still
-  // be included one by one in Details. Both choices are stored in this browser only. Without
-  // JavaScript the pages show the verified-only view. An included result shows in its group and hides
+  // Which results the bounds come from (Serge, 2 January 2027): a slider for the whole site, in
+  // the Overview and on the front and category pages, with three steps: 0 peer-reviewed, 1 also
+  // not peer-reviewed, 2 also AI drafts (the default). At step 0, results marked unverified can
+  // still be included one by one in Details. Both choices are stored in this browser only.
+  // Without JavaScript the pages show step 0. An included result shows in its group and hides
   // the entries it beats.
   const KEY = "pear-include-unverified";
-  const ALL = "pear-include-preprints-unverified";
+  const LEVEL = "pear-include-level";
+  const OLD = "pear-include-preprints-unverified"; // the switch before the slider: "0" was off
+  const STEPS = ["peer-reviewed", "not peer-reviewed", "AI-draft"];
   let included = new Set();
   try { included = new Set(JSON.parse(localStorage.getItem(KEY) || "[]")); } catch (e) { /* none */ }
-  let all = true;
-  try { all = localStorage.getItem(ALL) !== "0"; } catch (e) { /* none */ }
-  // With the switch on, the Overview computed with every result and ω at its best claimed
-  // value is shown (data-all); otherwise the default one (ω at its best published value),
-  // plus the unverified results included one by one, which hide the entries they beat.
+  let level = 2;
+  try {
+    const saved = localStorage.getItem(LEVEL);
+    if (["0", "1", "2"].includes(saved)) level = Number(saved);
+    else if (localStorage.getItem(OLD) === "0") level = 0;
+  } catch (e) { /* none */ }
+  // Steps 1 and 2 show the Overviews computed for them, with ω at its best claimed value
+  // (data-levels); step 0 the peer-reviewed one (ω at its best published value), plus the
+  // unverified results included one by one, which hide the entries they beat.
   function visible(el) {
-    if (all) return el.dataset.all === "1";
+    if (level) return el.dataset.levels.includes(String(level));
+    const beaten = (el.dataset.beatenBy || "").split(" ").some((id) => id && included.has(id));
     // an entry may stand for several results with the same bound: shown if any is included
-    if (el.dataset.optional) return el.dataset.optional.split(" ").some((id) => included.has(id));
-    if (el.hasAttribute("data-only-all")) return false;
-    return !(el.dataset.beatenBy || "").split(" ").some((id) => id && included.has(id));
+    if (el.dataset.optional) return !beaten && el.dataset.optional.split(" ").some((id) => included.has(id));
+    return !el.hasAttribute("data-not-reviewed") && !beaten;
   }
   function applyUnverified() {
-    $$("[data-include-all]").forEach((c) => { c.checked = all; });
+    $$("[data-level]").forEach((c) => {
+      c.value = String(level);
+      c.setAttribute("aria-valuetext", level ? STEPS.slice(0, level + 1).join(", ") : STEPS[0]);
+      c.style.setProperty("--done", level * 50 + "%");
+    });
+    $$("[data-level-step]").forEach((el) => { el.classList.toggle("on", Number(el.dataset.levelStep) <= level); });
     $$("[data-include-unverified]").forEach((c) => { c.checked = included.has(c.dataset.includeUnverified); });
-    $$(".ov-entry[data-all]").forEach((el) => { el.hidden = !visible(el); });
-    // the bound history follows the switch too (with ω at its best claimed value)
-    $$("[data-history]").forEach((el) => { el.hidden = (el.dataset.history === "all") !== all; });
-    // bounds with ω show it at its best claimed value, 2.25, with the switch on (8 December 2026)
-    $$("[data-claimed]").forEach((el) => { el.hidden = (el.dataset.claimed === "1") !== all; });
+    $$(".ov-entry[data-levels]").forEach((el) => { el.hidden = !visible(el); });
+    // the bound history follows the slider too (with ω at its best claimed value)
+    $$("[data-history]").forEach((el) => { el.hidden = !el.dataset.history.split(" ").includes(String(level)); });
+    // bounds with ω show it at its best claimed value, 2.25, from step 1 on (8 December 2026)
+    $$("[data-claimed]").forEach((el) => { el.hidden = (el.dataset.claimed === "1") !== level > 0; });
     $$(".ov-group").forEach((g) => { g.hidden = !$$(".ov-entry", g).some((el) => !el.hidden); });
   }
+  function setLevel(to) {
+    if (to === level) return;
+    level = to;
+    try { localStorage.setItem(LEVEL, String(level)); } catch (e) { /* private mode */ }
+    applyUnverified();
+  }
   // delegated, so the parts fetched later work too
+  document.addEventListener("input", (ev) => { if (ev.target.matches("[data-level]")) setLevel(Number(ev.target.value)); });
+  document.addEventListener("click", (ev) => {
+    const step = ev.target.closest("[data-level-step]");
+    if (step) setLevel(Number(step.dataset.levelStep));
+  });
   document.addEventListener("change", (ev) => {
     const c = ev.target;
-    if (c.matches("[data-include-all]")) {
-      all = c.checked;
-      try { localStorage.setItem(ALL, all ? "1" : "0"); } catch (e) { /* private mode */ }
-      applyUnverified();
-    } else if (c.matches("[data-include-unverified]")) {
+    if (c.matches("[data-include-unverified]")) {
       if (c.checked) included.add(c.dataset.includeUnverified); else included.delete(c.dataset.includeUnverified);
       try { localStorage.setItem(KEY, JSON.stringify(Array.from(included))); } catch (e) { /* private mode */ }
       applyUnverified();

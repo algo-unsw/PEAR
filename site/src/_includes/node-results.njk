@@ -2,6 +2,7 @@
     fragments loaded on demand (one panel per result set, Details on demand; Serge, 26 December
     2026). Expects p (the page), node, nid (its id on the page), nv (one of its versions) and
     part ("overview" or "details"). -#}
+{%- from "level-slider.njk" import levelSlider -%}
 {%- set tri -%}<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5 L10 6 L3 10.5 Z"></path></svg>{%- endset -%}
 {%- macro shownBound(shown, hover) -%}
 {%- if hover -%}<span class="hover" tabindex="0">{{ shown | tex | safe }}<span class="tip" role="tooltip">{{ hover | tex | safe }}</span></span>{%- else -%}{{ shown | tex | safe }}{%- endif -%}
@@ -102,7 +103,7 @@
 
 <div class="overview-only">
 {%- if node.has_optional %}
-<label class="include-all"><input type="checkbox" data-include-all> Include results not peer reviewed</label>
+{{ levelSlider(nid) }}
 {%- endif %}
 {%- for g in node.overview %}
 {%- if not g.main and (loop.first or node.overview[loop.index0 - 1].main) %}{% set fid = "more-params-" + nid %}
@@ -113,7 +114,7 @@
 <h3 class="by">By <span class="params">{{ g.heading_params | mathtext | safe }}</span>{% if g.heading_names %}, {{ g.heading_names | mathtext | safe }}{% endif %}</h3>
 {%- set gi = loop.index0 %}
 {%- for e in g.entries %}
-<div class="ov-entry" data-all="{{ '1' if e.in_all else '0' }}"{% if e.optional %} data-optional="{{ e.members | join(' ') }}" hidden{% endif %}{% if e.only_all %} data-only-all hidden{% endif %}{% if e.beaten_by.length %} data-beaten-by="{{ e.beaten_by | join(' ') }}"{% endif %}>
+<div class="ov-entry" data-levels="{{ '1' if e.in_no_ai }}{{ '2' if e.in_all }}"{% if e.optional %} data-optional="{{ e.members | join(' ') }}" hidden{% endif %}{% if e.only_all %} data-not-reviewed hidden{% endif %}{% if e.beaten_by.length %} data-beaten-by="{{ e.beaten_by | join(' ') }}"{% endif %}>
 {%- if e.lines.length == 1 %}{% set l = e.lines[0] %}{% set r = l.row %}
 <p class="bound">{{ entryBound(e, r) }}, {{ r.props.sentence }}{% if r.from_problem %}, from the algorithm for <a href="{{ ('/problems/' + r.from_problem.id + '/') | url }}">{{ r.from_problem.name }}</a>{% endif %}{% if l.refs.length %} {{ l.refs | refs | safe }}{% endif %}.{{ tags(r) }}{% if r.origin == "direct" %} Proved for the {{ r.proved_for }} version.{% endif %}</p>
 {%- else %}
@@ -212,11 +213,12 @@
 {%- endif %}
 {%- if node.history | length or node.history_all | length %}
 <h3>History</h3>
-{%- for view, hs in [["default", node.history], ["all", node.history_all]] %}
-<div data-history="{{ view }}"{% if view == "all" %} hidden{% endif %}>
-{%- if view == "all" %}<p class="small muted">{{ "With results not peer reviewed, and $\\omega$ at its best claimed value." | mathtext | safe }}</p>{% endif %}
+{%- for view, hs in [["0", node.history], ["1", node.history_no_ai], ["2" if node.history_no_ai else "1 2", node.history_all]] %}
+{%- if hs %}
+<div data-history="{{ view }}"{% if view != "0" %} hidden{% endif %}>
+{%- if view != "0" %}<p class="small muted">{{ ("With results not peer-reviewed" + (", without AI drafts" if view == "1" else "") + ", and $\\omega$ at its best claimed value.") | mathtext | safe }}</p>{% endif %}
 {%- for param, h in hs %}
-<div class="history" role="region" id="hist-{{ view }}-{{ nid }}-{{ param }}" aria-label="History of the best bound in {{ param }}">
+<div class="history" role="region" id="hist-{{ view | replace(" ", "") }}-{{ nid }}-{{ param }}" aria-label="History of the best bound in {{ param }}">
 <p><b>Best base {{ "c" | tex | safe }} in {{ ("O^*(c^{" + h.param_tex + "})") | tex | safe }} over time</b></p>
 {% historyChart h.steps, h.param_tex, h.name %}
 <ol reversed>
@@ -228,6 +230,7 @@
 </div>
 {%- endfor %}
 </div>
+{%- endif %}
 {%- endfor %}
 {%- endif %}
 {%- endif %}
