@@ -1,0 +1,23 @@
+id: book-embedding--n--ganian-et-al-2024-two-pages
+problem: book-embedding
+proved_for: decision-k-2
+bound:
+  as_stated: "2^{O(\\sqrt{n})}"
+  notation: O
+  parameters: [n]
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: "Not stated; educated guess: exponential, as for Theorem 20, which it applies to planar graphs of treewidth $O(\\sqrt{n})$."
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: ganian-muller-ordyniak-paesani-rychlicki-2024
+  statements:
+    arxiv-v1: { statement: 'Corollary 21: "SUBHAM can be solved in time $2^{O(\sqrt{n})}$."' }
+  note: "A non-planar graph is not subhamiltonian; an $n$-vertex planar graph has treewidth $O(\\sqrt{n})$, so Theorem 20 gives the corollary. A graph has a two-page book embedding if and only if it is subhamiltonian (Section 2). Tight under ETH (abstract). Read in arXiv version 1."
+formal: { status: informal }
+status: valid
