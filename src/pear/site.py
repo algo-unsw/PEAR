@@ -428,8 +428,8 @@ TAG_LEGEND = [
      "meaning": "Relies on a preprint or another paper that is not peer reviewed."},
     {"text": AI_TAG, "warn": True, "meaning": AI_TEXT["result"]},
     {"text": "unverified", "warn": True,
-     "meaning": "This result, or one it uses, is itself not verified, for example because no peer-reviewed "
-                "version of its paper states it."},
+     "meaning": "This result, or a result it uses, is marked unverified, for example because its statement is "
+                "in no peer-reviewed version of its paper."},
 ]
 
 
