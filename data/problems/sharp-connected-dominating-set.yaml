@@ -8,8 +8,9 @@ complexity:
   source:
     paper: perrot-2022
     statements:
+      journal: { statement: "Theorem 2.1" }
       arxiv-v2: { statement: "Theorem 1" }
-    note: 'Counting the vertex covers of size $k$ of a graph $G$ is #P-complete (Theorem 1 of Perrot, citing Garey and Johnson, p. 169). Let $G$ have $m \ge 2$ edges. Make $V$ a clique and add, for every edge of $G$, a vertex adjacent to its two ends. The connected dominating sets of the new graph are the sets $C \cup F$ with $C$ a vertex cover of $G$ and $F$ any set of edge vertices: an edge vertex with no neighbour in the set would have to be in it, and would be isolated. So the number of size $s$ is $\sum_k c_k \binom{m}{s - k}$, where $c_k$ is the number of vertex covers of size $k$, and these numbers determine all $c_k$. The reduction is a simple step written by PEAR. In #P: a set of the given size is checked in polynomial time.'
+    note: 'Counting the vertex covers of size $k$ of a graph $G$ is #P-complete (Theorem 2.1 of the journal version of Perrot, citing Garey and Johnson, p. 169). Let $G$ have $m \ge 2$ edges. Make $V$ a clique and add, for every edge of $G$, a vertex adjacent to its two ends. The connected dominating sets of the new graph are the sets $C \cup F$ with $C$ a vertex cover of $G$ and $F$ any set of edge vertices: an edge vertex with no neighbour in the set would have to be in it, and would be isolated. So the number of size $s$ is $\sum_k c_k \binom{m}{s - k}$, where $c_k$ is the number of vertex covers of size $k$, and these numbers determine all $c_k$. The reduction is a simple step written by PEAR. In #P: a set of the given size is checked in polynomial time.'
 objects:
   n: number of vertices
   m: number of edges

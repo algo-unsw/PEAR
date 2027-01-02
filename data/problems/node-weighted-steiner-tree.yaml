@@ -34,4 +34,4 @@ related:
 - problem: connected-dominating-set
   relation: variant
 - problem: sharp-steiner-vertex-set
-  relation: counting
+  relation: variant

@@ -389,7 +389,7 @@ sharp-connected-dominating-set:
 sharp-steiner-vertex-set:
   phrases: ["counting Steiner trees", "number of Steiner trees"]
   wikipedia: false
-  why: "The name is PEAR's; Wikipedia has no article of its own."
+  why: "The name is PEAR's, so its own phrases find nothing; counting Steiner trees is the nearest topic with a literature. Wikipedia has no article of its own."
 sharp-directed-feedback-vertex-set:
   phrases: ["counting feedback vertex sets", "number of feedback vertex sets"]
   wikipedia: false

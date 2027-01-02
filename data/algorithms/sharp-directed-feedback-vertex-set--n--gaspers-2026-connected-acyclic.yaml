@@ -22,7 +22,7 @@ source:
     arxiv-v1:
       statement: 'Corollary 6.4: "Let $H$ be a directed graph with $n$ vertices and vertex costs, possibly with loops but without parallel arcs. The feedback vertex set counts of $H$ (Definition 2.5(iii)) can be computed in polynomial space and time $2^{O(\hat\tau(n))}$."'
       page: 38
-  note: 'Section 2 defines $\hat\tau(S) = O(S (\log\log S)^2 / \sqrt{\log S})$. The counts are the numbers of sets by size and total cost. Also counts by total vertex cost, for integer costs in $\{0, \dots, n^{C}\}$ with $C$ fixed; entered by size only. Deterministic. The correctness of the reductions is formalised in Lean, but not the running time, and the theorem on constraints that compare integers (Theorem 2.7, after Tandon) is a hypothesis there. Unrefereed preprint, read in arXiv v1.'
+  note: 'Section 2 defines $\hat\tau(S) = O(S (\log\log S)^2 / \sqrt{\log S})$. The counts are the numbers of sets by size and total cost. Also counts by total vertex cost, for integer costs in $\{0, \dots, n^{C}\}$ with $C$ fixed; entered by size only. Deterministic. The correctness of the reductions is formalised in Lean, but not the running time, and the theorem on constraints that compare integers (Theorem 2.7, after Tandon) is a hypothesis there, so this result is not recorded as formally proved. Unrefereed preprint, read in arXiv v1.'
 formal:
   status: informal
 status: valid
