@@ -1,0 +1,50 @@
+id: directed-pathwidth
+name: 'Directed Pathwidth'
+aliases:
+- 'Directed Path-Width'
+- 'Directed Vertex Separation Number'
+category: graphs
+subcategory: miscellaneous
+complexity:
+  class: NP-complete
+  source:
+    paper: kitsunai-kobayashi-komuro-tamaki-tano-2012
+    statements:
+      journal:
+        statement: 'Section 1'
+    note: 'Section 1: computing the pathwidth of an undirected graph is NP-hard, and it is the special case where every edge is replaced by two opposite arcs; "Consequently, computing directed pathwidth is NP-hard". A path decomposition without repeated bags is a certificate of polynomial size.'
+objects:
+  n: 'number of vertices'
+  m: 'number of arcs'
+  N: 'total encoding length of the input'
+parameters:
+  k:
+    meaning: 'the width: the integer $k$ in the input (decision, search), or the directed pathwidth of $G$ (optimisation)'
+constraints:
+- constraint: 'k \le n'
+  because: 'Every instance with $k \ge n - 1$ is a yes-instance (a single bag containing $V$ has width $n - 1$), answered in polynomial time.'
+- constraint: 'm \le n(n - 1)'
+  because: 'A directed graph without loops and parallel arcs has at most $n(n-1)$ arcs.'
+versions:
+  decision:
+    kind: decision
+    input: 'A directed graph $G = (V, A)$ and an integer $k$.'
+    question: 'Is there a directed path decomposition of $G$ of width at most $k$, that is, a sequence of bags $B_1, \dots, B_r \subseteq V$ such that for every arc $(u, v) \in A$ there are $i \le j$ with $u \in B_i$ and $v \in B_j$, each vertex is in a nonempty set of consecutive bags, and $\max_i |B_i| - 1 \le k$?'
+  optimisation:
+    kind: optimisation
+    input: 'A directed graph $G = (V, A)$.'
+    goal: 'Find the minimum width $\max_i |B_i| - 1$ of a directed path decomposition of $G$, that is, a sequence of bags $B_1, \dots, B_r \subseteq V$ such that for every arc $(u, v) \in A$ there are $i \le j$ with $u \in B_i$ and $v \in B_j$, each vertex is in a nonempty set of consecutive bags.'
+  search:
+    kind: search
+    input: 'A directed graph $G = (V, A)$ and an integer $k$.'
+    goal: 'Find a directed path decomposition of $G$ of width at most $k$, that is, a sequence of bags $B_1, \dots, B_r \subseteq V$ such that for every arc $(u, v) \in A$ there are $i \le j$ with $u \in B_i$ and $v \in B_j$, each vertex is in a nonempty set of consecutive bags, and $\max_i |B_i| - 1 \le k$, or report that none exists.'
+default_version: decision
+shared_bounds:
+- versions:
+  - decision
+  - optimisation
+  - search
+  because: 'Binary search on $k$, and self-reducibility: fix the vertex ordering one vertex at a time.'
+related:
+- problem: pathwidth
+  relation: undirected

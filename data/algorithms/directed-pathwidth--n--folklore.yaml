@@ -1,0 +1,26 @@
+id: directed-pathwidth--n--folklore
+problem: directed-pathwidth
+proved_for: optimisation
+bound:
+  as_stated: O^*(2^{n})
+  notation: O*
+  parameters:
+  - n
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Not stated here; exponential: Bellman–Held–Karp style dynamic programming, with a table over vertex subsets.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: kitsunai-kobayashi-komuro-tamaki-tano-2012
+  statements:
+    journal:
+      statement: 'Section 1'
+  note: 'Section 1: "both directed and undirected pathwidth can be solved in $O^*(2^n)$ time", by Bellman–Held–Karp style dynamic programming for vertex ordering problems, with a reference to Bodlaender, Fomin, Koster, Kratsch and Thilikos. No faster algorithm was known for directed pathwidth before Theorem 1 of the same paper.'
+formal:
+  status: informal
+status: valid

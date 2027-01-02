@@ -3390,18 +3390,20 @@ problems:
     wikipedia_pageviews: 0
     wikipedia_mentions: null
     stackexchange_questions: 0
+  directed-pathwidth:
+    phrases:
+    - directed pathwidth
+    - directed path-width
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: 23
+    openlibrary_books: 2
+    google_books: 131
+    wikipedia_pageviews: 0
+    wikipedia_mentions: null
+    stackexchange_questions: 0
 errors:
-- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Bipartite+one-sided+vertex+explosion&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
-- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Bipartite+One-sided+Vertex+Explosion+problem&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
-- 429 https://en.wikipedia.org/w/api.php?action=query&titles=Bipartite+one-sided+vertex+explosion+problem&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
-- 429 https://www.googleapis.com/books/v1/volumes?q=%22Bipartite+One-sided+Vertex+Explosion%22&maxResults=1
-- 429 https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=%22Bipartite+One-sided+Vertex+Explosion%22&srwhat=text&srinfo=totalhits&srlimit=1&format=json
-- 403 https://api.openalex.org/works?filter=title_and_abstract.search:%22counting%20feedback%20vertex%20sets%22&per-page=1
-- 403 https://api.openalex.org/works?filter=title_and_abstract.search:%22number%20of%20feedback%20vertex%20sets%22&per-page=1
-- 429 https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=%22counting+feedback+vertex+sets%22&srwhat=text&srinfo=totalhits&srlimit=1&format=json
-- 429 https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=%22number+of+feedback+vertex+sets%22&srwhat=text&srinfo=totalhits&srlimit=1&format=json
-- 403 https://api.openalex.org/works?filter=title_and_abstract.search:%22counting%20odd%20cycle%20transversals%22&per-page=1
-- 403 https://api.openalex.org/works?filter=title_and_abstract.search:%22number%20of%20induced%20bipartite%20subgraphs%22&per-page=1
-- 'openlibrary: unexpected response keys [''error''] for ''counting odd cycle transversals'''
-- 429 https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=%22counting+odd+cycle+transversals%22&srwhat=text&srinfo=totalhits&srlimit=1&format=json
-- 400 https://api.stackexchange.com/2.3/search/advanced?q=%22counting+odd+cycle+transversals%22&site=math&filter=total
+- 403 https://api.openalex.org/works?filter=title_and_abstract.search:%22directed%20pathwidth%22&per-page=1
+- 403 https://api.openalex.org/works?filter=title_and_abstract.search:%22directed%20path-width%22&per-page=1
+- 429 https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=%22directed+pathwidth%22&srwhat=text&srinfo=totalhits&srlimit=1&format=json
+- 429 https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=%22directed+path-width%22&srwhat=text&srinfo=totalhits&srlimit=1&format=json

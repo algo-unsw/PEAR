@@ -651,6 +651,12 @@ def log_growth(node: Node, upper: bool) -> Growth:
         # Robbins (1955): √(2π) x^{x+1/2} e^{-x} ≤ x! ≤ e x^{x+1/2} e^{-x} for x ≥ 1, so
         # x! is √x (x/e)^x up to a constant factor (20 November 2026)
         x = node.arg
+        shifted = _minus_number(x)
+        if shifted is not None:
+            # (x - c)! = x! / (x (x-1) ... (x-c+1)), and for x ≥ c each of the c factors is
+            # between x/c and x, so (x - c)! is x!/x^c up to a constant factor (2 January 2027)
+            x, c = shifted
+            return log_growth(Div(Fact(x), Pow(x, c)), upper)
         return log_growth(Mul((Sqrt(x), Pow(Div(x, E_NUM), x))), upper)
     if isinstance(node, Bell):
         x = node.arg
@@ -667,6 +673,15 @@ def log_growth(node: Node, upper: bool) -> Growth:
     if isinstance(node, Binom):
         return _binom_log(node, upper)
     raise UnsupportedBound(f"unsupported factor {type(node).__name__}")
+
+
+def _minus_number(node: Node) -> tuple[Node, Num] | None:
+    """(x, c) if the node is x - c for one variable x and a positive integer c, else None."""
+    if isinstance(node, Add) and len(node.terms) == 2:
+        (s, x), (t, c) = node.terms
+        if s == 1 and t == -1 and isinstance(x, Var) and isinstance(c, Num) and c.value > 0 and float(c.value).is_integer():
+            return x, c
+    return None
 
 
 def _bell_log(x: Node, upper: bool) -> Growth:

@@ -1,0 +1,29 @@
+id: directed-pathwidth--k--kitsunai-kobayashi-komuro-tamaki-tano-2012
+problem: directed-pathwidth
+proved_for: decision
+bound:
+  as_stated: 'O(m n^{2k} / (k - 1)!)'
+  notation: O
+  parameters:
+  - n
+  - m
+  - k
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Not stated; educated guess: polynomial. The algorithm is a recursive search whose calls keep only vertex sequences; no memoization, dynamic programming or other exponential-space technique was found in Section 7.'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: kitsunai-kobayashi-komuro-tamaki-tano-2012
+  statements:
+    journal:
+      statement: 'Theorem 2'
+      page: 155
+  note: 'Theorem 2 (Algorithmica 2016), for a positive integer $k$. It corrects the algorithm of Tamaki (WG 2011), claimed to run in $O(mn^{k+1})$ time, which is flawed "as presented" (Section 1). The search returns a vertex ordering of the required width when there is one.'
+formal:
+  status: informal
+status: valid

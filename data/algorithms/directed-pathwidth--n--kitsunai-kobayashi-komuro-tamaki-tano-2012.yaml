@@ -1,0 +1,26 @@
+id: directed-pathwidth--n--kitsunai-kobayashi-komuro-tamaki-tano-2012
+problem: directed-pathwidth
+proved_for: optimisation
+bound:
+  as_stated: O(1.89^{n})
+  notation: O
+  parameters:
+  - n
+properties:
+  randomized: false
+  space:
+    class: exponential
+    note: 'Not stated; educated guess: exponential. The algorithm is Bellman–Held–Karp style dynamic programming over feasible vertex subsets (Section 1).'
+  algebraic: false
+  fast_matrix_multiplication: false
+  constructive: true
+  quantum: false
+source:
+  paper: kitsunai-kobayashi-komuro-tamaki-tano-2012
+  statements:
+    journal:
+      statement: 'Theorem 1'
+  note: 'Theorem 1 (Algorithmica 2016): "The directed pathwidth of a digraph with $n$ vertices can be computed in $O(1.89^n)$ time." The IPEC 2012 version relied on the algorithm of Tamaki (WG 2011) for bounded directed pathwidth, which the journal version calls flawed "as presented" and replaces by its Theorem 2 (Section 1).'
+formal:
+  status: informal
+status: valid

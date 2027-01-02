@@ -321,6 +321,16 @@ def test_factorial_bell_and_pi_values():
     assert abs(log_value(P("B_k").expr, {"k": 400.0}) - math.log(_bell(400))) / math.log(_bell(400)) < 0.01
 
 
+def test_factorial_of_a_variable_minus_a_number():
+    # (k - 1)! = k!/k: the two bounds for directed pathwidth by width (2 January 2027)
+    ctx = build_context({"k", "m", "n"}, [r"k \le n", r"m \le n(n - 1)"])
+    a = parse_bound(r"O(m n^{2k} / (k - 1)!)", {"k", "m", "n"})
+    assert compare(a, parse_bound(r"O(k m n^{2k})", {"k", "m", "n"}), ctx) == Relation.BETTER
+    assert compare(a, parse_bound(r"O(k m n^{2k} / k!)", {"k", "m", "n"}), ctx) == Relation.EQUAL
+    assert compare(a, parse_bound(r"O(m n^{2k} / k!)", {"k", "m", "n"}), ctx) == Relation.WORSE
+    assert compare(P("O((k - 2)!)"), P("O(k!)"), CTX) == Relation.BETTER
+
+
 def _bell(n: int) -> int:
     row = [1]
     for _ in range(n):
