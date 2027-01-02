@@ -25,3 +25,4 @@ default_version: counting
 related:
   - { problem: steiner-tree, relation: counting }
   - { problem: node-weighted-steiner-tree, relation: counting }
+review: { approved_by: Serge Gaspers, date: 2027-01-02 }

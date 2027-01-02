@@ -25,3 +25,4 @@ versions:
 default_version: counting
 related:
   - { problem: connected-dominating-set, relation: counting }
+review: { approved_by: Serge Gaspers, date: 2027-01-02 }

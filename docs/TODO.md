@@ -65,7 +65,7 @@ Serge, 11 December 2026: "continue adding prominent problems and results for the
 
 ### Counting versions for the problems of arXiv:2612.51118 (2 January 2027)
 
-Serge, 2 January 2027: "yes to counting versions", for the problems of Table 1 of Gaspers, *Counting Connected and Acyclic Sets in Subexponential Time via Ring CSPs* ([arXiv:2612.51118v1](https://arxiv.org/abs/2612.51118v1)). In batches; definitions are drafts until Serge agrees.
+Serge, 2 January 2027: "yes to counting versions", for the problems of Table 1 of Gaspers, *Counting Connected and Acyclic Sets in Subexponential Time via Ring CSPs* ([arXiv:2612.51118v1](https://arxiv.org/abs/2612.51118v1)). In batches. Serge approved the definitions of batch 1 on 2 January 2027; later batches are drafts until Serge agrees.
 
 - **Batch 1** (vertex sets counted by size, all in $2^{O(n(\log\log n)^2/\sqrt{\log n})}$): #Connected Vertex Cover, #Connected Dominating Set, #Steiner Vertex Set, #Directed Feedback Vertex Set, #Odd Cycle Transversal, each with a reduction from its optimisation version (rulebook §2b). #P-hardness: Perrot ([arXiv:1909.03339](https://arxiv.org/abs/1909.03339)), and short reductions from vertex covers by size written by PEAR, checked by brute force on all graphs with 2 or 3 vertices and a sample with 4.
 - **Batch 2, not started** (vertex sets, same bound): connected $r$-dominating sets, Graph Motif, Group Steiner Tree, strongly connected and root-reachable sets with terminals, directed vertex multiway cuts, connected and independent odd cycle transversals.
