@@ -46,3 +46,5 @@ related:
   relation: special-case
 - problem: k-center
   relation: variant
+- problem: sharp-connected-r-dominating-set
+  relation: counting

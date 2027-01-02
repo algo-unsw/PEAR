@@ -14,6 +14,7 @@ from __future__ import annotations
 import functools
 import itertools
 import math
+from collections import Counter
 from dataclasses import dataclass, field
 from enum import Enum
 from fractions import Fraction
@@ -635,7 +636,9 @@ def _le(a: Analysed, b: Analysed, ctx: Context, mode: str) -> bool:
 # (b) a bound nondecreasing in X, where X has subtracted terms, is at most the same bound in
 #     the positive part of X (f(n - k) ≤ f(n), as k ≥ 0; rulebook §7);
 # (c) a bound nondecreasing in a sum X of nonnegative terms is at least the same bound in any
-#     one term (f(n) ≤ f(n + m)).
+#     one term (f(n) ≤ f(n + m));
+# (d) likewise in any sum Y of the other bound that is at most X term by term
+#     (f(n + m) ≤ f(n + k m), as k ≥ 1).
 
 COMPOSITE_VAR = "\u03be"  # ξ
 _COMPOSITE_DEPTH = [0]
@@ -788,7 +791,32 @@ def _le_composite(a: Analysed, b: Analysed, ctx: Context, mode: str) -> bool:
                 if variables(t) and _le_sub(a.bound, Bound(b.bound.notation, _replace(b.bound.expr, key, t), b.bound.family),
                                             ctx, mode):
                     return True
+            # (d) b(Y) ≤ b(X) for a sum Y of a that is at most X term by term
+            for other, y in _composites(a.bound.expr, {}).items():
+                if other != key and _at_most_termwise(y, x) and _le_sub(
+                        a.bound, Bound(b.bound.notation, _replace(b.bound.expr, key, y), b.bound.family), ctx, mode):
+                    return True
     return False
+
+
+def _at_most_termwise(y: Node, x: Node) -> bool:
+    """Y ≤ X for two sums of products of variables: each term of Y divides a term of X of its
+    own, and the variables left over are at least 1 (they are at least 2, bounds §2)."""
+    def products(s: Node) -> list[Counter] | None:
+        if not isinstance(s, Add) or any(sg < 0 for sg, _ in s.terms):
+            return None
+        out = []
+        for _, t in s.terms:
+            factors = t.factors if isinstance(t, Mul) else (t,)
+            if not all(isinstance(f, Var) for f in factors):
+                return None
+            out.append(Counter(f.name for f in factors))
+        return out
+
+    small, large = products(y), products(x)
+    if small is None or large is None or len(small) > len(large) or len(large) > 6:
+        return False
+    return any(all(s <= t for s, t in zip(small, perm)) for perm in itertools.permutations(large, len(small)))
 
 
 LOG_STAR = "\u2217"  # ∗, the first character of the pseudo-variable 1 + log^* x

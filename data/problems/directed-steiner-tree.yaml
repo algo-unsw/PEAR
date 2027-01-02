@@ -41,3 +41,4 @@ shared_bounds:
     because: "Binary search on $k$ and self-reducibility (delete an arc and test again)."
 related:
   - { problem: steiner-tree, relation: undirected }
+  - { problem: sharp-directed-steiner-vertex-set, relation: counting }

@@ -26,4 +26,5 @@ versions:
 default_version: counting
 related:
   - { problem: connected-dominating-set, relation: decision }
+  - { problem: sharp-connected-r-dominating-set, relation: generalisation }
 review: { approved_by: Serge Gaspers, date: 2027-01-02 }

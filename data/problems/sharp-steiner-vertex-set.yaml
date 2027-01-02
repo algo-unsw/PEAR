@@ -26,4 +26,6 @@ default_version: counting
 related:
   - { problem: steiner-tree, relation: decision }
   - { problem: node-weighted-steiner-tree, relation: variant }
+  - { problem: sharp-group-steiner-vertex-set, relation: generalisation }
+  - { problem: sharp-directed-steiner-vertex-set, relation: directed }
 review: { approved_by: Serge Gaspers, date: 2027-01-02 }

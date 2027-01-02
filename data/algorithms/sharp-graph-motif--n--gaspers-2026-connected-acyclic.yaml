@@ -1,0 +1,28 @@
+id: sharp-graph-motif--n--gaspers-2026-connected-acyclic
+problem: sharp-graph-motif
+proved_for: counting
+bound:
+  as_stated: '2^{O(n (\log\log n)^{2} / \sqrt{\log n})}'
+  notation: O
+  parameters: [n]
+properties:
+  randomized: false
+  space:
+    class: polynomial
+    note: 'Stated: polynomial space.'
+  algebraic: true
+  fast_matrix_multiplication: false
+  constructive: false
+  quantum: false
+  impractical_constants: 'No better than brute force on its first $2^{370}$ operations (Serge Gaspers, 22 December 2026).'
+  galactic: true
+source:
+  paper: gaspers-2026-connected-acyclic
+  statements:
+    arxiv-v1:
+      statement: 'Corollary 4.4: "Let $G$ be a simple graph with $n$ vertices, $m$ edges and vertex costs whose vertex set is partitioned into classes $V_1, \dots, V_t$, let $k \ge 0$ be an integer, and for every $i \in [t]$ let $A_i \subseteq \{0, \dots, k + 1\}$. For all integers $s \ge 1$ and $h$, the number of sets $U \subseteq V(G)$ with $|U| = s$ and $\kappa(U) = h$ such that $G[U]$ is connected and $\min\{|U \cap V_i|, k + 1\} \in A_i$ for every $i \in [t]$ can be computed in polynomial space, in time $2^{O(\hat\tau(n))}$ and in time $2^{O(\tau(n + m))}$."'
+      page: 21
+  note: 'Section 2 defines $\hat\tau(S) = O(S (\log\log S)^2 / \sqrt{\log S})$. With the classes as colour classes, $k$ the largest multiplicity in $M$ and $A_i = \{M_i\}$, the multiplicity of colour $i$, this counts the solutions of Graph Motif (text after the corollary). Also counts by total vertex cost, for integer costs in $\{0, \dots, n^{C}\}$ with $C$ fixed, which is not entered. Deterministic. The correctness of the reductions is formalised in Lean, but not the running time, and the theorem on constraints that compare integers (Theorem 2.7, after Tandon) is a hypothesis there, so this result is not recorded as formally proved. Unrefereed preprint, read in arXiv v1.'
+formal:
+  status: informal
+status: valid

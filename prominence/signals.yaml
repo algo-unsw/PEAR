@@ -3318,6 +3318,78 @@ problems:
     wikipedia_pageviews: 0
     wikipedia_mentions: null
     stackexchange_questions: 0
+  sharp-connected-r-dominating-set:
+    phrases:
+    - counting connected r-dominating sets
+    - connected r-dominating set
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: null
+    openlibrary_books: null
+    google_books: 1988
+    wikipedia_pageviews: 0
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  sharp-graph-motif:
+    phrases:
+    - counting graph motifs
+    - number of graph motifs
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: null
+    openlibrary_books: null
+    google_books: 2
+    wikipedia_pageviews: 0
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  sharp-group-steiner-vertex-set:
+    phrases:
+    - counting group Steiner trees
+    - number of group Steiner trees
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: null
+    openlibrary_books: null
+    google_books: 947
+    wikipedia_pageviews: 0
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  sharp-directed-steiner-vertex-set:
+    phrases:
+    - counting directed Steiner trees
+    - number of directed Steiner trees
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: null
+    openlibrary_books: null
+    google_books: 542
+    wikipedia_pageviews: 0
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  sharp-strongly-connected-steiner-vertex-set:
+    phrases:
+    - counting strongly connected subgraphs
+    - number of strongly connected subgraphs
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: null
+    openlibrary_books: null
+    google_books: 444
+    wikipedia_pageviews: 0
+    wikipedia_mentions: null
+    stackexchange_questions: 0
+  sharp-directed-multiway-cut:
+    phrases:
+    - counting multiway cuts
+    - number of multiway cuts
+    wikipedia_title: null
+    wikipedia_section: null
+    openalex_works: null
+    openlibrary_books: null
+    google_books: 547
+    wikipedia_pageviews: 0
+    wikipedia_mentions: null
+    stackexchange_questions: 0
 errors:
 - 429 https://en.wikipedia.org/w/api.php?action=query&titles=Bipartite+one-sided+vertex+explosion&redirects=1&prop=pageprops&ppprop=disambiguation&format=json
 - 429 https://en.wikipedia.org/w/api.php?action=query&titles=Bipartite+One-sided+Vertex+Explosion+problem&redirects=1&prop=pageprops&ppprop=disambiguation&format=json

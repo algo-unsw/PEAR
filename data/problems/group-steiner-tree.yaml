@@ -42,3 +42,4 @@ shared_bounds:
 related:
   - { problem: steiner-tree, relation: special-case }
   - { problem: directed-steiner-tree, relation: variant }
+  - { problem: sharp-group-steiner-vertex-set, relation: counting }

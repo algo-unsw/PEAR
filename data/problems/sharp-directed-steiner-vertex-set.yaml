@@ -1,0 +1,29 @@
+id: sharp-directed-steiner-vertex-set
+name: "#Directed Steiner Vertex Set"
+aliases: ["Counting Directed Steiner Vertex Sets", "Counting Root-Reachable Vertex Sets with Terminals"]
+category: networks
+complexity:
+  class: "#P-complete"
+  source:
+    paper: perrot-2022
+    statements:
+      journal: { statement: "Theorem 2.1" }
+      arxiv-v2: { statement: "Theorem 1" }
+    note: 'Counting the vertex covers of size $k$ of a graph $G$ is #P-complete (Theorem 2.1 of the journal version of Perrot, citing Garey and Johnson, p. 169). Subdivide every edge of $G$, add a vertex $u$ adjacent to all of $V$, and let $R$ consist of $u$ and the $m$ subdivision vertices. A set that contains $R$ induces a connected subgraph if and only if its vertices in $V$ form a vertex cover of $G$. Replace every edge by its two arcs and take the root $u$ and the other vertices of $R$ as terminals. All vertices of a set that contains $u$ are then reachable from $u$ exactly when the set induces a connected subgraph, so the number of sets of size $k + m + 1$ is the number of vertex covers of size $k$. The reduction is a simple step written by PEAR. In #P: a set of the given size is checked in polynomial time.'
+objects:
+  n: number of vertices
+  m: number of arcs
+  N: total encoding length of the input
+parameters: {}
+constraints:
+  - { constraint: 'm \le n(n - 1)', because: 'A directed graph without loops or parallel arcs has at most $n(n-1)$ arcs.' }
+versions:
+  counting:
+    kind: counting
+    input: 'A directed graph $D = (V, A)$, a root $r \in V$, and a set $T \subseteq V \setminus \{r\}$ of terminals.'
+    goal: 'Find, for every $k \in \{1, \dots, n\}$, the number of sets $S \subseteq V$ with $|S| = k$ such that $T \cup \{r\} \subseteq S$ and every vertex of $S$ is reachable from $r$ in $D[S]$.'
+default_version: counting
+related:
+  - { problem: directed-steiner-tree, relation: decision }
+  - { problem: sharp-steiner-vertex-set, relation: undirected }
+  - { problem: sharp-strongly-connected-steiner-vertex-set, relation: variant }
