@@ -44,7 +44,7 @@ def test_what_the_estimate_loses_is_not_decided_wrongly():
     # (log log n)^{3/2} is smaller than (log log n)^2 / log log log n, but the estimate
     # log log log n <= log log n cannot show it
     rel = compare(P(t("n")), P(r"2^{O(n (\log\log n)^{3/2}/\sqrt{\log n})}"), CTX)
-    assert rel in (Relation.UNDECIDED, Relation.WORSE)
+    assert rel == Relation.UNDECIDED
 
 
 def test_negative_powers_swap_the_estimates():
