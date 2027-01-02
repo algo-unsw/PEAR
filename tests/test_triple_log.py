@@ -1,4 +1,4 @@
-"""log log log x in exponents (proposed 2 January 2027, for Serge's review; bounds §2 and §5):
+"""log log log x in exponents (approved by Serge, 2 January 2027; bounds §2 and §5):
 estimated through 1 <= log log log x <= log log x for x >= 16."""
 
 from __future__ import annotations

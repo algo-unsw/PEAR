@@ -302,7 +302,7 @@ def value_growth(node: Node, upper: bool | None = None) -> Growth:
     if isinstance(node, Log):  # the value log_b(arg)^p
         x = triple_log_of(node)
         if x is not None:
-            # log log log x, as in 2^{O(x (log log x)^2/(sqrt(log x) log log log x))} (proposed
+            # log log log x, as in 2^{O(x (log log x)^2/(sqrt(log x) log log log x))} (approved by Serge,
             # 2 January 2027; bounds §2): 1 <= log log log x <= log log x for x >= 16, so only
             # its order below log log x is lost. Smaller x change a bound by a constant factor.
             if upper is None:
