@@ -149,6 +149,13 @@ Read on 27 November 2026 (arXiv v1 of each):
 - **Done** (30 December 2026): the duplicate papers were merged into `bjorklund-2012` and `gomes-sau-2019` (arXiv version 1, the only one, has the same theorem numbers), and the Edge Clique Cover note no longer mentions a text extraction ($O^*(2^{2^{O(k)}})$ checked on page 485 of the book).
 - **Versions without any result**: the search versions of Edge Coloring, Equitable Coloring, Firefighter, Graph Burning, $k$-Cut, Minimum Linear Arrangement, Roman Domination and Target Set Selection; weighted Connected Vertex Cover; the weighted decision version of Longest Cycle.
 
+### Rolling literature search: found, not entered (1 January 2027)
+
+- **Needs versions or conditions (Serge)**: $Pm\,||\sum w_j C_j$ for a fixed number of machines, $O^\star(m^{n/2})$ for $m \le 3$, $O(2.389^n)$ for $m = 4$, $O(2.726^n)$ for $m = 5$ and $O(2.733^n)$ for $m = 6$ (Dhar, Dürr, Ghazy, Greilhuber and Węgrzycki, [arXiv:2608.12224](https://arxiv.org/abs/2608.12224), Theorem 3). Weighted Completion Time on Identical Machines has no fixed-$M$ versions.
+- **New problem, not entered**: Tsur ([arXiv:2609.31962](https://arxiv.org/abs/2609.31962)) gives parameter-preserving reductions in both directions between Co-Path Set and Bipartite One-sided Vertex Explosion, which PEAR does not have.
+- **Complexity only**: Connected Feedback Vertex Set is NP-complete on planar graphs of bounded degree ([arXiv:2605.11407](https://arxiv.org/abs/2605.11407), Theorem 9); Graph Burning on connected proper interval graphs ([arXiv:2402.18984](https://arxiv.org/abs/2402.18984)).
+- **Checked, nothing new**: $k$-Center, Makespan on Uniform Machines, Minimum Bisection ([arXiv:2308.10657](https://arxiv.org/abs/2308.10657) is about Fair Bisection), Planar Vertex Deletion and Unique Label Cover.
+
 ### Rolling literature search: found, not entered (31 December 2026)
 
 - **Needs a version (Serge)**: Book Embedding with two pages in $2^{O(\sqrt{n})}$ and in $2^{O(\mathit{tw})} n^{O(1)}$ (Ganian, Müller, Ordyniak, Paesani and Rychlicki, [arXiv:2404.14087](https://arxiv.org/abs/2404.14087), Corollary 21 and Theorem 20, stated for subhamiltonicity of planar graphs, which is equivalent to a two-page book embedding); the same paper shows Book Thickness FPT by feedback edge number (Theorem 45, no explicit running time read yet). PEAR has no fixed-$k$ version of Book Embedding.
