@@ -1,0 +1,11 @@
+id: meng-tupker-2026
+title: 'Weighted Steiner Tree and Set Cover in Polynomial Space: Below Base Four Classically and Below Base Two Quantumly'
+authors:
+- 'Lingfa Meng'
+- 'Quinten Tupker'
+versions:
+  arxiv-v1:
+    kind: preprint
+    arxiv: 2612.49395v1
+    year: 2026
+    open_access: true

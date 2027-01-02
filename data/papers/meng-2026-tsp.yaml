@@ -1,0 +1,10 @@
+id: meng-2026-tsp
+title: 'Weighted TSP in Polynomial Space Below the Divide-and-Conquer Bound'
+authors:
+- 'Lingfa Meng'
+versions:
+  arxiv-v1:
+    kind: preprint
+    arxiv: 2612.49398v1
+    year: 2026
+    open_access: true

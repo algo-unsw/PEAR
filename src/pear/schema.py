@@ -276,6 +276,9 @@ class Version(Model):
     # the complexity of this version when it is known on its own, such as NP-completeness of a
     # bounded-degree version (Serge, 1 January 2027); None: only the problem's complexity is known
     complexity: Complexity | None = None
+    # the site leaves the version and its results out; the data keeps them (Serge, 2 January 2027,
+    # for planar Treewidth, which a preprint claims to be polynomial)
+    hidden: bool = False
 
     def specials(self) -> list[tuple[str, dict[str, str]]]:
         """The special cases, each with its parameter map (empty: parameters unchanged)."""
@@ -364,6 +367,8 @@ class Problem(Model):
             raise ValueError(f"parameters must not redefine {sorted(clash)}; use objects")
         if self.default_version not in self.versions:
             raise ValueError(f"default_version '{self.default_version}' is not a version")
+        if self.versions[self.default_version].hidden:
+            raise ValueError("the default version cannot be hidden")
         seen: set[str] = set()
         for group in self.shared_bounds:
             for v in group.versions:

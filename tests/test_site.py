@@ -720,3 +720,14 @@ def test_version_complexity(real):
     c = versions["decision-max-degree-3"]["complexity"]
     assert c["class"] == "NP-complete" and c["refs"]
     assert versions["decision"]["complexity"] is None
+
+
+def test_hidden_versions_are_left_off_the_site(real):
+    # Serge, 2 January 2027: planar Treewidth, claimed to be polynomial, stays in the data only
+    data, site, _ = real
+    assert data.problems["treewidth"].versions["optimisation-planar"].hidden
+    page = site["pages"]["treewidth"]
+    assert [v["id"] for v in page["versions"]] == ["decision", "optimisation", "search"]
+    assert list(page["nodes"]) == ["decision+optimisation+search"]
+    text = json.dumps(page).lower()
+    assert "planar" not in text and "van der zanden" not in text

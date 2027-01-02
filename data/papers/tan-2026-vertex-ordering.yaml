@@ -1,0 +1,10 @@
+id: tan-2026-vertex-ordering
+title: 'Subexponential Algorithms for Vertex-Ordering Problems'
+authors:
+- 'Junqi Tan'
+versions:
+  arxiv-v1:
+    kind: preprint
+    arxiv: 2612.48266v1
+    year: 2026
+    open_access: true
